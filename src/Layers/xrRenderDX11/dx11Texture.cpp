@@ -202,10 +202,77 @@ Msg("[DDS] %s | format=%u | %zux%zu | mips=%zu | sRGB=%d",
             texture = std::move(converted);
             IMG = texture.GetMetadata();
         }
-        std::vector<DirectX::Image> selectedImages;
+      /*  std::vector<DirectX::Image> selectedImages;
         size_t selectedBytes = 0;
         const size_t mip_lod = texture_loading::SelectMips(texture,
-            static_cast<size_t>(std::max(img_loaded_lod, 0)), IMG, selectedImages, selectedBytes);
+        static_cast<size_t>(std::max(img_loaded_lod, 0)), IMG, selectedImages, selectedBytes);
+         */   
+
+        const auto sourceInfo = texture.GetMetadata();
+
+R_ASSERT3_CURE(sourceInfo.mipLevels > 0,
+    "Invalid DDS mip count", fn,
+{
+    FS.r_close(S);
+    return nullptr;
+});
+
+const size_t requestedSkip =
+    static_cast<size_t>(std::max(img_loaded_lod, 0));
+
+size_t effectiveSkip = sourceInfo.IsCubemap()
+    ? 0
+    : std::min(requestedSkip, sourceInfo.mipLevels - 1);
+
+if (DirectX::IsCompressed(sourceInfo.format))
+{
+    const auto isAlignedMip = [&](size_t mip)
+    {
+        const size_t w =
+            std::max(size_t(1), sourceInfo.width >> mip);
+
+        const size_t h =
+            std::max(size_t(1), sourceInfo.height >> mip);
+
+        return (w % 4u == 0) && (h % 4u == 0);
+    };
+
+    while (effectiveSkip > 0 && !isAlignedMip(effectiveSkip))
+        --effectiveSkip;
+
+    if (!isAlignedMip(effectiveSkip))
+    {
+        DirectX::ScratchImage decompressed;
+
+        hresult = DirectX::Decompress(
+            texture.GetImages(),
+            texture.GetImageCount(),
+            sourceInfo,
+            DXGI_FORMAT_UNKNOWN,
+            decompressed);
+
+        R_ASSERT3_CURE(SUCCEEDED(hresult),
+            "Failed to decompress unaligned BC texture", fn,
+        {
+            FS.r_close(S);
+            return nullptr;
+        });
+
+        Msg("[DDS_BC_FALLBACK] %s | %zux%zu",
+            fn, sourceInfo.width, sourceInfo.height);
+
+        texture = std::move(decompressed);
+        effectiveSkip = requestedSkip;
+    }
+}
+
+std::vector<DirectX::Image> selectedImages;
+size_t selectedBytes = 0;
+
+const size_t mip_lod = texture_loading::SelectMips(
+    texture, effectiveSkip, IMG,
+    selectedImages, selectedBytes);
+
         R_ASSERT3_CURE(!selectedImages.empty(), "Invalid texture mip layout", fn,
         {
             FS.r_close(S);
@@ -222,11 +289,11 @@ Msg("[DDS] %s | format=%u | %zux%zu | mips=%zu | sRGB=%d",
 
         // DirectX requires compressed texture size to be
         // a multiple of 4. Make sure to meet this requirement.
-        if (DirectX::IsCompressed(IMG.format))
+      /* if (DirectX::IsCompressed(IMG.format))
         {
             IMG.width = (IMG.width + 3u) & ~0x3u;
             IMG.height = (IMG.height + 3u) & ~0x3u;
-        }
+        }*/
 
         if (RImplementation.o.linear_rendering)
         {

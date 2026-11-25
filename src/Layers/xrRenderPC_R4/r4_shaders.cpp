@@ -118,9 +118,29 @@ static HRESULT create_shader(LPCSTR const pTarget, DWORD const* buffer, size_t c
 
         string_path dname;
         strconcat(sizeof(dname), dname, "disasm" DELIMITER, file_name, extension);
-        IWriter* W = FS.w_open("$app_data_root$", dname);
+        /*IWriter* W = FS.w_open("$app_data_root$", dname);
         W->w(disasm->GetBufferPointer(), disasm->GetBufferSize());
         FS.w_close(W);
+        */
+
+        string_path disasmPath;
+
+FS.update_path(
+    disasmPath,
+    "$app_data_root$",
+    dname);
+
+if (!FS.try_write_file(
+        disasmPath,
+        nullptr,
+        0,
+        disasm->GetBufferPointer(),
+        disasm->GetBufferSize()))
+{
+    Msg("! Shader disassembly: cannot write '%s'",
+        disasmPath);
+}
+
         _RELEASE(disasm);
     }
 
@@ -819,7 +839,7 @@ HRESULT CRender::shader_compile(pcstr name, IReader* fs,
         if (SUCCEEDED(_result))
         {
             const bool dx9compatibility = Flags & D3DCOMPILE_ENABLE_BACKWARDS_COMPATIBILITY;
-            IWriter* file = FS.w_open(file_name);
+           /* IWriter* file = FS.w_open(file_name);
 
             file->w_u32(dx9compatibility);
             file->w_u32(fileCrc);
@@ -828,7 +848,29 @@ HRESULT CRender::shader_compile(pcstr name, IReader* fs,
             file->w_u32(bytecodeCrc); // Do not write anything below this line, take a look at reading (crc32)
 
             file->w(pShaderBuf->GetBufferPointer(), pShaderBuf->GetBufferSize());
-            FS.w_close(file);
+            FS.w_close(file);*/
+
+            const u32 bytecodeCrc = crc32(
+    pShaderBuf->GetBufferPointer(),
+    pShaderBuf->GetBufferSize());
+
+const u32 cacheHeader[3] =
+{
+    u32(dx9compatibility),
+    fileCrc,
+    bytecodeCrc
+};
+
+if (!FS.try_write_file(
+        file_name,
+        cacheHeader,
+        sizeof(cacheHeader),
+        pShaderBuf->GetBufferPointer(),
+        pShaderBuf->GetBufferSize()))
+{
+    Msg("! Shader cache: cannot write '%s'", file_name);
+}
+
 #ifdef DEBUG
             Log("- Compile shader:", file_name);
 #endif

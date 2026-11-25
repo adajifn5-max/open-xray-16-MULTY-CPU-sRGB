@@ -246,24 +246,24 @@ void CDetailManager::Load()
 void CDetailManager::Unload()
 {
     ZoneScoped;
-<<<<<<< HEAD
+//<<<<<<< HEAD
 
-=======
+//=======
     // Visibility calculation accesses models, slots, the VFS and GPU-cache handles.
     // The destructor is too late: level_Unload calls Unload before deleting us.
->>>>>>> 0d3597d30 (beckup final 22.11.2026 15:41)
+//>>>>>>> 0d3597d30 (beckup final 22.11.2026 15:41)
     if (m_calc_task)
     {
         TaskScheduler->Wait(*m_calc_task);
         m_calc_task = nullptr;
     }
-<<<<<<< HEAD
+//<<<<<<< HEAD
 
-=======
->>>>>>> 0d3597d30 (beckup final 22.11.2026 15:41)
-    if (UseVS())
+//=======
+//>>>>>>> 0d3597d30 (beckup final 22.11.2026 15:41)
+   if (UseVS())
         hw_Unload();
-    else
+   else
         soft_Unload();
 
     for (CDetail* detailObject : objects)
@@ -534,12 +534,12 @@ void CDetailManager::Render(CBackend& cmd_list, const Fsphere* bounds)
 
 void CDetailManager::DispatchMTCalc()
 {
-<<<<<<< HEAD
-    R_ASSERT1_CURE(!m_calc_task || m_calc_task->IsFinished(), { return; });
-=======
+//<<<<<<< HEAD
+   // R_ASSERT1_CURE(!m_calc_task || m_calc_task->IsFinished(), { return; });
+//=======
     if (m_calc_task && !m_calc_task->IsFinished())
         return;
->>>>>>> 0d3597d30 (beckup final 22.11.2026 15:41)
+//>>>>>>> 0d3597d30 (beckup final 22.11.2026 15:41)
 
     m_calc_task = &TaskScheduler->AddTask([this]
     {

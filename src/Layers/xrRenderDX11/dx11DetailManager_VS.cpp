@@ -71,7 +71,13 @@ void CDetailManager::hw_Render(CBackend& cmd_list, const Fsphere* bounds)
 
             if (m_frameMode == FrameMode::Wave1)
             {
-                m_time_rot_1 += PI_MUL_2 * fDelta / swing_current.rot1;
+               // m_time_rot_1 += PI_MUL_2 * fDelta / swing_current.rot1;
+
+                if (swing_current.rot1 != 0.f)
+{
+    m_time_rot_1 += PI_MUL_2 * fDelta / swing_current.rot1;
+}
+
                 m_frameWind.set(_sin(m_time_rot_1), 0.f,
                                 _cos(m_time_rot_1), 0.f)
                     .normalize().mul(swing_current.amp1);
@@ -80,7 +86,13 @@ void CDetailManager::hw_Render(CBackend& cmd_list, const Fsphere* bounds)
             }
             else // Wave2
             {
-                m_time_rot_2 += PI_MUL_2 * fDelta / swing_current.rot2;
+              //  m_time_rot_2 += PI_MUL_2 * fDelta / swing_current.rot2;
+
+                if (swing_current.rot2 != 0.f)
+{
+    m_time_rot_2 += PI_MUL_2 * fDelta / swing_current.rot2;
+}
+
                 m_frameWind.set(_sin(m_time_rot_2), 0.f,
                                 _cos(m_time_rot_2), 0.f)
                     .normalize().mul(swing_current.amp2);

@@ -1670,6 +1670,122 @@ void CLocatorAPI::r_close(CStreamReader*& fs)
     fs->close();
 }
 
+#if defined(XR_PLATFORM_WINDOWS)
+
+bool CLocatorAPI::try_write_file(
+    pcstr full_path,
+    const void* header,
+    size_t headerSize,
+    const void* data,
+    size_t dataSize)
+{
+    if (!full_path || !full_path[0])
+        return false;
+
+    if ((headerSize && !header) || (dataSize && !data))
+        return false;
+
+    // Register() uses string256.
+    if (xr_strlen(full_path) >= sizeof(string256))
+        return false;
+
+    constexpr size_t maxSize = 0x7fffffffu;
+
+    if (headerSize > maxSize ||
+        dataSize > maxSize - headerSize)
+        return false;
+
+    const size_t expectedSize = headerSize + dataSize;
+
+    string_path fname;
+    xr_strcpy(fname, sizeof(fname), full_path);
+    xr_fs_strlwr(fname);
+
+    VerifyPath(fname);
+    convert_path_separators(fname);
+
+    string_path directory;
+    xr_strcpy(directory, sizeof(directory), fname);
+
+    char* separator = strrchr(directory, '\\');
+
+    if (!separator)
+        return false;
+
+    separator[1] = '\0';
+
+    char tempName[MAX_PATH]{};
+
+    if (!GetTempFileNameA(directory, "oxr", 0, tempName))
+        return false;
+
+    FILE* file = fopen(tempName, "wb");
+
+    if (!file)
+    {
+        DeleteFileA(tempName);
+        return false;
+    }
+
+    bool success = true;
+
+    if (headerSize)
+    {
+        success =
+            fwrite(header, 1, headerSize, file) == headerSize;
+    }
+
+    if (success && dataSize)
+    {
+        success =
+            fwrite(data, 1, dataSize, file) == dataSize;
+    }
+
+    if (fflush(file) != 0)
+        success = false;
+
+    if (fclose(file) != 0)
+        success = false;
+
+    struct _stat st{};
+
+    if (success)
+    {
+        success =
+            _stat(tempName, &st) == 0 &&
+            st.st_size >= 0 &&
+            size_t(st.st_size) == expectedSize;
+    }
+
+    if (success)
+    {
+        success = MoveFileExA(
+            tempName,
+            fname,
+            MOVEFILE_REPLACE_EXISTING) != 0;
+    }
+
+    if (!success)
+    {
+        DeleteFileA(tempName);
+        return false;
+    }
+
+    Register(
+        fname,
+        VFS_STANDARD_FILE,
+        0,
+        0,
+        u32(st.st_size),
+        u32(st.st_size),
+        u32(st.st_mtime));
+
+    return true;
+}
+
+#endif
+
+
 IWriter* CLocatorAPI::w_open(pcstr path, pcstr _fname)
 {
     string_path fname;
@@ -1715,9 +1831,23 @@ void CLocatorAPI::w_close(IWriter*& S)
         if (bReg)
         {
 #if defined(XR_PLATFORM_WINDOWS)
-            struct _stat st;
+           /* struct _stat st;
             _stat(fname, &st);
             Register(fname, VFS_STANDARD_FILE, 0, 0, st.st_size, st.st_size, (u32)st.st_mtime);
+            */
+
+            struct _stat st{};
+
+if (_stat(fname, &st) == 0)
+{
+    Register(fname, VFS_STANDARD_FILE, 0, 0,
+        st.st_size, st.st_size, (u32)st.st_mtime);
+}
+else
+{
+    Msg("! FS: cannot stat written file: %s", fname);
+}
+
 #elif defined(XR_PLATFORM_POSIX)
             struct stat st;
             ::stat(fname, &st);

@@ -116,8 +116,17 @@ struct CDetailManager::WindCache
             for (u32 v = 0; v < object->number_vertices; ++v)
             {
                 const Fvector& p = object->vertices[v].P;
-                int fraction = iFloor(p.y / height * 16384.f);
-                clamp(fraction, -32768, 32767);
+              //  int fraction = iFloor(p.y / height * 16384.f);
+             //   clamp(fraction, -32768, 32767);
+
+                float scaledFraction = height > 0.f
+    ? p.y / height * 16384.f
+    : 0.f;
+
+clamp(scaledFraction, -32768.f, 32767.f);
+
+const int fraction = iFloor(scaledFraction);
+
                 vertices[v].set(p.x, p.y, p.z, float(fraction) / 16384.f);
             }
             CreateBuffer(model->source, model->sourceView, nullptr,
@@ -188,7 +197,10 @@ struct CDetailManager::WindCache
                 context->GetData(s.disjoint, &disjoint, sizeof(disjoint), flags) == S_OK)
             {
                 completedCS += stats.CSInvocations;
-                if (!disjoint.Disjoint)
+             //   if (!disjoint.Disjoint)
+
+                if (!disjoint.Disjoint && disjoint.Frequency != 0 && end >= begin)
+
                     gpuMilliseconds += double(end - begin) * 1000.0 / double(disjoint.Frequency);
                 ++completedSamples;
                 s.pending = false;
@@ -254,8 +266,19 @@ void CDetailManager::hw_PrepareWind()
         // Integrate elapsed game time once, including stalls; never replay missed dispatches.
         m_time_pos += float(delta) * swing_current.speed;
         float& rotation = m_frameMode == FrameMode::Wave1 ? m_time_rot_1 : m_time_rot_2;
-        rotation += PI_MUL_2 * float(delta) /
-            (m_frameMode == FrameMode::Wave1 ? swing_current.rot1 : swing_current.rot2);
+     //   rotation += PI_MUL_2 * float(delta) /
+      //      (m_frameMode == FrameMode::Wave1 ? swing_current.rot1 : swing_current.rot2);
+
+        const float rotationPeriod =
+    m_frameMode == FrameMode::Wave1
+        ? swing_current.rot1
+        : swing_current.rot2;
+
+if (rotationPeriod != 0.f)
+{
+    rotation += PI_MUL_2 * float(delta) / rotationPeriod;
+}
+
         if (advance)
         {
             m_frameWind.set(_sin(rotation), 0.f, _cos(rotation), 0.f).normalize().mul(

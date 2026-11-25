@@ -276,7 +276,8 @@ CRenderTarget::CRenderTarget()
         else
             rt_MSAADepth.create(r2_RT_MSAAdepth, w, h, D3DFMT_D24S8, SampleCount);
 
-        rt_Position.create(r2_RT_P, w, h, D3DFMT_A16B16G16R16F, SampleCount);
+        rt_Position.create(r2_RT_P, w, h,
+            D3DFMT_A16B16G16R16F, SampleCount);
         if (!options.gbuffer_opt)
             rt_Normal.create(r2_RT_N, w, h, D3DFMT_A16B16G16R16F, SampleCount);
 

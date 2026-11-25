@@ -729,6 +729,8 @@
     <ClInclude Include="..\..\utils\xrLC_Light\R_light.h" />
     <ClInclude Include="..\xrRenderDX11\dx11DetailWindCache.h" />
     <ClInclude Include="..\xrRender\FoliageLod.h" />
+    <ClInclude Include="..\xrRenderDX11\dx11ColorSpace.h" />
+    <ClInclude Include="..\xrRenderDX11\dx11TextureMipSelection.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">

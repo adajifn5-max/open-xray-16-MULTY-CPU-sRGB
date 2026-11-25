@@ -89,6 +89,24 @@ void CRT::create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount /*= 1*/
     if (!HW.CheckFormatSupport(dx11FMT, required))
         return;
 
+    if (dx11FMT == DXGI_FORMAT_R32G32B32A32_FLOAT &&
+    SampleCount > 1)
+{
+    UINT qualityLevels = 0;
+
+    const HRESULT hr =
+        HW.pDevice->CheckMultisampleQualityLevels(
+            dx11FMT, SampleCount, &qualityLevels);
+
+    Msg("[RT_FP32_MSAA] %s | samples=%u | quality=%u | HRESULT=0x%08X",
+        Name, SampleCount, qualityLevels,
+        static_cast<unsigned>(hr));
+
+    R_ASSERT2(SUCCEEDED(hr) && qualityLevels > 0,
+        "RGBA32_FLOAT MSAA is not supported");
+}
+
+
     if (flags.test(CreateBase))
     {
         dwFlags |= CreateBase;

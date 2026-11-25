@@ -53,16 +53,24 @@ void CRenderTarget::build_textures()
         // Surface
         // Create immutable texture.
         // So we need to init data _before_ the creation.
-        // Use DXGI_FORMAT_R8G8_UNORM
+        // Use DXGI_FORMAT_R8G8_UNORM old
+        // Use DXGI_FORMAT_R32G32_FLOAT
 
-        u16 tempData[TEX_material_LdotN * TEX_material_LdotH * TEX_material_Count];
+       // u16 tempData[TEX_material_LdotN * TEX_material_LdotH * TEX_material_Count];
+
+
+        xr_vector<float> tempData(
+    TEX_material_LdotN *
+    TEX_material_LdotH *
+    TEX_material_Count * 2);
 
         D3D_TEXTURE3D_DESC desc;
         desc.Width = TEX_material_LdotN;
         desc.Height = TEX_material_LdotH;
         desc.Depth = TEX_material_Count;
         desc.MipLevels = 1;
-        desc.Format = DXGI_FORMAT_R8G8_UNORM;
+      //  desc.Format = DXGI_FORMAT_R8G8_UNORM;
+desc.Format = DXGI_FORMAT_R32G32_FLOAT;
         desc.Usage = D3D_USAGE_IMMUTABLE;
         desc.BindFlags = D3D_BIND_SHADER_RESOURCE;
         desc.CPUAccessFlags = 0;
@@ -70,9 +78,14 @@ void CRenderTarget::build_textures()
 
         D3D_SUBRESOURCE_DATA subData;
 
-        subData.pSysMem = tempData;
-        subData.SysMemPitch = desc.Width * 2;
-        subData.SysMemSlicePitch = desc.Height * subData.SysMemPitch;
+      //  subData.pSysMem = tempData;
+      //  subData.SysMemPitch = desc.Width * 2;
+      //  subData.SysMemSlicePitch = desc.Height * subData.SysMemPitch;
+
+        subData.pSysMem = tempData.data();
+subData.SysMemPitch = desc.Width * 2 * sizeof(float);
+subData.SysMemSlicePitch = desc.Height * subData.SysMemPitch;
+
 
         // Fill it (addr: x=dot(L,N),y=dot(L,H))
         for (u32 slice = 0; slice < TEX_material_Count; slice++)
@@ -81,8 +94,13 @@ void CRenderTarget::build_textures()
             {
                 for (u32 x = 0; x < TEX_material_LdotN; x++)
                 {
-                    u16* p = (u16*)((u8*)(subData.pSysMem) + slice * subData.SysMemSlicePitch +
-                        y * subData.SysMemPitch + x * 2);
+                   // u16* p = (u16*)((u8*)(subData.pSysMem) + slice * subData.SysMemSlicePitch +
+                    //    y * subData.SysMemPitch + x * 2);
+
+                    float* p = tempData.data() +
+    ((slice * TEX_material_LdotH + y) *
+    TEX_material_LdotN + x) * 2;
+
                     float ld = float(x) / float(TEX_material_LdotN - 1);
                     float ls = float(y) / float(TEX_material_LdotH - 1) + EPS_S;
                     ls *= powf(ld, 1 / 32.f);
@@ -120,14 +138,29 @@ void CRenderTarget::build_textures()
                     break;
                     default: fd = fs = 0;
                     }
-                    s32 _d = clampr(iFloor(fd * 255.5f), 0, 255);
+                  /*  s32 _d = clampr(iFloor(fd * 255.5f), 0, 255);
                     s32 _s = clampr(iFloor(fs * 255.5f), 0, 255);
                     if ((y == (TEX_material_LdotH - 1)) && (x == (TEX_material_LdotN - 1)))
                     {
                         _d = 255;
                         _s = 255;
                     }
-                    *p = u16(_s * 256 + _d);
+                    *p = u16(_s * 256 + _d);*/
+
+                   // p[0] = clampr(fd, 0.f, 1.f);
+//p[1] = clampr(fs, 0.f, 1.f);
+
+
+                    p[0] = _max(fd, 0.f); //TESTING
+p[1] = _max(fs, 0.f); //TESTING
+
+/*if ((y == (TEX_material_LdotH - 1)) &&
+    (x == (TEX_material_LdotN - 1)))
+{
+    p[0] = 1.f;
+    p[1] = 1.f;
+}*/
+
                 }
             }
         }

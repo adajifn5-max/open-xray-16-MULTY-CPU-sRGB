@@ -381,7 +381,7 @@ BOOL STextureParams::similar(STextureParams& tp1, xr_vector<AnsiString>& sel_par
 }
 
 LPCSTR STextureParams::FormatString() { return get_token_name(tfmt_token, fmt); }
-u32 STextureParams::MemoryUsage(LPCSTR base_name)
+/*u32 STextureParams::MemoryUsage(LPCSTR base_name)
 {
     u32 mem_usage = width * height * 4;
     if (flags.test(flGenerateMipMaps))
@@ -417,6 +417,146 @@ u32 STextureParams::MemoryUsage(LPCSTR base_name)
         mem_usage *= cnt ? cnt : 1;
     }
     return mem_usage;
+}*/
+
+u32 STextureParams::MemoryUsage(LPCSTR base_name)
+{
+    if (width <= 0 || height <= 0)
+        return 0;
+
+    constexpr u64 maxUsage = u64(0xffffffffu);
+
+    u64 blockBytes = 0;
+    u64 pixelBytes = 0;
+
+    switch (fmt)
+    {
+    case tfDXT1:
+    case tfADXT1:
+        blockBytes = 8;
+        break;
+
+    case tfDXT3:
+    case tfDXT5:
+        blockBytes = 16;
+        break;
+
+    case tf4444:
+    case tf1555:
+    case tf565:
+    case tfA8L8:
+        pixelBytes = 2;
+        break;
+
+    case tfA8:
+    case tfL8:
+        pixelBytes = 1;
+        break;
+
+    case tfRGB:
+        pixelBytes = 3;
+        break;
+
+    case tfRGBA:
+    case tfNVHS:
+    case tfNVHU:
+        pixelBytes = 4;
+        break;
+
+    default:
+        return 0;
+    }
+
+    u64 w = u64(width);
+    u64 h = u64(height);
+    u64 memUsage = 0;
+
+    const bool generateMipMaps =
+        flags.test(flGenerateMipMaps);
+
+    for (;;)
+    {
+        u64 levelSize;
+
+        if (blockBytes)
+        {
+            const u64 blocksX = (w + 3) / 4;
+            const u64 blocksY = (h + 3) / 4;
+
+            levelSize = blocksX * blocksY * blockBytes;
+        }
+        else
+        {
+            levelSize = w * h * pixelBytes;
+        }
+
+        if (levelSize > maxUsage - memUsage)
+            return u32(maxUsage);
+
+        memUsage += levelSize;
+
+        if (!generateMipMaps || (w == 1 && h == 1))
+            break;
+
+        w = w > 1 ? w / 2 : 1;
+        h = h > 1 ? h / 2 : 1;
+    }
+
+    if (!base_name || !base_name[0])
+        return u32(memUsage);
+
+    string_path fn;
+
+    FS.update_path(
+        fn,
+        _game_textures_,
+        EFS.ChangeFileExt(base_name, ".seq").c_str());
+
+    if (FS.exist(fn))
+    {
+        IReader* F = FS.r_open(0, fn);
+
+        if (F)
+        {
+            string256 buffer{};
+            u64 frameCount = 0;
+
+            // Read the FPS or optional "cycled" header.
+            if (!F->eof())
+            {
+                F->r_string(buffer, sizeof(buffer));
+
+                if (xr_stricmp(buffer, "cycled") == 0
+                    && !F->eof())
+                {
+                    F->r_string(buffer, sizeof(buffer));
+                }
+            }
+
+            // Count only non-empty texture names.
+            while (!F->eof())
+            {
+                F->r_string(buffer, sizeof(buffer));
+                _Trim(buffer);
+
+                if (buffer[0])
+                    ++frameCount;
+            }
+
+            FS.r_close(F);
+
+            if (frameCount)
+            {
+                if (frameCount > maxUsage / memUsage)
+                    return u32(maxUsage);
+
+                memUsage *= frameCount;
+            }
+        }
+    }
+
+    return u32(memUsage);
 }
+
 #endif
 } // namespace xray::render::RENDER_NAMESPACE

@@ -229,6 +229,15 @@ public:
     IWriter* w_open_ex(pcstr initial, pcstr N);
     IWriter* w_open_ex(pcstr N) { return w_open_ex(nullptr, N); }
     void w_close(IWriter*& S);
+    #if defined(XR_PLATFORM_WINDOWS)
+    bool try_write_file(
+        pcstr full_path,
+        const void* header,
+        size_t headerSize,
+        const void* data,
+        size_t dataSize);
+#endif
+
     // For registered files only
     const file* GetFileDesc(pcstr path);
 

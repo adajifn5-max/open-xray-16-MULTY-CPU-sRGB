@@ -81,8 +81,15 @@ void CTextureDescrMngr::LoadLTX(pcstr initial, bool listTHM)
             else
                 dts = xr_new<cl_dt_scaler>(s);
 
+           // if (strstr(item.second.c_str(), "usage[diffuse_or_bump]"))
+            //    desc.m_assoc->usage.set(texture_assoc::flDiffuseDetail | texture_assoc::flBumpDetail);
+            
             if (strstr(item.second.c_str(), "usage[diffuse_or_bump]"))
-                desc.m_assoc->usage.set(texture_assoc::flDiffuseDetail | texture_assoc::flBumpDetail);
+{
+    desc.m_assoc->usage.set(texture_assoc::flDiffuseDetail);
+    desc.m_assoc->usage.set(texture_assoc::flBumpDetail);
+}
+            
             else if (strstr(item.second.c_str(), "usage[bump]"))
                 desc.m_assoc->usage.set(texture_assoc::flBumpDetail);
             else if (strstr(item.second.c_str(), "usage[diffuse]"))
