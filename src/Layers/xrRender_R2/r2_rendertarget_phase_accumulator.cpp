@@ -9,7 +9,14 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
     {
         // normal operation - setup
         if (RImplementation.o.fp16_blend)
-            u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
+         //   u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
+            #if defined(USE_DX11) && RENDER == R_R4
+            u_setrt(cmd_list, rt_Accumulator,
+                rt_AccumulatorSpecular, nullptr, rt_MSAADepth);
+#else
+            u_setrt(cmd_list, rt_Accumulator,
+                nullptr, nullptr, rt_MSAADepth);
+#endif
         else
             u_setrt(cmd_list, rt_Accumulator_temp, nullptr, nullptr, rt_MSAADepth);
     }
@@ -19,10 +26,19 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
         dwAccumulatorClearMark = Device.dwFrame;
 
         // clear
-        u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
+       // u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
+       #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.fp16_blend)
+            u_setrt(cmd_list, rt_Accumulator,
+                rt_AccumulatorSpecular, nullptr, rt_MSAADepth);
+        else
+#endif
+            u_setrt(cmd_list, rt_Accumulator,
+                nullptr, nullptr, rt_MSAADepth);
         // dwLightMarkerID						= 5;					// start from 5, increment in 2 units
         reset_light_marker(cmd_list);
 
+        /*
 #ifdef USE_DX11
         //	Igor: AMD bug workaround. Should be fixed in 8.7 catalyst
         //	Need for MSAA to work correctly.
@@ -31,6 +47,41 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
             HW.get_context(CHW::IMM_CTX_ID)->OMSetRenderTargets(1, &(rt_Accumulator->pRT), 0); // TODO: id
         }
 #endif // USE_DX11
+        */
+
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.msaa)
+        {
+            cmd_list.set_ZB(nullptr);
+
+            ID3DRenderTargetView* targets[] =
+            {
+                rt_Accumulator->pRT,
+                rt_AccumulatorSpecular->pRT
+            };
+
+            HW.get_context(cmd_list.context_id)->OMSetRenderTargets(
+                RImplementation.o.fp16_blend ? 2u : 1u,
+                targets,
+                nullptr);
+        }
+
+        cmd_list.ClearRT(rt_Accumulator, {});
+        cmd_list.ClearRT(rt_AccumulatorSpecular, {});
+
+        cmd_list.set_ZB(
+            rt_MSAADepth->pZRT[cmd_list.context_id]);
+#else
+#ifdef USE_DX11
+        if (RImplementation.o.msaa)
+        {
+            HW.get_context(CHW::IMM_CTX_ID)->OMSetRenderTargets(
+                1, &(rt_Accumulator->pRT), 0);
+        }
+#endif
+        cmd_list.ClearRT(rt_Accumulator, {});
+#endif
+
         cmd_list.ClearRT(rt_Accumulator, {}); // black
 
         //	render this after sun to avoid troubles with sun

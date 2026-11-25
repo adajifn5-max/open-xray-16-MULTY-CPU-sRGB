@@ -164,6 +164,9 @@ void CBlender_combine::Compile(CBlender_Compile& C)
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_diffuse", r2_RT_albedo);
         C.r_dx11Texture("s_accumulator", r2_RT_accum);
+        #if RENDER == R_R4
+        C.r_dx11Texture("s_accumulator_specular", r2_RT_accum_specular);
+#endif
         C.r_dx11Texture("s_depth", r2_RT_depth);
         C.r_dx11Texture("s_tonemap", r2_RT_luminance_cur);
         C.r_dx11Texture("s_material", r2_material);
@@ -362,6 +365,9 @@ void CBlender_combine_msaa::Compile(CBlender_Compile& C)
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_diffuse", r2_RT_albedo);
         C.r_dx11Texture("s_accumulator", r2_RT_accum);
+        #if RENDER == R_R4
+        C.r_dx11Texture("s_accumulator_specular", r2_RT_accum_specular);
+#endif
         C.r_dx11Texture("s_depth", r2_RT_depth);
         C.r_dx11Texture("s_tonemap", r2_RT_luminance_cur);
         C.r_dx11Texture("s_material", r2_material);

@@ -276,8 +276,12 @@ CRenderTarget::CRenderTarget()
         else
             rt_MSAADepth.create(r2_RT_MSAAdepth, w, h, D3DFMT_D24S8, SampleCount);
 
+       // rt_Position.create(r2_RT_P, w, h,
+       //     D3DFMT_A16B16G16R16F, SampleCount);
+        //        5bit>16bit
         rt_Position.create(r2_RT_P, w, h,
-            D3DFMT_A16B16G16R16F, SampleCount);
+    D3DFMT_A32B32G32R32F, SampleCount);
+
         if (!options.gbuffer_opt)
             rt_Normal.create(r2_RT_N, w, h, D3DFMT_A16B16G16R16F, SampleCount);
 
@@ -316,6 +320,13 @@ CRenderTarget::CRenderTarget()
             }
         }
 
+ #if defined(USE_DX11) && RENDER == R_R4
+        rt_AccumulatorSpecular.create(
+            r2_RT_accum_specular,
+            w, h,
+            D3DFMT_A16B16G16R16F,
+            SampleCount);
+ #endif
         // generic(LDR) RTs
         rt_Generic_0.create(r2_RT_generic0, w, h, sceneColorFormat, 1);
         rt_Generic_1.create(r2_RT_generic1, w, h, sceneColorFormat, 1);
@@ -581,7 +592,8 @@ CRenderTarget::CRenderTarget()
             h = Device.dwHeight;
         }
 
-        D3DFORMAT fmt = HW.Caps.id_vendor == 0x10DE ? D3DFMT_R32F : D3DFMT_R16F;
+    //    D3DFORMAT fmt = HW.Caps.id_vendor == 0x10DE ? D3DFMT_R32F : D3DFMT_R16F;
+        const D3DFORMAT fmt = D3DFMT_R32F;
         rt_half_depth.create(r2_RT_half_depth, w, h, fmt);
 
         CBlender_SSAO_noMSAA b_ssao;
