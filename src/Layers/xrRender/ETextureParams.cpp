@@ -3,6 +3,7 @@
 
 #include "ETextureParams.h"
 #include "xrCore/xr_token.h"
+#include <cmath>
 
 #ifdef _EDITOR
 #include "xrServerEntities/PropertiesListHelper.h"
@@ -41,6 +42,27 @@ const xr_token tmtl_token[] = {{"OrenNayar <-> Blin", STextureParams::tmOrenNaya
 const xr_token tbmode_token[] = {{"None", STextureParams::tbmNone}, {"Use", STextureParams::tbmUse},
     {"Use parallax", STextureParams::tbmUseParallax}, {nullptr, 0}};
 
+bool STextureParams::IsValidLegacyMaterial(
+    u32 id, float weight)
+{
+    return id <= static_cast<u32>(
+            tmMetal_OrenNayar) &&
+        std::isfinite(weight) &&
+        weight >= 0.0f &&
+        weight <= 1.0f;
+}
+
+bool STextureParams::IsValidLegacyMaterialValue(
+    float value)
+{
+    constexpr float legacyMaterialMax =
+        static_cast<float>(tmMetal_OrenNayar) + 1.0f;
+
+    return std::isfinite(value) &&
+        value >= 0.0f &&
+        value <= legacyMaterialMax;
+}
+
 void STextureParams::Load(IReader& F)
 {
     R_ASSERT(F.find_chunk(THM_CHUNK_TEXTUREPARAM));
@@ -64,10 +86,55 @@ void STextureParams::Load(IReader& F)
         detail_scale = F.r_float();
     }
 
-    if (F.find_chunk(THM_CHUNK_MATERIAL))
+    /*if (F.find_chunk(THM_CHUNK_MATERIAL))
     {
         material = (ETMaterial)F.r_u32();
         material_weight = F.r_float();
+    }*/
+
+     // Default legacy material.
+    material = tmBlin_Phong;
+    material_weight = 0.0f;
+
+    bool materialCompressed = false;
+
+    const size_t materialChunkSize =
+        F.find_chunk(
+            THM_CHUNK_MATERIAL,
+            &materialCompressed);
+
+    constexpr size_t materialDataSize =
+        sizeof(u32) + sizeof(float);
+
+    if (materialChunkSize != 0)
+    {
+        if (!materialCompressed &&
+            materialChunkSize >= materialDataSize &&
+            F.tell() <= F.length() &&
+            F.length() - F.tell() >= materialDataSize)
+        {
+            const u32 rawMaterial = F.r_u32();
+            const float rawWeight = F.r_float();
+
+            if (IsValidLegacyMaterial(
+                    rawMaterial, rawWeight))
+            {
+                material =
+                    static_cast<ETMaterial>(rawMaterial);
+
+                material_weight = rawWeight;
+            }
+            else
+            {
+                Msg("! THM: invalid legacy material: "
+                    "id=%u, weight=%g",
+                    rawMaterial, rawWeight);
+            }
+        }
+        else
+        {
+            Msg("! THM: invalid material chunk");
+        }
     }
 
     if (F.find_chunk(THM_CHUNK_BUMP))
@@ -110,9 +177,34 @@ void STextureParams::Save(IWriter& F)
     F.w_float(detail_scale);
     F.close_chunk();
 
-    F.open_chunk(THM_CHUNK_MATERIAL);
+   /* F.open_chunk(THM_CHUNK_MATERIAL);
     F.w_u32(material);
     F.w_float(material_weight);
+    F.close_chunk();*/
+
+     const bool validMaterial =
+        IsValidLegacyMaterial(
+            static_cast<u32>(material),
+            material_weight);
+
+    if (!validMaterial)
+    {
+        Msg("! THM: invalid legacy material on save: "
+            "id=%u, weight=%g",
+            static_cast<u32>(material),
+            material_weight);
+    }
+
+    F.open_chunk(THM_CHUNK_MATERIAL);
+
+    F.w_u32(validMaterial
+        ? static_cast<u32>(material)
+        : static_cast<u32>(tmBlin_Phong));
+
+    F.w_float(validMaterial
+        ? material_weight
+        : 0.0f);
+
     F.close_chunk();
 
     F.open_chunk(THM_CHUNK_BUMP);
@@ -194,7 +286,11 @@ void STextureParams::FillProp(LPCSTR base_name, PropItemVec& items, PropValue::T
         PHelper().CreateFloat(items, "Details" DELIMITER "Scale", &detail_scale, 0.1f, 10000.f, 0.1f, 2);
 
         PHelper().CreateToken32(items, "Material" DELIMITER "Base", (u32*)&material, tmtl_token);
-        PHelper().CreateFloat(items, "Material" DELIMITER "Weight", &material_weight);
+       // PHelper().CreateFloat(items, "Material" DELIMITER "Weight", &material_weight);
+        PHelper().CreateFloat(
+    items, "Material" DELIMITER "Weight",
+    &material_weight, 0.0f, 1.0f);
+
 
         //      PHelper().CreateFlag32      (items, "Flags" DELIMITER "Binary Alpha",      &flags,             flBinaryAlpha);
         PHelper().CreateFlag32(items, "Flags" DELIMITER "Dither", &flags, flDitherColor);
@@ -233,7 +329,12 @@ void STextureParams::FillProp(LPCSTR base_name, PropItemVec& items, PropValue::T
         PHelper().CreateFloat(items, "Details" DELIMITER "Scale", &detail_scale, 0.1f, 10000.f, 0.1f, 2);
 
         PHelper().CreateToken32(items, "Material" DELIMITER "Base", (u32*)&material, tmtl_token);
-        PHelper().CreateFloat(items, "Material" DELIMITER "Weight", &material_weight);
+      //  PHelper().CreateFloat(items, "Material" DELIMITER "Weight", &material_weight);
+
+        PHelper().CreateFloat(
+    items, "Material" DELIMITER "Weight",
+    &material_weight, 0.0f, 1.0f);
+
 
         P = PHelper().CreateFlag32(items, "Flags" DELIMITER "Implicit Lighted", &flags, flImplicitLighted);
         P->Owner()->Enable(false);

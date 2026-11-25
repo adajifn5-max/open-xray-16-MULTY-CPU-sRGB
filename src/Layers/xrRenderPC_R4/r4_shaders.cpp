@@ -385,7 +385,7 @@ public:
     pcstr c_str() const { return name; }
 };
 
-class shader_options_holder
+/*class shader_options_holder
 {
     size_t pos{};
     D3D_SHADER_MACRO m_options[128];
@@ -412,6 +412,70 @@ public:
     }
 
     D3D_SHADER_MACRO* data() { return m_options; }
+};*/
+
+class shader_options_holder
+{
+    static constexpr size_t InlineCapacity = 128;
+
+    size_t pos{};
+    D3D_SHADER_MACRO m_options[InlineCapacity];
+    xr_vector<D3D_SHADER_MACRO> m_overflow;
+
+    void push(const D3D_SHADER_MACRO& macro)
+    {
+        if (!m_overflow.empty())
+        {
+            m_overflow.push_back(macro);
+            return;
+        }
+
+        if (pos < InlineCapacity)
+        {
+            m_options[pos++] = macro;
+            return;
+        }
+
+        m_overflow.reserve(InlineCapacity * 2);
+
+        m_overflow.insert(
+            m_overflow.end(),
+            m_options,
+            m_options + pos);
+
+        m_overflow.push_back(macro);
+    }
+
+public:
+    bool add(const xr_vector<D3D_SHADER_MACRO>& macros)
+    {
+        for (const auto& macro : macros)
+        {
+            if (macro.Name == nullptr)
+                return false;
+
+            push(macro);
+        }
+
+        return true;
+    }
+
+    void add(cpcstr name, cpcstr value)
+    {
+        push({ name, value });
+    }
+
+    void finish()
+    {
+        push({ nullptr, nullptr });
+    }
+
+    D3D_SHADER_MACRO* data()
+    {
+        return m_overflow.empty()
+            ? m_options
+            : m_overflow.data();
+    }
 };
 
 HRESULT CRender::shader_compile(pcstr name, IReader* fs,
@@ -449,7 +513,12 @@ HRESULT CRender::shader_compile(pcstr name, IReader* fs,
     appendShaderOption(o.linear_rendering, "USE_LINEAR_RENDERING", "1");
 
     // External defines
-    options.add(m_ShaderOptions);
+    //options.add(m_ShaderOptions);
+    if (!options.add(m_ShaderOptions))
+{
+    Msg("! Shader '%s': invalid external macro name", name);
+    return E_INVALIDARG;
+}
 
     // Shadow map size
     {

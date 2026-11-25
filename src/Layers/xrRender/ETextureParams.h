@@ -161,6 +161,11 @@ struct ECORE_API STextureParams
         default: return FALSE;
         }
     }
+    static bool IsValidLegacyMaterial(
+        u32 id, float weight);
+
+    static bool IsValidLegacyMaterialValue(
+        float value);
     void Load(IReader& F);
     void Save(IWriter& F);
 #ifdef _EDITOR

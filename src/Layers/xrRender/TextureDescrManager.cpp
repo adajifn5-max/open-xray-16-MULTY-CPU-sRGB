@@ -4,6 +4,11 @@
 #include "ETextureParams.h"
 
 #include "xrCore/Threading/ParallelForEach.hpp"
+#include <cstring>
+#include <cstdlib>
+#include <cerrno>
+#include <cmath>
+#include <cctype>
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -44,6 +49,62 @@ void CTextureDescrMngr::LoadLTX(pcstr initial, bool listTHM)
 
     CInifile ini(fname);
 
+     const auto skipLtxSpace = [](const char* p)
+    {
+        while (*p &&
+            std::isspace(static_cast<unsigned char>(*p)))
+        {
+            ++p;
+        }
+
+        return p;
+    };
+
+    const auto copyLtxField = [](
+        const char* begin,
+        const char* end,
+        string_path& output) -> bool
+    {
+        if (!begin || !end || end <= begin)
+            return false;
+
+        const size_t length =
+            static_cast<size_t>(end - begin);
+
+        if (length >= sizeof(output))
+            return false;
+
+        std::memcpy(output, begin, length);
+        output[length] = '\0';
+
+        return true;
+    };
+
+    const auto parseLtxFloat = [](
+        const char* begin,
+        float& output,
+        char*& end) -> bool
+    {
+        if (!begin)
+            return false;
+
+        errno = 0;
+
+        const float value = std::strtof(begin, &end);
+
+        if (end == begin ||
+            errno == ERANGE ||
+            !std::isfinite(value))
+        {
+            return false;
+        }
+
+        output = value;
+
+        return true;
+    };
+
+
     Lock lock;
     if (ini.section_exist("association"))
     {
@@ -57,7 +118,7 @@ void CTextureDescrMngr::LoadLTX(pcstr initial, bool listTHM)
         const auto processAssociation = [&](const CInifile::Item& item)
         {
             ZoneScopedN("Process association");
-            if (listTHM)
+           /* if (listTHM)
                 Msg("\t\t%s = %s", item.first.c_str(), item.second.c_str());
 
             lock.Enter();
@@ -75,7 +136,42 @@ void CTextureDescrMngr::LoadLTX(pcstr initial, bool listTHM)
 
             const int res = sscanf(item.second.c_str(), "%[^,],%f", T, &s);
             R_ASSERT4(res == 2, "Bad texture association", item.first.c_str(), fname);
+            desc.m_assoc->detail_name = T;*/
+
+            const char* value = item.second.c_str();
+            const char* separator =
+                value ? std::strchr(value, ',') : nullptr;
+
+            string_path T{};
+            float s = 0.0f;
+            char* numberEnd = nullptr;
+
+            if (!copyLtxField(value, separator, T) ||
+                !parseLtxFloat(separator + 1, s, numberEnd) ||
+                (*numberEnd != '\0' &&
+                 *numberEnd != ',' &&
+                 !std::isspace(
+                     static_cast<unsigned char>(*numberEnd))))
+            {
+                Msg("! Bad texture association: '%s' in '%s'",
+                    item.first.c_str(), fname);
+                return;
+            }
+
+            if (listTHM)
+                Msg("\t\t%s = %s", item.first.c_str(), value);
+
+            lock.Enter();
+            texture_desc& desc = m_texture_details[item.first];
+            cl_dt_scaler*& dts = m_detail_scalers[item.first];
+            lock.Leave();
+
+            if (desc.m_assoc)
+                xr_delete(desc.m_assoc);
+
+            desc.m_assoc = xr_new<texture_assoc>();
             desc.m_assoc->detail_name = T;
+
             if (dts)
                 dts->scale = s;
             else
@@ -108,7 +204,7 @@ void CTextureDescrMngr::LoadLTX(pcstr initial, bool listTHM)
 
         const auto processSpecification = [&](const CInifile::Item& item)
         {
-            if (listTHM)
+          /*  if (listTHM)
                 Msg("\t\t%s = %s", item.first.c_str(), item.second.c_str());
 
             lock.Enter();
@@ -128,8 +224,79 @@ void CTextureDescrMngr::LoadLTX(pcstr initial, bool listTHM)
             {
                 // bump-map specified
                 desc.m_spec->m_bump_name = bmode + 4;
+            }*/
+
+                 const char* value = item.second.c_str();
+
+            constexpr char bumpPrefix[] = "bump_mode[";
+            constexpr char materialPrefix[] = "material[";
+
+            const char* begin =
+                value && std::strncmp(
+                    value, bumpPrefix, sizeof(bumpPrefix) - 1) == 0
+                ? value + sizeof(bumpPrefix) - 1
+                : nullptr;
+
+            const char* end =
+                begin ? std::strchr(begin, ']') : nullptr;
+
+            const char* materialField =
+                end && end[1] == ','
+                ? skipLtxSpace(end + 2)
+                : nullptr;
+
+            string_path bmode{};
+            float material = 0.0f;
+            char* numberEnd = nullptr;
+
+            if (!copyLtxField(begin, end, bmode) ||
+                !materialField ||
+                std::strncmp(
+                    materialField,
+                    materialPrefix,
+                    sizeof(materialPrefix) - 1) != 0 ||
+                !parseLtxFloat(
+                    materialField + sizeof(materialPrefix) - 1,
+                    material, numberEnd) ||
+                *skipLtxSpace(numberEnd) != ']')
+            {
+                Msg("! Bad texture specification: '%s' in '%s'",
+                    item.first.c_str(), fname);
+                return;
             }
+
+             if (!STextureParams::
+                    IsValidLegacyMaterialValue(material))
+            {
+                Msg("! Invalid legacy material: "
+                    "'%s' in '%s', value=%g",
+                    item.first.c_str(),
+                    fname,
+                    material);
+
+                return;
+            }
+
+            if (listTHM)
+                Msg("\t\t%s = %s", item.first.c_str(), value);
+
+            lock.Enter();
+            texture_desc& desc = m_texture_details[item.first];
+            lock.Leave();
+
+            if (desc.m_spec)
+                xr_delete(desc.m_spec);
+
+            desc.m_spec = xr_new<texture_spec>();
+            desc.m_spec->m_material = material;
+
+            if (std::strncmp(bmode, "use:", 4) == 0)
+            {
+                desc.m_spec->m_bump_name = bmode + 4;
+            }
+
         };
+
         xr_parallel_for_each(data.Data, processSpecification);
     } // "specification"
 }
