@@ -304,7 +304,7 @@ void CRT::destroy()
 #endif
 }
 
-void CRT::set_slice_read(int slice)
+/*void CRT::set_slice_read(int slice)
 {
     VERIFY(slice <= n_slices || slice == -1);
     pTexture->set_slice(slice);
@@ -314,8 +314,28 @@ void CRT::set_slice_write(u32 context_id, int slice)
 {
     VERIFY(slice <= n_slices || slice == -1);
     pZRT[context_id] = (slice < 0) ? dsv_all : dsv_per_slice[slice];
+}*/
+
+void CRT::set_slice_read(int slice)
+{
+    R_ASSERT(slice == -1 ||
+        (slice >= 0 &&
+         static_cast<u32>(slice) < n_slices));
+
+    pTexture->set_slice(slice);
 }
 
+void CRT::set_slice_write(u32 context_id, int slice)
+{
+    R_ASSERT(context_id < R__NUM_CONTEXTS);
+
+    R_ASSERT(slice == -1 ||
+        (slice >= 0 &&
+         static_cast<u32>(slice) < dsv_per_slice.size()));
+
+    pZRT[context_id] =
+        (slice == -1) ? dsv_all : dsv_per_slice[slice];
+}
 
 void CRT::reset_begin() { destroy(); }
 void CRT::reset_end() { create(cName.c_str(), dwWidth, dwHeight, fmt, sampleCount, n_slices, { dwFlags }); }

@@ -41,7 +41,15 @@ void CRenderTarget::phase_scene_prepare()
     else
     {
         //	TODO: DX11: Check if we need to set RT here.
-        u_setrt(RCache, Device.dwWidth, Device.dwHeight, get_base_rt(), 0, 0, rt_MSAADepth);
+      //  u_setrt(RCache, Device.dwWidth, Device.dwHeight, get_base_rt(), 0, 0, rt_MSAADepth);
+       // u_setrt(RCache, Device.dwWidth, Device.dwHeight, nullptr, nullptr, nullptr, rt_MSAADepth);
+        #if defined(USE_DX11)
+    u_setrt(RCache, Device.dwWidth, Device.dwHeight,
+        nullptr, nullptr, nullptr, rt_MSAADepth);
+#else
+    u_setrt(RCache, Device.dwWidth, Device.dwHeight,
+        get_base_rt(), 0, 0, rt_MSAADepth);
+#endif
         RCache.ClearZB(rt_MSAADepth, 1.0f, 0);
     }
 

@@ -226,8 +226,22 @@ void CBlender_LmEbB::compile_L(CBlender_Compile& C) const
 
 void CBlender_LmEbB::CompileProgrammable(CBlender_Compile& C) const
 {
-    R_ASSERT3(C.L_textures.size() >= 2, "Not enought textures for shader, base tex: %s", C.L_textures[0].c_str());
-
+   // R_ASSERT3(C.L_textures.size() >= 2, "Not enought textures for shader, base tex: %s", C.L_textures[0].c_str());
+    #if RENDER == R_R4
+    if ((C.iElement == SE_R1_NORMAL_HQ ||
+         C.iElement == SE_R1_NORMAL_LQ) &&
+        C.L_textures.size() < 3)
+    {
+        R_ASSERT3(false,
+            "LmEbB requires base, lightmap and hemi textures. Base texture:",
+            C.L_textures.empty() ? "<empty>" : C.L_textures[0].c_str());
+        return;
+    }
+#else
+    R_ASSERT3(C.L_textures.size() >= 2,
+        "Not enough textures for shader. Base texture:",
+        C.L_textures.empty() ? "<empty>" : C.L_textures[0].c_str());
+#endif
     switch (C.iElement)
     {
     case SE_R1_NORMAL_HQ:

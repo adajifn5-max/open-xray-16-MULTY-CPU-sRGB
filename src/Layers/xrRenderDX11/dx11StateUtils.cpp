@@ -10,8 +10,12 @@ D3D_FILL_MODE ConvertFillMode(D3DFILLMODE Mode)
 {
     switch (Mode)
     {
-    case D3DFILL_WIREFRAME: return D3D_FILL_SOLID;
-    case D3DFILL_SOLID: return D3D_FILL_WIREFRAME;
+   // case D3DFILL_WIREFRAME: return D3D_FILL_SOLID;
+   // case D3DFILL_SOLID: return D3D_FILL_WIREFRAME;
+
+        case D3DFILL_WIREFRAME: return D3D_FILL_WIREFRAME;
+case D3DFILL_SOLID: return D3D_FILL_SOLID;
+
     default: VERIFY(!"Unexpected fill mode!"); return D3D_FILL_SOLID;
     }
 }
