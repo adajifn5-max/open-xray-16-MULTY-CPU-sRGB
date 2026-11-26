@@ -63,7 +63,26 @@ void CBlender_Compile::r_dx11Texture(LPCSTR ResourceName, LPCSTR texture, bool r
 
     passTextures.emplace_back(stage, ref_texture(RImplementation.Resources->_CreateTexture(TexName)));
 }
+void CBlender_Compile::r_dx11MaterialMap(
+    const ref_texture& texture)
+{
+    if (!texture)
+        return;
 
+    ref_constant C = ctable.get(
+        "s_material_map",
+        ctable.dx9compatibility
+            ? RC_dx11texture
+            : u16(-1));
+
+    if (!C)
+        return;
+
+    R_ASSERT(C->type == RC_dx11texture);
+
+    passTextures.emplace_back(
+        C->samp.index, texture);
+}
 void CBlender_Compile::i_dx11FilterAnizo(u32 s, BOOL value)
 {
     VERIFY(s != u32(-1));
@@ -108,7 +127,19 @@ u32 CBlender_Compile::r_dx11Sampler(LPCSTR ResourceName)
         i_dx11FilterAnizo(stage, TRUE);
         // i_Filter(stage, D3DTEXF_LINEAR, D3DTEXF_LINEAR, D3DTEXF_LINEAR);
     }
+else if (0 == xr_strcmp(
+    ResourceName, "smp_material_id"))
+{
+    i_Address(stage, D3DTADDRESS_WRAP);
 
+    i_Filter(
+        stage,
+        D3DTEXF_POINT,
+        D3DTEXF_POINT,
+        D3DTEXF_POINT);
+
+    i_dx11FilterAnizo(stage, FALSE);
+}
     //	Use D3DTADDRESS_CLAMP,	D3DTEXF_LINEAR,			D3DTEXF_NONE,	D3DTEXF_LINEAR
     else if (0 == xr_strcmp(ResourceName, "smp_material"))
     {

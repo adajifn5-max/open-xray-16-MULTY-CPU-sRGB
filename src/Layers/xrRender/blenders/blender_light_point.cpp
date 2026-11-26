@@ -170,6 +170,17 @@ void CBlender_accum_point::Compile(CBlender_Compile& C)
         // C.r_Sampler			("s_lmap",			C.L_textures[0]);
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         C.r_dx11Texture("s_position", r2_RT_P);
+      //  if (RImplementation.o.material_map_gbuffer)
+  //  C.r_dx11Texture(
+   //     "s_material_params",
+   //     r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -194,6 +205,17 @@ void CBlender_accum_point::Compile(CBlender_Compile& C)
         // jitter				(C);
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         C.r_dx11Texture("s_position", r2_RT_P);
+       // if (RImplementation.o.material_map_gbuffer)
+ //   C.r_dx11Texture(
+  //      "s_material_params",
+   //     r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -221,6 +243,17 @@ void CBlender_accum_point::Compile(CBlender_Compile& C)
         // jitter				(C);
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         C.r_dx11Texture("s_position", r2_RT_P);
+    //    if (RImplementation.o.material_map_gbuffer)
+ //   C.r_dx11Texture(
+   //     "s_material_params",
+   //     r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -248,6 +281,17 @@ void CBlender_accum_point::Compile(CBlender_Compile& C)
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         // jitter				(C);
         C.r_dx11Texture("s_position", r2_RT_P);
+      //  if (RImplementation.o.material_map_gbuffer)
+ //   C.r_dx11Texture(
+  //      "s_material_params",
+  //      r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -350,6 +394,17 @@ void CBlender_accum_point_msaa::Compile(CBlender_Compile& C)
         // C.r_Sampler			("s_lmap",			C.L_textures[0]);
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         C.r_dx11Texture("s_position", r2_RT_P);
+     //   if (RImplementation.o.material_map_gbuffer)
+ //   C.r_dx11Texture(
+  //      "s_material_params",
+  //      r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -374,6 +429,17 @@ void CBlender_accum_point_msaa::Compile(CBlender_Compile& C)
         // jitter				(C);
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         C.r_dx11Texture("s_position", r2_RT_P);
+     //  if (RImplementation.o.material_map_gbuffer)
+ //   C.r_dx11Texture(
+   //     "s_material_params",
+   //     r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -401,6 +467,17 @@ void CBlender_accum_point_msaa::Compile(CBlender_Compile& C)
         // jitter				(C);
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         C.r_dx11Texture("s_position", r2_RT_P);
+      //  if (RImplementation.o.material_map_gbuffer)
+  //  C.r_dx11Texture(
+   //     "s_material_params",
+   //     r2_RT_material_params);
+        #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);
@@ -428,6 +505,17 @@ void CBlender_accum_point_msaa::Compile(CBlender_Compile& C)
         // C.r_Sampler_rtf		("s_accumulator",	r2_RT_accum		);
         // jitter				(C);
         C.r_dx11Texture("s_position", r2_RT_P);
+       // if (RImplementation.o.material_map_gbuffer)
+   // C.r_dx11Texture(
+      //  "s_material_params",
+      //  r2_RT_material_params);
+       #if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+        {
+            C.r_dx11Texture("s_material_params", r2_RT_material_params);
+            C.r_dx11Texture("s_diffuse", r2_RT_albedo);
+        }
+#endif
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("s_lmap", C.L_textures[0]);

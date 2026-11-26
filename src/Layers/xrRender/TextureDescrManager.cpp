@@ -373,7 +373,11 @@ void CTextureDescrMngr::LoadTHM(LPCSTR initial, bool listTHM)
             desc.m_spec = xr_new<texture_spec>();
             desc.m_spec->m_material = float(tp.material) + tp.material_weight;
             desc.m_spec->m_use_steep_parallax = false;
+            desc.m_spec->m_material_map_name =
+    tp.material_map_name;
 
+desc.m_spec->m_material_map_flags =
+    tp.material_map_flags;
             if (tp.bump_mode == STextureParams::tbmUse)
             {
                 desc.m_spec->m_bump_name = tp.bump_name;
@@ -475,7 +479,37 @@ float CTextureDescrMngr::GetMaterial(const shared_str& tex_name) const
     }
     return 1.0f;
 }
+bool CTextureDescrMngr::GetMaterialMap(
+    const shared_str& tex_name,
+    shared_str& map_name,
+    u32& map_flags) const
+{
+    map_name = shared_str();
+    map_flags = 0;
 
+    const auto I =
+        m_texture_details.find(tex_name);
+
+    if (I == m_texture_details.end())
+        return false;
+
+    const auto* spec = I->second.m_spec;
+
+    if (!spec)
+        return false;
+
+    if (spec->m_material_map_flags !=
+            STextureParams::MaterialMapEnabled ||
+        spec->m_material_map_name.size() == 0)
+    {
+        return false;
+    }
+
+    map_name = spec->m_material_map_name;
+    map_flags = spec->m_material_map_flags;
+
+    return true;
+}
 void CTextureDescrMngr::GetTextureUsage(const shared_str& tex_name, bool& bDiffuse, bool& bBump) const
 {
     map_TD::const_iterator I = m_texture_details.find(tex_name);

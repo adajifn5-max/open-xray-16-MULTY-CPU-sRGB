@@ -161,6 +161,10 @@ void CBlender_combine::Compile(CBlender_Compile& C)
         // C.r_Sampler_clf		("sky_s1",			r2_T_sky1			);
 
         C.r_dx11Texture("s_position", r2_RT_P);
+        if (RImplementation.o.material_map_gbuffer)
+    C.r_dx11Texture(
+        "s_material_params",
+        r2_RT_material_params);
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_diffuse", r2_RT_albedo);
         C.r_dx11Texture("s_accumulator", r2_RT_accum);
@@ -362,6 +366,10 @@ void CBlender_combine_msaa::Compile(CBlender_Compile& C)
         // C.r_Sampler_clf		("sky_s1",			r2_T_sky1			);
 
         C.r_dx11Texture("s_position", r2_RT_P);
+        if (RImplementation.o.material_map_gbuffer)
+    C.r_dx11Texture(
+        "s_material_params",
+        r2_RT_material_params);
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_diffuse", r2_RT_albedo);
         C.r_dx11Texture("s_accumulator", r2_RT_accum);

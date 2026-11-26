@@ -251,6 +251,7 @@ public:
         u32 oldshadowcascades : 1;
         u32 disasm : 1;
         u32 linear_rendering : 1; // R4 opt-in scene-linear pipeline
+        u32 material_map_gbuffer : 1; // Modern material G-buffer
         u32 advancedpp : 1; //	advanced post process (DOF, SSAO, volumetrics, etc.)
         u32 volumetricfog : 1;
 
@@ -434,7 +435,13 @@ public:
     void level_Unload() override;
 
 #if defined(USE_DX11)
-    ID3DBaseTexture* texture_load(pcstr fname, u32& msize);
+   // ID3DBaseTexture* texture_load(pcstr fname, u32& msize);
+
+    ID3DBaseTexture* texture_load(
+    pcstr fname,
+    u32& msize,
+    bool materialMap = false);
+
 #elif defined(USE_OGL)
     GLuint           texture_load(pcstr fname, u32& msize, GLenum& ret_desc, u32& ret_width, u32& ret_height);
 #else

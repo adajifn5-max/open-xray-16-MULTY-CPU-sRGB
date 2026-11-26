@@ -229,7 +229,10 @@ void CResourceManager::DBG_VerifyGeoms()
     */
 }
 
-CTexture* CResourceManager::_CreateTexture(LPCSTR _Name)
+//CTexture* CResourceManager::_CreateTexture(LPCSTR _Name)
+CTexture* CResourceManager::_CreateTexture(
+    LPCSTR _Name,
+    bool materialMap)
 {
     // DBG_VerifyTextures	();
     if (0 == xr_strcmp(_Name, "null"))
@@ -239,17 +242,31 @@ CTexture* CResourceManager::_CreateTexture(LPCSTR _Name)
     xr_strcpy(Name, _Name); //. andy if (strext(Name)) *strext(Name)=0;
     fix_texture_name(Name);
 
-#ifdef DEBUG
+/*#ifdef DEBUG
     simplify_texture(Name);
-#endif //	DEBUG
-
+#endif //	DEBUG */
+    #ifdef DEBUG
+    if (!materialMap)
+        simplify_texture(Name);
+#endif
     // ***** first pass - search already loaded texture
     pstr N = pstr(Name);
     auto I = m_textures.find(N);
+   /* if (I != m_textures.end())
+        return I->second; */
     if (I != m_textures.end())
-        return I->second;
+{
+#if defined(USE_DX11)
+    if (materialMap && !I->second->m_isMaterialMap)
+        return nullptr;
+#endif
 
+    return I->second;
+}
     CTexture* T = xr_new<CTexture>();
+    #if defined(USE_DX11)
+    T->m_isMaterialMap = materialMap;
+#endif
     T->dwFlags |= xr_resource_flagged::RF_REGISTERED;
     m_textures.emplace(T->set_name(Name), T);
     T->Preload();

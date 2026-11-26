@@ -150,6 +150,7 @@ public:
     {
         return r_dx11Texture(ResourceName, texture.c_str(), recursive);
     };
+    void r_dx11MaterialMap(const ref_texture& texture);
     u32 r_dx11Sampler(LPCSTR ResourceName);
 #endif // USE_DX11
 

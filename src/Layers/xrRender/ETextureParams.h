@@ -115,7 +115,15 @@ struct ECORE_API STextureParams
     ETBumpMode bump_mode;
     shared_str bump_name;
     shared_str ext_normal_map_name;
+    // Optional material map
+enum : u32
+{
+    MaterialMapVersion = 1u,
+    MaterialMapEnabled = 1u << 0
+};
 
+u32 material_map_flags;
+shared_str material_map_name;
     STextureParams() { Clear(); }
     void destroy_shared_str(shared_str& object) { object.~shared_str(); }
     void construct_shared_str(shared_str& object) { ::new (&object) shared_str(); }
@@ -126,11 +134,13 @@ struct ECORE_API STextureParams
         destroy_shared_str(bump_name);
         destroy_shared_str(ext_normal_map_name);
 
+        destroy_shared_str(material_map_name); // mat
         ZeroMemory(this, sizeof(STextureParams));
 
         construct_shared_str(detail_name);
         construct_shared_str(bump_name);
         construct_shared_str(ext_normal_map_name);
+        construct_shared_str(material_map_name); // mat
 
         flags.set(flGenerateMipMaps | flDitherColor, TRUE);
         mip_filter = kMIPFilterBox;
@@ -195,6 +205,7 @@ extern const xr_token ttype_token[];
 #define THM_CHUNK_BUMP 0x0817
 #define THM_CHUNK_EXT_NORMALMAP 0x0818
 #define THM_CHUNK_FADE_DELAY 0x0819
+#define THM_CHUNK_MATERIAL_MAP 0x081A
 //----------------------------------------------------
 #define THUMB_WIDTH 128
 #define THUMB_HEIGHT 128

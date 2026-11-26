@@ -421,7 +421,35 @@ void CTexture::Preload()
     m_bumpmap = RImplementation.Resources->m_textures_description.GetBumpName(cName);
     m_material = RImplementation.Resources->m_textures_description.GetMaterial(cName);
 }
+u32 CTexture::TryLoadMaterialMap()
+{
+    if (!m_isMaterialMap || !HW.pDevice)
+        return 0;
 
+    if (!flags.bLoaded)
+        Load();
+
+    if (!m_pSRView)
+        return 0;
+
+    D3D11_SHADER_RESOURCE_VIEW_DESC view{};
+    m_pSRView->GetDesc(&view);
+
+    if (view.ViewDimension != D3D11_SRV_DIMENSION_TEXTURE2D)
+        return 0;
+
+    switch (view.Format)
+    {
+    case DXGI_FORMAT_R8G8B8A8_UNORM:
+        return 8;
+
+    case DXGI_FORMAT_R16G16B16A16_UNORM:
+        return 16;
+
+    default:
+        return 0;
+    }
+}
 void CTexture::Load()
 {
     flags.bLoaded = true;
@@ -446,7 +474,36 @@ void CTexture::Load()
     ZoneScoped;
 
     Preload();
+     if (m_isMaterialMap)
+    {
+        u32 mem = 0;
 
+        pSurface = RImplementation.texture_load(
+            cName.c_str(), mem, true);
+
+        if (pSurface)
+        {
+            const HRESULT hr =
+                HW.pDevice->CreateShaderResourceView(
+                    pSurface, nullptr, &m_pSRView);
+
+            if (FAILED(hr) || !m_pSRView)
+            {
+                Msg("! Material Map SRV creation failed: %s",
+                    cName.c_str());
+
+                _RELEASE(m_pSRView);
+                _RELEASE(pSurface);
+            }
+            else
+            {
+                flags.MemoryUsage = mem;
+            }
+        }
+
+        PostLoad();
+        return;
+    }
     bool bCreateView = true;
 
     // Check for OGM

@@ -281,7 +281,18 @@ CRenderTarget::CRenderTarget()
         //        5bit>16bit
         rt_Position.create(r2_RT_P, w, h,
     D3DFMT_A32B32G32R32F, SampleCount);
+        #if defined(USE_DX11) && RENDER == R_R4
 
+        if (options.material_map_gbuffer)
+        {
+            rt_MaterialParams.create(
+                r2_RT_material_params,
+                w, h,
+                D3DFMT_A16B16G16R16,
+                SampleCount);
+        }
+
+#endif
         if (!options.gbuffer_opt)
             rt_Normal.create(r2_RT_N, w, h, D3DFMT_A16B16G16R16F, SampleCount);
 

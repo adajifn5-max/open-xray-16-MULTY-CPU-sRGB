@@ -97,7 +97,11 @@ IC void Reduce(size_t& w, size_t& h, size_t& l, int skip)
         h = 1;
 }
 
-ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
+//ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
+ID3DBaseTexture* CRender::texture_load(
+    LPCSTR fRName,
+    u32& ret_msize,
+    bool materialMap)
 {
     XR_STUTTER_DISABLED_SCOPE(Phase, "render.dds_load", fRName);
     ret_msize = 0;
@@ -111,6 +115,24 @@ ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
         xr_strcpy(fname, fRName);
         fix_texture_name(fname);
 
+        if (materialMap)
+{
+    bool found = false;
+
+    for (cpcstr folder :
+        {"$level$", "$game_saves$", "$game_textures$"})
+    {
+        if (FS.exist(fn, folder, fname, ".dds"))
+        {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+        return nullptr;
+}
+else
         // Call to FS.exist WRITES to fn !
 
         if (!FS.exist(fn, "$game_textures$", fname, ".dds") && strstr(fname, "_bump"))
@@ -147,6 +169,10 @@ ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
         XR_STUTTER_DISABLED_SCOPE(Phase, "render.dds_open", fn);
         return FS.r_open(fn);
     }();
+
+    if (materialMap && !S)
+    return nullptr;
+
     R_ASSERT3_CURE(S, "Can't open texture", fn, { return nullptr; });
 
     size_t img_size = S->length();
@@ -154,8 +180,12 @@ ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
     Msg("* Loaded: %s[%zu]", fn, img_size);
 #endif // DEBUG
 
-    DirectX::DDS_FLAGS dds_flags{ DirectX::DDS_FLAGS_PERMISSIVE };
-
+  //  DirectX::DDS_FLAGS dds_flags{ DirectX::DDS_FLAGS_PERMISSIVE };
+    DirectX::DDS_FLAGS dds_flags{
+    materialMap
+        ? DirectX::DDS_FLAGS_NONE
+        : DirectX::DDS_FLAGS_PERMISSIVE
+};
     for (int i = 1; i <= 3; ++i) // 3 attempts
     {
         DirectX::TexMetadata IMG;
@@ -165,7 +195,23 @@ ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
             XR_STUTTER_DISABLED_SCOPE(Phase, "render.dds_parse", fRName, i, dds_flags);
             return LoadFromDDSMemory(static_cast<u8*>(S->pointer()), img_size, dds_flags, &IMG, texture);
         }();
-
+        if (materialMap)
+{
+    if (FAILED(hresult) ||
+        IMG.dimension != DirectX::TEX_DIMENSION_TEXTURE2D ||
+        IMG.arraySize != 1 ||
+        IMG.IsCubemap() ||
+        IMG.width == 0 ||
+        IMG.height == 0 ||
+        IMG.mipLevels == 0 ||
+        (IMG.format != DXGI_FORMAT_R8G8B8A8_UNORM &&
+         IMG.format != DXGI_FORMAT_R16G16B16A16_UNORM))
+    {
+        Msg("! Invalid Material Map DDS: %s", fn);
+        FS.r_close(S);
+        return nullptr;
+    }
+}
         R_ASSERT3_CURE(SUCCEEDED(hresult), "Failed to load texture from memory", fn,
         {
             FS.r_close(S);
@@ -272,7 +318,11 @@ size_t selectedBytes = 0;
 const size_t mip_lod = texture_loading::SelectMips(
     texture, effectiveSkip, IMG,
     selectedImages, selectedBytes);
-
+if (materialMap && selectedImages.empty())
+{
+    FS.r_close(S);
+    return nullptr;
+}
         R_ASSERT3_CURE(!selectedImages.empty(), "Invalid texture mip layout", fn,
         {
             FS.r_close(S);
@@ -295,7 +345,8 @@ const size_t mip_lod = texture_loading::SelectMips(
             IMG.height = (IMG.height + 3u) & ~0x3u;
         }*/
 
-        if (RImplementation.o.linear_rendering)
+       // if (RImplementation.o.linear_rendering)
+        if (RImplementation.o.linear_rendering && !materialMap)
         {
             IMG.format = texture_color::ResourceFormat(IMG.format);
             for (auto& image : selectedImages)
@@ -316,7 +367,12 @@ const size_t mip_lod = texture_loading::SelectMips(
             ret_msize = static_cast<u32>(std::min(selectedBytes, size_t(0xffffffffu)));
             break;
         }
-
+        if (materialMap)
+{
+    _RELEASE(pTexture2D);
+    Msg("! Material Map GPU creation failed: %s", fn);
+    break;
+}
         if (i == 1)
             dds_flags |= DirectX::DDS_FLAGS::DDS_FLAGS_NO_16BPP; // System isn't WDDM 1.2 compliant
         else if (i == 2)

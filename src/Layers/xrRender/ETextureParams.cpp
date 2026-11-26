@@ -4,6 +4,7 @@
 #include "ETextureParams.h"
 #include "xrCore/xr_token.h"
 #include <cmath>
+#include <cstring>
 
 #ifdef _EDITOR
 #include "xrServerEntities/PropertiesListHelper.h"
@@ -153,6 +154,63 @@ void STextureParams::Load(IReader& F)
 
     if (F.find_chunk(THM_CHUNK_FADE_DELAY))
         fade_delay = F.r_u8();
+    // Optional material map.
+material_map_flags = 0;
+material_map_name = shared_str();
+
+bool mapCompressed = false;
+
+const size_t mapChunkSize =
+    F.find_chunk(
+        THM_CHUNK_MATERIAL_MAP,
+        &mapCompressed);
+
+constexpr size_t mapHeaderSize =
+    sizeof(u32) * 2;
+
+string_path mapName{};
+
+if (mapChunkSize != 0)
+{
+    if (!mapCompressed &&
+        mapChunkSize >= mapHeaderSize + 2 &&
+        mapChunkSize <= mapHeaderSize + sizeof(mapName) &&
+        F.tell() <= F.length() &&
+        F.length() - F.tell() >= mapChunkSize)
+    {
+        const u32 version = F.r_u32();
+        const u32 mapFlags = F.r_u32();
+
+        const size_t nameBytes =
+            mapChunkSize - mapHeaderSize;
+
+        F.r(mapName, nameBytes);
+
+        const bool validName =
+            mapName[0] != '\0' &&
+            mapName[nameBytes - 1] == '\0' &&
+            std::memchr(
+                mapName, '\0', nameBytes - 1) == nullptr;
+
+        if (version == MaterialMapVersion &&
+            mapFlags == MaterialMapEnabled &&
+            validName)
+        {
+            material_map_flags = mapFlags;
+            material_map_name = mapName;
+        }
+        else
+        {
+            Msg("! THM: invalid material map: "
+                "version=%u, flags=%u",
+                version, mapFlags);
+        }
+    }
+    else
+    {
+        Msg("! THM: invalid material map chunk");
+    }
+}
 }
 
 void STextureParams::Save(IWriter& F)
@@ -220,6 +278,19 @@ void STextureParams::Save(IWriter& F)
     F.open_chunk(THM_CHUNK_FADE_DELAY);
     F.w_u8(fade_delay);
     F.close_chunk();
+    // Save optional material map only when enabled.
+if (material_map_flags == MaterialMapEnabled &&
+    material_map_name.size() > 0 &&
+    material_map_name.size() < sizeof(string_path))
+{
+    F.open_chunk(THM_CHUNK_MATERIAL_MAP);
+
+    F.w_u32(MaterialMapVersion);
+    F.w_u32(material_map_flags);
+    F.w_stringZ(material_map_name);
+
+    F.close_chunk();
+}
 }
 
 #ifdef _EDITOR

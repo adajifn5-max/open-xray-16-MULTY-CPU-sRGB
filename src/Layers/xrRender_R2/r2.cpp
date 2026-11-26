@@ -484,7 +484,64 @@ void CRender::create()
     }
 
     o.gbuffer_opt = ps_r2_ls_flags.test(R3FLAG_GBUFFER_OPT);
+    #if defined(USE_DX11) && RENDER == R_R4
 
+    o.material_map_gbuffer = false;
+
+    if (strstr(Core.Params, "-material_map") &&
+        o.gbuffer_opt &&
+        o.mrt &&
+        !o.sunstatic &&
+        !o.albedo_wo)
+    {
+        constexpr DXGI_FORMAT format =
+            DXGI_FORMAT_R16G16B16A16_UNORM;
+
+        const u32 samples =
+            o.msaa ? o.msaa_samples : 1u;
+
+        UINT support = 0;
+        UINT qualityLevels = 0;
+
+        UINT required =
+            D3D11_FORMAT_SUPPORT_TEXTURE2D |
+            D3D11_FORMAT_SUPPORT_RENDER_TARGET |
+            D3D11_FORMAT_SUPPORT_SHADER_LOAD |
+            D3D11_FORMAT_SUPPORT_SHADER_SAMPLE;
+
+        if (samples > 1)
+        {
+            required |=
+                D3D11_FORMAT_SUPPORT_MULTISAMPLE_RENDERTARGET |
+                D3D11_FORMAT_SUPPORT_MULTISAMPLE_LOAD;
+        }
+
+        const HRESULT formatHr =
+            HW.pDevice->CheckFormatSupport(
+                format, &support);
+
+        const HRESULT msaaHr =
+            HW.pDevice->CheckMultisampleQualityLevels(
+                format, samples, &qualityLevels);
+
+        o.material_map_gbuffer =
+            SUCCEEDED(formatHr) &&
+            (support & required) == required &&
+            SUCCEEDED(msaaHr) &&
+            qualityLevels > 0;
+
+        Msg("[MATERIAL_GBUFFER] format=RGBA16_UNORM "
+            "samples=%u quality=%u support=0x%08X enabled=%d",
+            samples,
+            qualityLevels,
+            support,
+            int(o.material_map_gbuffer));
+    }
+
+    Msg("* Material Map G-buffer: %s",
+        o.material_map_gbuffer ? "enabled" : "disabled");
+
+#endif
     o.minmax_sm = ps_r3_minmax_sm;
     o.minmax_sm_screenarea_threshold = 1600 * 1200;
 

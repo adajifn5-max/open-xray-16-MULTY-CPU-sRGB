@@ -27,6 +27,8 @@ class CTextureDescrMngr
         shared_str m_bump_name;
         float m_material;
         bool m_use_steep_parallax;
+        shared_str m_material_map_name;
+u32 m_material_map_flags = 0;
     };
     struct texture_desc
     {
@@ -51,7 +53,12 @@ public:
 
 public:
     shared_str GetBumpName(const shared_str& tex_name) const;
-    float GetMaterial(const shared_str& tex_name) const;
+    float GetMaterial(
+        const shared_str& tex_name) const;
+    bool GetMaterialMap(
+    const shared_str& tex_name,
+    shared_str& map_name,
+    u32& map_flags) const;
     void GetTextureUsage(const shared_str& tex_name, bool& bDiffuse, bool& bBump) const;
     BOOL GetDetailTexture(const shared_str& tex_name, LPCSTR& res, R_constant_setup*& CS) const;
     BOOL UseSteepParallax(const shared_str& tex_name) const;

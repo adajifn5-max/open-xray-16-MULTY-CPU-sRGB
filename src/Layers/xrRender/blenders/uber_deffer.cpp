@@ -1,10 +1,91 @@
 #include "stdafx.h"
 #include "uber_deffer.h"
-
+//#if defined(USE_DX11)
+//#include <DirectXTex.h>
+//#endif
 namespace xray::render::RENDER_NAMESPACE
 {
 void fix_texture_name(pstr fn);
+/*#if defined(USE_DX11)
 
+static u32 ProbeMaterialMap(const shared_str& name)
+{
+    if (!name.size())
+        return 0;
+
+    string_path fn;
+
+    // Material Map must be a static DDS texture.
+    if (FS.exist(fn, "$game_textures$",
+                 name.c_str(), ".ogm") ||
+        FS.exist(fn, "$game_textures$",
+                 name.c_str(), ".avi") ||
+        FS.exist(fn, "$game_textures$",
+                 name.c_str(), ".seq"))
+    {
+        return 0;
+    }
+
+    bool found = false;
+
+    for (cpcstr folder :
+        {"$level$", "$game_saves$", "$game_textures$"})
+    {
+        if (FS.exist(fn, folder, name.c_str(), ".dds"))
+        {
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+        return 0;
+
+    IReader* reader = FS.r_open(fn);
+
+    if (!reader)
+        return 0;
+
+    DirectX::TexMetadata metadata{};
+    DirectX::ScratchImage image;
+
+    const HRESULT hr = DirectX::LoadFromDDSMemory(
+        static_cast<const u8*>(reader->pointer()),
+        reader->length(),
+        DirectX::DDS_FLAGS_NONE,
+        &metadata,
+        image);
+
+    FS.r_close(reader);
+
+    if (FAILED(hr))
+        return 0;
+
+    if (metadata.dimension !=
+            DirectX::TEX_DIMENSION_TEXTURE2D ||
+        metadata.arraySize != 1 ||
+        metadata.IsCubemap() ||
+        metadata.width == 0 ||
+        metadata.height == 0 ||
+        metadata.mipLevels == 0)
+    {
+        return 0;
+    }
+
+    switch (metadata.format)
+    {
+    case DXGI_FORMAT_R8G8B8A8_UNORM:
+        return 8;
+
+    case DXGI_FORMAT_R16G16B16A16_UNORM:
+        return 16;
+
+    default:
+        return 0;
+    }
+}
+
+#endif*/
 void uber_deffer(CBlender_Compile& C, bool hq, LPCSTR _vspec, LPCSTR _pspec, BOOL _aref, LPCSTR _detail_replace,
     bool DO_NOT_FINISH)
 {
@@ -108,6 +189,68 @@ void uber_deffer(CBlender_Compile& C, bool hq, LPCSTR _vspec, LPCSTR _pspec, BOO
 
 // Uber-construct
 #if defined(USE_DX11)
+
+    /*  shared_str materialMapName;
+u32 materialMapFlags = 0;
+u32 materialMapBits = 0;
+
+if (0 == xr_strcmp(_pspec, "base") &&
+    !RImplementation.o.sunstatic &&
+    RImplementation.Resources
+        ->m_textures_description.GetMaterialMap(
+            fname,
+            materialMapName,
+            materialMapFlags))
+{
+    materialMapBits =
+        ProbeMaterialMap(materialMapName);
+
+    if (materialMapBits == 0)
+    {
+        Msg("! Material Map rejected: %s",
+            materialMapName.c_str());
+    }
+}*/
+    shared_str materialMapName;
+    ref_texture materialMapTexture;
+
+    u32 materialMapFlags = 0;
+    u32 materialMapBits = 0;
+
+   // if (0 == xr_strcmp(_pspec, "base") &&
+    if (RImplementation.o.material_map_gbuffer &&
+    0 == xr_strcmp(_pspec, "base") &&
+        !RImplementation.o.sunstatic &&
+        HW.pDevice &&
+        RImplementation.Resources
+            ->m_textures_description.GetMaterialMap(
+                fname,
+                materialMapName,
+                materialMapFlags))
+    {
+        materialMapTexture = ref_texture(
+            RImplementation.Resources->_CreateTexture(
+                materialMapName.c_str(), true));
+
+        if (materialMapTexture)
+        {
+            materialMapBits =
+                materialMapTexture->TryLoadMaterialMap();
+        }
+
+        if (materialMapBits == 0)
+        {
+            Msg("! Material Map rejected: %s",
+                materialMapName.c_str());
+        }
+    }
+const auto appendMaterialVariant = [&]()
+{
+    if (materialMapBits == 8)
+        xr_strcat(ps, "(XR_MATERIAL_MAP_8)");
+    else if (materialMapBits == 16)
+        xr_strcat(ps, "(XR_MATERIAL_MAP_16)");
+    };
     if (bump && hq && RImplementation.o.tessellation && C.TessMethod != 0)
     {
         char hs[256], ds[256]; // = "DX11" DELIMITER "tess", ds[256] = "DX11" DELIMITER "tess";
@@ -152,6 +295,7 @@ void uber_deffer(CBlender_Compile& C, bool hq, LPCSTR _vspec, LPCSTR _pspec, BOO
 
         VERIFY(strstr(vs, "bump") != 0);
         VERIFY(strstr(ps, "bump") != 0);
+        appendMaterialVariant();
         C.r_TessPass(vs, hs, ds, "null", ps, FALSE);
         RImplementation.clearAllShaderOptions();
         u32 stage = C.r_dx11Sampler("smp_bump_ds");
@@ -171,6 +315,7 @@ void uber_deffer(CBlender_Compile& C, bool hq, LPCSTR _vspec, LPCSTR _pspec, BOO
     }
     else
     {
+        appendMaterialVariant();
         C.r_Pass(vs, ps, FALSE);
     }
     // C.r_Sampler("s_base", C.L_textures[0], false, D3DTADDRESS_WRAP,
@@ -200,6 +345,19 @@ void uber_deffer(CBlender_Compile& C, bool hq, LPCSTR _vspec, LPCSTR _pspec, BOO
         VERIFY(xr_strlen(texDetailBump) > 2);
         VERIFY(xr_strlen(texDetailBumpX) > 2);
     }
+   /* if (materialMapBits != 0)
+{
+    C.r_dx11Texture(
+        "s_material_map",
+        materialMapName);
+
+    C.r_dx11Sampler("smp_material_id");
+}*/
+    if (materialMapBits != 0)
+{
+    C.r_dx11MaterialMap(materialMapTexture);
+    C.r_dx11Sampler("smp_material_id");
+}
     C.r_dx11Sampler("smp_base");
     if (lmap)
     {

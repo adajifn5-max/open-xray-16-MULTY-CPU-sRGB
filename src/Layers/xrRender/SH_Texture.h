@@ -117,6 +117,8 @@ public:
 
 #if defined(USE_DX11)
     ID3DShaderResourceView* get_SRView() const { return m_pSRView; }
+     bool m_isMaterialMap = false;
+    u32 TryLoadMaterialMap();
 #endif
 
 #if defined(USE_DX11)

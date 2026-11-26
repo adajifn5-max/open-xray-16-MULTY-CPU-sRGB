@@ -87,6 +87,7 @@ void CRenderTarget::u_setrt(CBackend& cmd_list, const ref_rt& _1, const ref_rt& 
         cmd_list.set_RT(_2->pRT, 1);
     else
         cmd_list.set_RT(NULL, 1);
+    cmd_list.set_RT(nullptr, 2);
     cmd_list.set_ZB(zb);
     //	RImplementation.rmNormal				();
 }

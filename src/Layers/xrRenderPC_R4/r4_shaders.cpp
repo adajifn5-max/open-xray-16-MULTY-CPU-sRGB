@@ -511,7 +511,21 @@ HRESULT CRender::shader_compile(pcstr name, IReader* fs,
     };
 
     appendShaderOption(o.linear_rendering, "USE_LINEAR_RENDERING", "1");
-
+    appendShaderOption(
+    o.material_map_gbuffer,
+    "USE_MATERIAL_GBUFFER",
+    "1");
+    // Per-pixel material map shader variant.
+if (strstr(name, "(XR_MATERIAL_MAP_8)") != nullptr)
+{
+    options.add("USE_MATERIAL_MAP", "1");
+    options.add("MATERIAL_MAP_BITS", "8");
+}
+else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
+{
+    options.add("USE_MATERIAL_MAP", "1");
+    options.add("MATERIAL_MAP_BITS", "16");
+}
     // External defines
     //options.add(m_ShaderOptions);
     if (!options.add(m_ShaderOptions))

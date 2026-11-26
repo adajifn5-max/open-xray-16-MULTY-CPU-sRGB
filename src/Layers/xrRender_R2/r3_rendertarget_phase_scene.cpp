@@ -62,11 +62,37 @@ void CRenderTarget::phase_scene_prepare()
 void CRenderTarget::phase_scene_begin()
 {
     // Targets, use accumulator for temporary storage
-    if (!RImplementation.o.gbuffer_opt)
+   /* if (!RImplementation.o.gbuffer_opt)
     {
         if (RImplementation.o.albedo_wo)
             u_setrt(RCache, rt_Position, rt_Normal, rt_Accumulator, rt_MSAADepth);
-        else
+        else*/
+
+   /* if (RImplementation.o.albedo_wo)
+{
+    u_setrt(RCache,
+        rt_Position,
+        rt_Accumulator,
+        rt_MSAADepth);
+}
+#if defined(USE_DX11) && RENDER == R_R4
+else if (RImplementation.o.material_map_gbuffer)
+{
+    u_setrt(RCache,
+        rt_Position,
+        rt_Color,
+        rt_MaterialParams,
+        rt_MSAADepth);
+}
+#endif
+else
+{
+    u_setrt(RCache,
+        rt_Position,
+        rt_Color,
+        rt_MSAADepth);
+}
+
             u_setrt(RCache, rt_Position, rt_Normal, rt_Color, rt_MSAADepth);
     }
     else
@@ -76,6 +102,35 @@ void CRenderTarget::phase_scene_begin()
         else
             u_setrt(RCache, rt_Position, rt_Color, rt_MSAADepth);
         // else								u_setrt		(rt_Position,	rt_Color, rt_Normal,		rt_MSAADepth);
+    }*/
+    if (!RImplementation.o.gbuffer_opt)
+    {
+        if (RImplementation.o.albedo_wo)
+            u_setrt(RCache, rt_Position, rt_Normal,
+                rt_Accumulator, rt_MSAADepth);
+        else
+            u_setrt(RCache, rt_Position, rt_Normal,
+                rt_Color, rt_MSAADepth);
+    }
+    else
+    {
+        if (RImplementation.o.albedo_wo)
+        {
+            u_setrt(RCache, rt_Position,
+                rt_Accumulator, rt_MSAADepth);
+        }
+#if defined(USE_DX11) && RENDER == R_R4
+        else if (RImplementation.o.material_map_gbuffer)
+        {
+            u_setrt(RCache, rt_Position,
+                rt_Color, rt_MaterialParams, rt_MSAADepth);
+        }
+#endif
+        else
+        {
+            u_setrt(RCache, rt_Position,
+                rt_Color, rt_MSAADepth);
+        }
     }
 
     // Stencil - write 0x1 at pixel pos
