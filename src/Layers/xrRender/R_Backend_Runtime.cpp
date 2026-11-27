@@ -6,6 +6,7 @@
 
 #if defined(USE_DX11)
 #include <DirectXMath.h>
+#include <intrin.h>
 #endif
 
 namespace xray::render::RENDER_NAMESPACE
@@ -118,7 +119,7 @@ void CBackend::Invalidate()
     // if we create dedicated class.
     StateManager.UnmapConstants();
     SRVSManager.ResetDeviceState();
-
+     ZeroMemory(m_srvOccupied, sizeof(m_srvOccupied));
     for (u32 gs_it = 0; gs_it < CTexture::mtMaxGeometryShaderTextures;)
         textures_gs[gs_it++] = 0;
     for (u32 hs_it = 0; hs_it < CTexture::mtMaxHullShaderTextures;)
@@ -182,6 +183,174 @@ void CBackend::set_Textures(STextureList* textures_list)
     //if (T == textures_list) // disabled due to cases when the set of resources the same, but different srv is need to be bind
     //    return;
     T = textures_list;
+    #if defined(USE_DX11)
+    u64 nextOccupied[SRV_STAGE_COUNT][2]{};
+
+   // const bool forceColorBinding =
+    //    RImplementation.o.linear_rendering;
+
+    auto updateSlot = [&](
+        SRVStage stage,
+        u32 slot,
+        auto& slots,
+        auto setter,
+        CTexture* texture,
+        u32 encodedStage)
+    {
+        if (slot >= sizeof(slots) / sizeof(slots[0]))
+        {
+            Msg("! [SRV] Invalid texture slot: stage=%u, slot=%u",
+                u32(stage), slot);
+            return;
+        }
+
+        const u32 word = slot >> 6;
+        const u64 bit = u64(1) << (slot & 63u);
+
+        if (!texture)
+        {
+            nextOccupied[stage][word] &= ~bit;
+
+            if (slots[slot])
+                stat.textures++;
+
+            slots[slot] = nullptr;
+
+            (SRVSManager.*setter)(slot, nullptr);
+            return;
+        }
+
+        nextOccupied[stage][word] |= bit;
+
+       /* const bool sliceChanged =
+            stage == SRV_PS &&
+            texture->last_slice != texture->curr_slice;
+
+        if (forceColorBinding ||
+            slots[slot] != texture ||
+            sliceChanged)
+        {
+            slots[slot] = texture;
+            stat.textures++;
+
+            PGO(Msg("PGO:tex%d:%s",
+                encodedStage & 0x7fffffffu,
+                texture->cName.c_str()));
+
+            texture->bind(*this, encodedStage);
+
+            if (stage == SRV_PS)
+                texture->last_slice = texture->curr_slice;
+     }*/
+        slots[slot] = texture;
+        stat.textures++;
+
+        PGO(Msg("PGO:tex%d:%s",
+            encodedStage & 0x7fffffffu,
+            texture->cName.c_str()));
+
+        texture->bind(*this, encodedStage);
+    };
+
+    if (textures_list)
+    {
+        for (auto& loader : *textures_list)
+        {
+            const u32 id = loader.first & 0x7fffffffu;
+            CTexture* texture = loader.second._get();
+
+            if (id < CTexture::rstVertex)
+                updateSlot(
+                    SRV_PS, id, textures_ps,
+                    &dx11ShaderResourceStateCache::SetPSResource,
+                    texture, loader.first);
+
+            else if (id < CTexture::rstGeometry)
+                updateSlot(
+                    SRV_VS, id - CTexture::rstVertex, textures_vs,
+                    &dx11ShaderResourceStateCache::SetVSResource,
+                    texture, loader.first);
+
+            else if (id < CTexture::rstHull)
+                updateSlot(
+                    SRV_GS, id - CTexture::rstGeometry, textures_gs,
+                    &dx11ShaderResourceStateCache::SetGSResource,
+                    texture, loader.first);
+
+            else if (id < CTexture::rstDomain)
+                updateSlot(
+                    SRV_HS, id - CTexture::rstHull, textures_hs,
+                    &dx11ShaderResourceStateCache::SetHSResource,
+                    texture, loader.first);
+
+            else if (id < CTexture::rstCompute)
+                updateSlot(
+                    SRV_DS, id - CTexture::rstDomain, textures_ds,
+                    &dx11ShaderResourceStateCache::SetDSResource,
+                    texture, loader.first);
+
+            else if (id < CTexture::rstInvalid)
+                updateSlot(
+                    SRV_CS, id - CTexture::rstCompute, textures_cs,
+                    &dx11ShaderResourceStateCache::SetCSResource,
+                    texture, loader.first);
+
+            else
+                Msg("! [SRV] Invalid texture stage: %u", id);
+        }
+    }
+
+    auto clearRemoved = [&](
+        SRVStage stage,
+        auto& slots,
+        auto setter)
+    {
+        for (u32 word = 0; word < 2; ++word)
+        {
+            u64 removed =
+                m_srvOccupied[stage][word] &
+                ~nextOccupied[stage][word];
+
+            while (removed)
+            {
+                unsigned long bitIndex;
+
+                _BitScanForward64(&bitIndex, removed);
+
+                const u32 slot =
+                    word * 64u + u32(bitIndex);
+
+                slots[slot] = nullptr;
+
+                (SRVSManager.*setter)(slot, nullptr);
+
+                removed &= removed - 1;
+            }
+
+            m_srvOccupied[stage][word] =
+                nextOccupied[stage][word];
+        }
+    };
+
+    clearRemoved(SRV_PS, textures_ps,
+        &dx11ShaderResourceStateCache::SetPSResource);
+
+    clearRemoved(SRV_VS, textures_vs,
+        &dx11ShaderResourceStateCache::SetVSResource);
+
+    clearRemoved(SRV_GS, textures_gs,
+        &dx11ShaderResourceStateCache::SetGSResource);
+
+    clearRemoved(SRV_HS, textures_hs,
+        &dx11ShaderResourceStateCache::SetHSResource);
+
+    clearRemoved(SRV_DS, textures_ds,
+        &dx11ShaderResourceStateCache::SetDSResource);
+
+    clearRemoved(SRV_CS, textures_cs,
+        &dx11ShaderResourceStateCache::SetCSResource);
+
+#else
     // If resources weren't set at all we should clear from resource #0.
 #ifdef XR_PLATFORM_WEB
     u32 usedPS = 0;
@@ -214,8 +383,17 @@ void CBackend::set_Textures(STextureList* textures_list)
         if (load_id < CTexture::rstVertex)
         {
             // Set up pixel shader resources
+     //       VERIFY(load_id < CTexture::mtMaxPixelShaderTextures);
+         #if defined(USE_DX11)
+            if (load_id >= CTexture::mtMaxPixelShaderTextures)
+            {
+                Msg("! [SRV] Invalid PS texture stage: %u", load_id);
+                continue;
+            }
+#else
             VERIFY(load_id < CTexture::mtMaxPixelShaderTextures);
-            // ordinary pixel surface
+#endif   
+     // ordinary pixel surface
             if ((int)load_id > _last_ps)
                 _last_ps = load_id;
 #ifdef XR_PLATFORM_WEB
@@ -244,8 +422,16 @@ void CBackend::set_Textures(STextureList* textures_list)
 #endif
         {
             // Set up pixel shader resources
+          //  VERIFY(load_id < CTexture::rstVertex + CTexture::mtMaxVertexShaderTextures);
+            #if defined(USE_DX11)
+            if (load_id >= CTexture::rstVertex + CTexture::mtMaxVertexShaderTextures)
+            {
+                Msg("! [SRV] Invalid VS texture stage: %u", load_id);
+                continue;
+            }
+#else
             VERIFY(load_id < CTexture::rstVertex + CTexture::mtMaxVertexShaderTextures);
-
+#endif
             // vertex only //d-map or vertex
             u32 load_id_remapped = load_id - CTexture::rstVertex;
             if ((int)load_id_remapped > _last_vs)
@@ -269,12 +455,16 @@ void CBackend::set_Textures(STextureList* textures_list)
                 }
             }
         }
-#if defined(USE_DX11)
+/*#if defined(USE_DX11)
         else if (load_id < CTexture::rstHull)
         {
             // Set up pixel shader resources
-            VERIFY(load_id < CTexture::rstGeometry + CTexture::mtMaxGeometryShaderTextures);
-
+          //  VERIFY(load_id < CTexture::rstGeometry + CTexture::mtMaxGeometryShaderTextures);
+             if (load_id >= CTexture::rstGeometry + CTexture::mtMaxGeometryShaderTextures)
+            {
+                Msg("! [SRV] Invalid GS texture stage: %u", load_id);
+                continue;
+            }
             // vertex only //d-map or vertex
             u32 load_id_remapped = load_id - CTexture::rstGeometry;
             if ((int)load_id_remapped > _last_gs)
@@ -295,8 +485,12 @@ void CBackend::set_Textures(STextureList* textures_list)
         else if (load_id < CTexture::rstDomain)
         {
             //  Set up pixel shader resources
-            VERIFY(load_id < CTexture::rstHull + CTexture::mtMaxHullShaderTextures);
-
+         //   VERIFY(load_id < CTexture::rstHull + CTexture::mtMaxHullShaderTextures);
+            if (load_id >= CTexture::rstHull + CTexture::mtMaxHullShaderTextures)
+            {
+                Msg("! [SRV] Invalid HS texture stage: %u", load_id);
+                continue;
+            }
             // vertex only //d-map or vertex
             u32 load_id_remapped = load_id - CTexture::rstHull;
             if ((int)load_id_remapped > _last_hs)
@@ -317,8 +511,12 @@ void CBackend::set_Textures(STextureList* textures_list)
         else if (load_id < CTexture::rstCompute)
         {
             // Set up pixel shader resources
-            VERIFY(load_id < CTexture::rstDomain + CTexture::mtMaxDomainShaderTextures);
-
+           // VERIFY(load_id < CTexture::rstDomain + CTexture::mtMaxDomainShaderTextures);
+            if (load_id >= CTexture::rstDomain + CTexture::mtMaxDomainShaderTextures)
+            {
+                Msg("! [SRV] Invalid DS texture stage: %u", load_id);
+                continue;
+            }
             // vertex only //d-map or vertex
             u32 load_id_remapped = load_id - CTexture::rstDomain;
             if ((int)load_id_remapped > _last_ds)
@@ -339,8 +537,12 @@ void CBackend::set_Textures(STextureList* textures_list)
         else if (load_id < CTexture::rstInvalid)
         {
             // Set up pixel shader resources
-            VERIFY(load_id < CTexture::rstCompute + CTexture::mtMaxComputeShaderTextures);
-
+           // VERIFY(load_id < CTexture::rstCompute + CTexture::mtMaxComputeShaderTextures);
+             if (load_id >= CTexture::rstCompute + CTexture::mtMaxComputeShaderTextures)
+            {
+                Msg("! [SRV] Invalid CS texture stage: %u", load_id);
+                continue;
+            }
             // vertex only //d-map or vertex
             u32 load_id_remapped = load_id - CTexture::rstCompute;
             if ((int)load_id_remapped > _last_cs)
@@ -360,9 +562,11 @@ void CBackend::set_Textures(STextureList* textures_list)
         }
         else
         {
-            VERIFY("Invalid enum");
+           // VERIFY("Invalid enum");
+           Msg("! [SRV] Invalid texture stage: %u", load_id);
+            continue;
         }
-#endif // USE_DX11
+#endif // USE_DX11 */
     }
 
     // clear remaining stages (PS)
@@ -435,53 +639,54 @@ void CBackend::set_Textures(STextureList* textures_list)
 #endif
     }
 
-#if defined(USE_DX11)
-    // clear remaining stages (VS)
-    for (++_last_gs; _last_gs < CTexture::mtMaxGeometryShaderTextures; _last_gs++)
-    {
-        if (!textures_gs[_last_gs])
-            continue;
-
-        textures_gs[_last_gs] = 0;
-
-        // TODO: DX11: Optimise: set all resources at once
-        ID3DShaderResourceView* pRes = 0;
-        // HW.pDevice->GSSetShaderResources(_last_gs, 1, &pRes);
-        SRVSManager.SetGSResource(_last_gs, pRes);
-    }
-    for (++_last_hs; _last_hs < CTexture::mtMaxHullShaderTextures; _last_hs++)
-    {
-        if (!textures_hs[_last_hs])
-            continue;
-
-        textures_hs[_last_hs] = 0;
-
-        // TODO: DX11: Optimise: set all resources at once
-        ID3DShaderResourceView* pRes = 0;
-        SRVSManager.SetHSResource(_last_hs, pRes);
-    }
-    for (++_last_ds; _last_ds < CTexture::mtMaxDomainShaderTextures; _last_ds++)
-    {
-        if (!textures_ds[_last_ds])
-            continue;
-
-        textures_ds[_last_ds] = 0;
-
-        // TODO: DX11: Optimise: set all resources at once
-        ID3DShaderResourceView* pRes = 0;
-        SRVSManager.SetDSResource(_last_ds, pRes);
-    }
-    for (++_last_cs; _last_cs < CTexture::mtMaxComputeShaderTextures; _last_cs++)
-    {
-        if (!textures_cs[_last_cs])
-            continue;
-
-        textures_cs[_last_cs] = 0;
-
-        // TODO: DX11: Optimise: set all resources at once
-        ID3DShaderResourceView* pRes = 0;
-        SRVSManager.SetCSResource(_last_cs, pRes);
-    }
+//#if defined(USE_DX11)
+//    // clear remaining stages (VS)
+//    for (++_last_gs; _last_gs < CTexture::mtMaxGeometryShaderTextures; _last_gs++)
+//    {
+//        if (!textures_gs[_last_gs])
+//            continue;
+//
+//        textures_gs[_last_gs] = 0;
+//
+//        // TODO: DX11: Optimise: set all resources at once
+//        ID3DShaderResourceView* pRes = 0;
+//        // HW.pDevice->GSSetShaderResources(_last_gs, 1, &pRes);
+//        SRVSManager.SetGSResource(_last_gs, pRes);
+//    }
+//    for (++_last_hs; _last_hs < CTexture::mtMaxHullShaderTextures; _last_hs++)
+//    {
+//        if (!textures_hs[_last_hs])
+//            continue;
+//
+//        textures_hs[_last_hs] = 0;
+//
+//        // TODO: DX11: Optimise: set all resources at once
+//        ID3DShaderResourceView* pRes = 0;
+//        SRVSManager.SetHSResource(_last_hs, pRes);
+//    }
+//    for (++_last_ds; _last_ds < CTexture::mtMaxDomainShaderTextures; _last_ds++)
+//    {
+//        if (!textures_ds[_last_ds])
+//            continue;
+//
+//        textures_ds[_last_ds] = 0;
+//
+//        // TODO: DX11: Optimise: set all resources at once
+//        ID3DShaderResourceView* pRes = 0;
+//        SRVSManager.SetDSResource(_last_ds, pRes);
+//    }
+//    for (++_last_cs; _last_cs < CTexture::mtMaxComputeShaderTextures; _last_cs++)
+//    {
+//        if (!textures_cs[_last_cs])
+//            continue;
+//
+//        textures_cs[_last_cs] = 0;
+//
+//        // TODO: DX11: Optimise: set all resources at once
+//        ID3DShaderResourceView* pRes = 0;
+//        SRVSManager.SetCSResource(_last_cs, pRes);
+//    }
+//#endif // USE_DX11
 #endif // USE_DX11
 }
 #else
@@ -552,8 +757,20 @@ void CBackend::apply_lmaterial()
 #endif
 
     CTexture* T = get_ActiveTexture(u32(C->samp.index));
+   // VERIFY(T);
+  //  float mtl = T->m_material;
+
+    #if defined(USE_DX11)
+    if (!T)
+        Msg("! [SRV] Missing active texture for material, stage: %u",
+            u32(C->samp.index));
+
+    float mtl = T ? T->m_material : 1.0f;
+#else
     VERIFY(T);
     float mtl = T->m_material;
+#endif
+
 #ifdef DEBUG
     if (ps_r2_ls_flags.test(R2FLAG_GLOBALMATERIAL))
         mtl = ps_r2_gmaterial;

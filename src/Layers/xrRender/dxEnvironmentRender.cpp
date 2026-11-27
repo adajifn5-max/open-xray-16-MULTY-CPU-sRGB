@@ -279,11 +279,23 @@ dxEnvironmentRender::dxEnvironmentRender()
     t_envmap_0.create(r2_T_envs0);
     t_envmap_1.create(r2_T_envs1);
     tonemap.create(r2_RT_luminance_cur);
+    #if defined(USE_DX11) && (RENDER == R_R4)
+    t_ibl_irradiance0.create(r2_T_irradiance0);
+    t_ibl_irradiance1.create(r2_T_irradiance1);
+
+    t_ibl_prefilter0.create(r2_T_prefilter0);
+    t_ibl_prefilter1.create(r2_T_prefilter1);
+
+    t_ibl_brdf_lut.create(r2_T_brdf_lut);
+
+    UpdateIBLAliases(false);
+#endif
 }
 
 void dxEnvironmentRender::Clear()
 {
     #if defined(USE_DX11) && (RENDER == R_R4)
+    UpdateIBLAliases(false);
     ibl_active0.reset();
     ibl_active1.reset();
 #endif
@@ -328,7 +340,54 @@ bool dxEnvironmentRender::GetIBLWeatherSRVs(
 
     return true;
 }
+void dxEnvironmentRender::UpdateIBLAliases(bool enabled)
+{
+    ID3D11ShaderResourceView* irradiance0 = nullptr;
+    ID3D11ShaderResourceView* irradiance1 = nullptr;
+    ID3D11ShaderResourceView* prefilter0 = nullptr;
+    ID3D11ShaderResourceView* prefilter1 = nullptr;
+    /*ID3D11ShaderResourceView* brdfLUT = nullptr;
 
+    if (enabled &&
+        ibl_brdf_lut &&
+        GetIBLWeatherSRVs(
+            irradiance0,
+            irradiance1,
+            prefilter0,
+            prefilter1))
+    {
+        brdfLUT = ibl_brdf_lut.get();
+    }
+    else
+    {
+        irradiance0 = nullptr;
+        irradiance1 = nullptr;
+        prefilter0 = nullptr;
+        prefilter1 = nullptr;
+    }*/
+    ID3D11ShaderResourceView* brdfLUT =
+    enabled ? ibl_brdf_lut.get() : nullptr;
+
+if (!brdfLUT ||
+    !GetIBLWeatherSRVs(
+        irradiance0,
+        irradiance1,
+        prefilter0,
+        prefilter1))
+{
+    irradiance0 = nullptr;
+    irradiance1 = nullptr;
+    prefilter0 = nullptr;
+    prefilter1 = nullptr;
+}
+    t_ibl_irradiance0->set_ibl_srv(irradiance0);
+    t_ibl_irradiance1->set_ibl_srv(irradiance1);
+
+    t_ibl_prefilter0->set_ibl_srv(prefilter0);
+    t_ibl_prefilter1->set_ibl_srv(prefilter1);
+
+    t_ibl_brdf_lut->set_ibl_srv(brdfLUT);
+}
 #endif
 void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRender* inA, IEnvDescriptorRender* inB)
 {
@@ -389,7 +448,9 @@ void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRe
         ibl_active0.reset();
         ibl_active1.reset();
     }
-
+    UpdateIBLAliases(
+        RImplementation.o.material_map_gbuffer &&
+        !menu_pp);
 #endif
     e0 = menu_pp ? 0 : pA->sky_texture_env->surface_get();
     e1 = menu_pp ? 0 : pB->sky_texture_env->surface_get();
@@ -609,7 +670,8 @@ void dxEnvironmentRender::OnDeviceDestroy()
 {
     sky_r_textures.clear();
     clouds_r_textures.clear();
-    #if defined(USE_DX11) && (RENDER == R_R4)
+#if defined(USE_DX11) && (RENDER == R_R4)
+    UpdateIBLAliases(false);
     ibl_active0.reset();
 ibl_active1.reset();
     ibl_brdf_lut.reset();

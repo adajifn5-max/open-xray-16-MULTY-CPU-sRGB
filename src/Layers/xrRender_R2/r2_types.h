@@ -21,6 +21,13 @@ namespace xray::render::RENDER_NAMESPACE
 
 #define     r2_T_envs0          "$user$env_s0"
 #define     r2_T_envs1          "$user$env_s1"
+    #if defined(USE_DX11) && (RENDER == R_R4)
+#define r2_T_irradiance0 "$user$ibl_irradiance0"
+#define r2_T_irradiance1 "$user$ibl_irradiance1"
+#define r2_T_prefilter0  "$user$ibl_prefilter0"
+#define r2_T_prefilter1  "$user$ibl_prefilter1"
+#define r2_T_brdf_lut    "$user$ibl_brdf_lut"
+#endif
 
 #define     r2_T_sky0           "$user$sky0"
 #define     r2_T_sky1           "$user$sky1"

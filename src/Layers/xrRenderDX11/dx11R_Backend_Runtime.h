@@ -345,8 +345,10 @@ IC void CBackend::Render(D3DPRIMITIVETYPE T, u32 baseV, u32 startV, u32 countV, 
     // UINT IndexCount,
     // UINT StartIndexLocation,
     // INT BaseVertexLocation
-    SRVSManager.Apply(context_id);
+    /*SRVSManager.Apply(context_id);
+    ApplyRTandZB();*/
     ApplyRTandZB();
+    SRVSManager.Apply(context_id);
     ApplyVertexLayout();
     StateManager.Apply();
     //  State manager may alter constants
@@ -376,8 +378,10 @@ IC void CBackend::Render(D3DPRIMITIVETYPE T, u32 startV, u32 PC)
     stat.render.polys += PC;
 
     ApplyPrimitieTopology(Topology);
-    SRVSManager.Apply(context_id);
+   /* SRVSManager.Apply(context_id);
+    ApplyRTandZB();*/
     ApplyRTandZB();
+    SRVSManager.Apply(context_id);
     ApplyVertexLayout();
     StateManager.Apply();
     //  State manager may alter constants
@@ -804,6 +808,7 @@ ICF void CBackend::ApplyRTandZB()
 {
     if (m_bChangedRTorZB)
     {
+         SRVSManager.UnbindDirtyResources(context_id);
         m_bChangedRTorZB = false;
         HW.get_context(context_id)->OMSetRenderTargets(sizeof(pRT) / sizeof(pRT[0]), pRT, pZB);
     }

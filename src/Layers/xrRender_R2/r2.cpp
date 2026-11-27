@@ -489,6 +489,7 @@ void CRender::create()
     o.material_map_gbuffer = false;
 
     if (strstr(Core.Params, "-material_map") &&
+        o.linear_rendering &&
         o.gbuffer_opt &&
         o.mrt &&
         !o.sunstatic &&

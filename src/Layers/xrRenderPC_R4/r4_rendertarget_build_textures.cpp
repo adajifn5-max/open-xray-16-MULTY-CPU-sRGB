@@ -103,7 +103,7 @@ subData.SysMemSlicePitch = desc.Height * subData.SysMemPitch;
 
                     float ld = float(x) / float(TEX_material_LdotN - 1);
                     float ls = float(y) / float(TEX_material_LdotH - 1) + EPS_S;
-                    ls *= powf(ld, 1 / 32.f);
+                    //ls *= powf(ld, 1 / 32.f);
                     float fd, fs;
 
                     switch (slice)
@@ -123,13 +123,13 @@ subData.SysMemSlicePitch = desc.Height * subData.SysMemPitch;
                     case 2:
                     { // looks like Phong
                         fd = ld; // 1.0
-                        fs = powf(ls * 1.01f, 128.f);
+                        fs = powf(ls, 128.f); // fs = powf(ls * 1.01f, 128.f);
                     }
                     break;
                     case 3:
                     { // looks like Metal
-                        float s0 = _abs(1 - _abs(0.05f * _sin(33.f * ld) + ld - ls));
-                        float s1 = _abs(1 - _abs(0.05f * _cos(33.f * ld * ls) + ld - ls));
+                        float s0 = _abs(1 - _abs(0.00f * _sin(33.f * ld) + ld - ls)); //  float s0 = _abs(1 - _abs(0.05f * _sin(33.f * ld) + ld - ls));
+                        float s1 = _abs(1 - _abs(0.00f * _cos(33.f * ld * ls) + ld - ls)); // float s1 = _abs(1 - _abs(0.05f * _cos(33.f * ld * ls) + ld - ls));
                         float s2 = _abs(1 - _abs(ld - ls));
                         fd = ld; // 1.0
                         fs = powf(_max(_max(s0, s1), s2), 24.f);

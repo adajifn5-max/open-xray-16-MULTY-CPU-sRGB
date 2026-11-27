@@ -114,6 +114,21 @@ u32 CBlender_Compile::r_dx11Sampler(LPCSTR ResourceName)
     }
 
     //	Use	D3DTADDRESS_WRAP,	D3DTEXF_LINEAR,			D3DTEXF_LINEAR,	D3DTEXF_LINEAR
+    #if defined(USE_DX11) && (RENDER == R_R4)
+    else if (0 == xr_strcmp(ResourceName, "smp_ibl"))
+    {
+        i_Address(stage, D3DTADDRESS_CLAMP);
+        RS.SetSAMP(stage, D3DSAMP_ADDRESSW, D3DTADDRESS_CLAMP);
+
+        i_Filter(
+            stage,
+            D3DTEXF_LINEAR,
+            D3DTEXF_LINEAR,
+            D3DTEXF_LINEAR);
+
+        i_dx11FilterAnizo(stage, FALSE);
+    }
+#endif
     else if (0 == xr_strcmp(ResourceName, "smp_linear"))
     {
         i_Address(stage, D3DTADDRESS_WRAP);

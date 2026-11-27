@@ -191,7 +191,61 @@ const Fvector4 iblWeather =
         pv->set(1, -1, 1, 0, 0, scale_X, 0);
         pv++;
         RImplementation.Vertex.Unlock(4, g_combine->vb_stride);
+        const auto setIBLState = [&]()
+{
+    const auto hasIBLResource = [&](LPCSTR name)
+    {
+        const auto binding = RCache.get_c(name);
 
+        if (!binding ||
+            binding->type != RC_dx11texture)
+        {
+            return false;
+        }
+
+        const auto* texture =
+            RCache.get_ActiveTexture(binding->samp.index);
+
+        return texture && texture->get_SRView();
+    };
+
+    /*const bool ready =
+        RImplementation.o.material_map_gbuffer &&
+        RCache.get_c("smp_ibl") &&
+        hasIBLResource("env_irradiance0") &&
+        hasIBLResource("env_irradiance1") &&
+        hasIBLResource("env_prefilter0") &&
+        hasIBLResource("env_prefilter1") &&
+        hasIBLResource("s_brdf_lut");
+
+    const Fvector4 iblState =
+    {
+        ready ? 1.0f : 0.0f,
+        ready ? 6.0f : 0.0f,
+        ready ? 6.0f : 0.0f,
+        0.0f
+    };*/
+    const bool lutReady =
+    RImplementation.o.material_map_gbuffer &&
+    RCache.get_c("smp_ibl") &&
+    hasIBLResource("s_brdf_lut");
+
+const bool ready =
+    lutReady &&
+    hasIBLResource("env_irradiance0") &&
+    hasIBLResource("env_irradiance1") &&
+    hasIBLResource("env_prefilter0") &&
+    hasIBLResource("env_prefilter1");
+
+const Fvector4 iblState =
+{
+    ready ? 1.0f : 0.0f,
+    ready ? 6.0f : 0.0f,
+    ready ? 6.0f : 0.0f,
+    lutReady ? 1.0f : 0.0f
+};
+    RCache.set_c("ibl_state", iblState);
+};
         // Draw
         RCache.set_Element(s_combine->E[0]);
         // RCache.set_Geometry			(g_combine_VP		);
@@ -210,6 +264,7 @@ mIBLViewToCanonical.mul(
 
 RCache.set_c("m_ibl_v2c", mIBLViewToCanonical);
 RCache.set_c("ibl_weather", iblWeather);
+setIBLState();
         RCache.set_c("L_ambient", ambclr);
 
         RCache.set_c("Ldynamic_color", sunclr);
@@ -232,6 +287,7 @@ RCache.set_c("ibl_weather", iblWeather);
                 RCache.set_Element(s_combine_msaa[0]->E[0]);
 RCache.set_c("m_ibl_v2c", mIBLViewToCanonical);
 RCache.set_c("ibl_weather", iblWeather);
+setIBLState();
                 RCache.set_Stencil(TRUE, D3DCMP_EQUAL, 0x81, 0x81, 0);
                 RCache.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);
             }
@@ -242,6 +298,7 @@ RCache.set_c("ibl_weather", iblWeather);
                     RCache.set_Element(s_combine_msaa[i]->E[0]);
                     RCache.set_c("m_ibl_v2c", mIBLViewToCanonical);
                     RCache.set_c("ibl_weather", iblWeather);
+                    setIBLState();
                     RCache.StateManager.SetSampleMask(u32(1) << i);
                     RCache.set_Stencil(TRUE, D3DCMP_EQUAL, 0x81, 0x81, 0);
                     RCache.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);

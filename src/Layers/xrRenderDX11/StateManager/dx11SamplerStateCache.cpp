@@ -90,7 +90,7 @@ void dx11SamplerStateCache::ClearStateArray()
 void dx11SamplerStateCache::PrepareSamplerStates(HArray& samplers,
     ID3DSamplerState* pSS[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT]) const
 {
-    VERIFY(samplers.size() <= D3D_COMMONSHADER_SAMPLER_SLOT_COUNT);
+   /* VERIFY(samplers.size() <= D3D_COMMONSHADER_SAMPLER_SLOT_COUNT);
     for (u32 i = 0; i < samplers.size(); ++i)
     {
         if (samplers[i] != hInvalidHandle)
@@ -98,6 +98,29 @@ void dx11SamplerStateCache::PrepareSamplerStates(HArray& samplers,
             VERIFY(samplers[i] < m_StateArray.size());
             pSS[i] = m_StateArray[samplers[i]].m_pState;
         }
+    }*/
+    if (samplers.size() > D3D_COMMONSHADER_SAMPLER_SLOT_COUNT)
+    {
+        Msg("! [Sampler] Invalid sampler array size: %u",
+            u32(samplers.size()));
+        return;
+    }
+
+    for (u32 i = 0; i < samplers.size(); ++i)
+    {
+        const SHandle handle = samplers[i];
+
+        if (handle == hInvalidHandle)
+            continue;
+
+        if (handle >= m_StateArray.size())
+        {
+            Msg("! [Sampler] Invalid state handle: slot=%u, handle=%u",
+                i, handle);
+            continue;
+        }
+
+        pSS[i] = m_StateArray[handle].m_pState;
     }
 }
 

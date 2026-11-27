@@ -12,14 +12,27 @@ class ECORE_API CTexture : public xr_resource_named
 public:
     enum	MaxTextures
     {
-        //	Actually these values are 128
+//        //	Actually these values are 128
+//        mtMaxPixelShaderTextures = 16,
+//        mtMaxVertexShaderTextures = 4,
+//        mtMaxGeometryShaderTextures = 16,
+//#ifdef USE_DX11
+//        mtMaxHullShaderTextures = 16,
+//        mtMaxDomainShaderTextures = 16,
+//        mtMaxComputeShaderTextures = 16,
+//#endif
+        #if defined(USE_DX11)
+        mtMaxPixelShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
+        mtMaxVertexShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
+        mtMaxGeometryShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
+        mtMaxHullShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
+        mtMaxDomainShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
+        mtMaxComputeShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
+#else
         mtMaxPixelShaderTextures = 16,
         mtMaxVertexShaderTextures = 4,
         mtMaxGeometryShaderTextures = 16,
-#ifdef USE_DX11
-        mtMaxHullShaderTextures = 16,
-        mtMaxDomainShaderTextures = 16,
-        mtMaxComputeShaderTextures = 16,
+
 #endif
         mtMaxCombinedShaderTextures =
         mtMaxPixelShaderTextures
@@ -76,6 +89,7 @@ public:
 
 #if defined(USE_DX11)
     void surface_set(ID3DBaseTexture* surf);
+    void set_ibl_srv(ID3D11ShaderResourceView* srv);
     [[nodiscard]] ID3DBaseTexture* surface_get() const;
 #elif defined(USE_OGL)
     void surface_set(GLenum target, GLuint surf);

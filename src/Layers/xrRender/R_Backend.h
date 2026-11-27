@@ -203,6 +203,18 @@ private:
     CTexture* textures_hs[CTexture::mtMaxHullShaderTextures]; // 4 vs
     CTexture* textures_ds[CTexture::mtMaxDomainShaderTextures]; // 4 vs
     CTexture* textures_cs[CTexture::mtMaxComputeShaderTextures]; // 4 vs
+enum SRVStage : u32
+    {
+        SRV_PS,
+        SRV_VS,
+        SRV_GS,
+        SRV_HS,
+        SRV_DS,
+        SRV_CS,
+        SRV_STAGE_COUNT
+    };
+
+    u64 m_srvOccupied[SRV_STAGE_COUNT][2]{};
 #endif
 
     CMatrix* matrices[8]{}; // matrices are supported only for FFP
@@ -247,27 +259,67 @@ public:
     u32 context_id{ CHW::IMM_CTX_ID };
 
 public:
-    CTexture* get_ActiveTexture(u32 stage)
+//    CTexture* get_ActiveTexture(u32 stage)
+//    {
+//        if (stage < CTexture::rstVertex)
+//            return textures_ps[stage];
+//
+//        if (stage < CTexture::rstGeometry)
+//            return textures_vs[stage - CTexture::rstVertex];
+//#if defined(USE_DX11)
+//        if (stage < CTexture::rstHull)
+//            return textures_gs[stage - CTexture::rstGeometry];
+//
+//        if (stage < CTexture::rstDomain)
+//            return textures_hs[stage - CTexture::rstHull];
+//
+//        if (stage < CTexture::rstCompute)
+//            return textures_ds[stage - CTexture::rstDomain];
+//
+//        if (stage < CTexture::rstInvalid)
+//            return textures_cs[stage - CTexture::rstCompute];
+//#endif // USE_DX11
+//        VERIFY(!"Invalid texture stage");
+//        return nullptr;
+//    }
+     CTexture* get_ActiveTexture(u32 stage)
     {
+#if defined(USE_DX11)
+        stage &= 0x7fffffffu;
+
+        if (stage < CTexture::mtMaxPixelShaderTextures)
+            return textures_ps[stage];
+
+        if (stage >= CTexture::rstVertex &&
+            stage - CTexture::rstVertex < CTexture::mtMaxVertexShaderTextures)
+            return textures_vs[stage - CTexture::rstVertex];
+
+        if (stage >= CTexture::rstGeometry &&
+            stage - CTexture::rstGeometry < CTexture::mtMaxGeometryShaderTextures)
+            return textures_gs[stage - CTexture::rstGeometry];
+
+        if (stage >= CTexture::rstHull &&
+            stage - CTexture::rstHull < CTexture::mtMaxHullShaderTextures)
+            return textures_hs[stage - CTexture::rstHull];
+
+        if (stage >= CTexture::rstDomain &&
+            stage - CTexture::rstDomain < CTexture::mtMaxDomainShaderTextures)
+            return textures_ds[stage - CTexture::rstDomain];
+
+        if (stage >= CTexture::rstCompute &&
+            stage - CTexture::rstCompute < CTexture::mtMaxComputeShaderTextures)
+            return textures_cs[stage - CTexture::rstCompute];
+
+        Msg("! [SRV] Invalid active texture stage: %u", stage);
+#else
         if (stage < CTexture::rstVertex)
             return textures_ps[stage];
 
         if (stage < CTexture::rstGeometry)
             return textures_vs[stage - CTexture::rstVertex];
-#if defined(USE_DX11)
-        if (stage < CTexture::rstHull)
-            return textures_gs[stage - CTexture::rstGeometry];
 
-        if (stage < CTexture::rstDomain)
-            return textures_hs[stage - CTexture::rstHull];
-
-        if (stage < CTexture::rstCompute)
-            return textures_ds[stage - CTexture::rstDomain];
-
-        if (stage < CTexture::rstInvalid)
-            return textures_cs[stage - CTexture::rstCompute];
-#endif // USE_DX11
         VERIFY(!"Invalid texture stage");
+#endif
         return nullptr;
     }
 

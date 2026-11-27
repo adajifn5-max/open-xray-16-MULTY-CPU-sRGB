@@ -78,6 +78,13 @@ private:
     u32 tonemap_tstage_2sky{ u32(-1) };
     u32 tonemap_tstage_clouds{ u32(-1) };
 #if defined(USE_DX11) && (RENDER == R_R4)
+     ref_texture t_ibl_irradiance0;
+    ref_texture t_ibl_irradiance1;
+    ref_texture t_ibl_prefilter0;
+    ref_texture t_ibl_prefilter1;
+    ref_texture t_ibl_brdf_lut;
+
+    void UpdateIBLAliases(bool enabled);
     std::shared_ptr<ID3D11ShaderResourceView>
         ibl_brdf_lut;
 

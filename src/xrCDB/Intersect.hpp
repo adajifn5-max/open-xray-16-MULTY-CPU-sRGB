@@ -4,6 +4,7 @@
 #include "xrCore/_obb.h"
 #include "xrCore/_sphere.h"
 
+
 namespace CDB
 {
 //----------------------------------------------------------------------
@@ -113,6 +114,7 @@ IC bool TestRayTri(const Fvector& C, const Fvector& D, Fvector* p, float& u, flo
         if (det > -EPS && det < EPS)
             return false;
         inv_det = 1.0f / det;
+
         tvec.sub(C, p[0]); // calculate distance from vert0 to ray origin
         u = tvec.dotproduct(pvec) * inv_det; // calculate U parameter and test bounds
         if (u < 0.0f || u > 1.0f)

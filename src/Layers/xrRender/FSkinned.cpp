@@ -9,6 +9,7 @@
 #include "xrEngine/EnnumerateVertices.h"
 #include "xrCore/xrDebug_macros.h"
 #include "xrCDB/Intersect.hpp"
+#include <cmath>
 
 // XXX: test the parallel code in the load_hw()
 //#define PARALLEL_BONE_VERTICES_PROCESSING
@@ -113,7 +114,492 @@ ICF void set_vertice_hw(vertHW_4W<T>* dst, const vertBoned4W* src)
         int(src->m[1]) * 3, int(src->m[2]) * 3,
         int(src->m[3]) * 3, src->w[0], src->w[1], src->w[2]);
 }
+static bool tbn_normalize(Fvector& v)
+{
+    if (!std::isfinite(v.x) ||
+        !std::isfinite(v.y) ||
+        !std::isfinite(v.z))
+    {
+        return false;
+    }
 
+    const double x = v.x;
+    const double y = v.y;
+    const double z = v.z;
+
+    const double len2 = x * x + y * y + z * z;
+
+    if (len2 <= 1e-24)
+        return false;
+
+    const double inv = 1.0 / std::sqrt(len2);
+
+    v.set(
+        float(x * inv),
+        float(y * inv),
+        float(z * inv)
+    );
+
+    return true;
+}
+
+static bool tbn_is_valid(
+    Fvector n,
+    Fvector t,
+    Fvector b)
+{
+    if (!tbn_normalize(n) ||
+        !tbn_normalize(t) ||
+        !tbn_normalize(b))
+    {
+        return false;
+    }
+
+    Fvector crossNT;
+    crossNT.crossproduct(n, t);
+
+    const float det = crossNT.dotproduct(b);
+
+    return std::fabs(det) >= 0.1f;
+}
+static bool tbn_build(
+    Fvector& n,
+    Fvector& t,
+    Fvector& b)
+{
+    if (!tbn_normalize(n) ||
+        !tbn_normalize(t) ||
+        !tbn_normalize(b))
+    {
+        return false;
+    }
+
+    const Fvector sourceB = b;
+
+    // Gram-Schmidt: T perpendicular to N
+    Fvector projection = n;
+    projection.mul(n.dotproduct(t));
+
+    t.sub(projection);
+
+    if (!tbn_normalize(t))
+        return false;
+
+    b.crossproduct(n, t);
+
+    if (!tbn_normalize(b))
+        return false;
+
+    const float handedness = b.dotproduct(sourceB);
+
+    // Reject unreliable orientation.
+    if (std::fabs(handedness) < 0.1f)
+        return false;
+
+    if (handedness < 0.0f)
+        b.mul(-1.0f);
+
+    return true;
+}
+
+static bool tbn_direction(
+    Fvector& result,
+    double x, double y, double z)
+{
+    const double len2 = x*x + y*y + z*z;
+
+    if (!std::isfinite(len2) || len2 <= 0.0)
+        return false;
+
+    const double inv = 1.0 / std::sqrt(len2);
+
+    result.set(
+        float(x * inv),
+        float(y * inv),
+        float(z * inv)
+    );
+
+    return true;
+}
+
+template <typename TVertex>
+static bool tbn_triangle(
+    const TVertex& v0,
+    const TVertex& v1,
+    const TVertex& v2,
+    Fvector& t,
+    Fvector& b,
+    Fvector& faceN,
+    double& area2)
+{
+    const double x1 = double(v1.P.x) - v0.P.x;
+    const double y1 = double(v1.P.y) - v0.P.y;
+    const double z1 = double(v1.P.z) - v0.P.z;
+
+    const double x2 = double(v2.P.x) - v0.P.x;
+    const double y2 = double(v2.P.y) - v0.P.y;
+    const double z2 = double(v2.P.z) - v0.P.z;
+
+    // Geometric triangle normal.
+    const double nx = y1*z2 - z1*y2;
+    const double ny = z1*x2 - x1*z2;
+    const double nz = x1*y2 - y1*x2;
+
+    area2 = nx*nx + ny*ny + nz*nz;
+
+    const double edge1 = x1*x1 + y1*y1 + z1*z1;
+    const double edge2 = x2*x2 + y2*y2 + z2*z2;
+
+    if (!std::isfinite(area2) ||
+        area2 <= 0.0 ||
+        area2 <= edge1 * edge2 * 1e-12)
+    {
+        area2 = 0.0;
+        return false;
+    }
+
+    if (!tbn_direction(faceN, nx, ny, nz))
+    {
+        area2 = 0.0;
+        return false;
+    }
+
+    // UV derivatives.
+    const double du1 = double(v1.u) - v0.u;
+    const double dv1 = double(v1.v) - v0.v;
+
+    const double du2 = double(v2.u) - v0.u;
+    const double dv2 = double(v2.v) - v0.v;
+
+    const double det = du1*dv2 - du2*dv1;
+
+    const double uv1 = du1*du1 + dv1*dv1;
+    const double uv2 = du2*du2 + dv2*dv2;
+
+    if (!std::isfinite(det) ||
+        det*det <= uv1 * uv2 * 1e-12)
+    {
+        return false;
+    }
+
+    // Direction only: division by det is unnecessary.
+    // Preserve its sign for mirrored UV islands.
+    const double sign = det < 0.0 ? -1.0 : 1.0;
+
+    if (!tbn_direction(t,
+        (x1*dv2 - x2*dv1) * sign,
+        (y1*dv2 - y2*dv1) * sign,
+        (z1*dv2 - z2*dv1) * sign))
+    {
+        return false;
+    }
+
+    return tbn_direction(b,
+        (x2*du1 - x1*du2) * sign,
+        (y2*du1 - y1*du2) * sign,
+        (z2*du1 - z1*du2) * sign);
+    }
+static bool tbn_project(
+    const Fvector& n,
+    Fvector& v)
+{
+    if (!tbn_normalize(v))
+        return false;
+
+    Fvector projection = n;
+    projection.mul(n.dotproduct(v));
+
+    v.sub(projection);
+
+    const float len2 = v.dotproduct(v);
+
+    if (len2 < 0.01f)
+        return false;
+
+    return tbn_normalize(v);
+}
+
+static void tbn_fallback(
+    Fvector& n,
+    Fvector& t,
+    Fvector& b)
+{
+    if (!tbn_normalize(n))
+        n.set(0.0f, 0.0f, 1.0f);
+
+    Fvector sourceB = b;
+    const bool validB = tbn_normalize(sourceB);
+
+    // Prefer the original tangent direction.
+    if (!tbn_project(n, t))
+    {
+        Fvector projectedB = sourceB;
+
+        if (validB && tbn_project(n, projectedB))
+        {
+            t.crossproduct(projectedB, n);
+            tbn_normalize(t);
+        }
+        else
+        {
+            // Select the axis least aligned with N.
+            const float ax = std::fabs(n.x);
+            const float ay = std::fabs(n.y);
+            const float az = std::fabs(n.z);
+
+            Fvector axis;
+
+            if (ax <= ay && ax <= az)
+                axis.set(1.0f, 0.0f, 0.0f);
+            else if (ay <= az)
+                axis.set(0.0f, 1.0f, 0.0f);
+            else
+                axis.set(0.0f, 0.0f, 1.0f);
+
+            t.crossproduct(axis, n);
+            tbn_normalize(t);
+        }
+    }
+
+    b.crossproduct(n, t);
+    tbn_normalize(b);
+
+    // Preserve handedness when it is reliable.
+    if (validB && b.dotproduct(sourceB) < -0.1f)
+        b.mul(-1.0f);
+}
+static bool tbn_pack_safe(const Fvector& v)
+{
+    const double x = v.x;
+    const double y = v.y;
+    const double z = v.z;
+
+    const double len2 = x*x + y*y + z*z;
+
+    return std::isfinite(len2) &&
+           len2 >= 1e-4 &&
+           len2 <= 1e20;
+}
+
+template <typename TVertex>
+static void tbn_repair_vertices(
+    Fvisual& V,
+    const TVertex* src,
+    xr_vector<TVertex>& repaired)
+{
+    xr_vector<u8> invalid;
+
+    u32 invalidCount = 0;
+    u32 rescaledCount = 0;
+
+    // 1. Detect invalid source vertices.
+    for (u32 i = 0; i < V.vCount; ++i)
+    {
+        const auto& v = src[i];
+
+        const bool valid =
+            tbn_is_valid(v.N, v.T, v.B);
+
+        const bool packSafe =
+            tbn_pack_safe(v.N) &&
+            tbn_pack_safe(v.T) &&
+            tbn_pack_safe(v.B);
+
+        if (valid && packSafe)
+            continue;
+
+        // Allocate only when repair is required.
+        if (repaired.empty())
+        {
+            repaired.assign(src, src + V.vCount);
+            invalid.resize(V.vCount, 0);
+        }
+
+        if (valid)
+        {
+            tbn_normalize(repaired[i].N);
+            tbn_normalize(repaired[i].T);
+            tbn_normalize(repaired[i].B);
+
+            ++rescaledCount;
+        }
+        else
+        {
+            invalid[i] = 1;
+            ++invalidCount;
+        }
+    }
+
+    if (repaired.empty())
+        return;
+
+    if (!invalidCount)
+    {
+       /* Msg("[TBN] vertices=%u rescaled=%u",
+            V.vCount, rescaledCount);*/
+
+        return;
+    }
+
+    xr_vector<double> bestArea(V.vCount, 0.0);
+    xr_vector<double> bestNormalArea(V.vCount, 0.0);
+    xr_vector<Fvector> bestNormal(V.vCount);
+
+    // 2. Inspect adjacent triangles.
+    if (V.p_rm_Indices && V.iCount >= 3)
+    {
+        const u32 stride =
+            V.p_rm_Indices->IndexStride();
+
+        MeshIndexView indices(
+            V.p_rm_Indices->Map(
+                size_t(V.iBase) * stride,
+                size_t(V.iCount) * stride,
+                true),
+            stride
+        );
+
+        for (size_t i = 0;
+             i + 2 < V.iCount;
+             i += 3)
+        {
+            const u32 ids[3] =
+            {
+                indices[i],
+                indices[i + 1],
+                indices[i + 2]
+            };
+
+            if (ids[0] >= V.vCount ||
+                ids[1] >= V.vCount ||
+                ids[2] >= V.vCount)
+            {
+                continue;
+            }
+
+            if (!invalid[ids[0]] &&
+                !invalid[ids[1]] &&
+                !invalid[ids[2]])
+            {
+                continue;
+            }
+
+            Fvector faceT, faceB, faceN;
+            double area2 = 0.0;
+
+            const bool validUV = tbn_triangle(
+                src[ids[0]],
+                src[ids[1]],
+                src[ids[2]],
+                faceT,
+                faceB,
+                faceN,
+                area2
+            );
+
+            if (area2 <= 0.0)
+                continue;
+
+            // Align geometric normal with source normals.
+            for (u32 k = 0; k < 3; ++k)
+            {
+                Fvector referenceN = src[ids[k]].N;
+
+                if (tbn_normalize(referenceN))
+                {
+                    const float alignment =
+                        faceN.dotproduct(referenceN);
+
+                    if (std::fabs(alignment) > 0.1f)
+                    {
+                        if (alignment < 0.0f)
+                            faceN.mul(-1.0f);
+
+                        break;
+                    }
+                }
+            }
+
+            for (u32 k = 0; k < 3; ++k)
+            {
+                const u32 id = ids[k];
+
+                if (!invalid[id])
+                    continue;
+
+                // Keep a geometric normal for fallback.
+                if (area2 > bestNormalArea[id])
+                {
+                    bestNormalArea[id] = area2;
+                    bestNormal[id] = faceN;
+                }
+
+                if (!validUV || area2 <= bestArea[id])
+                    continue;
+
+                Fvector n = src[id].N;
+
+                if (!tbn_normalize(n))
+                    n = faceN;
+
+                Fvector t = faceT;
+                Fvector b = faceB;
+
+                if (!tbn_build(n, t, b))
+                    continue;
+
+                repaired[id].N = n;
+                repaired[id].T = t;
+                repaired[id].B = b;
+
+                bestArea[id] = area2;
+            }
+        }
+
+        V.p_rm_Indices->Unmap();
+    }
+
+    // 3. Repair vertices without usable UV gradients.
+    u32 restoredCount = 0;
+    u32 fallbackCount = 0;
+
+    for (u32 i = 0; i < V.vCount; ++i)
+    {
+        if (!invalid[i])
+            continue;
+
+        auto& v = repaired[i];
+
+        if (bestArea[i] > 0.0 &&
+            tbn_is_valid(v.N, v.T, v.B))
+        {
+            ++restoredCount;
+            continue;
+        }
+
+        v.N = src[i].N;
+        v.T = src[i].T;
+        v.B = src[i].B;
+
+        if (!tbn_normalize(v.N) &&
+            bestNormalArea[i] > 0.0)
+        {
+            v.N = bestNormal[i];
+        }
+
+        tbn_fallback(v.N, v.T, v.B);
+
+        ++fallbackCount;
+    }
+
+   /* Msg("[TBN] vertices=%u invalid=%u "
+        "restored=%u fallback=%u rescaled=%u",
+        V.vCount,
+        invalidCount,
+        restoredCount,
+        fallbackCount,
+        rescaledCount);*/
+}
 // If vertex count is bigger than this value,
 // then it's reasonable to process vertices in parallel
 // XXX: determine value dynamically, it should be different for different CPUs
@@ -123,6 +609,12 @@ template <typename TDst, typename TSrc>
 void load_hw(Fvisual& V, const TSrc* src)
 {
     XR_STUTTER_DISABLED_SCOPE(Phase, "render.skin_convert_upload", "", V.vCount);
+    xr_vector<TSrc> repaired;
+
+    tbn_repair_vertices(V, src, repaired);
+
+    if (!repaired.empty())
+        src = repaired.data();
     V.vStride = GetDeclVertexSize(get_decl<TDst>(), 0);
     VERIFY(nullptr == V.p_rm_Vertices);
 

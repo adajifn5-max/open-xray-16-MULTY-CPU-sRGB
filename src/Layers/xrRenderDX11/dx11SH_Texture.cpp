@@ -224,7 +224,56 @@ void CTexture::surface_set(ID3DBaseTexture* surf)
         }
     }
 }
+void CTexture::set_ibl_srv(ID3D11ShaderResourceView* srv)
+{
+    // Only dedicated Modern IBL aliases.
+    if (0 != strncmp(
+        cName.c_str(),
+        "$user$ibl_",
+        sizeof("$user$ibl_") - 1))
+    {
+        Msg("! [IBL] Invalid SRV alias: %s", cName.c_str());
+        return;
+    }
 
+    if (m_pSRView != srv || !flags.bLoaded || !flags.bUser)
+    {
+        ID3D11Resource* resource = nullptr;
+
+        // Acquire ownership before releasing old references.
+        if (srv)
+        {
+            srv->AddRef();
+            srv->GetResource(&resource);
+        }
+
+        Unload();
+
+        pSurface = resource;
+        m_pSRView = srv;
+
+        curr_slice = -1;
+        last_slice = -1;
+
+        if (pSurface)
+            desc_update();
+    }
+
+    if (!srv)
+    {
+        desc_cache = nullptr;
+        desc = {};
+        m_width = 0;
+        m_height = 0;
+    }
+
+    flags.bUser = true;
+    flags.bLoaded = true;
+    flags.MemoryUsage = 0;
+
+    bind = fastdelegate::FastDelegate2<CBackend&, u32>(
+        this, &CTexture::apply_normal);
+}
 ID3DBaseTexture* CTexture::surface_get() const
 {
     if (pSurface)
@@ -321,8 +370,14 @@ void CTexture::Apply(CBackend& cmd_list, u32 dwStage) const
     {
         cmd_list.SRVSManager.SetCSResource(dwStage - rstCompute, resourceView);
     }
-    else
-        VERIFY("Invalid stage");
+   // else
+     //   VERIFY("Invalid stage");
+ else
+    {
+        Msg("! [SRV] Invalid texture stage: %u, texture: %s",
+            dwStage, cName.c_str());
+        return;
+    }
 }
 
 void CTexture::apply_theora(CBackend& cmd_list, u32 dwStage)

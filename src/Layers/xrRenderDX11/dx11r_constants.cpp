@@ -184,9 +184,21 @@ BOOL R_constant_table::parseResources(ID3DShaderReflection* pReflection, int Res
 {
     for (int i = 0; i < ResNum; ++i)
     {
-        D3D_SHADER_INPUT_BIND_DESC ResDesc;
-        pReflection->GetResourceBindingDesc(i, &ResDesc);
+       /* D3D_SHADER_INPUT_BIND_DESC ResDesc;
+        pReflection->GetResourceBindingDesc(i, &ResDesc);*/
+        D3D_SHADER_INPUT_BIND_DESC ResDesc{};
 
+        const HRESULT hr =
+            pReflection->GetResourceBindingDesc(i, &ResDesc);
+
+        if (FAILED(hr))
+        {
+            Msg("! [Reflection] GetResourceBindingDesc failed: "
+                "index=%d, HRESULT=0x%08X",
+                i, unsigned(hr));
+
+            return FALSE;
+        }
         u16 type = 0;
 
         switch (ResDesc.Type)
@@ -197,41 +209,101 @@ BOOL R_constant_table::parseResources(ID3DShaderReflection* pReflection, int Res
         default: continue;
         }
 
-        VERIFY(ResDesc.BindCount == 1);
+        //VERIFY(ResDesc.BindCount == 1);
 
-        // u16  r_index = u16( ResDesc.BindPoint + ((destination&1)? 0 : CTexture::rstVertex) );
+        //// u16  r_index = u16( ResDesc.BindPoint + ((destination&1)? 0 : CTexture::rstVertex) );
 
-        u16 r_index = u16(-1);
+        //u16 r_index = u16(-1);
 
-        if (destination & RC_dest_pixel)
+        //if (destination & RC_dest_pixel)
+        //{
+        //    r_index = u16(ResDesc.BindPoint + CTexture::rstPixel);
+        //}
+        //else if (destination & RC_dest_vertex)
+        //{
+        //    r_index = u16(ResDesc.BindPoint + CTexture::rstVertex);
+        //}
+        //else if (destination & RC_dest_geometry)
+        //{
+        //    r_index = u16(ResDesc.BindPoint + CTexture::rstGeometry);
+        //}
+        //else if (destination & RC_dest_hull)
+        //{
+        //    r_index = u16(ResDesc.BindPoint + CTexture::rstHull);
+        //}
+        //else if (destination & RC_dest_domain)
+        //{
+        //    r_index = u16(ResDesc.BindPoint + CTexture::rstDomain);
+        //}
+        //else if (destination & RC_dest_compute)
+        //{
+        //    r_index = u16(ResDesc.BindPoint + CTexture::rstCompute);
+        //}
+        //else
+        //{
+        //    VERIFY(0);
+        //}
+        if (ResDesc.BindCount != 1)
         {
-            r_index = u16(ResDesc.BindPoint + CTexture::rstPixel);
-        }
-        else if (destination & RC_dest_vertex)
-        {
-            r_index = u16(ResDesc.BindPoint + CTexture::rstVertex);
-        }
-        else if (destination & RC_dest_geometry)
-        {
-            r_index = u16(ResDesc.BindPoint + CTexture::rstGeometry);
-        }
-        else if (destination & RC_dest_hull)
-        {
-            r_index = u16(ResDesc.BindPoint + CTexture::rstHull);
-        }
-        else if (destination & RC_dest_domain)
-        {
-            r_index = u16(ResDesc.BindPoint + CTexture::rstDomain);
-        }
-        else if (destination & RC_dest_compute)
-        {
-            r_index = u16(ResDesc.BindPoint + CTexture::rstCompute);
-        }
-        else
-        {
-            VERIFY(0);
+            Msg("! [Reflection] Unsupported resource array: %s, count=%u",
+                ResDesc.Name, ResDesc.BindCount);
+            return FALSE;
         }
 
+        if (type == RC_dx11texture &&
+            ResDesc.BindPoint >=
+                D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT)
+        {
+            Msg("! [Reflection] Invalid SRV slot: %s, t%u",
+                ResDesc.Name, ResDesc.BindPoint);
+            return FALSE;
+        }
+
+        if (type == RC_sampler &&
+            ResDesc.BindPoint >=
+                D3D11_COMMONSHADER_SAMPLER_SLOT_COUNT)
+        {
+            Msg("! [Reflection] Invalid sampler slot: %s, s%u",
+                ResDesc.Name, ResDesc.BindPoint);
+            return FALSE;
+        }
+
+        u32 stageOffset;
+
+        switch (destination & 0xFFu)
+        {
+        case RC_dest_pixel:
+            stageOffset = CTexture::rstPixel;
+            break;
+
+        case RC_dest_vertex:
+            stageOffset = CTexture::rstVertex;
+            break;
+
+        case RC_dest_geometry:
+            stageOffset = CTexture::rstGeometry;
+            break;
+
+        case RC_dest_hull:
+            stageOffset = CTexture::rstHull;
+            break;
+
+        case RC_dest_domain:
+            stageOffset = CTexture::rstDomain;
+            break;
+
+        case RC_dest_compute:
+            stageOffset = CTexture::rstCompute;
+            break;
+
+        default:
+            Msg("! [Reflection] Invalid shader destination: %u",
+                destination);
+            return FALSE;
+        }
+
+        const u16 r_index =
+            u16(stageOffset + ResDesc.BindPoint);
         ref_constant C = get(ResDesc.Name, dx9compatibility ? type : u16(-1));
         if (!C)
         {
@@ -330,7 +402,10 @@ BOOL R_constant_table::parse(void* _desc, u32 destination)
 
     if (ShaderDesc.BoundResources)
     {
-        parseResources(pReflection, ShaderDesc.BoundResources, destination);
+    //    parseResources(pReflection, ShaderDesc.BoundResources, destination);
+        if (!parseResources(
+            pReflection, ShaderDesc.BoundResources, destination))
+            return FALSE;
     }
 
     std::sort(table.begin(), table.end(), [](const ref_constant& C1, const ref_constant& C2)

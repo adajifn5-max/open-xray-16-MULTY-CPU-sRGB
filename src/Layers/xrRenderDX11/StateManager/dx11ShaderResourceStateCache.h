@@ -8,7 +8,7 @@ public:
     dx11ShaderResourceStateCache();
 
     void ResetDeviceState();
-
+    void UnbindDirtyResources(u32 context_id);
     void Apply(u32 context_id);
 
     void SetPSResource(u32 uiSlot, ID3DShaderResourceView* pRes);

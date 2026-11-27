@@ -176,6 +176,16 @@ void CBlender_combine::Compile(CBlender_Compile& C)
         C.r_dx11Texture("s_material", r2_material);
         C.r_dx11Texture("env_s0", r2_T_envs0);
         C.r_dx11Texture("env_s1", r2_T_envs1);
+        #if defined(USE_DX11) && (RENDER == R_R4)
+    if (RImplementation.o.material_map_gbuffer)
+    {
+        C.r_dx11Texture("env_irradiance0", r2_T_irradiance0);
+        C.r_dx11Texture("env_irradiance1", r2_T_irradiance1);
+        C.r_dx11Texture("env_prefilter0", r2_T_prefilter0);
+        C.r_dx11Texture("env_prefilter1", r2_T_prefilter1);
+        C.r_dx11Texture("s_brdf_lut", r2_T_brdf_lut);
+    }
+#endif
         C.r_dx11Texture("sky_s0", r2_T_sky0);
         C.r_dx11Texture("sky_s1", r2_T_sky1);
         C.r_dx11Texture("s_occ", r2_RT_ssao_temp);
@@ -186,6 +196,10 @@ void CBlender_combine::Compile(CBlender_Compile& C)
         C.r_dx11Sampler("smp_nofilter");
         C.r_dx11Sampler("smp_material");
         C.r_dx11Sampler("smp_rtlinear");
+        #if defined(USE_DX11) && (RENDER == R_R4)
+    if (RImplementation.o.material_map_gbuffer)
+        C.r_dx11Sampler("smp_ibl");
+#endif
         C.r_End();
         break;
     case 1: // aa-edge-detection + AA :)
@@ -383,6 +397,16 @@ void CBlender_combine_msaa::Compile(CBlender_Compile& C)
         C.r_dx11Texture("s_half_depth", r2_RT_half_depth);
         C.r_dx11Texture("env_s0", r2_T_envs0);
         C.r_dx11Texture("env_s1", r2_T_envs1);
+        #if defined(USE_DX11) && (RENDER == R_R4)
+    if (RImplementation.o.material_map_gbuffer)
+    {
+        C.r_dx11Texture("env_irradiance0", r2_T_irradiance0);
+        C.r_dx11Texture("env_irradiance1", r2_T_irradiance1);
+        C.r_dx11Texture("env_prefilter0", r2_T_prefilter0);
+        C.r_dx11Texture("env_prefilter1", r2_T_prefilter1);
+        C.r_dx11Texture("s_brdf_lut", r2_T_brdf_lut);
+    }
+#endif
         C.r_dx11Texture("sky_s0", r2_T_sky0);
         C.r_dx11Texture("sky_s1", r2_T_sky1);
 
@@ -391,6 +415,10 @@ void CBlender_combine_msaa::Compile(CBlender_Compile& C)
         C.r_dx11Sampler("smp_nofilter");
         C.r_dx11Sampler("smp_material");
         C.r_dx11Sampler("smp_rtlinear");
+        #if defined(USE_DX11) && (RENDER == R_R4)
+    if (RImplementation.o.material_map_gbuffer)
+        C.r_dx11Sampler("smp_ibl");
+#endif
         C.r_End();
         break;
     case 1: // aa-edge-detection + AA :)

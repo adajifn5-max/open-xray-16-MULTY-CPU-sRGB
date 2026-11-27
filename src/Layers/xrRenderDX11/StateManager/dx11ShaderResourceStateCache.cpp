@@ -38,7 +38,47 @@ void dx11ShaderResourceStateCache::ResetDeviceState()
     m_bUpdateHSViews = false;
     m_bUpdateCSViews = false;
 }
+void dx11ShaderResourceStateCache::UnbindDirtyResources(u32 context_id)
+{
+    static ID3DShaderResourceView* const nullViews[
+        D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT]{};
 
+    if (m_bUpdatePSViews)
+        HW.get_context(context_id)->PSSetShaderResources(
+            m_uiMinPSView,
+            m_uiMaxPSView - m_uiMinPSView + 1,
+            nullViews);
+
+    if (m_bUpdateGSViews)
+        HW.get_context(context_id)->GSSetShaderResources(
+            m_uiMinGSView,
+            m_uiMaxGSView - m_uiMinGSView + 1,
+            nullViews);
+
+    if (m_bUpdateVSViews)
+        HW.get_context(context_id)->VSSetShaderResources(
+            m_uiMinVSView,
+            m_uiMaxVSView - m_uiMinVSView + 1,
+            nullViews);
+
+    if (m_bUpdateHSViews)
+        HW.get_context(context_id)->HSSetShaderResources(
+            m_uiMinHSView,
+            m_uiMaxHSView - m_uiMinHSView + 1,
+            nullViews);
+
+    if (m_bUpdateDSViews)
+        HW.get_context(context_id)->DSSetShaderResources(
+            m_uiMinDSView,
+            m_uiMaxDSView - m_uiMinDSView + 1,
+            nullViews);
+
+    if (m_bUpdateCSViews)
+        HW.get_context(context_id)->CSSetShaderResources(
+            m_uiMinCSView,
+            m_uiMaxCSView - m_uiMinCSView + 1,
+            nullViews);
+}
 void dx11ShaderResourceStateCache::Apply(u32 context_id)
 {
     if (m_bUpdatePSViews)
@@ -92,7 +132,12 @@ void dx11ShaderResourceStateCache::Apply(u32 context_id)
 
 void dx11ShaderResourceStateCache::SetPSResource(u32 uiSlot, ID3DShaderResourceView* pRes)
 {
-    VERIFY(uiSlot < CTexture::mtMaxPixelShaderTextures);
+   // VERIFY(uiSlot < CTexture::mtMaxPixelShaderTextures);
+    if (uiSlot >= CTexture::mtMaxPixelShaderTextures)
+    {
+        Msg("! [SRV] Invalid PS resource slot: %u", uiSlot);
+        return;
+    }
 
     if (m_PSViews[uiSlot] != pRes)
     {
@@ -113,7 +158,12 @@ void dx11ShaderResourceStateCache::SetPSResource(u32 uiSlot, ID3DShaderResourceV
 
 void dx11ShaderResourceStateCache::SetGSResource(u32 uiSlot, ID3DShaderResourceView* pRes)
 {
-    VERIFY(uiSlot < CTexture::mtMaxGeometryShaderTextures);
+   // VERIFY(uiSlot < CTexture::mtMaxGeometryShaderTextures);
+     if (uiSlot >= CTexture::mtMaxGeometryShaderTextures)
+    {
+        Msg("! [SRV] Invalid GS resource slot: %u", uiSlot);
+        return;
+    }
 
     if (m_GSViews[uiSlot] != pRes)
     {
@@ -134,7 +184,12 @@ void dx11ShaderResourceStateCache::SetGSResource(u32 uiSlot, ID3DShaderResourceV
 
 void dx11ShaderResourceStateCache::SetVSResource(u32 uiSlot, ID3DShaderResourceView* pRes)
 {
-    VERIFY(uiSlot < CTexture::mtMaxVertexShaderTextures);
+  //  VERIFY(uiSlot < CTexture::mtMaxVertexShaderTextures);
+     if (uiSlot >= CTexture::mtMaxVertexShaderTextures)
+    {
+        Msg("! [SRV] Invalid VS resource slot: %u", uiSlot);
+        return;
+    }
 
     if (m_VSViews[uiSlot] != pRes)
     {
@@ -155,7 +210,12 @@ void dx11ShaderResourceStateCache::SetVSResource(u32 uiSlot, ID3DShaderResourceV
 
 void dx11ShaderResourceStateCache::SetHSResource(u32 uiSlot, ID3DShaderResourceView* pRes)
 {
-    VERIFY(uiSlot < CTexture::mtMaxHullShaderTextures);
+  //  VERIFY(uiSlot < CTexture::mtMaxHullShaderTextures);
+     if (uiSlot >= CTexture::mtMaxHullShaderTextures)
+    {
+        Msg("! [SRV] Invalid HS resource slot: %u", uiSlot);
+        return;
+    }
 
     if (m_HSViews[uiSlot] != pRes)
     {
@@ -176,7 +236,12 @@ void dx11ShaderResourceStateCache::SetHSResource(u32 uiSlot, ID3DShaderResourceV
 
 void dx11ShaderResourceStateCache::SetDSResource(u32 uiSlot, ID3DShaderResourceView* pRes)
 {
-    VERIFY(uiSlot < CTexture::mtMaxHullShaderTextures);
+  //  VERIFY(uiSlot < CTexture::mtMaxHullShaderTextures);
+     if (uiSlot >= CTexture::mtMaxDomainShaderTextures)
+    {
+        Msg("! [SRV] Invalid DS resource slot: %u", uiSlot);
+        return;
+    }
 
     if (m_DSViews[uiSlot] != pRes)
     {
@@ -197,7 +262,12 @@ void dx11ShaderResourceStateCache::SetDSResource(u32 uiSlot, ID3DShaderResourceV
 
 void dx11ShaderResourceStateCache::SetCSResource(u32 uiSlot, ID3DShaderResourceView* pRes)
 {
-    VERIFY(uiSlot < CTexture::mtMaxComputeShaderTextures);
+  //  VERIFY(uiSlot < CTexture::mtMaxComputeShaderTextures);
+     if (uiSlot >= CTexture::mtMaxComputeShaderTextures)
+    {
+        Msg("! [SRV] Invalid CS resource slot: %u", uiSlot);
+        return;
+    }
 
     if (m_CSViews[uiSlot] != pRes)
     {
