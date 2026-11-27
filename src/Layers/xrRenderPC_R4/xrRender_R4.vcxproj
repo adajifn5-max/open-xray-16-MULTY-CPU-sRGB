@@ -81,6 +81,7 @@
     <ClInclude Include="..\xrRenderDX11\3DFluid\dx113DFluidVolume.h" />
     <ClInclude Include="..\xrRenderDX11\dx11ColorSpace.h" />
     <ClInclude Include="..\xrRenderDX11\dx11DetailWindCache.h" />
+    <ClInclude Include="..\xrRenderDX11\dx11IBLTexture.h" />
     <ClInclude Include="..\xrRenderDX11\dx11TextureMipSelection.h" />
     <ClInclude Include="..\xrRender\blenders\dx11RainBlender.h" />
     <ClInclude Include="..\xrRenderDX11\dx11ConstantBuffer.h" />
@@ -124,6 +125,7 @@
     <ClInclude Include="..\xrRender\du_cylinder.h" />
     <ClInclude Include="..\xrRender\du_sphere.h" />
     <ClInclude Include="..\xrRender\du_sphere_part.h" />
+    <ClInclude Include="..\xrRender\dx11IBLTexture.h" />
     <ClInclude Include="..\xrRender\dxDebugRender.h" />
     <ClInclude Include="..\xrRender\dxEnvironmentRender.h" />
     <ClInclude Include="..\xrRender\dxFontRender.h" />

@@ -7,7 +7,14 @@
 
 #include "xrEngine/Environment.h"
 #include "xrEngine/xr_efflensflare.h"
+#if defined(USE_DX11) && (RENDER == R_R4)
+#include "dx11IBLTexture.h"
 
+#include <memory>
+#include <mutex>
+#include <string>
+#include <unordered_map>
+#endif
 namespace xray::render::RENDER_NAMESPACE
 {
 //////////////////////////////////////////////////////////////////////////
@@ -113,7 +120,117 @@ public:
         C.r_End();
     }
 };
+#if defined(USE_DX11) && (RENDER == R_R4)
 
+struct IBLWeatherTextures
+{
+    ID3D11ShaderResourceView* irradiance = nullptr;
+    ID3D11ShaderResourceView* prefilter = nullptr;
+
+    IBLWeatherTextures() = default;
+
+    IBLWeatherTextures(
+        const IBLWeatherTextures&) = delete;
+
+    IBLWeatherTextures& operator=(
+        const IBLWeatherTextures&) = delete;
+
+    ~IBLWeatherTextures()
+    {
+        _RELEASE(irradiance);
+        _RELEASE(prefilter);
+    }
+
+    bool Ready() const noexcept
+    {
+        return irradiance != nullptr &&
+               prefilter != nullptr;
+    }
+};
+
+namespace
+{
+
+std::mutex iblWeatherCacheMutex;
+
+std::unordered_map<
+    std::string,
+    std::weak_ptr<IBLWeatherTextures>>
+    iblWeatherCache;
+
+std::shared_ptr<IBLWeatherTextures>
+AcquireIBLWeatherTextures(const char* skyName)
+{
+    if (!skyName || !skyName[0])
+        return {};
+
+    std::string key(skyName);
+
+    // Normalize the cache key.
+    for (char& c : key)
+    {
+        if (c == '/')
+            c = '\\';
+        else if (c >= 'A' && c <= 'Z')
+            c = static_cast<char>(c - 'A' + 'a');
+    }
+
+    std::lock_guard<std::mutex> lock(
+        iblWeatherCacheMutex);
+
+    const auto it = iblWeatherCache.find(key);
+
+    if (it != iblWeatherCache.end())
+    {
+        if (auto existing = it->second.lock())
+            return existing;
+    }
+
+    auto textures =
+        std::make_shared<IBLWeatherTextures>();
+
+    const std::string irradianceName =
+        key + "#irradiance";
+
+    const std::string prefilterName =
+        key + "#prefilter";
+
+    textures->irradiance = LoadIBLTexture(
+        irradianceName.c_str(),
+        IBLTextureKind::Irradiance);
+
+    if (textures->irradiance)
+    {
+        textures->prefilter = LoadIBLTexture(
+            prefilterName.c_str(),
+            IBLTextureKind::Prefilter);
+    }
+
+    // Reject an incomplete IBL pair.
+    if (!textures->Ready())
+    {
+        _RELEASE(textures->irradiance);
+        _RELEASE(textures->prefilter);
+    }
+
+    // Cache both successful and failed pairs
+    // while referenced by weather descriptors.
+    iblWeatherCache[key] = textures;
+
+    return textures;
+}
+
+void ClearIBLWeatherCache()
+{
+    std::lock_guard<std::mutex> lock(
+        iblWeatherCacheMutex);
+
+    iblWeatherCache.clear();
+}
+
+} // anonymous namespace
+
+#endif
 void dxEnvDescriptorRender::Copy(IEnvDescriptorRender& _in) { *this = *(dxEnvDescriptorRender*)&_in; }
 void dxEnvironmentRender::Copy(IEnvironmentRender& _in) { *this = *(dxEnvironmentRender*)&_in; }
 
@@ -132,10 +249,24 @@ void dxEnvDescriptorRender::OnDeviceCreate(CEnvDescriptor& owner)
 
     if (owner.clouds_texture_name.size())
         clouds_texture.create(owner.clouds_texture_name.c_str());
+    #if defined(USE_DX11) && (RENDER == R_R4)
+    ibl_textures.reset();
+
+    if (owner.sky_texture_name.size() &&
+        !GEnv.isDedicatedServer &&
+        HW.pDevice)
+    {
+        ibl_textures = AcquireIBLWeatherTextures(
+            owner.sky_texture_name.c_str());
+    }
+#endif
 }
 
 void dxEnvDescriptorRender::OnDeviceDestroy()
 {
+    #if defined(USE_DX11) && (RENDER == R_R4)
+    ibl_textures.reset();
+#endif
     sky_texture.destroy();
     sky_texture_env.destroy();
     clouds_texture.destroy();
@@ -152,6 +283,10 @@ dxEnvironmentRender::dxEnvironmentRender()
 
 void dxEnvironmentRender::Clear()
 {
+    #if defined(USE_DX11) && (RENDER == R_R4)
+    ibl_active0.reset();
+    ibl_active1.reset();
+#endif
     std::pair<u32, ref_texture> zero = std::make_pair(u32(0), ref_texture(nullptr));
     sky_r_textures.clear();
     sky_r_textures.push_back(zero);
@@ -163,7 +298,38 @@ void dxEnvironmentRender::Clear()
     clouds_r_textures.push_back(zero);
     clouds_r_textures.push_back(zero);
 }
+#if defined(USE_DX11) && (RENDER == R_R4)
 
+bool dxEnvironmentRender::GetIBLWeatherSRVs(
+    ID3D11ShaderResourceView*& irradiance0,
+    ID3D11ShaderResourceView*& irradiance1,
+    ID3D11ShaderResourceView*& prefilter0,
+    ID3D11ShaderResourceView*& prefilter1)
+    const noexcept
+{
+    irradiance0 = nullptr;
+    irradiance1 = nullptr;
+    prefilter0 = nullptr;
+    prefilter1 = nullptr;
+
+    if (!ibl_active0 ||
+        !ibl_active1 ||
+        !ibl_active0->Ready() ||
+        !ibl_active1->Ready())
+    {
+        return false;
+    }
+
+    irradiance0 = ibl_active0->irradiance;
+    irradiance1 = ibl_active1->irradiance;
+
+    prefilter0 = ibl_active0->prefilter;
+    prefilter1 = ibl_active1->prefilter;
+
+    return true;
+}
+
+#endif
 void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRender* inA, IEnvDescriptorRender* inB)
 {
     dxEnvDescriptorRender* pA = static_cast<dxEnvDescriptorRender*>(inA);
@@ -201,6 +367,30 @@ void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRe
 #endif // USE_OGL
 
     const bool menu_pp = g_pGamePersistent->OnRenderPPUI_query();
+    #if defined(USE_DX11) && (RENDER == R_R4)
+
+    const bool iblWeatherReady =
+        !menu_pp &&
+        pA->ibl_textures &&
+        pB->ibl_textures &&
+        pA->ibl_textures->Ready() &&
+        pB->ibl_textures->Ready();
+
+    if (iblWeatherReady)
+    {
+        if (ibl_active0 != pA->ibl_textures)
+            ibl_active0 = pA->ibl_textures;
+
+        if (ibl_active1 != pB->ibl_textures)
+            ibl_active1 = pB->ibl_textures;
+    }
+    else
+    {
+        ibl_active0.reset();
+        ibl_active1.reset();
+    }
+
+#endif
     e0 = menu_pp ? 0 : pA->sky_texture_env->surface_get();
     e1 = menu_pp ? 0 : pB->sky_texture_env->surface_get();
 #   ifdef USE_OGL
@@ -348,7 +538,27 @@ void dxEnvironmentRender::OnDeviceCreate()
 {
     if (GEnv.isDedicatedServer)
         return;
+    #if defined(USE_DX11) && (RENDER == R_R4)
 
+    if (HW.pDevice && !ibl_brdf_lut)
+    {
+        auto* srv = LoadIBLTexture(
+            "ibl\\ibl_brdf_lut",
+            IBLTextureKind::BRDFLUT);
+
+        if (srv)
+        {
+            ibl_brdf_lut.reset(
+                srv,
+                [](ID3D11ShaderResourceView* view)
+                {
+                    if (view)
+                        view->Release();
+                });
+        }
+    }
+
+#endif
     if (RImplementation.o.ffp)
     {
         // XXX: We need better blender with multitexturing
@@ -399,6 +609,12 @@ void dxEnvironmentRender::OnDeviceDestroy()
 {
     sky_r_textures.clear();
     clouds_r_textures.clear();
+    #if defined(USE_DX11) && (RENDER == R_R4)
+    ibl_active0.reset();
+ibl_active1.reset();
+    ibl_brdf_lut.reset();
+    ClearIBLWeatherCache();
+#endif
 
 #if defined(USE_DX11)
     tsky0->surface_set(nullptr);

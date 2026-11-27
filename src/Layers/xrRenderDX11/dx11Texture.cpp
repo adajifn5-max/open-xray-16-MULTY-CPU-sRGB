@@ -5,7 +5,9 @@
 #include <DirectXTex.h>
 #include "dx11TextureMipSelection.h"
 #include "dx11ColorSpace.h"
-
+#if RENDER == R_R4
+#include "Layers/xrRender/dx11IBLTexture.h"
+#endif
 namespace xray::render::RENDER_NAMESPACE
 {
 void fix_texture_name(pstr fn)
@@ -388,4 +390,210 @@ if (materialMap && selectedImages.empty())
     FS.r_close(S);
     return pTexture2D;
 }
+#if RENDER == R_R4
+
+ID3D11ShaderResourceView* LoadIBLTexture(
+    const char* name,
+    IBLTextureKind kind)
+{
+    if (!name || !name[0])
+        return nullptr;
+
+    string_path fn;
+
+    // IBL resources must exist under game textures.
+    // Never substitute a missing texture.
+    if (!FS.exist(fn, "$game_textures$", name, ".dds"))
+    {
+        Msg("! [IBL] Missing DDS: %s", name);
+        return nullptr;
+    }
+
+    IReader* reader = FS.r_open(fn);
+
+    if (!reader)
+    {
+        Msg("! [IBL] Cannot open DDS: %s", name);
+        return nullptr;
+    }
+
+    DirectX::TexMetadata metadata{};
+    DirectX::ScratchImage image;
+
+    HRESULT hr = DirectX::LoadFromDDSMemory(
+        static_cast<const uint8_t*>(reader->pointer()),
+        reader->length(),
+        DirectX::DDS_FLAGS_NONE,
+        &metadata,
+        image);
+
+    FS.r_close(reader);
+
+    if (FAILED(hr))
+    {
+        Msg("! [IBL] Invalid DDS: %s", name);
+        return nullptr;
+    }
+
+    const bool isCube =
+        kind != IBLTextureKind::BRDFLUT;
+
+    const DXGI_FORMAT expectedFormat = isCube
+        ? DXGI_FORMAT_R16G16B16A16_FLOAT
+        : DXGI_FORMAT_R16G16_FLOAT;
+
+    size_t expectedSize = 0;
+    size_t expectedMips = 0;
+
+    switch (kind)
+    {
+    case IBLTextureKind::Irradiance:
+        expectedSize = 32;
+        expectedMips = 1;
+        break;
+
+    case IBLTextureKind::Prefilter:
+        expectedSize = 512;
+        expectedMips = 7;
+        break;
+
+    case IBLTextureKind::BRDFLUT:
+        expectedSize = 256;
+        expectedMips = 1;
+        break;
+
+    default:
+        return nullptr;
+    }
+
+    const size_t expectedArraySize =
+        isCube ? 6u : 1u;
+
+    // Validate the exact offline IBL resource contract.
+    if (metadata.dimension !=
+            DirectX::TEX_DIMENSION_TEXTURE2D ||
+        metadata.format != expectedFormat ||
+        metadata.IsCubemap() != isCube ||
+        metadata.arraySize != expectedArraySize ||
+        metadata.width != expectedSize ||
+        metadata.height != expectedSize ||
+        metadata.depth != 1 ||
+        metadata.mipLevels != expectedMips ||
+        image.GetImageCount() !=
+            expectedArraySize * expectedMips)
+    {
+        Msg("! [IBL] Unsupported DDS layout: %s", name);
+        return nullptr;
+    }
+
+    // Validate hardware format support.
+    UINT formatSupport = 0;
+
+    hr = HW.pDevice->CheckFormatSupport(
+        expectedFormat,
+        &formatSupport);
+
+    UINT requiredSupport =
+        D3D11_FORMAT_SUPPORT_TEXTURE2D |
+        D3D11_FORMAT_SUPPORT_SHADER_SAMPLE;
+
+    if (isCube)
+        requiredSupport |=
+            D3D11_FORMAT_SUPPORT_TEXTURECUBE;
+
+    if (expectedMips > 1)
+        requiredSupport |=
+            D3D11_FORMAT_SUPPORT_MIP;
+
+    if (FAILED(hr) ||
+        (formatSupport & requiredSupport) !=
+            requiredSupport)
+    {
+        Msg("! [IBL] Unsupported GPU format: %s", name);
+        return nullptr;
+    }
+
+    // Preserve every original subresource.
+    // No texture LOD reduction or format conversion.
+    ID3D11Resource* resource = nullptr;
+
+    hr = DirectX::CreateTextureEx(
+        HW.pDevice,
+        image.GetImages(),
+        image.GetImageCount(),
+        metadata,
+        D3D11_USAGE_IMMUTABLE,
+        D3D11_BIND_SHADER_RESOURCE,
+        0,
+        metadata.miscFlags,
+        DirectX::CREATETEX_DEFAULT,
+        &resource);
+
+    if (FAILED(hr) || !resource)
+    {
+        _RELEASE(resource);
+
+        Msg("! [IBL] GPU texture creation failed: %s",
+            name);
+
+        return nullptr;
+    }
+
+    D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
+
+    srvDesc.Format = expectedFormat;
+
+    if (isCube)
+    {
+        srvDesc.ViewDimension =
+            D3D11_SRV_DIMENSION_TEXTURECUBE;
+
+        srvDesc.TextureCube.MostDetailedMip = 0;
+
+        srvDesc.TextureCube.MipLevels =
+            static_cast<UINT>(expectedMips);
+    }
+    else
+    {
+        srvDesc.ViewDimension =
+            D3D11_SRV_DIMENSION_TEXTURE2D;
+
+        srvDesc.Texture2D.MostDetailedMip = 0;
+
+        srvDesc.Texture2D.MipLevels =
+            static_cast<UINT>(expectedMips);
+    }
+
+    ID3D11ShaderResourceView* srv = nullptr;
+
+    hr = HW.pDevice->CreateShaderResourceView(
+        resource,
+        &srvDesc,
+        &srv);
+
+    _RELEASE(resource);
+
+    if (FAILED(hr) || !srv)
+    {
+        _RELEASE(srv);
+
+        Msg("! [IBL] SRV creation failed: %s", name);
+
+        return nullptr;
+    }
+
+    Msg(
+        "[IBL] Loaded: %s | format=%u | "
+        "%zux%zu | mips=%zu | faces=%zu",
+        name,
+        static_cast<unsigned>(expectedFormat),
+        metadata.width,
+        metadata.height,
+        metadata.mipLevels,
+        expectedArraySize);
+
+    return srv;
+}
+
+#endif
 } // namespace xray::render::RENDER_NAMESPACE

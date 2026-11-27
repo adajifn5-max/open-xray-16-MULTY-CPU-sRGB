@@ -731,6 +731,8 @@
     <ClInclude Include="..\xrRender\FoliageLod.h" />
     <ClInclude Include="..\xrRenderDX11\dx11ColorSpace.h" />
     <ClInclude Include="..\xrRenderDX11\dx11TextureMipSelection.h" />
+    <ClInclude Include="..\xrRenderDX11\dx11IBLTexture.h" />
+    <ClInclude Include="..\xrRender\dx11IBLTexture.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp">

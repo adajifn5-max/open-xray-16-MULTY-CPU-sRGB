@@ -119,7 +119,16 @@ void CRenderTarget::phase_combine()
         envclr.x *= 2 * ps_r2_sun_lumscale_hemi;
         envclr.y *= 2 * ps_r2_sun_lumscale_hemi;
         envclr.z *= 2 * ps_r2_sun_lumscale_hemi;
+        // Modern IBL: scene-linear sky calibration.
+constexpr float iblSkyScale = 2.0f * 0.33f * 0.90f;
 
+const Fvector4 iblWeather =
+{
+    envdesc.sky_color.x * iblSkyScale,
+    envdesc.sky_color.y * iblSkyScale,
+    envdesc.sky_color.z * iblSkyScale,
+    envdesc.weight
+};
         Fvector4 fogclr = {envdesc.fog_color.x, envdesc.fog_color.y, envdesc.fog_color.z, 0};
         Fvector4 sunclr, sundir;
 
@@ -189,6 +198,18 @@ void CRenderTarget::phase_combine()
         RCache.set_Geometry(g_combine);
 
         RCache.set_c("m_v2w", Device.mInvView);
+        // Modern IBL: view space -> canonical cubemap space.
+Fmatrix mIBLWorldToCanonical;
+Fmatrix mIBLViewToCanonical;
+
+mIBLWorldToCanonical.rotateY(-envdesc.sky_rotation);
+
+mIBLViewToCanonical.mul(
+    mIBLWorldToCanonical,
+    Device.mInvView);
+
+RCache.set_c("m_ibl_v2c", mIBLViewToCanonical);
+RCache.set_c("ibl_weather", iblWeather);
         RCache.set_c("L_ambient", ambclr);
 
         RCache.set_c("Ldynamic_color", sunclr);
@@ -209,6 +230,8 @@ void CRenderTarget::phase_combine()
             if (RImplementation.o.msaa_opt)
             {
                 RCache.set_Element(s_combine_msaa[0]->E[0]);
+RCache.set_c("m_ibl_v2c", mIBLViewToCanonical);
+RCache.set_c("ibl_weather", iblWeather);
                 RCache.set_Stencil(TRUE, D3DCMP_EQUAL, 0x81, 0x81, 0);
                 RCache.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);
             }
@@ -217,6 +240,8 @@ void CRenderTarget::phase_combine()
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     RCache.set_Element(s_combine_msaa[i]->E[0]);
+                    RCache.set_c("m_ibl_v2c", mIBLViewToCanonical);
+                    RCache.set_c("ibl_weather", iblWeather);
                     RCache.StateManager.SetSampleMask(u32(1) << i);
                     RCache.set_Stencil(TRUE, D3DCMP_EQUAL, 0x81, 0x81, 0);
                     RCache.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);
