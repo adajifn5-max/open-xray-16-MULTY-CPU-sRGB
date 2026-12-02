@@ -38,7 +38,8 @@ CTorch::CTorch()
     m_prev_hp.set(0, 0);
 
     light_render->set_type(IRender_Light::SPOT);
-    light_render->set_shadow(true);
+   // light_render->set_shadow(true);
+    light_render->set_shadow(false);
     light_omni->set_type(IRender_Light::POINT);
     light_omni->set_shadow(false);
 
@@ -347,17 +348,102 @@ void CTorch::UpdateCL()
             m_prev_hp.y = angle_inertion_var(m_prev_hp.y, -actor->cam_FirstEye()->pitch, TORCH_INERTION_SPEED_MIN,
                 TORCH_INERTION_SPEED_MAX, TORCH_INERTION_CLAMP, Device.fTimeDelta);
 
-            Fvector dir, right, up;
+            /*Fvector dir, right, up;
             dir.setHP(m_prev_hp.x + m_delta_h, m_prev_hp.y);
-            Fvector::generate_orthonormal_basis_normalized(dir, up, right);
+            dir.setHP(
+    m_prev_hp.x + m_delta_h - deg2rad(30.0f),
+    m_prev_hp.y - deg2rad(40.0f)
+);
+            Fvector::generate_orthonormal_basis_normalized(dir, up, right);*/
+
+            Fvector dir, right, up;
+
+if (actor == Level().CurrentEntity() && actor->HUDview())
+{
+    Fvector local_dir;
+
+    local_dir.setHP(
+        m_delta_h - deg2rad(0.0f),
+        -deg2rad(0.0f)
+    );
+
+    dir.set(Device.vCameraDirection);
+    dir.mul(local_dir.z);
+    dir.mad(Device.vCameraRight, local_dir.x);
+    dir.mad(Device.vCameraTop, local_dir.y);
+    dir.normalize();
+}
+else
+{
+    dir.setHP(
+        m_prev_hp.x + m_delta_h - deg2rad(00.0f),
+        m_prev_hp.y - deg2rad(00.0f)
+    );
+}
+
+Fvector::generate_orthonormal_basis_normalized(dir, up, right);
 
             if (true)
             {
-                Fvector offset = M.c;
+               /* Fvector offset = M.c;
                 offset.mad(M.i, TORCH_OFFSET.x);
                 offset.mad(M.j, TORCH_OFFSET.y);
                 offset.mad(M.k, TORCH_OFFSET.z);
-                light_render->set_position(offset);
+                light_render->set_position(offset);*/
+
+                Fvector offset = M.c;
+offset.mad(M.i, TORCH_OFFSET.x);
+offset.mad(M.j, TORCH_OFFSET.y);
+offset.mad(M.k, TORCH_OFFSET.z);
+
+if (actor == Level().CurrentEntity() && actor->HUDview())
+{
+    offset = Device.vCameraPosition;
+
+    offset.mad(Device.vCameraRight,     -0.17f);
+    offset.mad(Device.vCameraTop,       +0.23f);
+    offset.mad(Device.vCameraDirection, -0.50f);
+}
+
+light_render->set_position(offset);
+
+//                // TEMP: Torch position diagnostics
+//if (actor == Level().CurrentEntity())
+//{
+//    static u32 last_log_time = 0;
+//
+//    if (Device.dwTimeGlobal - last_log_time >= 2000)
+//    {
+//        last_log_time = Device.dwTimeGlobal;
+//
+//        Fvector bone_rel, light_rel;
+//
+//        bone_rel.sub(M.c, Device.vCameraPosition);
+//        light_rel.sub(offset, Device.vCameraPosition);
+//
+//        Msg("[TORCH] Section: %s", cNameSect().c_str());
+//
+//        Msg("[TORCH] Camera: X=%.4f Y=%.4f Z=%.4f",
+//            Device.vCameraPosition.x,
+//            Device.vCameraPosition.y,
+//            Device.vCameraPosition.z);
+//
+//        Msg("[TORCH] Bone relative: X=%.4f Y=%.4f Z=%.4f",
+//            bone_rel.dotproduct(Device.vCameraRight),
+//            bone_rel.dotproduct(Device.vCameraTop),
+//            bone_rel.dotproduct(Device.vCameraDirection));
+//
+//        Msg("[TORCH] Light relative: X=%.4f Y=%.4f Z=%.4f",
+//            light_rel.dotproduct(Device.vCameraRight),
+//            light_rel.dotproduct(Device.vCameraTop),
+//            light_rel.dotproduct(Device.vCameraDirection));
+//
+//        Msg("[TORCH] Direction: X=%.4f Y=%.4f Z=%.4f",
+//            dir.dotproduct(Device.vCameraRight),
+//            dir.dotproduct(Device.vCameraTop),
+//            dir.dotproduct(Device.vCameraDirection));
+//    }
+//}
 
                 if (true /*false*/)
                 {

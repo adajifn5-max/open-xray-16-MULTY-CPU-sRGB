@@ -181,6 +181,7 @@ void CROS_impl::update(IRenderable* O)
     Fvector position;
     O->GetRenderData().xform.transform_tiny(position, vis.sphere.P);
     position.y += .3f * vis.sphere.R;
+
     Fvector direction;
     direction.random_dir();
     //.			position.mad(direction,0.25f*radius);
@@ -195,6 +196,13 @@ void CROS_impl::update(IRenderable* O)
     bool bFirstTime = (0 == result_count);
     calc_sun_value(position, _object);
     calc_sky_hemi_value(position, _object);
+
+//    // TEST: Disable Sky Hemi only
+//for (size_t i = 0; i < NUM_FACES; ++i)
+//{
+//    hemi_cube[i] = 0.0f;
+//}
+    
 
     prepare_lights(position, O);
 

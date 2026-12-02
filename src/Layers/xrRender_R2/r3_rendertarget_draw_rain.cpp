@@ -234,7 +234,12 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
 
         //	Use for intermediate results
         //	Patch normal
-        u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
+#if defined(USE_DX11) && RENDER == R_R4
+        if (RImplementation.o.material_map_gbuffer)
+            u_setrt(cmd_list, rt_Accumulator, rt_MaterialParams, nullptr, rt_MSAADepth);
+        else
+#endif
+            u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
 
         // u_setrt	(rt_Normal,NULL,NULL,get_base_zb());
         cmd_list.set_Element(s_rain->E[1]);

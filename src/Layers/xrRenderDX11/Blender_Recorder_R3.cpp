@@ -57,10 +57,50 @@ void CBlender_Compile::r_dx11Texture(LPCSTR ResourceName, LPCSTR texture, bool r
         return;
 
     R_ASSERT(C->type == RC_dx11texture);
-    u32 stage = C->samp.index;
+   /* u32 stage = C->samp.index;
     if (RImplementation.o.linear_rendering && texture_color::IsColorBinding(ResourceName, dest.ps ? dest.ps->cName.c_str() : nullptr))
-        stage |= texture_color::StageSRGB;
+        stage |= texture_color::StageSRGB;*/
+    u32 stage = C->samp.index;
 
+const bool legacyWallmark =
+   std::strncmp(TexName, "wm\\wm_bullet_", 13) == 0 ||
+    std::strncmp(TexName, "wm\\wm_blood_", 12) == 0 ||
+    std::strncmp(TexName, "wm\\wm_knife_", 12) == 0 ||
+    std::strcmp(TexName, "wm\\wm_grenade") == 0 ||
+    std::strcmp(TexName, "wm\\wm_floor1") == 0 ||
+    std::strcmp(TexName, "wm\\wm_floor2") == 0 ||
+    std::strcmp(TexName, "wm\\wm_floor3") == 0 ||
+    std::strcmp(TexName, "wm\\wm_l1") == 0 ||
+    std::strcmp(TexName, "wm\\wm_l2") == 0 ||
+    std::strcmp(TexName, "wm\\wm_l3") == 0 ||
+    std::strncmp(TexName, "decal\\decal_", 12) == 0;
+
+if (RImplementation.o.linear_rendering &&
+    !legacyWallmark &&
+    texture_color::IsColorBinding(
+        ResourceName,
+        dest.ps ? dest.ps->cName.c_str() : nullptr))
+{
+    stage |= texture_color::StageSRGB;
+}
+//const char* psName =
+//    dest.ps ? dest.ps->cName.c_str() : "";
+//
+//const char* vsName =
+//    dest.vs ? dest.vs->cName.c_str() : "";
+//
+//if (std::strstr(vsName, "wmark") ||
+//    std::strstr(vsName, "wallmark") ||
+//    std::strstr(psName, "wallmark") ||
+//    std::strstr(psName, "stub_default_ma"))
+//{
+//    Msg("[DECAL] Texture=%s | Resource=%s | VS=%s | PS=%s | sRGB=%d",
+//        TexName,
+//        ResourceName,
+//        vsName,
+//        psName,
+//        (stage & texture_color::StageSRGB) ? 1 : 0);
+//}
     passTextures.emplace_back(stage, ref_texture(RImplementation.Resources->_CreateTexture(TexName)));
 }
 void CBlender_Compile::r_dx11MaterialMap(

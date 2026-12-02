@@ -56,7 +56,7 @@ public:
     ref_rt rt_Position; // 64bit,	fat	(x,y,z,?)				(eye-space)
     ref_rt rt_Normal; // 64bit,	fat	(x,y,z,hemi)			(eye-space)
     ref_rt rt_Color; // 64/32bit,fat	(r,g,b,specular-gloss)	(or decompressed MET-8-8-8-8)
-    ref_rt rt_MaterialParams; // RGBA16_UNORM: Metallic, Roughness, AO, Reserved
+    ref_rt rt_MaterialParams; // RGBA16_UNORM: Metallic, dry Roughness, AO, rain Wetness
     //
     ref_rt rt_Accumulator; // 64bit		(r,g,b,specular)
     ref_rt rt_AccumulatorSpecular; // RGB Direct Specular, RGBA16F

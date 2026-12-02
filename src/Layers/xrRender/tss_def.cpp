@@ -337,6 +337,19 @@ void SimulatorStates::UpdateDesc(D3D_BLEND_DESC& desc) const
             }
         }
     }
+    // MRT write masks are ignored when independent blending is disabled.
+    // Most passes use one mask; the rain pass preserves MRA.rgb while writing wetness.a.
+    desc.IndependentBlendEnable = FALSE;
+    for (u32 target = 1; target < 4; ++target)
+    {
+        if (desc.RenderTarget[target].RenderTargetWriteMask !=
+            desc.RenderTarget[0].RenderTargetWriteMask)
+        {
+            desc.IndependentBlendEnable = TRUE;
+            break;
+        }
+    }
+
 }
 
 void SimulatorStates::UpdateDesc(D3D_SAMPLER_DESC descArray[D3D_COMMONSHADER_SAMPLER_SLOT_COUNT],
