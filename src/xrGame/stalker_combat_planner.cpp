@@ -44,6 +44,20 @@
 using namespace StalkerSpace;
 using namespace StalkerDecisionSpace;
 
+template <typename TAction, u16 Weight>
+class CFixedCombatWeightAction final : public TAction
+{
+public:
+    using TAction::TAction;
+
+    GraphEngineSpace::_solver_dist_type weight(
+        const GraphEngineSpace::CWorldState& condition0,
+        const GraphEngineSpace::CWorldState& condition1) const override
+    {
+        return Weight;
+    }
+};
+
 CStalkerCombatPlanner::CStalkerCombatPlanner(CAI_Stalker* object, LPCSTR action_name) : inherited(object, action_name)
 {
 }
@@ -265,7 +279,10 @@ void CStalkerCombatPlanner::add_actions()
     add_effect(action, eWorldPropertyPureEnemy, false);
     add_operator(eWorldOperatorRetreatFromEnemy, action);
 
-    action = xr_new<CStalkerActionGetReadyToKill>(true, m_object, "get_ready_to_kill");
+   // action = xr_new<CStalkerActionGetReadyToKill>(true, m_object, "get_ready_to_kill");
+    action = xr_new<
+    CFixedCombatWeightAction<CStalkerActionGetReadyToKill, 2>>(
+    true, m_object, "get_ready_to_kill");
     add_condition(action, eWorldPropertyCriticallyWounded, false);
     add_condition(action, eWorldPropertyDangerGrenade, false);
     add_condition(action, eWorldPropertyUseSuddenness, false);
@@ -448,7 +465,10 @@ void CStalkerCombatPlanner::add_actions()
     add_effect(action, eWorldPropertyEnemy, false);
     add_operator(eWorldOperatorPostCombatWait, action);
 
-    action = xr_new<CStalkerActionHideFromGrenade>(m_object, "hide from grenade");
+   // action = xr_new<CStalkerActionHideFromGrenade>(m_object, "hide from grenade");
+    action = xr_new<
+    CFixedCombatWeightAction<CStalkerActionHideFromGrenade, 1>>(
+    m_object, "hide from grenade");
     add_condition(action, eWorldPropertyCriticallyWounded, false);
     add_condition(action, eWorldPropertyDangerGrenade, true);
     add_effect(action, eWorldPropertyEnemy, false);
@@ -511,6 +531,7 @@ void CStalkerCombatPlanner::add_actions()
     add_condition(action, eWorldPropertyShouldThrowGrenade, true);
     add_condition(action, eWorldPropertyLowCover, false);
     add_effect(action, eWorldPropertyShouldThrowGrenade, false);
+    action->set_weight(5);
     add_operator(eWorldOperatorThrowGrenade, action);
 
     {

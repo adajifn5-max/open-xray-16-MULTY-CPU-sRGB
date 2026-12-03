@@ -191,6 +191,15 @@ void CALifeStorageManager::save(LPCSTR save_name_no_check, bool update_name)
         funct1((pcstr)m_save_name);
 	//-Alundaio
 
+    luabind::functor<void> respawn_recount;
+
+if (GEnv.ScriptEngine->functor(
+        "sim_board.recount_respawn_quotas",
+        respawn_recount))
+{
+    respawn_recount();
+}
+
     u32 source_count;
     u32 dest_count;
     void* dest_data;
@@ -371,9 +380,23 @@ bool CALifeStorageManager::load(LPCSTR save_name_no_check)
     load(source_data, source_count, file_name);
     xr_free(source_data);
 
+    /*groups().on_after_game_load();
+
+    VERIFY(graph().actor());*/
+
     groups().on_after_game_load();
 
-    VERIFY(graph().actor());
+luabind::functor<void> respawn_recount;
+
+if (GEnv.ScriptEngine->functor(
+        "sim_board.recount_respawn_quotas",
+        respawn_recount))
+{
+    respawn_recount();
+}
+
+VERIFY(graph().actor());
+
 
     Msg("* Game %s is successfully loaded from file '%s' (%.3fs)", save_name, file_name, timer.GetElapsed_sec());
 

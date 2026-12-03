@@ -5,6 +5,7 @@
 
 class CHUDTarget;
 class CUIGameCustom;
+class CGameFont;
 namespace collide { struct rq_result; }
 
 class CHUDManager final : public CCustomHUD
@@ -14,7 +15,10 @@ class CHUDManager final : public CCustomHUD
     CHitMarker HitMarker;
     CHUDTarget* m_pHUDTarget;
     bool b_online{};
+    ui_shader m_npc_health_shader;
+CGameFont* m_npc_health_font{};
 
+void RenderNpcHealth();
 public:
     CHUDManager();
     virtual ~CHUDManager();

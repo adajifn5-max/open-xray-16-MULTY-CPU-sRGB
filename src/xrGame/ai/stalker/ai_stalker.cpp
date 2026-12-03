@@ -1252,12 +1252,25 @@ void CAI_Stalker::on_after_change_team()
     agent_manager().member().register_in_combat(this);
 }
 
+//float CAI_Stalker::shedule_Scale() const
+//{
+//    if (!sniper_update_rate())
+//        return (inherited::shedule_Scale());
+//
+//    return (0.f);
+//}
+
 float CAI_Stalker::shedule_Scale() const
 {
     if (!sniper_update_rate())
-        return (inherited::shedule_Scale());
+    {
+        const float distance =
+            Device.vCameraPosition.distance_to(Position());
 
-    return (0.f);
+        return _max(0.f, distance - 170.f) / 200.f;
+    }
+
+    return 0.f;
 }
 
 void CAI_Stalker::aim_bone_id(shared_str const& bone_id)

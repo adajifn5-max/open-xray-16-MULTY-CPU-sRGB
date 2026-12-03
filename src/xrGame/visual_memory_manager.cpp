@@ -323,7 +323,8 @@ float CVisualMemoryManager::get_visible_value(const CGameObject* game_object,
 {
     float always_visible_distance = current_state().m_always_visible_distance;
 
-    if (distance <= always_visible_distance + EPS_L)
+    //if (distance <= always_visible_distance + EPS_L)
+    if (object_distance <= always_visible_distance + EPS_L)
         return (current_state().m_visibility_threshold);
 
     //Alundaio: hijack not_yet_visible_object to lua
@@ -779,7 +780,12 @@ void CVisualMemoryManager::save(NET_Packet& packet) const
             ++count;
     }
 
-    packet.w_u8((u8)count);
+  //  packet.w_u8((u8)count);
+
+    CHECK_OR_EXIT(count <= 255u,
+    "VisualMemory: too many records to save");
+
+packet.w_u8((u8)count);
 
     if (!count)
         return;

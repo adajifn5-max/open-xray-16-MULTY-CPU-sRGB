@@ -34,7 +34,8 @@ void CAgentMemberManager::add(CEntity* member)
     if (!stalker || !stalker->g_Alive())
         return;
 
-    VERIFY2(sizeof(squad_mask_type) * 8 > members().size(),
+   // VERIFY2(sizeof(squad_mask_type) * 8 > members().size(),
+    R_ASSERT2(sizeof(squad_mask_type) * 8 > members().size(),
         make_string("too many stalkers in group ([team:%d][squad:%d][group:%d]!", m_members.front()->object().g_Team(),
             m_members.front()->object().g_Squad(), m_members.front()->object().g_Group()));
 
@@ -184,10 +185,25 @@ u32 CAgentMemberManager::in_detour() const
     return (in_detour);
 }
 
+//bool CAgentMemberManager::can_detour() const
+//{
+//    u32 in_detour_count = in_detour();
+//    return (!in_detour_count || (in_detour_count < (members().size() / 2)));
+
 bool CAgentMemberManager::can_detour() const
 {
-    u32 in_detour_count = in_detour();
-    return (!in_detour_count || (in_detour_count < (members().size() / 2)));
+    u32 combat_count = 0;
+
+    for (squad_mask_type mask = m_combat_mask;
+         mask; mask &= mask - 1)
+    {
+        ++combat_count;
+    }
+
+    const u32 in_detour_count = in_detour();
+    const u32 detour_limit = _max(1u, combat_count / 2);
+
+    return in_detour_count < detour_limit;
 }
 
 bool CAgentMemberManager::cover_detouring() const

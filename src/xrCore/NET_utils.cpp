@@ -8,14 +8,30 @@
 
 // writing
 
+//void NET_Packet::w(const void* p, u32 count)
+//{
+//    R_ASSERT(inistream == NULL || w_allow);
+//    VERIFY(p && count);
+//    VERIFY(B.count + count < NET_PacketSizeLimit);
+//    CopyMemory(&B.data[B.count], p, count);
+//    B.count += count;
+//    VERIFY(B.count < NET_PacketSizeLimit);
+//}
+
 void NET_Packet::w(const void* p, u32 count)
 {
     R_ASSERT(inistream == NULL || w_allow);
-    VERIFY(p && count);
-    VERIFY(B.count + count < NET_PacketSizeLimit);
+
+    CHECK_OR_EXIT(p && count,
+        "NET_Packet::w: invalid source or size");
+
+    CHECK_OR_EXIT(
+        B.count < NET_PacketSizeLimit &&
+        count < NET_PacketSizeLimit - B.count,
+        "NET_Packet::w: buffer overflow");
+
     CopyMemory(&B.data[B.count], p, count);
     B.count += count;
-    VERIFY(B.count < NET_PacketSizeLimit);
 }
 
 void NET_Packet::w_float_q16(float a, float min, float max)
@@ -84,12 +100,33 @@ void NET_Packet::w_chunk_open8(u32& position)
     INI_ASSERT(w_chunk_open8)
 }
 
+//void NET_Packet::w_chunk_close8(u32 position)
+//{
+//    u32 size = u32(w_tell() - position) - sizeof(u8);
+//    VERIFY(size < 256);
+//    u8 _size = (u8)size;
+//    w_seek(position, &_size, sizeof(_size));
+//    INI_ASSERT(w_chunk_close8)
+//}
+
 void NET_Packet::w_chunk_close8(u32 position)
 {
-    u32 size = u32(w_tell() - position) - sizeof(u8);
-    VERIFY(size < 256);
+    const u32 end = w_tell();
+
+    CHECK_OR_EXIT(
+        position <= end &&
+        end - position >= sizeof(u8),
+        "NET_Packet: invalid Chunk8 position");
+
+    const u32 size = end - position - sizeof(u8);
+
+    CHECK_OR_EXIT(size <= 255u,
+        "NET_Packet: Chunk8 overflow");
+
     u8 _size = (u8)size;
+
     w_seek(position, &_size, sizeof(_size));
+
     INI_ASSERT(w_chunk_close8)
 }
 
@@ -100,12 +137,33 @@ void NET_Packet::w_chunk_open16(u32& position)
     INI_ASSERT(w_chunk_open16)
 }
 
+//void NET_Packet::w_chunk_close16(u32 position)
+//{
+//    u32 size = u32(w_tell() - position) - sizeof(u16);
+//    VERIFY(size < 65536);
+//    u16 _size = (u16)size;
+//    w_seek(position, &_size, sizeof(_size));
+//    INI_ASSERT(w_chunk_close16)
+//}
+
 void NET_Packet::w_chunk_close16(u32 position)
 {
-    u32 size = u32(w_tell() - position) - sizeof(u16);
-    VERIFY(size < 65536);
+    const u32 end = w_tell();
+
+    CHECK_OR_EXIT(
+        position <= end &&
+        end - position >= sizeof(u16),
+        "NET_Packet: invalid Chunk16 position");
+
+    const u32 size = end - position - sizeof(u16);
+
+    CHECK_OR_EXIT(size <= 65535u,
+        "NET_Packet: Chunk16 overflow");
+
     u16 _size = (u16)size;
+
     w_seek(position, &_size, sizeof(_size));
+
     INI_ASSERT(w_chunk_close16)
 }
 
@@ -127,10 +185,26 @@ u32 NET_Packet::r_begin(u16& type) // returns time of receiving
     return timeReceive;
 }
 
+//void NET_Packet::w_seek(u32 pos, const void* p, u32 count)
+//{
+//    VERIFY(p && count && (pos + count <= B.count));
+//    CopyMemory(&B.data[pos], p, count);
+//    //. INI_ASSERT (w_seek)
+//}
+
 void NET_Packet::w_seek(u32 pos, const void* p, u32 count)
 {
-    VERIFY(p && count && (pos + count <= B.count));
+    CHECK_OR_EXIT(p && count,
+        "NET_Packet::w_seek: invalid source or size");
+
+    CHECK_OR_EXIT(
+        B.count <= NET_PacketSizeLimit &&
+        pos <= B.count &&
+        count <= B.count - pos,
+        "NET_Packet::w_seek: buffer overflow");
+
     CopyMemory(&B.data[pos], p, count);
+
     //. INI_ASSERT (w_seek)
 }
 
@@ -149,13 +223,30 @@ u32 NET_Packet::r_tell()
     return r_pos;
 }
 
+//void NET_Packet::r(void* p, u32 count)
+//{
+//    R_ASSERT(inistream == NULL);
+//    VERIFY(p && count);
+//    CopyMemory(p, &B.data[r_pos], count);
+//    r_pos += count;
+//    VERIFY(r_pos <= B.count);
+//}
+
 void NET_Packet::r(void* p, u32 count)
 {
     R_ASSERT(inistream == NULL);
-    VERIFY(p && count);
+
+    CHECK_OR_EXIT(p && count,
+        "NET_Packet::r: invalid destination or size");
+
+    CHECK_OR_EXIT(
+        B.count <= NET_PacketSizeLimit &&
+        r_pos <= B.count &&
+        count <= B.count - r_pos,
+        "NET_Packet::r: buffer overread");
+
     CopyMemory(p, &B.data[r_pos], count);
     r_pos += count;
-    VERIFY(r_pos <= B.count);
 }
 
 bool NET_Packet::r_eof()

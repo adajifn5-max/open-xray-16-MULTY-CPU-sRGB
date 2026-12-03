@@ -384,7 +384,12 @@ void CSoundMemoryManager::save(NET_Packet& packet) const
     if (!m_object->g_Alive())
         return;
 
-    packet.w_u8((u8)objects().size());
+   // packet.w_u8((u8)objects().size());
+
+    CHECK_OR_EXIT(objects().size() <= 255u,
+    "SoundMemory: too many records to save");
+
+packet.w_u8((u8)objects().size());
 
     SOUNDS::const_iterator I = objects().begin();
     SOUNDS::const_iterator E = objects().end();

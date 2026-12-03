@@ -402,9 +402,27 @@ void CALifeUpdateManager::jump_to_level(LPCSTR level_name) const
 {
     const CGameGraph::SLevel& level = ai().game_graph().header().level(level_name);
     GameGraph::_GRAPH_ID dest = GameGraph::_GRAPH_ID(-1);
-    GraphEngineSpace::CGameLevelParams evaluator(level.id());
+    /*GraphEngineSpace::CGameLevelParams evaluator(level.id());
     bool failed = !ai().graph_engine().search(
-        ai().game_graph(), graph().actor()->m_tGraphID, GameGraph::_GRAPH_ID(-1), 0, evaluator);
+        ai().game_graph(), graph().actor()->m_tGraphID, GameGraph::_GRAPH_ID(-1), 0, evaluator);*/
+    const auto start_vertex_id = graph().actor()->m_tGraphID;
+
+if (!ai().game_graph().valid_vertex_id(start_vertex_id))
+{
+    Msg("! Invalid actor game vertex ID: %u",
+        u32(start_vertex_id));
+
+    return;
+}
+
+GraphEngineSpace::CGameLevelParams evaluator(level.id());
+
+bool failed = !ai().graph_engine().search(
+    ai().game_graph(),
+    start_vertex_id,
+    start_vertex_id,
+    nullptr,
+    evaluator);
     if (failed)
     {
 #ifndef MASTER_GOLD
@@ -423,7 +441,8 @@ void CALifeUpdateManager::jump_to_level(LPCSTR level_name) const
                     dest = i;
                 }
             }
-        if (!ai().game_graph().vertex(dest))
+     //   if (!ai().game_graph().vertex(dest))
+        if (!ai().game_graph().valid_vertex_id(dest))
         {
             Msg("! There is no game vertices on the level %s, cannot jump to the specified level", level_name);
             return;

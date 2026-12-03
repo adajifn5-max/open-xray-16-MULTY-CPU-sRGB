@@ -96,8 +96,28 @@ CSE_ALifeDynamicObject* CALifeObjectRegistry::get_object(IReader& file_stream)
     NET_Packet tNetPacket;
     u16 u_id;
     // Spawn
-    tNetPacket.B.count = file_stream.r_u16();
-    file_stream.r(tNetPacket.B.data, tNetPacket.B.count);
+   /* tNetPacket.B.count = file_stream.r_u16();
+    file_stream.r(tNetPacket.B.data, tNetPacket.B.count);*/
+
+    CHECK_OR_EXIT(
+    file_stream.tell() <= file_stream.length() &&
+    file_stream.length() - file_stream.tell() >= sizeof(u16),
+    "ALife: missing packet size");
+
+tNetPacket.B.count = file_stream.r_u16();
+
+CHECK_OR_EXIT(
+    tNetPacket.B.count >= sizeof(u16) &&
+    tNetPacket.B.count <= NET_PacketSizeLimit,
+    "ALife: invalid packet size");
+
+CHECK_OR_EXIT(
+    tNetPacket.B.count <=
+        file_stream.length() - file_stream.tell(),
+    "ALife: truncated packet");
+
+file_stream.r(tNetPacket.B.data, tNetPacket.B.count);
+
     tNetPacket.r_begin(u_id);
     R_ASSERT2(M_SPAWN == u_id, "Invalid packet ID (!= M_SPAWN)");
 
@@ -117,8 +137,26 @@ CSE_ALifeDynamicObject* CALifeObjectRegistry::get_object(IReader& file_stream)
     tpALifeDynamicObject->Spawn_Read(tNetPacket);
 
     // Update
-    tNetPacket.B.count = file_stream.r_u16();
-    file_stream.r(tNetPacket.B.data, tNetPacket.B.count);
+   /* tNetPacket.B.count = file_stream.r_u16();
+    file_stream.r(tNetPacket.B.data, tNetPacket.B.count);*/
+    CHECK_OR_EXIT(
+    file_stream.tell() <= file_stream.length() &&
+    file_stream.length() - file_stream.tell() >= sizeof(u16),
+    "ALife: missing packet size");
+
+tNetPacket.B.count = file_stream.r_u16();
+
+CHECK_OR_EXIT(
+    tNetPacket.B.count >= sizeof(u16) &&
+    tNetPacket.B.count <= NET_PacketSizeLimit,
+    "ALife: invalid packet size");
+
+CHECK_OR_EXIT(
+    tNetPacket.B.count <=
+        file_stream.length() - file_stream.tell(),
+    "ALife: truncated packet");
+
+file_stream.r(tNetPacket.B.data, tNetPacket.B.count);
     tNetPacket.r_begin(u_id);
     R_ASSERT2(M_UPDATE == u_id, "Invalid packet ID (!= M_UPDATE)");
     tpALifeDynamicObject->UPDATE_Read(tNetPacket);

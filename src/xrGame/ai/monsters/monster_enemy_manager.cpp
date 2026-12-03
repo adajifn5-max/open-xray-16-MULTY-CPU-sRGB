@@ -7,6 +7,7 @@
 #include "visual_memory_manager.h"
 #include "Actor.h"
 #include "actor_memory.h"
+#include "ai_debug.h"
 
 CMonsterEnemyManager::CMonsterEnemyManager()
 {
@@ -21,6 +22,15 @@ void CMonsterEnemyManager::init_external(CBaseMonster* m)
 
 void CMonsterEnemyManager::update()
 {
+    #ifndef MASTER_GOLD
+    if (psAI_Flags.test(aiIgnoreActor) && Actor())
+    {
+        if (enemy == Actor())
+            forced = false;
+
+        monster->EnemyMemory.remove_links(Actor());
+    }
+#endif
     if (m_script_enemy && (m_script_enemy->getDestroy() || !m_script_enemy->g_Alive()))
     {
         script_enemy();
@@ -267,9 +277,20 @@ bool CMonsterEnemyManager::is_faced(const CEntityAlive* object0, const CEntityAl
     return angle_difference(yaw1, yaw2) <= fYawFov && angle_difference(pitch1, pitch2) <= fPitchFov;
 }
 
+//bool CMonsterEnemyManager::is_enemy(const CEntityAlive* obj) const
+//{
+//    return ((monster->g_Team() != obj->g_Team()) && monster->is_relation_enemy(obj) && obj->g_Alive());
+//}
+
 bool CMonsterEnemyManager::is_enemy(const CEntityAlive* obj) const
 {
-    return ((monster->g_Team() != obj->g_Team()) && monster->is_relation_enemy(obj) && obj->g_Alive());
+#ifndef MASTER_GOLD
+    if (psAI_Flags.test(aiIgnoreActor) && obj == Actor())
+        return false;
+#endif
+
+    return ((monster->g_Team() != obj->g_Team()) &&
+        monster->is_relation_enemy(obj) && obj->g_Alive());
 }
 
 void CMonsterEnemyManager::transfer_enemy(CBaseMonster* friend_monster)

@@ -40,12 +40,25 @@ public:
     // common algorithm
     using CPriorityQueue = CDataStorageBucketList<u32, u32, 8 * 1024, false>;
     using CVertexManager = CVertexManagerFixed<u32, u32, 8>;
-#ifdef AI_COMPILER
+//#ifdef AI_COMPILER
+//    static const size_t VertexAllocatorReserve = 2 * 1024 * 1024;
+//#else
+//    static const size_t VertexAllocatorReserve = 64 * 1024;
+//#endif
+
+    #ifdef AI_COMPILER
     static const size_t VertexAllocatorReserve = 2 * 1024 * 1024;
+
+    using CVertexAllocator =
+        CVertexAllocatorFixed<VertexAllocatorReserve>;
 #else
-    static const size_t VertexAllocatorReserve = 64 * 1024;
+    static constexpr u32 VertexAllocatorReserve = 64 * 1024;
+
+    using CVertexAllocator =
+        CVertexAllocatorGrowing<VertexAllocatorReserve>;
 #endif
-    using CVertexAllocator = CVertexAllocatorFixed<VertexAllocatorReserve>;
+
+   // using CVertexAllocator = CVertexAllocatorFixed<VertexAllocatorReserve>;
     using AlgorithmStorage = CVertexPath<true>;
     using CAlgorithm = CAStar<_dist_type, CPriorityQueue, CVertexManager, CVertexAllocator, true, AlgorithmStorage>;
 

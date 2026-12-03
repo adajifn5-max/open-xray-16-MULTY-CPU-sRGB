@@ -301,7 +301,7 @@ _value_type CStalkerPropertyEvaluatorPanic::evaluate()
         return (false);
 
     u32 result = dwfChooseAction(2000, m_object->panic_threshold(), 0.f, 0.f, 0.f, m_object->g_Team(),
-        m_object->g_Squad(), m_object->g_Group(), 0, 1, 2, 3, 4, m_object, 300.f);
+        m_object->g_Squad(), m_object->g_Group(), 0, 1, 2, 3, 4, m_object, 60.f); // m_object, 300.f); check
     return (!!result);
 }
 

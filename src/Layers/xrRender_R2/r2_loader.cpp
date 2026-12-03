@@ -281,24 +281,61 @@ void CRender::LoadBuffers(CStreamReader* base_fs, bool alternative)
     }
 }
 
+//void CRender::LoadVisuals(IReader* fs)
+//{
+//    u32 index = 0;
+//    IReader* chunk = nullptr;
+//
+//    ZoneScoped;
+//
+//    while ((chunk = fs->open_chunk(index)) != 0)
+//    {
+//        ogf_header H;
+//        chunk->r_chunk_safe(OGF_HEADER, &H, sizeof(H));
+//
+//        dxRender_Visual* visual = Models->Instance_Create(H.type);
+//        visual->Load(nullptr, chunk, 0);
+//        Visuals.push_back(visual);
+//
+//        chunk->close();
+//        index++;
+//    }
+//}
+
 void CRender::LoadVisuals(IReader* fs)
 {
+    ZoneScoped;
+
     u32 index = 0;
     IReader* chunk = nullptr;
 
-    ZoneScoped;
-
-    while ((chunk = fs->open_chunk(index)) != 0)
+    // Pass 1: Create all visual instances.
+    while ((chunk = fs->open_chunk(index)) != nullptr)
     {
         ogf_header H;
         chunk->r_chunk_safe(OGF_HEADER, &H, sizeof(H));
 
-        dxRender_Visual* visual = Models->Instance_Create(H.type);
-        visual->Load(nullptr, chunk, 0);
+        dxRender_Visual* visual =
+            Models->Instance_Create(H.type);
+
+        R_ASSERT(visual != nullptr);
+
         Visuals.push_back(visual);
 
         chunk->close();
-        index++;
+        ++index;
+    }
+
+    // Pass 2: Load visual data and resolve hierarchy links.
+    for (u32 i = 0; i < Visuals.size(); ++i)
+    {
+        chunk = fs->open_chunk(i);
+
+        R_ASSERT(chunk != nullptr);
+
+        Visuals[i]->Load(nullptr, chunk, 0);
+
+        chunk->close();
     }
 }
 

@@ -225,7 +225,7 @@ void CStalkerActionRetreatFromEnemy::execute()
         {
             object().m_ce_far->setup(mem_object.m_object_params.m_position, 0.f, 300.f);
             point = ai().cover_manager().best_cover(
-                object().Position(), 50.f, *object().m_ce_far, CStalkerMovementRestrictor(m_object, true));
+                object().Position(), 20.f, *object().m_ce_far, CStalkerMovementRestrictor(m_object, true));
         }
     }
 
@@ -270,7 +270,7 @@ void CStalkerActionRetreatFromEnemy::execute()
 _edge_value_type CStalkerActionRetreatFromEnemy::weight(
     const CSConditionState& condition0, const CSConditionState& condition1) const
 {
-    return (_edge_value_type(100));
+    return (_edge_value_type(::Random.randI(15, 20))); //check TEST
 }
 
 //////////////////////////////////////////////////////////////////////////

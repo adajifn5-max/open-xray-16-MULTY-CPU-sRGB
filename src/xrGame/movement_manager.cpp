@@ -65,7 +65,11 @@ void CMovementManager::Load(LPCSTR section)
     m_location_manager = xr_new<CLocationManager>(m_object);
 
     m_base_game_selector = xr_new<CGameVertexParams>(locations().vertex_types());
+   // m_base_level_selector = xr_new<CBaseParameters>();
+
     m_base_level_selector = xr_new<CBaseParameters>();
+
+m_base_level_selector->adaptive_node_limit = true;
 
     m_game_location_selector = xr_new<CGameLocationSelector>(m_restricted_object, m_location_manager);
     m_game_path_manager = xr_new<CGamePathManager>(m_restricted_object);

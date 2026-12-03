@@ -125,10 +125,21 @@ void CSE_ALifeOnlineOfflineGroup::unregister_member(ALife::_OBJECT_ID member_id)
     alife().scheduled().add((*I).second);
     m_members.erase(I);
 
-    if (m_members.empty())
+   /* if (m_members.empty())
     {
         m_flags.set(flUsedAI_Locations, FALSE);
+    }*/
+
+    if (m_members.empty())
+{
+    if (!m_bOnline && used_ai_locations())
+    {
+        graph.remove(this, m_tGraphID, false);
     }
+
+    m_flags.set(flUsedAI_Locations, FALSE);
+}
+
 }
 
 CSE_ALifeOnlineOfflineGroup::MEMBER* CSE_ALifeOnlineOfflineGroup::member(ALife::_OBJECT_ID member_id, bool no_assert)

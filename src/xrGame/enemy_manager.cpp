@@ -26,6 +26,7 @@
 #include "movement_manager.h"
 #include "agent_manager.h"
 #include "agent_enemy_manager.h"
+#include "ai_debug.h"
 
 static const u32 ENEMY_INERTIA_TIME_TO_SOMEBODY = 3000;
 static const u32 ENEMY_INERTIA_TIME_TO_ACTOR = 0;
@@ -52,8 +53,18 @@ CEnemyManager::CEnemyManager(CCustomMonster* object)
 }
 
 bool CEnemyManager::is_useful(const CEntityAlive* entity_alive) const { return (m_object->useful(this, entity_alive)); }
+//bool CEnemyManager::useful(const CEntityAlive* entity_alive) const
+//{
+//    if (!entity_alive->g_Alive())
+//        return (false);
+
 bool CEnemyManager::useful(const CEntityAlive* entity_alive) const
 {
+#ifndef MASTER_GOLD
+    if (psAI_Flags.test(aiIgnoreActor) && entity_alive == Actor())
+        return false;
+#endif
+
     if (!entity_alive->g_Alive())
         return (false);
 

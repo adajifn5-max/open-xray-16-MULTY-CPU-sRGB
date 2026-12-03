@@ -801,11 +801,27 @@ ref_shader CRender::getShader(int id)
     VERIFY(id < int(Shaders.size()));
     return Shaders[id];
 }
+//IRenderVisual* CRender::getVisual(int id)
+//{
+//    VERIFY(id < int(Visuals.size()));
+//    return Visuals[id];
+//}
+
 IRenderVisual* CRender::getVisual(int id)
 {
-    VERIFY(id < int(Visuals.size()));
+    R_ASSERT2(
+        id >= 0 && id < int(Visuals.size()),
+        "Invalid level Visual ID"
+    );
+
+    R_ASSERT2(
+        Visuals[id] != nullptr,
+        "Null level Visual instance"
+    );
+
     return Visuals[id];
 }
+
 
 VertexElement* CRender::getVB_Format(int id, bool alternative)
 {

@@ -38,6 +38,9 @@ protected:
     float m_distance_xz;
     _Graph::CLevelVertex* best_node;
 
+    bool m_adaptive_node_limit = false;
+mutable u32 m_current_visited_limit = 0;
+
 public:
     using const_iterator = typename inherited::const_iterator;
 

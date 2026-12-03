@@ -23,6 +23,12 @@ IC void CLevelPathManager::setup(const _Graph* _graph, _DataStorage* _data_stora
     const _index_type& _start_node_index, const _index_type& _goal_node_index, const _Parameters& parameters)
 {
     inherited::setup(_graph, _data_storage, _path, _start_node_index, _goal_node_index, parameters);
+    m_adaptive_node_limit = parameters.adaptive_node_limit;
+
+m_current_visited_limit = _min(
+    this->graph->header().vertex_count(),
+    _max(1u, parameters.max_visited_node_count));
+
     m_distance_xz = this->graph->header().cell_size();
     m_sqr_distance_xz = _sqr(this->graph->header().cell_size());
     //		square_size_y			= _sqr((float)(graph->header().factor_y()/32767.0));
@@ -59,15 +65,32 @@ IC _dist_type CLevelPathManager::evaluate(
 }
 
 TEMPLATE_SPECIALIZATION
-IC _dist_type CLevelPathManager::estimate(const _index_type& /*node_index*/) const
+//IC _dist_type CLevelPathManager::estimate(const _index_type& /*node_index*/) const
+//{
+//    VERIFY(this->graph);
+//    //		return					(_sqrt((float)(m_sqr_distance_xz*float(_sqr(x3 - x1) + _sqr(z3 - z1)) +
+//    // square_size_y*(float)_sqr(y3 - y1))));
+//   // return (2 * m_distance_xz * _dist_type(_abs(x3 - x1) + _abs(z3 - z1))); // + _abs(y3 - y1)*size_y);
+//   return (1.25f * m_distance_xz *  //check
+//    _dist_type(_abs(x3 - x1) + _abs(z3 - z1))); //check
+//   //		int						x = _abs(x3 - x1);
+//    //		int						z = _abs(z3 - z1);
+//    //		return					(m_distance_xz*_dist_type(_min(x,z)*3 + 2*_abs(x - z)));
+//}
+
+IC _dist_type CLevelPathManager::estimate(
+    const _index_type& node_index) const
 {
     VERIFY(this->graph);
-    //		return					(_sqrt((float)(m_sqr_distance_xz*float(_sqr(x3 - x1) + _sqr(z3 - z1)) +
-    // square_size_y*(float)_sqr(y3 - y1))));
-    return (2 * m_distance_xz * _dist_type(_abs(x3 - x1) + _abs(z3 - z1))); // + _abs(y3 - y1)*size_y);
-    //		int						x = _abs(x3 - x1);
-    //		int						z = _abs(z3 - z1);
-    //		return					(m_distance_xz*_dist_type(_min(x,z)*3 + 2*_abs(x - z)));
+
+    int x, z;
+
+    this->graph->unpack_xz(
+        this->graph->vertex(node_index),
+        x, z);
+
+    return (1.25f * m_distance_xz *
+        _dist_type(_abs(x3 - x) + _abs(z3 - z)));
 }
 
 TEMPLATE_SPECIALIZATION
@@ -84,10 +107,41 @@ IC bool CLevelPathManager::is_goal_reached(const _index_type& node_index)
 }
 
 TEMPLATE_SPECIALIZATION
-IC bool CLevelPathManager::is_limit_reached(const _iteration_type iteration_count) const
+//IC bool CLevelPathManager::is_limit_reached(const _iteration_type iteration_count) const
+//{
+//    VERIFY(this->data_storage);
+//    return (inherited::is_limit_reached(iteration_count));
+//}
+
+IC bool CLevelPathManager::is_limit_reached(
+    const _iteration_type iteration_count) const
 {
     VERIFY(this->data_storage);
-    return (inherited::is_limit_reached(iteration_count));
+
+    if (!m_adaptive_node_limit)
+        return inherited::is_limit_reached(iteration_count);
+
+    if (this->data_storage->get_best().f() >= this->max_range)
+        return true;
+
+    if (iteration_count >= this->max_iteration_count)
+        return true;
+
+    const u32 visited =
+        this->data_storage->get_visited_node_count();
+
+    const u32 graph_count =
+        this->graph->header().vertex_count();
+
+    if (visited >= m_current_visited_limit &&
+        m_current_visited_limit < graph_count)
+    {
+        m_current_visited_limit += _min(
+            m_current_visited_limit,
+            graph_count - m_current_visited_limit);
+    }
+
+    return false;
 }
 
 TEMPLATE_SPECIALIZATION

@@ -82,7 +82,11 @@ public:
     virtual void force_mode(u32 mode) { MODE = mode; };
     virtual float get_luminocity()
     {
-        float result_ = _max(approximate.x, _max(approximate.y, approximate.z));
+        //float result_ = _max(approximate.x, _max(approximate.y, approximate.z));
+        float result_ =
+        approximate.x * 0.2126f +
+        approximate.y * 0.7152f +
+        approximate.z * 0.0722f;
         clamp(result_, 0.f, 1.f);
         return (result_);
     };

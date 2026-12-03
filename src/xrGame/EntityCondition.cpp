@@ -123,6 +123,7 @@ void CEntityCondition::LoadTwoHitsDeathParams(LPCSTR section)
 
 void CEntityCondition::reinit()
 {
+    ClearNpcMedicine();
     m_iLastTimeCalled = 0;
     m_bTimeValid = false;
 
@@ -219,6 +220,10 @@ void CEntityCondition::UpdateConditionTime()
     }
 
     m_iLastTimeCalled = _cur_time;
+
+    if (m_npc_medicine_active)
+        UpdateNpcMedicine();
+
 }
 
 //вычисление параметров с ходом игрового времени
@@ -544,6 +549,7 @@ void CEntityCondition::save(NET_Packet& output_packet)
 
 void CEntityCondition::load(IReader& input_packet)
 {
+    ClearNpcMedicine();
     m_bTimeValid = false;
 
     u8 is_alive = input_packet.r_u8();
@@ -608,7 +614,125 @@ bool CEntityCondition::ApplyInfluence(const SMedicineInfluenceValues& V, const s
     return true;
 }
 
-bool CEntityCondition::ApplyBooster(const SBooster& B, const shared_str& sect) { return true; }
+//bool CEntityCondition::ApplyBooster(const SBooster& B, const shared_str& sect) { return true; }
+
+//bool CEntityCondition::ApplyBooster(const SBooster& B, const shared_str& sect) { return true; }
+
+
+
+bool CEntityCondition::ApplyBooster(
+    const SBooster& B, const shared_str& sect)
+{
+    if (!OnServer() || GameID() != eGameIDSingle)
+        return true;
+
+    if (GetHealth() <= 0.0f)
+        return true;
+
+    if (!_valid(B.fBoostValue) ||
+        !_valid(B.fBoostTime) ||
+        B.fBoostValue <= 0.0f ||
+        B.fBoostTime <= 0.0f)
+    {
+        return true;
+    }
+
+    switch (B.m_type)
+    {
+    case eBoostHpRestore:
+    case eBoostBleedingRestore:
+    case eBoostRadiationRestore:
+        break;
+
+    default:
+        return true;
+    }
+
+    m_booster_influences[B.m_type] = B;
+    m_npc_medicine_active = true;
+
+    return true;
+}
+
+void CEntityCondition::UpdateNpcMedicine()
+{
+    if (!m_npc_medicine_active)
+        return;
+
+    if (GetHealth() <= 0.0f)
+    {
+        ClearNpcMedicine();
+        return;
+    }
+
+    if (m_fDeltaTime <= 0.0f)
+        return;
+
+    const float time_factor = Level().GetGameTimeFactor();
+
+    if (!_valid(time_factor) || time_factor <= 0.0f)
+        return;
+
+    auto it = m_booster_influences.begin();
+
+    while (it != m_booster_influences.end())
+    {
+        SBooster& B = it->second;
+
+        const float remaining_game_time =
+            B.fBoostTime * time_factor;
+
+        const bool expired =
+            m_fDeltaTime >= remaining_game_time;
+
+        const float active_dt = expired
+            ? remaining_game_time
+            : m_fDeltaTime;
+
+        const float effect = B.fBoostValue * active_dt;
+
+        switch (B.m_type)
+        {
+        case eBoostHpRestore:
+            ChangeHealth(effect);
+            break;
+
+        case eBoostBleedingRestore:
+            ChangeBleeding(effect);
+            break;
+
+        case eBoostRadiationRestore:
+            ChangeRadiation(-effect);
+            break;
+
+        default:
+            break;
+        }
+
+        if (expired)
+        {
+            it = m_booster_influences.erase(it);
+        }
+        else
+        {
+            B.fBoostTime -= active_dt / time_factor;
+            ++it;
+        }
+    }
+
+    m_npc_medicine_active =
+        !m_booster_influences.empty();
+}
+
+void CEntityCondition::ClearNpcMedicine()
+{
+    if (!m_npc_medicine_active)
+        return;
+
+    m_booster_influences.clear();
+    m_npc_medicine_active = false;
+}
+
 void SMedicineInfluenceValues::Load(const shared_str& sect)
 {
     fHealth = pSettings->r_float(sect.c_str(), "eat_health");

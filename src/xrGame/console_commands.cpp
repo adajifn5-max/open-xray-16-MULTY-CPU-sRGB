@@ -85,7 +85,7 @@ extern int psLUA_GCSTEP;
 extern int psLUA_GCTIMEOUT;
 extern u32 ps_lua_gc_method;
 extern int g_auto_ammo_unload;
-
+extern Flags32 g_ai_show_health;
 extern int x_m_x;
 extern int x_m_z;
 extern BOOL net_cl_inputguaranteed;
@@ -2532,7 +2532,7 @@ void CCC_RegisterCommands()
     CMD3(CCC_Mask, "hud_binocular_vision", &psHUD_Flags, HUD_BINOCULAR_VISION);
     CMD3(CCC_Mask, "hud_crosshair_dist", &psHUD_Flags, HUD_CROSSHAIR_DIST);
     CMD3(CCC_Mask, "hud_left_handed", &psHUD_Flags, HUD_LEFT_HANDED);
-
+    CMD3(CCC_Mask, "ai_show_health", &g_ai_show_health, 1u);
     CMD4(CCC_Float, "hud_fov", &psHUD_FOV, 0.1f, 1.0f);
     CMD4(CCC_Float, "fov", &g_fov, 5.0f, 180.0f);
 

@@ -266,6 +266,10 @@ protected:
     bool m_bTimeValid;
     bool m_bCanBeHarmed;
     BOOSTER_MAP m_booster_influences;
+    bool m_npc_medicine_active = false;
+
+void UpdateNpcMedicine();
+void ClearNpcMedicine();
 
 public:
     virtual void reinit();

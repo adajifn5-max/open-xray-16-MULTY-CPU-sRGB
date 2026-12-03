@@ -188,8 +188,58 @@ void CAgentEnemyManager::compute_enemy_danger()
     std::sort(m_enemies.begin(), m_enemies.end());
 }
 
+//void CAgentEnemyManager::assign_enemies()
+//{
+//    for (;;)
+//    {
+//        squad_mask_type J, K, N = 0;
+//        float best = flt_max;
+//
+//        ENEMIES::iterator I = m_enemies.begin();
+//        ENEMIES::iterator E = m_enemies.end();
+//        for (; I != E; ++I)
+//        {
+//            J = (*I).m_mask.get();
+//            N = 0;
+//            best = -1.f;
+//            for (; J; J &= J - 1)
+//            {
+//                K = (J & (J - 1)) ^ J;
+//                CAgentMemberManager::iterator i = object().member().member(K);
+//                if (!fsimilar((*i)->probability(), 1.f))
+//                    continue;
+//
+//                float value = evaluate(&(*i)->object(), (*I).m_object);
+//                if (value > best)
+//                {
+//                    best = value;
+//                    N = K;
+//                }
+//            }
+//            if (N)
+//                break;
+//        }
+//        if (!N)
+//            break;
+//
+//        (*I).m_distribute_mask.set(N, TRUE);
+//        CAgentMemberManager::iterator i = object().member().member(N);
+//        (*i)->probability(best);
+//        (*I).m_probability *= 1.f - best;
+//
+//        // recovering sort order
+//        for (u32 i = 0, n = m_enemies.size() - 1; i < n; ++i)
+//            if (m_enemies[i + 1] < m_enemies[i])
+//                std::swap(m_enemies[i], m_enemies[i + 1]);
+//            else
+//                break;
+//    }
+//}
+
 void CAgentEnemyManager::assign_enemies()
 {
+    squad_mask_type assigned = 0;
+
     for (;;)
     {
         squad_mask_type J, K, N = 0;
@@ -197,38 +247,52 @@ void CAgentEnemyManager::assign_enemies()
 
         ENEMIES::iterator I = m_enemies.begin();
         ENEMIES::iterator E = m_enemies.end();
+
         for (; I != E; ++I)
         {
-            J = (*I).m_mask.get();
+            J = (*I).m_mask.get() & ~assigned;
+
             N = 0;
             best = -1.f;
+
             for (; J; J &= J - 1)
             {
                 K = (J & (J - 1)) ^ J;
-                CAgentMemberManager::iterator i = object().member().member(K);
-                if (!fsimilar((*i)->probability(), 1.f))
-                    continue;
 
-                float value = evaluate(&(*i)->object(), (*I).m_object);
+                CAgentMemberManager::iterator i =
+                    object().member().member(K);
+
+                float value =
+                    evaluate(&(*i)->object(), (*I).m_object);
+
                 if (value > best)
                 {
                     best = value;
                     N = K;
                 }
             }
+
             if (N)
                 break;
         }
+
         if (!N)
             break;
 
         (*I).m_distribute_mask.set(N, TRUE);
-        CAgentMemberManager::iterator i = object().member().member(N);
+
+        assigned |= N;
+
+        CAgentMemberManager::iterator i =
+            object().member().member(N);
+
         (*i)->probability(best);
         (*I).m_probability *= 1.f - best;
 
         // recovering sort order
-        for (u32 i = 0, n = m_enemies.size() - 1; i < n; ++i)
+       //  for (u32 i = 0, n = m_enemies.size() - 1; i < n; ++i)
+        for (u32 i = u32(I - m_enemies.begin()),
+         n = u32(m_enemies.size() - 1); i < n; ++i)
             if (m_enemies[i + 1] < m_enemies[i])
                 std::swap(m_enemies[i], m_enemies[i + 1]);
             else
