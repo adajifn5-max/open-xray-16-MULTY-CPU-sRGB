@@ -40,6 +40,7 @@
 #include "smart_cover_evaluators.h"
 #include "Inventory.h"
 #include "WeaponMagazined.h"
+#include "OnlineCombatStandard.h"
 
 using namespace StalkerSpace;
 using namespace StalkerDecisionSpace;
@@ -55,6 +56,112 @@ public:
         const GraphEngineSpace::CWorldState& condition1) const override
     {
         return Weight;
+    }
+};
+
+class CStableEnemySeeMe final
+    : public CStalkerPropertyEvaluatorEnemySeeMe
+{
+    using inherited =
+        CStalkerPropertyEvaluatorEnemySeeMe;
+
+    static constexpr u32 CONFIRM_TIME = 750;
+
+    u16 m_enemy_id = u16(-1);
+    u32 m_unseen_since = 0;
+
+    bool m_active = false;
+    bool m_tracking = false;
+    bool m_effective = true;
+
+public:
+    using inherited::inherited;
+
+    void reset_window()
+    {
+        m_tracking = false;
+        m_effective = true;
+    }
+
+    void reset()
+    {
+        m_enemy_id = u16(-1);
+        m_active = false;
+        reset_window();
+    }
+
+    bool active() const
+    {
+        return m_active;
+    }
+
+    void sample()
+    {
+        const auto* enemy =
+            object().memory().enemy().selected();
+
+        if (!OnlineCombat::eligible(&object(), enemy) ||
+            !enemy->g_Alive())
+        {
+            reset();
+            return;
+        }
+
+        // Preserve the original Gauss combat behavior.
+        const auto* weapon = object().best_weapon();
+
+        if (weapon)
+        {
+            const auto* section =
+                weapon->object().cNameSect().c_str();
+
+            if (!xr_strcmp(section, "wpn_gauss") ||
+                !xr_strcmp(section, "pri_a17_gauss_rifle"))
+            {
+                reset();
+                return;
+            }
+        }
+
+        m_active = true;
+
+        if (m_enemy_id != enemy->ID())
+        {
+            m_enemy_id = enemy->ID();
+            reset_window();
+        }
+
+        const bool enemy_sees_me =
+            inherited::evaluate();
+
+        const bool i_see_enemy =
+            object().memory().visual().visible_now(enemy);
+
+        // Cancel the opportunity immediately.
+        if (enemy_sees_me || !i_see_enemy)
+        {
+            reset_window();
+            return;
+        }
+
+        const u32 now = Device.dwTimeGlobal;
+
+        if (!m_tracking)
+        {
+            m_tracking = true;
+            m_unseen_since = now;
+        }
+
+        m_effective =
+            (now - m_unseen_since < CONFIRM_TIME);
+    }
+
+    _value_type evaluate() override
+    {
+        if (!m_active)
+            return inherited::evaluate();
+
+        return m_effective;
     }
 };
 
@@ -107,23 +214,57 @@ void CStalkerCombatPlanner::setup(CAI_Stalker* object, CPropertyStorage* storage
 }
 
 void CStalkerCombatPlanner::execute() { inherited::execute(); }
+//void CStalkerCombatPlanner::update()
+//{
+//    inherited::update();
+//
+//    object().react_on_grenades();
+//    object().react_on_member_death();
+//
+//    //	const CEntityAlive				*enemy = object().memory().enemy().selected();
+//    //	VERIFY							(enemy);
+//    //	const CAI_Stalker				*stalker = smart_cast<const CAI_Stalker*>(enemy);
+//    //	m_last_wounded					= stalker && stalker->wounded();
+//}
+
 void CStalkerCombatPlanner::update()
 {
+    auto& stable = static_cast<CStableEnemySeeMe&>(
+        CScriptActionPlanner::evaluator(
+            eWorldPropertyEnemySeeMe));
+
+    const u32 previous_action =
+        CScriptActionPlanner::initialized()
+        ? CScriptActionPlanner::current_action_id()
+        : u32(-1);
+
+    stable.sample();
+
     inherited::update();
+
+    const u32 next_action =
+        CScriptActionPlanner::initialized()
+        ? CScriptActionPlanner::current_action_id()
+        : u32(-1);
+
+    if (stable.active() &&
+        previous_action ==
+            eWorldOperatorKillEnemyIfNotVisible &&
+        next_action != previous_action)
+    {
+        stable.reset_window();
+    }
 
     object().react_on_grenades();
     object().react_on_member_death();
-
-    //	const CEntityAlive				*enemy = object().memory().enemy().selected();
-    //	VERIFY							(enemy);
-    //	const CAI_Stalker				*stalker = smart_cast<const CAI_Stalker*>(enemy);
-    //	m_last_wounded					= stalker && stalker->wounded();
 }
 
 void CStalkerCombatPlanner::initialize()
 {
     inherited::initialize();
-
+    static_cast<CStableEnemySeeMe&>(
+        CScriptActionPlanner::evaluator(
+            eWorldPropertyEnemySeeMe)).reset();
 #ifdef DEBUG
 //	inherited_planner::m_use_log = true;
 #endif // DEBUG
@@ -212,7 +353,10 @@ void CStalkerCombatPlanner::add_evaluators()
     add_evaluator(eWorldPropertyEnemy, xr_new<CStalkerPropertyEvaluatorEnemies>(m_object, "is_there_enemies_delayed",
                                            POST_COMBAT_WAIT_INTERVAL, &m_last_wounded));
     add_evaluator(eWorldPropertySeeEnemy, xr_new<CStalkerPropertyEvaluatorSeeEnemy>(m_object, "see enemy"));
-    add_evaluator(eWorldPropertyEnemySeeMe, xr_new<CStalkerPropertyEvaluatorEnemySeeMe>(m_object, "enemy see me"));
+   // add_evaluator(eWorldPropertyEnemySeeMe, xr_new<CStalkerPropertyEvaluatorEnemySeeMe>(m_object, "enemy see me"));
+   add_evaluator(eWorldPropertyEnemySeeMe,
+    xr_new<CStableEnemySeeMe>(
+        m_object, "enemy see me"));
     add_evaluator(eWorldPropertyItemToKill, xr_new<CStalkerPropertyEvaluatorItemToKill>(m_object, "item to kill"));
     add_evaluator(eWorldPropertyItemCanKill, xr_new<CStalkerPropertyEvaluatorItemCanKill>(m_object, "item can kill"));
     add_evaluator(

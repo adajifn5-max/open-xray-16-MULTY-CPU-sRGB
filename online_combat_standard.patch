@@ -1,0 +1,792 @@
+diff --git a/src/xrGame/EntityCondition.cpp b/src/xrGame/EntityCondition.cpp
+index 686bea9..4fafea6 100644
+--- a/src/xrGame/EntityCondition.cpp
++++ b/src/xrGame/EntityCondition.cpp
+@@ -1,5 +1,6 @@
+ #include "StdAfx.h"
+ #include "EntityCondition.h"
++#include "OnlineCombatStandard.h"
+ #include "InventoryOwner.h"
+ #include "CustomOutfit.h"
+ #include "Inventory.h"
+@@ -377,6 +378,15 @@ CWound* CEntityCondition::ConditionHit(SHit* pHDS)
+     m_pWho = pHDS->who;
+     m_iWhoID = (NULL != pHDS->who) ? pHDS->who->ID() : 0;
+ 
++    if (pHDS->online_combat_standard && OnlineCombat::eligible(pHDS->who, m_object))
++    {
++        // Already normalized once at event reception. No additional outfit,
++        // bone, immunity, bleeding or psy-health modifier for this hit.
++        m_fHealthLost = CanBeHarmed() ? pHDS->power * GetMaxHealth() : 0.f;
++        m_fDeltaHealth -= m_fHealthLost;
++        return nullptr;
++    }
++
+     bool const is_special_hit_2_self = (pHDS->who == m_object) && (pHDS->boneID == BI_NONE);
+ 
+     bool bAddWound = pHDS->add_wound;
+diff --git a/src/xrGame/Explosive.cpp b/src/xrGame/Explosive.cpp
+index 2868f6e..b379147 100644
+--- a/src/xrGame/Explosive.cpp
++++ b/src/xrGame/Explosive.cpp
+@@ -5,6 +5,8 @@
+ #include "StdAfx.h"
+ 
+ #include "Explosive.h"
++#include "OnlineCombatStandard.h"
++#include "CustomMonster.h"
+ 
+ #include "xrPhysics/PhysicsShell.h"
+ #include "Entity.h"
+@@ -380,6 +382,10 @@ void CExplosive::Explode()
+     else
+         SendHits = false;
+ 
++    const bool common_blast = IsGameTypeSingle() && OnlineCombat::profile().enabled &&
++        m_fBlastHit > 0.f && m_fBlastRadius > 0.f &&
++        !smart_cast<CActor*>(Level().Objects.net_Find(Initiator())) &&
++        smart_cast<CCustomMonster*>(Level().Objects.net_Find(Initiator())) != nullptr;
+     for (int i = 0; i < m_iFragsNum; ++i)
+     {
+         frag_dir.random_dir();
+@@ -394,6 +400,8 @@ void CExplosive::Explode()
+         cartridge.param_s.fWallmarkSize = fWallmarkSize;
+         cartridge.bullet_material_idx = GMLib.GetMaterialIdx(WEAPON_MATERIAL_NAME);
+         cartridge.m_flags.set(CCartridge::cfTracer, FALSE);
++        if (common_blast)
++            cartridge.npc_combat_shot = ENpcCombatShot::Original;
+ 
+         Level().BulletManager().AddBullet(pos, frag_dir, m_fFragmentSpeed, m_fFragHit, m_fFragHitImpulse, Initiator(),
+             cast_game_object()->ID(), m_eHitTypeFrag, m_fFragsRadius, cartridge, 1.f, SendHits);
+@@ -712,6 +720,8 @@ void CExplosive::ExplodeWaveProcessObject(collide::rq_results& storage, CPhysics
+         HS.impulse = l_impuls; //		P.w_float		(l_impuls);
+         HS.hit_type = (m_eHitTypeBlast); //		P.w_u16			(u16(m_eHitTypeBlast));
+         HS.boneID = 0; //		P.w_s16			(0);
++        OnlineCombat::prepare_attack_hit(HS, Level().Objects.net_Find(Initiator()), l_pGO,
++            OnlineCombat::profile().explosive_period, l_effect);
+         HS.Write_Packet(P);
+         cast_game_object()->u_EventSend(P);
+     }
+diff --git a/src/xrGame/GameObject.cpp b/src/xrGame/GameObject.cpp
+index 3d9911c..7cc114d 100644
+--- a/src/xrGame/GameObject.cpp
++++ b/src/xrGame/GameObject.cpp
+@@ -1,6 +1,7 @@
+ #include "pch_script.h"
+ #include "xrCore/StutterProfile.h"
+ #include "GameObject.h"
++#include "OnlineCombatStandard.h"
+ #include "smart_cover_object.h"
+ #include "space_restrictor.h"
+ #include <typeinfo>
+@@ -394,6 +395,7 @@ void CGameObject::OnEvent(NET_Packet& P, u16 type)
+         break;
+         }
+         SetHitInfo(Hitter, Weapon, HDS.bone(), HDS.p_in_bone_space, HDS.dir);
++        OnlineCombat::prepare_received_hit(HDS, this);
+         Hit(&HDS);
+         //---------------------------------------------------------------------------
+         if (GameID() != eGameIDSingle)
+diff --git a/src/xrGame/Hit.cpp b/src/xrGame/Hit.cpp
+index 4336436..eacb2ad 100644
+--- a/src/xrGame/Hit.cpp
++++ b/src/xrGame/Hit.cpp
+@@ -1,6 +1,10 @@
+ #include "StdAfx.h"
+ #include "alife_space.h"
+ #include "Hit.h"
++#include "OnlineCombatStandard.h"
++#include "Actor.h"
++#include "CustomMonster.h"
++#include "ai/stalker/ai_stalker.h"
+ 
+ #include "xrCore/Animation/Bone.hpp"
+ #include "xrMessages.h"
+@@ -54,6 +58,7 @@ void SHit::invalidate()
+     BulletID = 0;
+     SenderID = 0;
+     aim_bullet = false;
++    online_combat_standard = false;
+     add_wound = false;
+ }
+ 
+@@ -84,8 +89,14 @@ void SHit::Read_Packet_Cont(NET_Packet Packet)
+     Packet.r_u16(boneID);
+     Packet.r_vec3(p_in_bone_space);
+     Packet.r_float(impulse);
++    online_combat_standard = false;
+     if (IsGameTypeSingle())
+-        aim_bullet = Packet.r_u16() != 0;
++    {
++        // Reuse a reserved bit of the existing SP u16; packet size is unchanged.
++        const u16 flags = Packet.r_u16();
++        aim_bullet = (flags & 1u) != 0;
++        online_combat_standard = (flags & 2u) != 0;
++    }
+     else
+         aim_bullet = false;
+     hit_type = (ALife::EHitType)Packet.r_u16(); // hit type
+@@ -111,7 +122,7 @@ void SHit::Write_Packet_Cont(NET_Packet& Packet)
+     Packet.w_vec3(p_in_bone_space);
+     Packet.w_float(impulse);
+     if (IsGameTypeSingle())
+-        Packet.w_u16(aim_bullet != 0);
++        Packet.w_u16(u16((aim_bullet ? 1u : 0u) | (online_combat_standard ? 2u : 0u)));
+     Packet.w_u16(u16(hit_type & 0xffff));
+     if (hit_type == ALife::eHitTypeFireWound)
+     {
+@@ -149,3 +160,108 @@ void SHit::_dump()
+     Msg("SHit::_dump()---end");
+ }
+ #endif
++
++namespace OnlineCombat
++{
++const Profile& profile()
++{
++    static const Profile result = [] {
++        Profile p;
++        constexpr pcstr section = "online_combat_standard";
++        if (!pSettings || !pSettings->section_exist(section))
++            return p;
++        p.enabled = READ_IF_EXISTS(pSettings, r_bool, section, "enabled", false);
++        p.log = READ_IF_EXISTS(pSettings, r_bool, section, "log", false);
++#define READ_OC(field) p.field = READ_IF_EXISTS(pSettings, r_float, section, #field, p.field)
++        READ_OC(reference_dps); READ_OC(random); READ_OC(impulse); READ_OC(ap);
++        READ_OC(armor); READ_OC(hit_fraction); READ_OC(health_hit_part);
++        READ_OC(dispersion); READ_OC(range); READ_OC(speed); READ_OC(air);
++        READ_OC(reload_pistol); READ_OC(reload_shotgun); READ_OC(reload_rifle); READ_OC(reload_machinegun);
++        READ_OC(monster_period); READ_OC(special_period); READ_OC(explosive_period); READ_OC(max_hit);
++#undef READ_OC
++        clamp(p.random, 0.f, 0.20f);
++        clamp(p.hit_fraction, 0.f, 1.f);
++        clamp(p.max_hit, 0.001f, 1.f);
++        p.enabled = p.enabled && p.reference_dps > 0.f && p.ap > 0.f && p.armor >= 0.f &&
++            p.health_hit_part > 0.f && p.impulse >= 0.f && p.dispersion >= 0.f &&
++            p.range > 0.f && p.speed > 0.f && p.air > 0.f && p.monster_period > 0.f &&
++            p.special_period > 0.f && p.explosive_period > 0.f && p.reload_pistol >= 0.f && p.reload_shotgun >= 0.f &&
++            p.reload_rifle >= 0.f && p.reload_machinegun >= 0.f;
++        return p;
++    }();
++    return result;
++}
++
++bool eligible(const IGameObject* attacker, const IGameObject* target)
++{
++    return IsGameTypeSingle() && profile().enabled && attacker && target && attacker != target &&
++        !smart_cast<const CActor*>(attacker) && !smart_cast<const CActor*>(target) &&
++        smart_cast<const CCustomMonster*>(attacker);
++}
++
++float attack_power(float period, float& factor)
++{
++    const auto& p = profile();
++    factor = Random.randF(1.f - p.random, 1.f + p.random);
++    // The reference DPS is health loss after the DEFAULT common protection (0.36).
++    // Protection is applied once at reception to both melee and firearm hits.
++    const float protection = _max(p.hit_fraction, 1.f - p.armor / p.ap) * p.health_hit_part;
++    const float nominal = p.reference_dps * _max(0.f, period) / 0.36f;
++    const float capped = _min(nominal, p.max_hit / (_max(protection, EPS) * (1.f + p.random)));
++    return capped * factor;
++}
++
++void prepare_attack_hit(SHit& hit, const IGameObject* attacker, const IGameObject* target,
++    float period, float exposure)
++{
++    if (!eligible(attacker, target) || hit.power <= 0.f || hit.hit_type == ALife::eHitTypeRadiation)
++        return;
++    const auto& p = profile();
++    if (!(period > 0.f))
++        period = p.monster_period;
++    float factor;
++    hit.power = attack_power(period, factor) * clampr(exposure, 0.f, 1.f);
++    hit.impulse = p.impulse * hit.power;
++    hit.online_combat_standard = true;
++    hit.aim_bullet = false;
++    if (p.log)
++        Msg("[OC_ATTACK] t=%u src=%u dst=%u attack period=%.3f factor=%.3f raw=%.5f",
++            Device.dwTimeGlobal, unsigned(attacker->ID()), unsigned(target->ID()), period, factor, hit.power);
++}
++
++void prepare_received_hit(SHit& hit, IGameObject* target)
++{
++    if (!eligible(hit.who, target))
++    {
++        hit.online_combat_standard = false;
++        return;
++    }
++    const auto& p = profile();
++    // Fallback for attributed mutant special attacks and human knife/melee attacks.
++    // Unmarked human FireWound is intentionally left alone (Gauss or unsupported shots).
++    const bool human = smart_cast<const CAI_Stalker*>(hit.who) != nullptr;
++    if (!hit.online_combat_standard && (!human || hit.hit_type == ALife::eHitTypeWound ||
++            hit.hit_type == ALife::eHitTypeWound_2) &&
++        hit.power > 0.f && hit.hit_type != ALife::eHitTypeRadiation)
++    {
++        float factor;
++        hit.power = attack_power(p.special_period, factor);
++        hit.impulse = p.impulse * hit.power;
++        hit.online_combat_standard = true;
++        if (p.log)
++            Msg("[OC_ATTACK] t=%u src=%u dst=%u special period=%.3f factor=%.3f raw=%.5f",
++                Device.dwTimeGlobal, unsigned(hit.whoID), unsigned(target->ID()), p.special_period, factor, hit.power);
++    }
++    if (!hit.online_combat_standard)
++        return;
++    const float protection = _max(p.hit_fraction, 1.f - p.armor / p.ap) * p.health_hit_part;
++    hit.power = _min(p.max_hit, _max(0.f, hit.power * protection));
++    hit.impulse = p.impulse * hit.power;
++    hit.armor_piercing = p.ap;
++    hit.aim_bullet = false;
++    hit.add_wound = false;
++    if (p.log)
++        Msg("[OC_HIT] t=%u src=%u dst=%u type=%u damage=%.5f",
++            Device.dwTimeGlobal, unsigned(hit.whoID), unsigned(target->ID()), unsigned(hit.hit_type), hit.power);
++}
++}
+diff --git a/src/xrGame/Hit.h b/src/xrGame/Hit.h
+index fbb7ed6..aed78a7 100644
+--- a/src/xrGame/Hit.h
++++ b/src/xrGame/Hit.h
+@@ -68,6 +68,7 @@ struct SHit
+     float armor_piercing;
+     bool add_wound;
+     bool aim_bullet;
++    bool online_combat_standard = false; // SP-only hit flag, not an aim bonus
+     //---------------------------------------------------
+     // GE_HIT_STATISTIC
+     u32 BulletID;
+diff --git a/src/xrGame/Level_Bullet_Manager.cpp b/src/xrGame/Level_Bullet_Manager.cpp
+index d96418c..77e18f7 100644
+--- a/src/xrGame/Level_Bullet_Manager.cpp
++++ b/src/xrGame/Level_Bullet_Manager.cpp
+@@ -64,6 +64,7 @@ SBullet::SBullet(const Fvector& position, const Fvector& direction, float starti
+     wallmark_size = cartridge.param_s.fWallmarkSize;
+     m_u8ColorID = cartridge.param_s.u8ColorID;
+ 
++    npc_combat_shot = cartridge.npc_combat_shot;
+     bullet_material_idx = cartridge.bullet_material_idx;
+     VERIFY(u16(-1) != bullet_material_idx);
+ 
+@@ -580,7 +581,10 @@ bool CBulletManager::firetrace_callback(collide::rq_result& result, LPVOID param
+     collide_position = Fvector().mad(bullet.bullet_pos, bullet.dir, result.range);
+ 
+     float const air_resistance =
+-        (GameID() == eGameIDSingle) ? Level().BulletManager().m_fAirResistanceK : bullet.air_resistance;
++        (GameID() == eGameIDSingle)
++            ? Level().BulletManager().m_fAirResistanceK *
++                (bullet.npc_combat_shot == ENpcCombatShot::Standard ? bullet.air_resistance : 1.f)
++            : bullet.air_resistance;
+ 
+     CBulletManager& bullet_manager = Level().BulletManager();
+     Fvector const gravity = {0.f, -bullet_manager.m_fGravityConst, 0.f};
+@@ -603,10 +607,17 @@ bool CBulletManager::firetrace_callback(collide::rq_result& result, LPVOID param
+     VERIFY(!(result.O->ID() == bullet.parent_id && bullet.fly_dist < parent_ignore_distance));
+     IKinematics* const kinematics = smart_cast<IKinematics*>(result.O->Visual());
+     if (!kinematics)
++    {
++        if (bullet.npc_combat_shot == ENpcCombatShot::Standard)
++            bullet.speed = 0.f;
+         return (FALSE);
++    }
+ 
+     CBoneData const& bone_data = kinematics->LL_GetData((u16)result.element);
+     bullet_manager.RegisterEvent(EVENT_HIT, TRUE, &bullet, collide_position, result, bone_data.game_mtl_idx);
++    // A standard projectile can damage at most one dynamic object.
++    if (bullet.npc_combat_shot == ENpcCombatShot::Standard)
++        bullet.speed = 0.f;
+     return (FALSE);
+ }
+ 
+@@ -692,7 +703,10 @@ bool CBulletManager::process_bullet(collide::rq_results& storage, SBullet& bulle
+     float const time_delta = delta_time / 1000.f;
+     Fvector const gravity = Fvector().set(0.f, -m_fGravityConst, 0.f);
+ 
+-    float const air_resistance = (GameID() == eGameIDSingle) ? m_fAirResistanceK : bullet.air_resistance;
++    float const air_resistance =
++        (GameID() == eGameIDSingle)
++            ? m_fAirResistanceK * (bullet.npc_combat_shot == ENpcCombatShot::Standard ? bullet.air_resistance : 1.f)
++            : bullet.air_resistance;
+     bullet.tracer_start_position = bullet.bullet_pos;
+ 
+ #if 0 // def DEBUG
+diff --git a/src/xrGame/Level_Bullet_Manager.h b/src/xrGame/Level_Bullet_Manager.h
+index f52f95b..96c6e00 100644
+--- a/src/xrGame/Level_Bullet_Manager.h
++++ b/src/xrGame/Level_Bullet_Manager.h
+@@ -38,6 +38,7 @@ struct SBullet
+         u16 _storage{};
+     } flags;
+     u16 bullet_material_idx;
++    ENpcCombatShot npc_combat_shot{ENpcCombatShot::Normal};
+ 
+     Fvector bullet_pos; //текущая позиция
+     Fvector dir;
+diff --git a/src/xrGame/Level_bullet_manager_firetrace.cpp b/src/xrGame/Level_bullet_manager_firetrace.cpp
+index 06c6286..396fa07 100644
+--- a/src/xrGame/Level_bullet_manager_firetrace.cpp
++++ b/src/xrGame/Level_bullet_manager_firetrace.cpp
+@@ -49,6 +49,11 @@ bool CBulletManager::test_callback(const collide::ray_defs& rd, IGameObject* obj
+         (!bullet->flags.ricochet_was))
+         return FALSE;
+ 
++    // Standard projectiles collide with all objects, but do not use actor
++    // hit probability or create near-miss sounds. Damage is filtered below.
++    if (bullet->npc_combat_shot == ENpcCombatShot::Standard)
++        return TRUE;
++
+     BOOL bRes = TRUE;
+     CEntity* entity = smart_cast<CEntity*>(object);
+     if (entity && entity->g_Alive() && (entity->ID() != bullet->parent_id))
+@@ -254,6 +259,8 @@ void CBulletManager::FireShotmark(SBullet* bullet, const Fvector& vDir, const Fv
+ 
+ void CBulletManager::StaticObjectHit(CBulletManager::_event& E)
+ {
++    if (E.bullet.npc_combat_shot == ENpcCombatShot::Standard)
++        return;
+     //	Fvector hit_normal;
+     FireShotmark(&E.bullet, E.bullet.dir, E.point, E.R, E.tgt_material, E.normal);
+     //	ObjectHit	(&E.bullet,					E.point, E.R, E.tgt_material, hit_normal);
+@@ -265,6 +272,16 @@ void CBulletManager::DynamicObjectHit(CBulletManager::_event& E)
+     //только для динамических объектов
+     VERIFY(E.R.O);
+ 
++    // Split shots: only original projectiles can damage the actor;
++    // only standard projectiles can damage other dynamic objects.
++    if (E.bullet.npc_combat_shot != ENpcCombatShot::Normal)
++    {
++        const bool actor = smart_cast<CActor*>(E.R.O) != nullptr;
++        if ((E.bullet.npc_combat_shot == ENpcCombatShot::Original && !actor) ||
++            (E.bullet.npc_combat_shot == ENpcCombatShot::Standard && actor))
++            return;
++    }
++
+     if (CEntity* entity = smart_cast<CEntity*>(E.R.O))
+     {
+         if (!entity->in_solid_state())
+@@ -348,6 +365,8 @@ void CBulletManager::DynamicObjectHit(CBulletManager::_event& E)
+         Hit.weaponID = E.bullet.weapon_id;
+         Hit.BulletID = E.bullet.m_dwID;
+ 
++        Hit.online_combat_standard = E.bullet.npc_combat_shot == ENpcCombatShot::Standard;
++
+         NET_Packet np;
+         Hit.Write_Packet(np);
+ 
+diff --git a/src/xrGame/OnlineCombatStandard.h b/src/xrGame/OnlineCombatStandard.h
+new file mode 100644
+index 0000000..0f34693
+--- /dev/null
++++ b/src/xrGame/OnlineCombatStandard.h
+@@ -0,0 +1,38 @@
++#pragma once
++
++// Runtime-only profile. The actor, Gauss and multiplayer retain their original paths.
++class IGameObject;
++struct SHit;
++namespace OnlineCombat
++{
++struct Profile
++{
++    bool enabled = false;
++    bool log = false;
++    float reference_dps = 0.05f;
++    float random = 0.20f;
++    float impulse = 90.f;
++    float ap = 0.32f;
++    float armor = 0.30f;
++    float hit_fraction = 0.40f;
++    float health_hit_part = 0.90f;
++    float dispersion = 0.95f;
++    float range = 200.f;
++    float speed = 350.f;
++    float air = 1.75f; // multiplier of SP air-resistance coefficient
++    float reload_pistol = 2.f;
++    float reload_shotgun = 3.f;
++    float reload_rifle = 2.5f;
++    float reload_machinegun = 5.f;
++    float monster_period = 1.f;
++    float special_period = 0.5f;
++    float explosive_period = 3.f;
++    float max_hit = 0.20f;
++};
++const Profile& profile();
++bool eligible(const IGameObject* attacker, const IGameObject* target);
++float attack_power(float period, float& factor);
++void prepare_attack_hit(SHit& hit, const IGameObject* attacker, const IGameObject* target,
++    float period, float exposure = 1.f);
++void prepare_received_hit(SHit& hit, IGameObject* target);
++}
+diff --git a/src/xrGame/WeaponAmmo.h b/src/xrGame/WeaponAmmo.h
+index cec6057..2ba4b7c 100644
+--- a/src/xrGame/WeaponAmmo.h
++++ b/src/xrGame/WeaponAmmo.h
+@@ -19,6 +19,9 @@ struct SCartridgeParam
+ };
+ #pragma pack(pop)
+ 
++// Runtime-only shot routing; never serialized with ammunition.
++enum class ENpcCombatShot : u8 { Normal, Original, Standard };
++
+ class CCartridge : public IAnticheatDumpable
+ {
+ public:
+@@ -37,6 +40,7 @@ public:
+         cf4to1Tracer     = 1 << 5,
+     };
+     SCartridgeParam param_s;
++    ENpcCombatShot npc_combat_shot{ENpcCombatShot::Normal};
+ 
+     u8 m_LocalAmmoType;
+ 
+diff --git a/src/xrGame/WeaponFire.cpp b/src/xrGame/WeaponFire.cpp
+index 7ed7d32..60e2371 100644
+--- a/src/xrGame/WeaponFire.cpp
++++ b/src/xrGame/WeaponFire.cpp
+@@ -12,6 +12,12 @@
+ #include "EffectorShot.h"
+ 
+ #include "Level_Bullet_Manager.h"
++#include "ai/stalker/ai_stalker.h"
++#include "ai/stalker/ai_stalker_space.h"
++#include "memory_manager.h"
++#include "enemy_manager.h"
++#include "object_handler_planner.h"
++#include "OnlineCombatStandard.h"
+ 
+ #include "game_cl_mp.h"
+ 
+@@ -102,9 +108,76 @@ void CWeapon::FireTrace(const Fvector& P, const Fvector& D)
+ 
+     bool SendHit = SendHitAllowed(H_Parent());
+     //выстерлить пулю (с учетом возможной стрельбы дробью)
+-    for (int i = 0; i < l_cartridge.param_s.buckShot; ++i)
++    // Actual hit recipient decides which channel is allowed, even in mixed battles.
++    // Keep the original projectile for actor hits and the common one for non-actor hits.
++    const auto& standard = OnlineCombat::profile();
++    auto* shooter = (IsGameTypeSingle() && standard.enabled && SendHit)
++        ? smart_cast<CAI_Stalker*>(H_Parent()) : nullptr;
++    const auto* enemy = shooter ? shooter->memory().enemy().selected() : nullptr;
++    const auto weapon_type = shooter && m_ef_weapon_type != u32(-1)
++        ? StalkerSpace::convert_weapon_type(m_ef_weapon_type) : StalkerSpace::WeaponTypes::Unknown;
++    using StalkerSpace::WeaponTypes;
++    const bool firearm = weapon_type == WeaponTypes::Pistol || weapon_type == WeaponTypes::Shotgun ||
++        weapon_type == WeaponTypes::SubmashineGun || weapon_type == WeaponTypes::MashineGun ||
++        weapon_type == WeaponTypes::SniperRifle;
++    const bool gauss = firearm && (!xr_strcmp(cNameSect().c_str(), "wpn_gauss") ||
++        !xr_strcmp(cNameSect().c_str(), "pri_a17_gauss_rifle") ||
++        l_cartridge.m_flags.test(CCartridge::cfMagneticBeam) ||
++        !xr_strcmp(l_cartridge.m_ammoSect.c_str(), "ammo_gauss") ||
++        !xr_strcmp(l_cartridge.m_ammoSect.c_str(), "ammo_gauss_cardan"));
++    const bool normalize = firearm && !gauss && shooter && shooter->g_Alive();
++
++    if (normalize)
+     {
+-        FireBullet(P, D, fire_disp, l_cartridge, H_Parent()->ID(), ID(), SendHit, iAmmoElapsed);
++        // One standardized projectile per consumed cartridge, never per pellet.
++        CCartridge original = l_cartridge;
++        original.npc_combat_shot = ENpcCombatShot::Original;
++        for (int i = 0; i < l_cartridge.param_s.buckShot; ++i)
++            FireBullet(P, D, fire_disp, original, H_Parent()->ID(), ID(), SendHit, iAmmoElapsed);
++
++        CCartridge common = l_cartridge;
++        common.npc_combat_shot = ENpcCombatShot::Standard;
++        common.param_s.kHit = 1.f;
++        common.param_s.kImpulse = 1.f;
++        common.param_s.kDist = 1.f;
++        common.param_s.kDisp = 1.f;
++        common.param_s.kAP = standard.ap;
++        common.param_s.kPierce = standard.ap;
++        common.param_s.kAirRes = standard.air;
++        common.param_s.buckShot = 1;
++        common.m_flags.set(CCartridge::cfTracer | CCartridge::cfRicochet |
++            CCartridge::cfExplosive | CCartridge::cfMagneticBeam | CCartridge::cf4to1Tracer, false);
++
++        // Estimate sustained firing cycle, not time since previous shot:
++        // waiting in cover or searching must not accumulate damage credit.
++        const int magazine = _max(1, GetAmmoMagSize());
++        float reload = standard.reload_rifle;
++        if (weapon_type == WeaponTypes::Pistol)
++            reload = standard.reload_pistol;
++        else if (weapon_type == WeaponTypes::Shotgun)
++            reload = standard.reload_shotgun;
++        else if (weapon_type == WeaponTypes::MashineGun)
++            reload = standard.reload_machinegun;
++        const float actual_period = _max(0.001f, fOneShotTime) +
++            shooter->planner().npc_combat_queue_pause(magazine) + reload / float(magazine);
++        float factor;
++        const float power = OnlineCombat::attack_power(actual_period, factor);
++
++        Fvector aim_pos, aim_dir, common_dir;
++        shooter->fire_params_impl(this, aim_pos, aim_dir, false);
++        random_dir(common_dir, aim_dir, deg2rad(standard.dispersion));
++        Level().BulletManager().AddBullet(P, common_dir, standard.speed, power,
++            standard.impulse * power, H_Parent()->ID(), ID(), ALife::eHitTypeFireWound,
++            standard.range, common, 1.f, SendHit, false, iAmmoElapsed);
++        if (standard.log)
++            Msg("[OC_SHOT] t=%u %s -> %s weapon=%s period=%.3f factor=%.3f power=%.3f",
++                Device.dwTimeGlobal, shooter->cName().c_str(), enemy ? enemy->cName().c_str() : "<no enemy>", cNameSect().c_str(),
++                actual_period, factor, power);
++    }
++    else
++    {
++        for (int i = 0; i < l_cartridge.param_s.buckShot; ++i)
++            FireBullet(P, D, fire_disp, l_cartridge, H_Parent()->ID(), ID(), SendHit, iAmmoElapsed);
+     }
+ 
+     StartShotParticles();
+diff --git a/src/xrGame/ai/monsters/basemonster/base_monster.cpp b/src/xrGame/ai/monsters/basemonster/base_monster.cpp
+index 5e22ef0..1154a9a 100644
+--- a/src/xrGame/ai/monsters/basemonster/base_monster.cpp
++++ b/src/xrGame/ai/monsters/basemonster/base_monster.cpp
+@@ -425,11 +425,11 @@ void CBaseMonster::Hit(SHit* pHDS)
+     if (invulnerable())
+         return;
+ 
+-    if (g_Alive())
++    if (g_Alive() && !pHDS->online_combat_standard)
+         if (!critically_wounded())
+             update_critical_wounded(pHDS->boneID, pHDS->power);
+ 
+-    if (pHDS->hit_type == ALife::eHitTypeFireWound && has_protections_sect)
++    if (!pHDS->online_combat_standard && pHDS->hit_type == ALife::eHitTypeFireWound && has_protections_sect)
+     {
+         float& hit_power = pHDS->power;
+         float ap = pHDS->armor_piercing;
+diff --git a/src/xrGame/ai/monsters/basemonster/base_monster.h b/src/xrGame/ai/monsters/basemonster/base_monster.h
+index 6760c7a..0de491a 100644
+--- a/src/xrGame/ai/monsters/basemonster/base_monster.h
++++ b/src/xrGame/ai/monsters/basemonster/base_monster.h
+@@ -142,6 +142,8 @@ public:
+         ALife::EHitType hit_type = ALife::eHitTypeWound, bool draw_hit_marks = true);
+ 
+     virtual void HitEntityInJump(const CEntity* pEntity) {}
++    // Scoped to the current animation hit callback (never accumulates idle time).
++    float online_combat_attack_period = 0.f;
+     virtual void on_before_sell(CInventoryItem* item);
+     virtual bool unlimited_ammo() override { return false; }
+ 
+diff --git a/src/xrGame/ai/monsters/basemonster/base_monster_feel.cpp b/src/xrGame/ai/monsters/basemonster/base_monster_feel.cpp
+index c3421d0..7304552 100644
+--- a/src/xrGame/ai/monsters/basemonster/base_monster_feel.cpp
++++ b/src/xrGame/ai/monsters/basemonster/base_monster_feel.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include "pch_script.h"
+ #include "base_monster.h"
++#include "OnlineCombatStandard.h"
+ #include "Actor.h"
+ #include "ActorEffector.h"
+ #include "ai/monsters/ai_monster_effector.h"
+@@ -118,6 +119,7 @@ void CBaseMonster::HitEntity(
+         HS.p_in_bone_space = (position_in_bone_space); //		l_P.w_vec3	(position_in_bone_space);
+         HS.impulse = (impulse); //		l_P.w_float	(impulse);
+         HS.hit_type = hit_type; //		l_P.w_u16	( u16(ALife::eHitTypeWound) );
++        OnlineCombat::prepare_attack_hit(HS, this, pEntity, online_combat_attack_period);
+         HS.Write_Packet(l_P);
+         u_EventSend(l_P);
+ 
+diff --git a/src/xrGame/ai/monsters/burer/burer.cpp b/src/xrGame/ai/monsters/burer/burer.cpp
+index 2b9dea8..ac83a66 100644
+--- a/src/xrGame/ai/monsters/burer/burer.cpp
++++ b/src/xrGame/ai/monsters/burer/burer.cpp
+@@ -453,6 +453,11 @@ void CBurer::StopTeleObjectParticle(CGameObject* pO)
+ 
+ void CBurer::Hit(SHit* pHDS)
+ {
++    if (pHDS->online_combat_standard)
++    {
++        inherited::Hit(pHDS);
++        return;
++    }
+     if (m_shield_active && pHDS->hit_type == ALife::eHitTypeFireWound && Device.dwFrame != last_hit_frame)
+     {
+         // вычислить позицию и направленность партикла
+diff --git a/src/xrGame/ai/monsters/control_animation_base.cpp b/src/xrGame/ai/monsters/control_animation_base.cpp
+index c5bfc22..c45acb7 100644
+--- a/src/xrGame/ai/monsters/control_animation_base.cpp
++++ b/src/xrGame/ai/monsters/control_animation_base.cpp
+@@ -11,6 +11,7 @@
+ #include "monster_event_manager.h"
+ #include "control_jump.h"
+ #include "sound_player.h"
++#include "OnlineCombatStandard.h"
+ 
+ // DEBUG purpose only
+ constexpr pcstr dbg_action_name_table[] = {"ACT_STAND_IDLE", "ACT_SIT_IDLE", "ACT_LIE_IDLE", "ACT_WALK_FWD", "ACT_WALK_BKWD",
+@@ -642,7 +643,25 @@ void CControlAnimationBase::check_hit(MotionID motion, float time_perc)
+         should_hit = false;
+ 
+     if (should_hit)
++    {
++        float period = 0.f;
++        if (OnlineCombat::eligible(m_object, enemy))
++        {
++            auto* animated = smart_cast<IKinematicsAnimated*>(m_object->Visual());
++            if (animated && motion.valid())
++            {
++                unsigned markers = 0;
++                for (const auto& attack : m_attack_anims)
++                    if (attack.motion == motion)
++                        ++markers;
++                period = animated->get_animation_length(motion) / float(_max(1u, markers));
++            }
++        }
++        const float previous = m_object->online_combat_attack_period;
++        m_object->online_combat_attack_period = period;
+         m_object->HitEntity(enemy, params.hit_power, params.impulse, params.impulse_dir);
++        m_object->online_combat_attack_period = previous;
++    }
+ 
+     m_object->MeleeChecker.on_hit_attempt(should_hit);
+ }
+diff --git a/src/xrGame/ai/stalker/ai_stalker.h b/src/xrGame/ai/stalker/ai_stalker.h
+index 3da7380..0359ac8 100644
+--- a/src/xrGame/ai/stalker/ai_stalker.h
++++ b/src/xrGame/ai/stalker/ai_stalker.h
+@@ -186,6 +186,7 @@ public:
+ 
+     virtual void g_WeaponBones(int& L, int& R1, int& R2);
+     virtual void g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D);
++    void fire_params_impl(const CHudItem* pHudItem, Fvector& P, Fvector& D, bool weapon_recoil);
+     virtual void HitSignal(float P, Fvector& vLocalDir, IGameObject* who, s16 element);
+     virtual void Die(IGameObject* who);
+ 
+diff --git a/src/xrGame/ai/stalker/ai_stalker_fire.cpp b/src/xrGame/ai/stalker/ai_stalker_fire.cpp
+index 544bfac..5d3735c 100644
+--- a/src/xrGame/ai/stalker/ai_stalker_fire.cpp
++++ b/src/xrGame/ai/stalker/ai_stalker_fire.cpp
+@@ -104,6 +104,11 @@ float CAI_Stalker::GetWeaponAccuracy() const
+ }
+ 
+ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
++{
++    fire_params_impl(pHudItem, P, D, true);
++}
++
++void CAI_Stalker::fire_params_impl(const CHudItem* pHudItem, Fvector& P, Fvector& D, bool weapon_recoil)
+ {
+     //.	VERIFY				(inventory().ActiveItem());
+     if (!inventory().ActiveItem())
+@@ -132,7 +137,7 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
+         P = eye_matrix.c;
+         D = eye_matrix.k;
+ 
+-        if (weapon_shot_effector().IsActive())
++        if (weapon_recoil && weapon_shot_effector().IsActive())
+             D = weapon_shot_effector_direction(D);
+ 
+         VERIFY(!fis_zero(D.square_magnitude()));
+@@ -168,14 +173,14 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
+         {
+             P = eye_matrix.c;
+             D = eye_matrix.k;
+-            if (weapon_shot_effector().IsActive())
++            if (weapon_recoil && weapon_shot_effector().IsActive())
+                 D = weapon_shot_effector_direction(D);
+             VERIFY(!fis_zero(D.square_magnitude()));
+         }
+         else
+         {
+             D.setHP(-movement().m_head.current.yaw, -movement().m_head.current.pitch);
+-            if (weapon_shot_effector().IsActive())
++            if (weapon_recoil && weapon_shot_effector().IsActive())
+                 D = weapon_shot_effector_direction(D);
+             Center(P);
+             P.mad(D, .5f);
+@@ -192,7 +197,7 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
+     {
+         P = eye_matrix.c;
+         D = eye_matrix.k;
+-        if (weapon_shot_effector().IsActive())
++        if (weapon_recoil && weapon_shot_effector().IsActive())
+             D = weapon_shot_effector_direction(D);
+ 
+         VERIFY(!fis_zero(D.square_magnitude()));
+@@ -228,7 +233,7 @@ void CAI_Stalker::Hit(SHit* pHDS)
+ {
+     //хит может меняться в зависимости от ранга (новички получают больше хита, чем ветераны)
+     SHit HDS = *pHDS;
+-    HDS.add_wound = true;
++    HDS.add_wound = !HDS.online_combat_standard;
+ 
+     //AVO: get bone names from IDs
+     //if (HDS.whoID == 0) // if shot by actor
+@@ -238,9 +243,9 @@ void CAI_Stalker::Hit(SHit* pHDS)
+     //}
+     //-AVO
+ 
+-    float hit_power = HDS.power * m_fRankImmunity;
++    float hit_power = HDS.online_combat_standard ? HDS.power : HDS.power * m_fRankImmunity;
+ 
+-    if (m_boneHitProtection && HDS.hit_type == ALife::eHitTypeFireWound)
++    if (!HDS.online_combat_standard && m_boneHitProtection && HDS.hit_type == ALife::eHitTypeFireWound)
+     {
+         const float BoneArmor = m_boneHitProtection->getBoneArmor(HDS.bone());
+ 
+@@ -331,7 +336,7 @@ void CAI_Stalker::Hit(SHit* pHDS)
+ //        if (best_weapon())
+ //            weapon_type = best_weapon()->object().ef_weapon_type();
+ 
+-        if (!wounded() && !already_critically_wounded)
++        if (!HDS.online_combat_standard && !wounded() && !already_critically_wounded)
+         {
+             bool became_critically_wounded = update_critical_wounded(HDS.boneID, HDS.power);
+             if (!became_critically_wounded && animation().script_animations().empty() && (HDS.bone() != BI_NONE))
+diff --git a/src/xrGame/entity_alive.cpp b/src/xrGame/entity_alive.cpp
+index d217bdd..db623ec 100644
+--- a/src/xrGame/entity_alive.cpp
++++ b/src/xrGame/entity_alive.cpp
+@@ -1,5 +1,6 @@
+ #include "pch_script.h"
+ #include "entity_alive.h"
++#include "OnlineCombatStandard.h"
+ #include "InventoryOwner.h"
+ #include "Inventory.h"
+ #include "xrPhysics/PhysicsShell.h"
+@@ -268,8 +269,11 @@ void CEntityAlive::Hit(SHit* pHDS)
+     if (HDS.hit_type == ALife::eHitTypeWound_2)
+         HDS.hit_type = ALife::eHitTypeWound;
+     //-------------------------------------------------------------------
+-    CDamageManager::HitScale(
+-        HDS.boneID, conditions().hit_bone_scale(), conditions().wound_bone_scale(), pHDS->aim_bullet);
++    const bool log_standard = HDS.online_combat_standard && OnlineCombat::profile().log;
++    const float hp_before = log_standard ? conditions().GetHealth() : 0.f;
++    if (!HDS.online_combat_standard)
++        CDamageManager::HitScale(
++            HDS.boneID, conditions().hit_bone_scale(), conditions().wound_bone_scale(), pHDS->aim_bullet);
+ 
+     //изменить состояние, перед тем как родительский класс обработает хит
+     CWound* pWound = conditions().ConditionHit(&HDS);
+@@ -292,6 +296,10 @@ void CEntityAlive::Hit(SHit* pHDS)
+     conditions().SetConditionDeltaTime(0);
+     //-------------------------------------------
+     inherited::Hit(&HDS);
++    if (log_standard)
++        Msg("[OC_HP] t=%u src=%u dst=%u before=%.5f after=%.5f loss=%.5f",
++            Device.dwTimeGlobal, unsigned(HDS.whoID), unsigned(ID()), hp_before,
++            conditions().GetHealth(), hp_before - conditions().GetHealth());
+ 
+     if (g_Alive() && IsGameTypeSingle())
+     {
+diff --git a/src/xrGame/object_handler_planner.h b/src/xrGame/object_handler_planner.h
+index 8924fbb..253d6d2 100644
+--- a/src/xrGame/object_handler_planner.h
++++ b/src/xrGame/object_handler_planner.h
+@@ -77,6 +77,16 @@ public:
+     virtual void update();
+     void add_item(CInventoryItem* inventory_item);
+     void remove_item(CInventoryItem* inventory_item);
++    // Average pause per shot, from the same parameters used by QueueWait.
++    float npc_combat_queue_pause(int magazine_size) const
++    {
++        const float max_burst = float(_max(1, magazine_size));
++        const float lo = _min(float(m_min_queue_size), max_burst);
++        const float hi = _min(float(m_max_queue_size), max_burst);
++        const float count = _max(1.f, 0.5f * (lo + hi));
++        const float pause_ms = 0.5f * (float(m_min_queue_interval) + float(m_max_queue_interval));
++        return pause_ms * 0.001f / count;
++    }
+     void set_goal(EObjectAction object_action, CGameObject* game_object, u32 min_queue_size, u32 max_queue_size,
+         u32 min_queue_interval, u32 max_queue_interval);
+ };

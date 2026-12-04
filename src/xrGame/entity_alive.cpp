@@ -1,5 +1,6 @@
 #include "pch_script.h"
 #include "entity_alive.h"
+#include "OnlineCombatStandard.h"
 #include "InventoryOwner.h"
 #include "Inventory.h"
 #include "xrPhysics/PhysicsShell.h"
@@ -268,8 +269,11 @@ void CEntityAlive::Hit(SHit* pHDS)
     if (HDS.hit_type == ALife::eHitTypeWound_2)
         HDS.hit_type = ALife::eHitTypeWound;
     //-------------------------------------------------------------------
-    CDamageManager::HitScale(
-        HDS.boneID, conditions().hit_bone_scale(), conditions().wound_bone_scale(), pHDS->aim_bullet);
+    const bool log_standard = HDS.online_combat_standard && OnlineCombat::profile().log;
+    const float hp_before = log_standard ? conditions().GetHealth() : 0.f;
+    if (!HDS.online_combat_standard)
+        CDamageManager::HitScale(
+            HDS.boneID, conditions().hit_bone_scale(), conditions().wound_bone_scale(), pHDS->aim_bullet);
 
     //изменить состояние, перед тем как родительский класс обработает хит
     CWound* pWound = conditions().ConditionHit(&HDS);
@@ -292,6 +296,10 @@ void CEntityAlive::Hit(SHit* pHDS)
     conditions().SetConditionDeltaTime(0);
     //-------------------------------------------
     inherited::Hit(&HDS);
+    if (log_standard)
+        Msg("[OC_HP] t=%u src=%u dst=%u before=%.5f after=%.5f loss=%.5f",
+            Device.dwTimeGlobal, unsigned(HDS.whoID), unsigned(ID()), hp_before,
+            conditions().GetHealth(), hp_before - conditions().GetHealth());
 
     if (g_Alive() && IsGameTypeSingle())
     {

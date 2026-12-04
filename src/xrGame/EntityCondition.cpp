@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "EntityCondition.h"
+#include "OnlineCombatStandard.h"
 #include "InventoryOwner.h"
 #include "CustomOutfit.h"
 #include "Inventory.h"
@@ -376,6 +377,15 @@ CWound* CEntityCondition::ConditionHit(SHit* pHDS)
     //кто нанес последний хит
     m_pWho = pHDS->who;
     m_iWhoID = (NULL != pHDS->who) ? pHDS->who->ID() : 0;
+
+    if (pHDS->online_combat_standard && OnlineCombat::eligible(pHDS->who, m_object))
+    {
+        // Already normalized once at event reception. No additional outfit,
+        // bone, immunity, bleeding or psy-health modifier for this hit.
+        m_fHealthLost = CanBeHarmed() ? pHDS->power * GetMaxHealth() : 0.f;
+        m_fDeltaHealth -= m_fHealthLost;
+        return nullptr;
+    }
 
     bool const is_special_hit_2_self = (pHDS->who == m_object) && (pHDS->boneID == BI_NONE);
 

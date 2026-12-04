@@ -64,6 +64,7 @@ SBullet::SBullet(const Fvector& position, const Fvector& direction, float starti
     wallmark_size = cartridge.param_s.fWallmarkSize;
     m_u8ColorID = cartridge.param_s.u8ColorID;
 
+    npc_combat_shot = cartridge.npc_combat_shot;
     bullet_material_idx = cartridge.bullet_material_idx;
     VERIFY(u16(-1) != bullet_material_idx);
 
@@ -580,7 +581,10 @@ bool CBulletManager::firetrace_callback(collide::rq_result& result, LPVOID param
     collide_position = Fvector().mad(bullet.bullet_pos, bullet.dir, result.range);
 
     float const air_resistance =
-        (GameID() == eGameIDSingle) ? Level().BulletManager().m_fAirResistanceK : bullet.air_resistance;
+        (GameID() == eGameIDSingle)
+            ? Level().BulletManager().m_fAirResistanceK *
+                (bullet.npc_combat_shot == ENpcCombatShot::Standard ? bullet.air_resistance : 1.f)
+            : bullet.air_resistance;
 
     CBulletManager& bullet_manager = Level().BulletManager();
     Fvector const gravity = {0.f, -bullet_manager.m_fGravityConst, 0.f};
@@ -603,10 +607,17 @@ bool CBulletManager::firetrace_callback(collide::rq_result& result, LPVOID param
     VERIFY(!(result.O->ID() == bullet.parent_id && bullet.fly_dist < parent_ignore_distance));
     IKinematics* const kinematics = smart_cast<IKinematics*>(result.O->Visual());
     if (!kinematics)
+    {
+        if (bullet.npc_combat_shot == ENpcCombatShot::Standard)
+            bullet.speed = 0.f;
         return (FALSE);
+    }
 
     CBoneData const& bone_data = kinematics->LL_GetData((u16)result.element);
     bullet_manager.RegisterEvent(EVENT_HIT, TRUE, &bullet, collide_position, result, bone_data.game_mtl_idx);
+    // A standard projectile can damage at most one dynamic object.
+    if (bullet.npc_combat_shot == ENpcCombatShot::Standard)
+        bullet.speed = 0.f;
     return (FALSE);
 }
 
@@ -692,7 +703,10 @@ bool CBulletManager::process_bullet(collide::rq_results& storage, SBullet& bulle
     float const time_delta = delta_time / 1000.f;
     Fvector const gravity = Fvector().set(0.f, -m_fGravityConst, 0.f);
 
-    float const air_resistance = (GameID() == eGameIDSingle) ? m_fAirResistanceK : bullet.air_resistance;
+    float const air_resistance =
+        (GameID() == eGameIDSingle)
+            ? m_fAirResistanceK * (bullet.npc_combat_shot == ENpcCombatShot::Standard ? bullet.air_resistance : 1.f)
+            : bullet.air_resistance;
     bullet.tracer_start_position = bullet.bullet_pos;
 
 #if 0 // def DEBUG

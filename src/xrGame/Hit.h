@@ -68,6 +68,7 @@ struct SHit
     float armor_piercing;
     bool add_wound;
     bool aim_bullet;
+    bool online_combat_standard = false; // SP-only hit flag, not an aim bonus
     //---------------------------------------------------
     // GE_HIT_STATISTIC
     u32 BulletID;

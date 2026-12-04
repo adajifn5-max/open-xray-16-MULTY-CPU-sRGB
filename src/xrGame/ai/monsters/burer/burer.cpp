@@ -453,6 +453,11 @@ void CBurer::StopTeleObjectParticle(CGameObject* pO)
 
 void CBurer::Hit(SHit* pHDS)
 {
+    if (pHDS->online_combat_standard)
+    {
+        inherited::Hit(pHDS);
+        return;
+    }
     if (m_shield_active && pHDS->hit_type == ALife::eHitTypeFireWound && Device.dwFrame != last_hit_frame)
     {
         // вычислить позицию и направленность партикла

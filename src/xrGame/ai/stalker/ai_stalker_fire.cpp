@@ -105,6 +105,11 @@ float CAI_Stalker::GetWeaponAccuracy() const
 
 void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
 {
+    fire_params_impl(pHudItem, P, D, true);
+}
+
+void CAI_Stalker::fire_params_impl(const CHudItem* pHudItem, Fvector& P, Fvector& D, bool weapon_recoil)
+{
     //.	VERIFY				(inventory().ActiveItem());
     if (!inventory().ActiveItem())
     {
@@ -132,7 +137,7 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
         P = eye_matrix.c;
         D = eye_matrix.k;
 
-        if (weapon_shot_effector().IsActive())
+        if (weapon_recoil && weapon_shot_effector().IsActive())
             D = weapon_shot_effector_direction(D);
 
         VERIFY(!fis_zero(D.square_magnitude()));
@@ -168,14 +173,14 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
         {
             P = eye_matrix.c;
             D = eye_matrix.k;
-            if (weapon_shot_effector().IsActive())
+            if (weapon_recoil && weapon_shot_effector().IsActive())
                 D = weapon_shot_effector_direction(D);
             VERIFY(!fis_zero(D.square_magnitude()));
         }
         else
         {
             D.setHP(-movement().m_head.current.yaw, -movement().m_head.current.pitch);
-            if (weapon_shot_effector().IsActive())
+            if (weapon_recoil && weapon_shot_effector().IsActive())
                 D = weapon_shot_effector_direction(D);
             Center(P);
             P.mad(D, .5f);
@@ -192,7 +197,7 @@ void CAI_Stalker::g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D)
     {
         P = eye_matrix.c;
         D = eye_matrix.k;
-        if (weapon_shot_effector().IsActive())
+        if (weapon_recoil && weapon_shot_effector().IsActive())
             D = weapon_shot_effector_direction(D);
 
         VERIFY(!fis_zero(D.square_magnitude()));
@@ -228,7 +233,7 @@ void CAI_Stalker::Hit(SHit* pHDS)
 {
     //хит может меняться в зависимости от ранга (новички получают больше хита, чем ветераны)
     SHit HDS = *pHDS;
-    HDS.add_wound = true;
+    HDS.add_wound = !HDS.online_combat_standard;
 
     //AVO: get bone names from IDs
     //if (HDS.whoID == 0) // if shot by actor
@@ -238,9 +243,9 @@ void CAI_Stalker::Hit(SHit* pHDS)
     //}
     //-AVO
 
-    float hit_power = HDS.power * m_fRankImmunity;
+    float hit_power = HDS.online_combat_standard ? HDS.power : HDS.power * m_fRankImmunity;
 
-    if (m_boneHitProtection && HDS.hit_type == ALife::eHitTypeFireWound)
+    if (!HDS.online_combat_standard && m_boneHitProtection && HDS.hit_type == ALife::eHitTypeFireWound)
     {
         const float BoneArmor = m_boneHitProtection->getBoneArmor(HDS.bone());
 
@@ -331,7 +336,7 @@ void CAI_Stalker::Hit(SHit* pHDS)
 //        if (best_weapon())
 //            weapon_type = best_weapon()->object().ef_weapon_type();
 
-        if (!wounded() && !already_critically_wounded)
+        if (!HDS.online_combat_standard && !wounded() && !already_critically_wounded)
         {
             bool became_critically_wounded = update_critical_wounded(HDS.boneID, HDS.power);
             if (!became_critically_wounded && animation().script_animations().empty() && (HDS.bone() != BI_NONE))

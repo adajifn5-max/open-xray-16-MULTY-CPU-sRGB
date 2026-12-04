@@ -19,6 +19,9 @@ struct SCartridgeParam
 };
 #pragma pack(pop)
 
+// Runtime-only shot routing; never serialized with ammunition.
+enum class ENpcCombatShot : u8 { Normal, Original, Standard };
+
 class CCartridge : public IAnticheatDumpable
 {
 public:
@@ -37,6 +40,7 @@ public:
         cf4to1Tracer     = 1 << 5,
     };
     SCartridgeParam param_s;
+    ENpcCombatShot npc_combat_shot{ENpcCombatShot::Normal};
 
     u8 m_LocalAmmoType;
 

@@ -11,6 +11,8 @@
 #include "monster_event_manager.h"
 #include "control_jump.h"
 #include "sound_player.h"
+#include "OnlineCombatStandard.h"
+#include "ai/stalker/ai_stalker.h"
 
 // DEBUG purpose only
 constexpr pcstr dbg_action_name_table[] = {"ACT_STAND_IDLE", "ACT_SIT_IDLE", "ACT_LIE_IDLE", "ACT_WALK_FWD", "ACT_WALK_BKWD",
@@ -615,36 +617,157 @@ void CControlAnimationBase::check_hit(MotionID motion, float time_perc)
 
     m_object->sound().play(MonsterSound::eMonsterSoundAttackHit);
 
-    bool should_hit = true;
-    // определить дистанцию до врага
-    Fvector d;
-    d.sub(enemy->Position(), m_object->Position());
-    if (d.magnitude() > params.dist)
-        should_hit = false;
+    //bool should_hit = true;
+    //// определить дистанцию до врага
+    //Fvector d;
+    //d.sub(enemy->Position(), m_object->Position());
+    //if (d.magnitude() > params.dist)
+    //    should_hit = false;
 
-    // проверка на  Field-Of-Hit
-    float my_h, my_p;
-    float h, p;
+    const bool standard =
+    OnlineCombat::eligible(m_object, enemy);
 
-    m_object->Direction().getHP(my_h, my_p);
-    d.getHP(h, p);
+Fvector d;
+d.sub(enemy->Position(), m_object->Position());
 
-    float from = angle_normalize(my_h + params.foh.from_yaw);
-    float to = angle_normalize(my_h + params.foh.to_yaw);
+const float root_dist = d.magnitude();
 
-    if (!is_angle_between(h, from, to))
-        should_hit = false;
+float hit_dist = root_dist;
+bool contact = true;
 
-    from = angle_normalize(my_p + params.foh.from_pitch);
-    to = angle_normalize(my_p + params.foh.to_pitch);
+if (standard)
+{
+    hit_dist = m_object->MeleeChecker.distance_to_enemy(
+        enemy, &contact);
+}
 
-    if (!is_angle_between(p, from, to))
-        should_hit = false;
+bool should_hit =
+    contact && hit_dist <= params.dist;
 
+//    // проверка на  Field-Of-Hit
+//    float my_h, my_p;
+//    float h, p;
+//
+//    m_object->Direction().getHP(my_h, my_p);
+//    d.getHP(h, p);
+//
+//    float from = angle_normalize(my_h + params.foh.from_yaw);
+//    float to = angle_normalize(my_h + params.foh.to_yaw);
+//
+//    if (!is_angle_between(h, from, to))
+//        should_hit = false;
+//
+//    from = angle_normalize(my_p + params.foh.from_pitch);
+//    to = angle_normalize(my_p + params.foh.to_pitch);
+//
+//    if (!is_angle_between(p, from, to))
+//        should_hit = false;
+//    if (standard && OnlineCombat::profile().log)
+//{
+//    Msg("[OC_MELEE] t=%u src=%u dst=%u "
+//        "root=%.3f dist=%.3f limit=%.3f "
+//        "start=%.3f stop=%.3f "
+//        "contact=%u result=%u",
+//        Device.dwTimeGlobal,
+//        unsigned(m_object->ID()),
+//        unsigned(enemy->ID()),
+//        root_dist,
+//        hit_dist,
+//        params.dist,
+//        m_object->MeleeChecker.get_min_distance(),
+//        m_object->MeleeChecker.get_max_distance(),
+//        unsigned(contact),
+//        unsigned(should_hit));
+//}
+
+//const bool npc_target =
+//    standard && smart_cast<const CAI_Stalker*>(enemy);
+
+float my_h, my_p;
+float h, p;
+
+m_object->Direction().getHP(my_h, my_p);
+d.getHP(h, p);
+
+float yaw_from = params.foh.from_yaw;
+float yaw_to   = params.foh.to_yaw;
+
+//if (npc_target)
+if (standard)
+{
+    constexpr float min_yaw = PI_DIV_4;
+
+    yaw_from = _min(yaw_from, -min_yaw);
+    yaw_to   = _max(yaw_to,    min_yaw);
+}
+
+const bool yaw_ok = is_angle_between(
+    h,
+    angle_normalize(my_h + yaw_from),
+    angle_normalize(my_h + yaw_to));
+
+const bool pitch_ok = is_angle_between(
+    p,
+    angle_normalize(my_p + params.foh.from_pitch),
+    angle_normalize(my_p + params.foh.to_pitch));
+
+should_hit = should_hit && yaw_ok && pitch_ok;
+
+if (standard && OnlineCombat::profile().log)
+{
+    Msg("[OC_MELEE] t=%u src=%u dst=%u "
+        "root=%.3f dist=%.3f limit=%.3f "
+        "start=%.3f stop=%.3f "
+        "contact=%u result=%u "
+        "yaw=%.2f pitch=%.2f "
+        "yaw_ok=%u pitch_ok=%u",
+        Device.dwTimeGlobal,
+        unsigned(m_object->ID()),
+        unsigned(enemy->ID()),
+        root_dist,
+        hit_dist,
+        params.dist,
+        m_object->MeleeChecker.get_min_distance(),
+        m_object->MeleeChecker.get_max_distance(),
+        unsigned(contact),
+        unsigned(should_hit),
+        rad2deg(angle_normalize_signed(h - my_h)),
+        rad2deg(angle_normalize_signed(p - my_p)),
+        unsigned(yaw_ok),
+        unsigned(pitch_ok));
+}
     if (should_hit)
+    {
+        float period = 0.f;
+        if (OnlineCombat::eligible(m_object, enemy))
+        {
+            auto* animated = smart_cast<IKinematicsAnimated*>(m_object->Visual());
+            if (animated && motion.valid())
+            {
+                unsigned markers = 0;
+                for (const auto& attack : m_attack_anims)
+                    if (attack.motion == motion)
+                        ++markers;
+                period = animated->get_animation_length(motion) / float(_max(1u, markers));
+            }
+        }
+        const float previous = m_object->online_combat_attack_period;
+        m_object->online_combat_attack_period = period;
         m_object->HitEntity(enemy, params.hit_power, params.impulse, params.impulse_dir);
+        m_object->online_combat_attack_period = previous;
+    }
 
+   // m_object->MeleeChecker.on_hit_attempt(should_hit);
+    /*if (!npc_target ||
+    (contact && (should_hit || hit_dist > params.dist)))
+{
     m_object->MeleeChecker.on_hit_attempt(should_hit);
+}*/
+    if (!standard ||
+    (contact && (should_hit || hit_dist > params.dist)))
+{
+    m_object->MeleeChecker.on_hit_attempt(should_hit);
+}
 }
 
 void parse_anim_params(LPCSTR val, SAAParam& anim)

@@ -38,6 +38,7 @@ struct SBullet
         u16 _storage{};
     } flags;
     u16 bullet_material_idx;
+    ENpcCombatShot npc_combat_shot{ENpcCombatShot::Normal};
 
     Fvector bullet_pos; //текущая позиция
     Fvector dir;

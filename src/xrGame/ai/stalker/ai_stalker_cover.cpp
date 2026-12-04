@@ -28,6 +28,9 @@
 #include "Weapon.h"
 
 extern const float MIN_SUITABLE_ENEMY_DISTANCE = 3.f;
+static constexpr u32 NO_COVER_RETRY_TIME = 2000;
+static constexpr float NO_COVER_SELF_DISTANCE = 2.f;
+static constexpr float NO_COVER_ENEMY_DISTANCE = 3.f;
 
 #ifdef _DEBUG
 static int g_advance_search_count = 0;
@@ -167,11 +170,32 @@ void CAI_Stalker::update_best_cover_actuality(const Fvector& position_to_cover_f
     if (!m_best_cover_actual)
         return;
 
-    if (!m_best_cover)
+   /* if (!m_best_cover)
     {
         m_best_cover_actual = false;
         return;
-    }
+    }*/
+
+    if (!m_best_cover)
+{
+    const bool time_expired =
+        Device.dwTimeGlobal - m_no_cover_search_time >=
+        NO_COVER_RETRY_TIME;
+
+    const bool self_moved =
+        Position().distance_to_sqr(m_no_cover_self_position) >=
+        _sqr(NO_COVER_SELF_DISTANCE);
+
+    const bool enemy_moved =
+        position_to_cover_from.distance_to_sqr(
+            m_no_cover_enemy_position) >=
+        _sqr(NO_COVER_ENEMY_DISTANCE);
+
+    if (time_expired || self_moved || enemy_moved)
+        m_best_cover_actual = false;
+
+    return;
+}
 
     if (m_best_cover->m_is_smart_cover)
     {
@@ -212,9 +236,10 @@ void CAI_Stalker::update_best_cover_actuality(const Fvector& position_to_cover_f
     //		return;
     //	}
 
-    if (false) //! m_best_cover_can_try_advance)
-        return;
-
+    //if (false) //! m_best_cover_can_try_advance)
+     //   return;
+    if (!m_best_cover_can_try_advance)
+    return;
     if (m_best_cover_advance_cover == m_best_cover)
         return;
 
@@ -228,8 +253,19 @@ void CAI_Stalker::update_best_cover_actuality(const Fvector& position_to_cover_f
     ++g_advance_search_count;
 #endif
     m_ce_best->setup(position_to_cover_from, MIN_SUITABLE_ENEMY_DISTANCE, 170.f, MIN_SUITABLE_ENEMY_DISTANCE);
-    m_best_cover =
-        ai().cover_manager().best_cover(Position(), 10.f, *m_ce_best, CStalkerMovementRestrictor(this, true));
+  //  m_best_cover =
+       // ai().cover_manager().best_cover(Position(), 10.f, *m_ce_best, CStalkerMovementRestrictor(this, true));
+const CCoverPoint* candidate =
+    ai().cover_manager().best_cover(
+        Position(), 10.f, *m_ce_best,
+        CStalkerMovementRestrictor(this, true));
+
+if (candidate && candidate != m_best_cover)
+{
+    on_best_cover_changed(candidate, m_best_cover);
+    m_best_cover = candidate;
+    m_best_cover_value = best_cover_value(position_to_cover_from);
+}
 }
 
 const CCoverPoint* CAI_Stalker::best_cover(const Fvector& position_to_cover_from)
@@ -258,6 +294,13 @@ const CCoverPoint* CAI_Stalker::best_cover(const Fvector& position_to_cover_from
     }
 
     m_best_cover_value = m_best_cover ? best_cover_value(position_to_cover_from) : flt_max;
+
+    if (!m_best_cover)
+{
+    m_no_cover_search_time = Device.dwTimeGlobal;
+    m_no_cover_self_position = Position();
+    m_no_cover_enemy_position = position_to_cover_from;
+}
 
     agent_manager().member().member(this).cover(m_best_cover);
 

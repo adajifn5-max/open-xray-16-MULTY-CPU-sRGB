@@ -3,13 +3,53 @@
 #include "basemonster/base_monster.h"
 #include "Include/xrRender/KinematicsAnimated.h"
 #include "xrEngine/xr_collide_form.h"
+#include "OnlineCombatStandard.h"
+#include "Level.h"
 
 #define MAX_TRACE_ENEMY_RANGE 6.f
 
-float CMeleeChecker::distance_to_enemy(const CEntityAlive* enemy)
+//float CMeleeChecker::distance_to_enemy(const CEntityAlive* enemy)
+//{
+//    float dist = enemy->Position().distance_to(m_object->Position());
+//    if (dist > MAX_TRACE_ENEMY_RANGE)
+//        return dist;
+//
+//    Fvector enemy_center;
+//    enemy->Center(enemy_center);
+//
+//    Fvector my_head_pos = get_head_position(m_object);
+//
+//    Fvector dir;
+//    dir.sub(enemy_center, my_head_pos);
+//    dir.normalize_safe();
+//
+//    collide::ray_defs r_query(
+//        my_head_pos, dir, MAX_TRACE_ENEMY_RANGE, CDB::OPT_CULL | CDB::OPT_ONLYNEAREST, collide::rqtObject);
+//    r_res.r_clear();
+//
+//    if (m_object->GetCForm()->_RayQuery(r_query, r_res))
+//    {
+//        if (r_res.r_begin()->O == enemy)
+//            dist = r_res.r_begin()->range;
+//    }
+//
+//    return (dist);
+//}
+
+float CMeleeChecker::distance_to_enemy(
+    const CEntityAlive* enemy,
+    bool* contact)
 {
-    float dist = enemy->Position().distance_to(m_object->Position());
-    if (dist > MAX_TRACE_ENEMY_RANGE)
+    if (contact)
+        *contact = false;
+
+    float dist =
+        enemy->Position().distance_to(m_object->Position());
+
+    const bool standard =
+        OnlineCombat::eligible(m_object, enemy);
+
+    if (dist > MAX_TRACE_ENEMY_RANGE && !contact)
         return dist;
 
     Fvector enemy_center;
@@ -19,19 +59,63 @@ float CMeleeChecker::distance_to_enemy(const CEntityAlive* enemy)
 
     Fvector dir;
     dir.sub(enemy_center, my_head_pos);
+
+    const float center_dist = dir.magnitude();
+
+    if (standard && center_dist <= EPS_L)
+        return dist;
+
     dir.normalize_safe();
 
+    const float trace_range = standard
+        ? _max(MAX_TRACE_ENEMY_RANGE, center_dist + EPS_L)
+        : MAX_TRACE_ENEMY_RANGE;
+
+    const u32 flags = standard
+        ? CDB::OPT_ONLYNEAREST
+        : CDB::OPT_CULL | CDB::OPT_ONLYNEAREST;
+
     collide::ray_defs r_query(
-        my_head_pos, dir, MAX_TRACE_ENEMY_RANGE, CDB::OPT_CULL | CDB::OPT_ONLYNEAREST, collide::rqtObject);
+        my_head_pos,
+        dir,
+        trace_range,
+        flags,
+        collide::rqtObject);
+
     r_res.r_clear();
 
-    if (m_object->GetCForm()->_RayQuery(r_query, r_res))
+    auto* form = standard
+        ? enemy->GetCForm()
+        : m_object->GetCForm();
+
+    if (form && form->_RayQuery(r_query, r_res)
+        && r_res.r_count() > 0)
     {
         if (r_res.r_begin()->O == enemy)
+        {
             dist = r_res.r_begin()->range;
+
+            if (contact)
+            {
+                collide::rq_result obstacle;
+
+                const bool blocked =
+                    dist > EPS_L &&
+                    Level().ObjectSpace.RayPick(
+                        my_head_pos,
+                        dir,
+                        dist,
+                        collide::rqtBoth,
+                        obstacle,
+                        m_object) &&
+                    obstacle.O != enemy;
+
+                *contact = !blocked;
+            }
+        }
     }
 
-    return (dist);
+    return dist;
 }
 
 void CMeleeChecker::on_hit_attempt(bool hit_success)

@@ -142,6 +142,8 @@ public:
         ALife::EHitType hit_type = ALife::eHitTypeWound, bool draw_hit_marks = true);
 
     virtual void HitEntityInJump(const CEntity* pEntity) {}
+    // Scoped to the current animation hit callback (never accumulates idle time).
+    float online_combat_attack_period = 0.f;
     virtual void on_before_sell(CInventoryItem* item);
     virtual bool unlimited_ammo() override { return false; }
 

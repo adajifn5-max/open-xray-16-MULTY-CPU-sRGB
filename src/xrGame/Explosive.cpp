@@ -5,6 +5,8 @@
 #include "StdAfx.h"
 
 #include "Explosive.h"
+#include "OnlineCombatStandard.h"
+#include "CustomMonster.h"
 
 #include "xrPhysics/PhysicsShell.h"
 #include "Entity.h"
@@ -380,6 +382,10 @@ void CExplosive::Explode()
     else
         SendHits = false;
 
+    const bool common_blast = IsGameTypeSingle() && OnlineCombat::profile().enabled &&
+        m_fBlastHit > 0.f && m_fBlastRadius > 0.f &&
+        !smart_cast<CActor*>(Level().Objects.net_Find(Initiator())) &&
+        smart_cast<CCustomMonster*>(Level().Objects.net_Find(Initiator())) != nullptr;
     for (int i = 0; i < m_iFragsNum; ++i)
     {
         frag_dir.random_dir();
@@ -394,6 +400,8 @@ void CExplosive::Explode()
         cartridge.param_s.fWallmarkSize = fWallmarkSize;
         cartridge.bullet_material_idx = GMLib.GetMaterialIdx(WEAPON_MATERIAL_NAME);
         cartridge.m_flags.set(CCartridge::cfTracer, FALSE);
+        if (common_blast)
+            cartridge.npc_combat_shot = ENpcCombatShot::Original;
 
         Level().BulletManager().AddBullet(pos, frag_dir, m_fFragmentSpeed, m_fFragHit, m_fFragHitImpulse, Initiator(),
             cast_game_object()->ID(), m_eHitTypeFrag, m_fFragsRadius, cartridge, 1.f, SendHits);
@@ -712,6 +720,8 @@ void CExplosive::ExplodeWaveProcessObject(collide::rq_results& storage, CPhysics
         HS.impulse = l_impuls; //		P.w_float		(l_impuls);
         HS.hit_type = (m_eHitTypeBlast); //		P.w_u16			(u16(m_eHitTypeBlast));
         HS.boneID = 0; //		P.w_s16			(0);
+        OnlineCombat::prepare_attack_hit(HS, Level().Objects.net_Find(Initiator()), l_pGO,
+            OnlineCombat::profile().explosive_period, l_effect);
         HS.Write_Packet(P);
         cast_game_object()->u_EventSend(P);
     }

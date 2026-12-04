@@ -425,11 +425,11 @@ void CBaseMonster::Hit(SHit* pHDS)
     if (invulnerable())
         return;
 
-    if (g_Alive())
+    if (g_Alive() && !pHDS->online_combat_standard)
         if (!critically_wounded())
             update_critical_wounded(pHDS->boneID, pHDS->power);
 
-    if (pHDS->hit_type == ALife::eHitTypeFireWound && has_protections_sect)
+    if (!pHDS->online_combat_standard && pHDS->hit_type == ALife::eHitTypeFireWound && has_protections_sect)
     {
         float& hit_power = pHDS->power;
         float ap = pHDS->armor_piercing;

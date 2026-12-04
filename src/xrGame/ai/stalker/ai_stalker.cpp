@@ -145,9 +145,19 @@ void CAI_Stalker::reinit()
 
     m_weapon_shot_random_seed = s32(Level().timeServer_Async());
 
-    m_best_cover = 0;
+    /*m_best_cover = 0;
     m_best_cover_actual = false;
-    m_best_cover_value = flt_max;
+    m_best_cover_value = flt_max;*/
+
+    m_best_cover = nullptr;
+m_best_cover_actual = false;
+m_best_cover_value = flt_max;
+m_best_cover_can_try_advance = false;
+m_best_cover_advance_cover = nullptr;
+
+m_no_cover_search_time = 0;
+m_no_cover_self_position.set(0.f, 0.f, 0.f);
+m_no_cover_enemy_position.set(0.f, 0.f, 0.f);
 
     m_throw_actual = false;
     m_computed_object_position = Fvector().set(flt_max, flt_max, flt_max);

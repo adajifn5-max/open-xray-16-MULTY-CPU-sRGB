@@ -33,10 +33,24 @@ CStalkerActionCombatBase::CStalkerActionCombatBase(CAI_Stalker* object, LPCSTR a
 {
 }
 
+//void CStalkerActionCombatBase::initialize()
+//{
+//    inherited::initialize();
+//    object().sound().remove_active_sounds(u32(eStalkerSoundMaskNoHumming));
+//}
+
 void CStalkerActionCombatBase::initialize()
 {
     inherited::initialize();
     object().sound().remove_active_sounds(u32(eStalkerSoundMaskNoHumming));
+
+    const auto* enemy = object().memory().enemy().selected();
+
+    Msg("[OC_AI] t=%u npc=%u enemy=%d action=%s",
+        Device.dwTimeGlobal,
+        object().ID(),
+        enemy ? int(enemy->ID()) : -1,
+        m_action_name);
 }
 
 void CStalkerActionCombatBase::finalize()

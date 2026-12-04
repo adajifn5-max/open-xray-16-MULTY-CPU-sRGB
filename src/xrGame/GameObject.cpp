@@ -1,6 +1,7 @@
 #include "pch_script.h"
 #include "xrCore/StutterProfile.h"
 #include "GameObject.h"
+#include "OnlineCombatStandard.h"
 #include "smart_cover_object.h"
 #include "space_restrictor.h"
 #include <typeinfo>
@@ -394,6 +395,7 @@ void CGameObject::OnEvent(NET_Packet& P, u16 type)
         break;
         }
         SetHitInfo(Hitter, Weapon, HDS.bone(), HDS.p_in_bone_space, HDS.dir);
+        OnlineCombat::prepare_received_hit(HDS, this);
         Hit(&HDS);
         //---------------------------------------------------------------------------
         if (GameID() != eGameIDSingle)

@@ -8,6 +8,7 @@
 
 #include "pch_script.h"
 #include "base_monster.h"
+#include "OnlineCombatStandard.h"
 #include "Actor.h"
 #include "ActorEffector.h"
 #include "ai/monsters/ai_monster_effector.h"
@@ -118,6 +119,7 @@ void CBaseMonster::HitEntity(
         HS.p_in_bone_space = (position_in_bone_space); //		l_P.w_vec3	(position_in_bone_space);
         HS.impulse = (impulse); //		l_P.w_float	(impulse);
         HS.hit_type = hit_type; //		l_P.w_u16	( u16(ALife::eHitTypeWound) );
+        OnlineCombat::prepare_attack_hit(HS, this, pEntity, online_combat_attack_period);
         HS.Write_Packet(l_P);
         u_EventSend(l_P);
 

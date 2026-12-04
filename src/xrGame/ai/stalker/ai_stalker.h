@@ -186,6 +186,7 @@ public:
 
     virtual void g_WeaponBones(int& L, int& R1, int& R2);
     virtual void g_fireParams(const CHudItem* pHudItem, Fvector& P, Fvector& D);
+    void fire_params_impl(const CHudItem* pHudItem, Fvector& P, Fvector& D, bool weapon_recoil);
     virtual void HitSignal(float P, Fvector& vLocalDir, IGameObject* who, s16 element);
     virtual void Die(IGameObject* who);
 
@@ -614,6 +615,9 @@ private:
     bool m_best_cover_actual;
     bool m_best_cover_can_try_advance;
     const CCoverPoint* m_best_cover_advance_cover;
+    u32 m_no_cover_search_time;
+Fvector m_no_cover_self_position;
+Fvector m_no_cover_enemy_position;
 
 public:
     const CCoverPoint* find_best_cover(const Fvector& position_to_cover_from);

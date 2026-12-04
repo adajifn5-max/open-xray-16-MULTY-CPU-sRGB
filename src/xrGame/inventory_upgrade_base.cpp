@@ -26,8 +26,8 @@ void UpgradeBase::construct(const shared_str& upgrade_id, Manager& manager_r)
     m_known = false;
 
 #ifndef MASTER_GOLD
-    if (pSettings->section_exist(m_id))
-        Msg("! Section of upgrade [%s] not exist!", m_id.c_str());
+  //  if (pSettings->section_exist(m_id))
+      //  Msg("! Section of upgrade [%s] not exist!", m_id.c_str());
 #endif
 }
 

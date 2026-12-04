@@ -34,7 +34,10 @@ public:
 
     // Получить расстояние от fire_bone до врага
     // Выполнить RayQuery от fire_bone в enemy.center
-    float distance_to_enemy(const CEntityAlive* enemy);
+  //  float distance_to_enemy(const CEntityAlive* enemy);
+    float distance_to_enemy(
+    const CEntityAlive* enemy,
+    bool* contact = nullptr);
 
     IC float get_min_distance();
     IC float get_max_distance();

@@ -49,6 +49,11 @@ bool CBulletManager::test_callback(const collide::ray_defs& rd, IGameObject* obj
         (!bullet->flags.ricochet_was))
         return FALSE;
 
+    // Standard projectiles collide with all objects, but do not use actor
+    // hit probability or create near-miss sounds. Damage is filtered below.
+    if (bullet->npc_combat_shot == ENpcCombatShot::Standard)
+        return TRUE;
+
     BOOL bRes = TRUE;
     CEntity* entity = smart_cast<CEntity*>(object);
     if (entity && entity->g_Alive() && (entity->ID() != bullet->parent_id))
@@ -254,6 +259,8 @@ void CBulletManager::FireShotmark(SBullet* bullet, const Fvector& vDir, const Fv
 
 void CBulletManager::StaticObjectHit(CBulletManager::_event& E)
 {
+    if (E.bullet.npc_combat_shot == ENpcCombatShot::Standard)
+        return;
     //	Fvector hit_normal;
     FireShotmark(&E.bullet, E.bullet.dir, E.point, E.R, E.tgt_material, E.normal);
     //	ObjectHit	(&E.bullet,					E.point, E.R, E.tgt_material, hit_normal);
@@ -264,6 +271,16 @@ void CBulletManager::DynamicObjectHit(CBulletManager::_event& E)
 {
     //только для динамических объектов
     VERIFY(E.R.O);
+
+    // Split shots: only original projectiles can damage the actor;
+    // only standard projectiles can damage other dynamic objects.
+    if (E.bullet.npc_combat_shot != ENpcCombatShot::Normal)
+    {
+        const bool actor = smart_cast<CActor*>(E.R.O) != nullptr;
+        if ((E.bullet.npc_combat_shot == ENpcCombatShot::Original && !actor) ||
+            (E.bullet.npc_combat_shot == ENpcCombatShot::Standard && actor))
+            return;
+    }
 
     if (CEntity* entity = smart_cast<CEntity*>(E.R.O))
     {
@@ -347,6 +364,8 @@ void CBulletManager::DynamicObjectHit(CBulletManager::_event& E)
         Hit.whoID = E.bullet.parent_id;
         Hit.weaponID = E.bullet.weapon_id;
         Hit.BulletID = E.bullet.m_dwID;
+
+        Hit.online_combat_standard = E.bullet.npc_combat_shot == ENpcCombatShot::Standard;
 
         NET_Packet np;
         Hit.Write_Packet(np);
