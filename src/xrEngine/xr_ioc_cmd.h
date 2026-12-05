@@ -441,7 +441,7 @@ public:
         else
             *value = v;
     }*/
-    virtual void GetStatus(TStatus& S)
+   /* virtual void GetStatus(TStatus& S)
     {
         xr_sprintf(S, sizeof(S), "%3.5f", *value);
     protected:
@@ -468,6 +468,39 @@ public:
     }
         while (xr_strlen(S) && ('0' == S[xr_strlen(S) - 1]))
             S[xr_strlen(S) - 1] = 0;
+    }*/
+    protected:
+    bool TrySetValue(pcstr args)
+    {
+        float v;
+
+        if (!console_parse::Float(args, v) ||
+            v < (min - EPS) ||
+            v > (max + EPS))
+        {
+            InvalidSyntax();
+            return false;
+        }
+
+        *value = v;
+        return true;
+    }
+
+public:
+    void Execute(pcstr args) override
+    {
+        TrySetValue(args);
+    }
+
+    void GetStatus(TStatus& S) override
+    {
+        xr_sprintf(S, sizeof(S), "%3.5f", *value);
+
+        while (xr_strlen(S) &&
+            ('0' == S[xr_strlen(S) - 1]))
+        {
+            S[xr_strlen(S) - 1] = 0;
+        }
     }
     virtual void Info(TInfo& I) { xr_sprintf(I, sizeof(I), "float value in range [%3.3f,%3.3f]", min, max); }
     virtual void fill_tips(vecTips& tips, u32 mode)

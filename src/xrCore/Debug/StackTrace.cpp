@@ -3,6 +3,7 @@
 #include "StackTrace.h"
 
 #include "Threading/ScopeLock.hpp"
+#include <cstdio>
 
 #ifdef XR_PLATFORM_WINDOWS
 #   include <DbgHelp.h>
@@ -102,6 +103,12 @@ StackTraceBuilder::StackTraceBuilder()
     if (!s_dbghelp)
         init_dbghelp();
 
+    // 2.10.5: the module handle alone does not prove that all required exports exist.
+    if (!s_dbghelp || !symGetOptions || !symSetOptions || !symInitialize ||
+        !symCleanup || !stackWalk || !symFunctionTableAccess || !symGetModuleBase ||
+        !symGetSymFromAddr || !symGetLineFromAddr)
+        return;
+
     u32 dwOptions = symGetOptions();
     symSetOptions(dwOptions | SYMOPT_DEFERRED_LOADS | SYMOPT_LOAD_LINES | SYMOPT_UNDNAME);
 
@@ -121,6 +128,9 @@ StackTraceBuilder::~StackTraceBuilder()
 
 bool StackTraceBuilder::GetNextStackFrameString(LPSTACKFRAME stackFrame, PCONTEXT threadCtx, xr_string& frameStr)
 {
+    if (!IsInitialized || !stackFrame || !threadCtx)
+        return false;
+
     BOOL result = stackWalk(MACHINE_TYPE, GetCurrentProcess(), GetCurrentThread(), stackFrame, threadCtx, nullptr,
         symFunctionTableAccess, symGetModuleBase, nullptr);
 
@@ -136,15 +146,24 @@ bool StackTraceBuilder::GetNextStackFrameString(LPSTACKFRAME stackFrame, PCONTEX
     /// Module name
     ///
     HINSTANCE hModule = (HINSTANCE)symGetModuleBase(GetCurrentProcess(), stackFrame->AddrPC.Offset);
+//     if (hModule && GetModuleFileName(hModule, formatBuff, _countof(formatBuff)))
+//     {
+//         frameStr.append(formatBuff);
+//     }
+    // 2.10.4: enforce a terminator for a truncated module path.
     if (hModule && GetModuleFileName(hModule, formatBuff, _countof(formatBuff)))
     {
+        formatBuff[sizeof(formatBuff) - 1] = '\0';
         frameStr.append(formatBuff);
     }
 
     ///
     /// Address
     ///
-    xr_sprintf(formatBuff, _countof(formatBuff), " at %p", stackFrame->AddrPC.Offset);
+//     xr_sprintf(formatBuff, _countof(formatBuff), " at %p", stackFrame->AddrPC.Offset);
+    // 2.10.4: bounded stack-frame formatting.
+    std::snprintf(formatBuff, sizeof(formatBuff), " at %p",
+        reinterpret_cast<void*>(static_cast<uintptr_t>(stackFrame->AddrPC.Offset)));
     frameStr.append(formatBuff);
 
     ///
@@ -162,11 +181,16 @@ bool StackTraceBuilder::GetNextStackFrameString(LPSTACKFRAME stackFrame, PCONTEX
     {
         if (dwFunctionOffset)
         {
-            xr_sprintf(formatBuff, _countof(formatBuff), " %s() + %Iu byte(s)", functionInfo->Name, dwFunctionOffset);
+//             xr_sprintf(formatBuff, _countof(formatBuff), " %s() + %Iu byte(s)", functionInfo->Name, dwFunctionOffset);
+            // 2.10.4: bounded stack-frame formatting.
+            std::snprintf(formatBuff, sizeof(formatBuff), " %s() + %zu byte(s)",
+                functionInfo->Name, static_cast<size_t>(dwFunctionOffset));
         }
         else
         {
-            xr_sprintf(formatBuff, _countof(formatBuff), " %s()", functionInfo->Name);
+//             xr_sprintf(formatBuff, _countof(formatBuff), " %s()", functionInfo->Name);
+            // 2.10.4: bounded stack-frame formatting.
+            std::snprintf(formatBuff, sizeof(formatBuff), " %s()", functionInfo->Name);
         }
         frameStr.append(formatBuff);
     }
@@ -184,12 +208,19 @@ bool StackTraceBuilder::GetNextStackFrameString(LPSTACKFRAME stackFrame, PCONTEX
     {
         if (dwLineOffset)
         {
-            xr_sprintf(formatBuff, _countof(formatBuff), " in %s line %u + %u byte(s)", sourceInfo.FileName,
-                sourceInfo.LineNumber, dwLineOffset);
+//             xr_sprintf(formatBuff, _countof(formatBuff), " in %s line %u + %u byte(s)", sourceInfo.FileName,
+//                 sourceInfo.LineNumber, dwLineOffset);
+            // 2.10.4: bounded stack-frame formatting.
+            std::snprintf(formatBuff, sizeof(formatBuff), " in %s line %lu + %lu byte(s)",
+                sourceInfo.FileName ? sourceInfo.FileName : "<unknown>",
+                static_cast<unsigned long>(sourceInfo.LineNumber), static_cast<unsigned long>(dwLineOffset));
         }
         else
         {
-            xr_sprintf(formatBuff, _countof(formatBuff), " in %s line %u", sourceInfo.FileName, sourceInfo.LineNumber);
+//             xr_sprintf(formatBuff, _countof(formatBuff), " in %s line %u", sourceInfo.FileName, sourceInfo.LineNumber);
+            // 2.10.4: bounded stack-frame formatting.
+            std::snprintf(formatBuff, sizeof(formatBuff), " in %s line %lu",
+                sourceInfo.FileName ? sourceInfo.FileName : "<unknown>", static_cast<unsigned long>(sourceInfo.LineNumber));
         }
         frameStr.append(formatBuff);
     }
@@ -199,6 +230,17 @@ bool StackTraceBuilder::GetNextStackFrameString(LPSTACKFRAME stackFrame, PCONTEX
 
 xr_vector<xr_string> BuildStackTrace(PCONTEXT threadCtx, u16 maxFramesCount)
 {
+    // 2.10.5: do not initialize DbgHelp for an invalid request or recursively on this thread.
+    static thread_local bool buildingTrace = false;
+    if (!threadCtx || !maxFramesCount || buildingTrace)
+        return {};
+    struct TraceGuard
+    {
+        bool& active;
+        explicit TraceGuard(bool& flag) : active(flag) { active = true; }
+        ~TraceGuard() { active = false; }
+    } guard(buildingTrace);
+
     ScopeLock Lock(&s_dbghelp_lock);
 
     StackTraceBuilder builder;

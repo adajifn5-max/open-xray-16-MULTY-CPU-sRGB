@@ -45,6 +45,11 @@ void InitLog();
 void CloseLog();
 void XRCORE_API FlushLog();
 
+// 2.10.3: synchronized access to the in-memory log (no borrowed references).
+size_t XRCORE_API GetLogLineCount();
+void XRCORE_API CopyLogLines(size_t first, size_t count, xr_vector<xr_string>& lines);
+void XRCORE_API ClearLog();
+
 extern XRCORE_API xr_vector<xr_string> LogFile;
 extern XRCORE_API bool LogExecCB;
 

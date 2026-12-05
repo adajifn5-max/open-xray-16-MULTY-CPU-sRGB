@@ -5,6 +5,7 @@
 #include "resource.h"
 #include "log.h"
 #include "xrCore/Threading/Lock.hpp"
+#include "xrCore/Threading/ScopeLock.hpp"
 
 bool LogExecCB = true;
 string_path log_file_name{};
@@ -22,12 +23,45 @@ IWriter* LogWriter = nullptr;
 
 void FlushLog()
 {
+//     if (no_log)
+//         return;
+//
+//     ScopeLock scope{ &logCS };
+    // 2.10.3: read log state under the same lock as writers.
+    ScopeLock scope{ &logCS };
     if (no_log)
         return;
-
-    ScopeLock scope{ &logCS };
     if (LogWriter)
         LogWriter->flush();
+}
+
+size_t GetLogLineCount()
+{
+    ScopeLock scope{ &logCS };
+    return LogFile.size();
+}
+
+void CopyLogLines(size_t first, size_t count, xr_vector<xr_string>& lines)
+{
+    ScopeLock scope{ &logCS };
+    if (first >= LogFile.size() || count == 0)
+    {
+        lines.clear();
+        return;
+    }
+
+    const size_t available = LogFile.size() - first;
+    if (count > available)
+        count = available;
+
+    const auto begin = LogFile.cbegin() + first;
+    lines.assign(begin, begin + count);
+}
+
+void ClearLog()
+{
+    ScopeLock scope{ &logCS };
+    LogFile.clear();
 }
 
 void AddOne(pcstr split)
@@ -205,9 +239,15 @@ pcstr log_name() { return (log_file_name); }
 void CreateLog(bool nl)
 {
     ZoneScoped;
-    LogFile.reserve(1000);
-
-    no_log = nl;
+//     LogFile.reserve(1000);
+//
+//     no_log = nl;
+    // 2.10.3: synchronize container allocation and log state.
+    {
+        ScopeLock scope{ &logCS };
+        LogFile.reserve(1000);
+        no_log = nl;
+    }
 
     const bool unique_logs = strstr(Core.Params, "-unique_logs");
 
@@ -241,19 +281,31 @@ void CreateLog(bool nl)
 
     if (const auto w = FS.w_open(log_file_name))
     {
-        for (u32 it = 0; it < LogFile.size(); it++)
-        {
-            cpcstr s = LogFile[it].c_str();
-            w->w_printf("%s\r\n", s ? s : "");
-        }
-        w->flush();
-
+//         for (u32 it = 0; it < LogFile.size(); it++)
+//         {
+//             cpcstr s = LogFile[it].c_str();
+//             w->w_printf("%s\r\n", s ? s : "");
+//         }
+//         w->flush();
+//
+//         ScopeLock scope{ &logCS };
+//         LogWriter = w;
+        // 2.10.3: replay and publish the writer atomically with respect to AddOne.
         ScopeLock scope{ &logCS };
+        for (const auto& line : LogFile)
+            w->w_printf("%s\r\n", line.c_str());
+        w->flush();
         LogWriter = w;
     }
 
-    if (strstr(Core.Params, "-force_flushlog"))
-        ForceFlushLog = true;
+//     if (strstr(Core.Params, "-force_flushlog"))
+//         ForceFlushLog = true;
+    // 2.10.3: synchronize ForceFlushLog with AddOne.
+    {
+        ScopeLock scope{ &logCS };
+        if (strstr(Core.Params, "-force_flushlog"))
+            ForceFlushLog = true;
+    }
 }
 
 void CloseLog(void)

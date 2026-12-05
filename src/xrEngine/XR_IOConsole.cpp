@@ -190,7 +190,9 @@ void CConsole::OnFrame()
     {
         ImGui::SetCursorPosY(padding.y); // since we have disabled padding
 
-        const size_t amount = LogFile.size();
+//         const size_t amount = LogFile.size();
+        // 2.10.3: synchronized count.
+        const size_t amount = GetLogLineCount();
         const float footer_height_to_reserve = ImGui::GetStyle().ItemSpacing.y + ImGui::GetFrameHeightWithSpacing();
 
         static float prev_scroll_max = ImGui::GetScrollMaxY();
@@ -198,15 +200,40 @@ void CConsole::OnFrame()
         // Log subwindow
         if (ImGui::BeginChild("Log", { 0, -footer_height_to_reserve }))
         {
+//             ImGuiListClipper clipper;
+//             clipper.Begin(static_cast<int>(amount));
+//             while (clipper.Step())
+//             {
+//                 for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+//                 {
+//                     const auto& line = LogFile[i];
+//                     if (!line.c_str())
+//                         continue;
+//                     const auto& color = get_mark_color(static_cast<Console_mark>(line[0]));
+//                     ImGui::PushStyleColor(ImGuiCol_Text, reinterpret_cast<const ImVec4&>(color));
+//                     ImGui::TextUnformatted(line.c_str(), line.data() + line.size());
+//                     ImGui::PopStyleColor();
+//                 }
+//             }
+            // 2.10.3: copy only visible lines under lock; render after releasing it.
             ImGuiListClipper clipper;
             clipper.Begin(static_cast<int>(amount));
+            xr_vector<xr_string> visibleLines;
             while (clipper.Step())
             {
-                for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+                const size_t first = static_cast<size_t>(clipper.DisplayStart);
+                const size_t count = static_cast<size_t>(clipper.DisplayEnd - clipper.DisplayStart);
+                CopyLogLines(first, count, visibleLines);
+
+                for (size_t i = 0; i < count; ++i)
                 {
-                    const auto& line = LogFile[i];
-                    if (!line.c_str())
+                    // The log may have been cleared after obtaining its size.
+                    if (i >= visibleLines.size() || visibleLines[i].empty())
+                    {
+                        ImGui::TextUnformatted(" ");
                         continue;
+                    }
+                    const auto& line = visibleLines[i];
                     const auto& color = get_mark_color(static_cast<Console_mark>(line[0]));
                     ImGui::PushStyleColor(ImGuiCol_Text, reinterpret_cast<const ImVec4&>(color));
                     ImGui::TextUnformatted(line.c_str(), line.data() + line.size());

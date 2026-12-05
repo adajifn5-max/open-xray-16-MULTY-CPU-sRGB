@@ -10,6 +10,9 @@
 #include <SDL.h>
 
 #include <csignal>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 #if defined(XR_PLATFORM_WINDOWS)
 #   include <dbghelp.h>
@@ -139,6 +142,77 @@ Lock xrDebug::failLock;
 
 void xrDebug::SetBugReportFile(const char* fileName) { xr_strcpy(BugReportFile, fileName); }
 
+namespace
+{
+// 2.10.4: bounded formatting must never invoke the secure-CRT invalid parameter handler
+// just because a valid diagnostic string is longer than the output buffer.
+class DiagnosticBuffer
+{
+    char* const data;
+    const size_t capacity;
+    size_t used = 0;
+
+public:
+    DiagnosticBuffer(char* buffer, size_t size, bool append = false)
+        : data(buffer), capacity(buffer ? size : 0)
+    {
+        if (!capacity)
+            return;
+        if (append)
+        {
+            while (used + 1 < capacity && data[used] != '\0')
+                ++used;
+        }
+        data[used] = '\0';
+    }
+
+    void Add(const char* format, ...)
+    {
+        if (!capacity || used >= capacity - 1)
+            return;
+
+        const size_t remaining = capacity - used;
+        va_list args;
+        va_start(args, format);
+        const int written = std::vsnprintf(data + used, remaining, format, args);
+        va_end(args);
+
+        if (written < 0)
+        {
+            data[used] = '\0';
+            return;
+        }
+        used += static_cast<size_t>(written) < remaining
+            ? static_cast<size_t>(written) : remaining - 1;
+        data[used] = '\0';
+    }
+};
+
+thread_local bool processingFailure = false;
+thread_local bool processingUnhandled = false;
+#ifdef XR_PLATFORM_WINDOWS
+thread_local bool processingInvalidParameter = false;
+#endif
+
+struct DiagnosticGuard
+{
+    bool& active;
+    explicit DiagnosticGuard(bool& flag) : active(flag) { active = true; }
+    ~DiagnosticGuard() { active = false; }
+};
+
+[[noreturn]] void StopRecursiveDiagnostic()
+{
+#ifdef XR_PLATFORM_WINDOWS
+    OutputDebugStringA("X-Ray: recursive failure in diagnostic handler.\n");
+    TerminateProcess(GetCurrentProcess(), 1);
+#endif
+    // No logging, heap allocation, UI or further assertion processing here.
+    std::_Exit(1);
+}
+}
+
+
 void xrDebug::LogStackTrace(const char* header)
 {
     xr_vector<xr_string> stackTrace = BuildStackTrace();
@@ -153,60 +227,125 @@ void xrDebug::LogStackTrace(const char* header)
 void xrDebug::GatherInfo(char* assertionInfo, size_t bufferSize, const ErrorLocation& loc, const char* expr,
                          const char* desc, const char* arg1, const char* arg2)
 {
-    char* buffer = assertionInfo;
+//     char* buffer = assertionInfo;
+//     if (!expr)
+//         expr = "<no expression>";
+//     bool extendedDesc = desc && strchr(desc, '\n');
+//     pcstr prefix = "[error] ";
+//     const char* oneAboveBuffer = assertionInfo + bufferSize;
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "\nFATAL ERROR\n\n");
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sExpression    : %s\n", prefix, expr);
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sFunction      : %s\n", prefix, loc.Function);
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sFile          : %s\n", prefix, loc.File);
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sLine          : %d\n", prefix, loc.Line);
+//     if (extendedDesc)
+//     {
+//         buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "\n%s\n", desc);
+//         if (arg1)
+//         {
+//             buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%s\n", arg1);
+//             if (arg2)
+//                 buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%s\n", arg2);
+//         }
+//     }
+//     else
+//     {
+//         buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sDescription   : %s\n", prefix, desc);
+//         if (arg1)
+//         {
+//             if (arg2)
+//             {
+//                 buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sArgument 0    : %s\n", prefix, arg1);
+//                 buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sArgument 1    : %s\n", prefix, arg2);
+//             }
+//             else
+//                 buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sArguments     : %s\n", prefix, arg1);
+//         }
+//     }
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "\n");
+//
+//     Log(assertionInfo);
+//     FlushLog();
+//
+//     buffer = assertionInfo;
+// #if defined(XR_PLATFORM_WINDOWS)
+//     if (DebuggerIsPresent() || !strstr(GetCommandLine(), "-no_call_stack_assert"))
+//         return;
+// #endif
+//
+//     Log("stack trace:\n");
+//     buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "stack trace:\n\n");
+//
+//     xr_vector<xr_string> stackTrace = BuildStackTrace();
+//     for (size_t i = 2; i < stackTrace.size(); i++)
+//     {
+//         Log(stackTrace[i].c_str());
+//         buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%s\n", stackTrace[i].c_str());
+//     }
+//
+//     FlushLog();
+//     os_clipboard::copy_to_clipboard(assertionInfo);
+    // 2.10.4 / 2.10.6: bounded diagnostic formatting and correct stack trace condition.
+    if (!assertionInfo || !bufferSize)
+        return;
+
+    DiagnosticBuffer buffer(assertionInfo, bufferSize);
     if (!expr)
         expr = "<no expression>";
-    bool extendedDesc = desc && strchr(desc, '\n');
+    if (!desc)
+        desc = "<no description>";
+
+    const bool extendedDesc = strchr(desc, '\n') != nullptr;
     pcstr prefix = "[error] ";
-    const char* oneAboveBuffer = assertionInfo + bufferSize;
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "\nFATAL ERROR\n\n");
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sExpression    : %s\n", prefix, expr);
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sFunction      : %s\n", prefix, loc.Function);
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sFile          : %s\n", prefix, loc.File);
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sLine          : %d\n", prefix, loc.Line);
+    buffer.Add("\nFATAL ERROR\n\n");
+    buffer.Add("%sExpression    : %s\n", prefix, expr);
+    buffer.Add("%sFunction      : %s\n", prefix, loc.Function ? loc.Function : "<unknown>");
+    buffer.Add("%sFile          : %s\n", prefix, loc.File ? loc.File : "<unknown>");
+    buffer.Add("%sLine          : %d\n", prefix, loc.Line);
     if (extendedDesc)
     {
-        buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "\n%s\n", desc);
+        buffer.Add("\n%s\n", desc);
         if (arg1)
         {
-            buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%s\n", arg1);
+            buffer.Add("%s\n", arg1);
             if (arg2)
-                buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%s\n", arg2);
+                buffer.Add("%s\n", arg2);
         }
     }
     else
     {
-        buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sDescription   : %s\n", prefix, desc);
+        buffer.Add("%sDescription   : %s\n", prefix, desc);
         if (arg1)
         {
             if (arg2)
             {
-                buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sArgument 0    : %s\n", prefix, arg1);
-                buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sArgument 1    : %s\n", prefix, arg2);
+                buffer.Add("%sArgument 0    : %s\n", prefix, arg1);
+                buffer.Add("%sArgument 1    : %s\n", prefix, arg2);
             }
             else
-                buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%sArguments     : %s\n", prefix, arg1);
+                buffer.Add("%sArguments     : %s\n", prefix, arg1);
         }
     }
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "\n");
+    buffer.Add("\n");
 
     Log(assertionInfo);
     FlushLog();
 
-    buffer = assertionInfo;
+    // 2.10.6: skip the trace only under a debugger or when explicitly disabled.
+    // Keep the original diagnostic text; append instead of resetting the buffer.
 #if defined(XR_PLATFORM_WINDOWS)
-    if (DebuggerIsPresent() || !strstr(GetCommandLine(), "-no_call_stack_assert"))
+    if (DebuggerIsPresent() || strstr(GetCommandLine(), "-no_call_stack_assert"))
         return;
 #endif
 
     Log("stack trace:\n");
-    buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "stack trace:\n\n");
+    buffer.Add("stack trace:\n\n");
 
     xr_vector<xr_string> stackTrace = BuildStackTrace();
     for (size_t i = 2; i < stackTrace.size(); i++)
     {
         Log(stackTrace[i].c_str());
-        buffer += xr_sprintf(buffer, oneAboveBuffer - buffer, "%s\n", stackTrace[i].c_str());
+        buffer.Add("%s\n", stackTrace[i].c_str());
     }
 
     FlushLog();
@@ -233,6 +372,11 @@ AssertionResult xrDebug::Fail(bool& ignoreAlways, const ErrorLocation& loc, cons
 AssertionResult xrDebug::Fail(bool& ignoreAlways, const ErrorLocation& loc, const char* expr, const char* desc, const char* arg1,
                    const char* arg2)
 {
+    // 2.10.4: reject recursion before attempting any locks or formatting.
+    if (processingFailure || processingUnhandled)
+        StopRecursiveDiagnostic();
+    DiagnosticGuard failureGuard(processingFailure);
+
     ScopeLock lock(&failLock);
 
     if (windowHandler)
@@ -244,7 +388,15 @@ AssertionResult xrDebug::Fail(bool& ignoreAlways, const ErrorLocation& loc, cons
 
     if (ShowErrorMessage)
     {
-        xr_strcat(assertionInfo,
+//         xr_strcat(assertionInfo,
+//             "\r\n"
+//             "Press CANCEL to abort execution\r\n"
+//             "Press TRY AGAIN to continue execution\r\n"
+//             "Press CONTINUE to continue execution and ignore all the errors of this type\r\n"
+//             "\r\n");
+        // 2.10.4: append dialog instructions within the available capacity.
+        DiagnosticBuffer buffer(assertionInfo, sizeof(assertionInfo), true);
+        buffer.Add("%s",
             "\r\n"
             "Press CANCEL to abort execution\r\n"
             "Press TRY AGAIN to continue execution\r\n"
@@ -277,7 +429,9 @@ AssertionResult xrDebug::Fail(bool& ignoreAlways, const ErrorLocation& loc, cons
             break;
 
         case AssertionResult::undefined:
-            xr_strcat(assertionInfo, SDL_GetError());
+//             xr_strcat(assertionInfo, SDL_GetError());
+            // 2.10.4: bounded append on dialog failure.
+            DiagnosticBuffer(assertionInfo, sizeof(assertionInfo), true).Add("%s", SDL_GetError());
             [[fallthrough]];
         case AssertionResult::abort:
             [[fallthrough]];
@@ -490,24 +644,49 @@ bool xrDebug::DebuggerIsPresent()
 void xrDebug::FormatLastError(char* buffer, const size_t& bufferSize)
 {
 #if defined(XR_PLATFORM_WINDOWS)
-    const int lastErr = GetLastError();
-    if (lastErr == ERROR_SUCCESS)
-    {
-        *buffer = 0;
+//     const int lastErr = GetLastError();
+//     if (lastErr == ERROR_SUCCESS)
+//     {
+//         *buffer = 0;
+//         return;
+//     }
+//     void* msg = nullptr;
+//     FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM, nullptr, lastErr,
+//                   MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), (pstr)&msg, 0, nullptr);
+//     // XXX nitrocaster: check buffer overflow
+//     xr_sprintf(buffer, bufferSize, "[error][%8d]: %s", lastErr, (char*)msg);
+//     LocalFree(msg);
+    // 2.10.4: handle failed FormatMessage and bound the resulting text.
+    const DWORD lastErr = GetLastError();
+    if (!buffer || !bufferSize)
         return;
-    }
+
+    DiagnosticBuffer output(buffer, bufferSize);
+    if (lastErr == ERROR_SUCCESS)
+        return;
+
     void* msg = nullptr;
-    FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM, nullptr, lastErr,
-                  MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), (pstr)&msg, 0, nullptr);
-    // XXX nitrocaster: check buffer overflow
-    xr_sprintf(buffer, bufferSize, "[error][%8d]: %s", lastErr, (char*)msg);
-    LocalFree(msg);
+    const DWORD chars = FormatMessage(
+        FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS,
+        nullptr, lastErr, MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
+        reinterpret_cast<pstr>(&msg), 0, nullptr);
+
+    output.Add("[error][%8lu]: %s", static_cast<unsigned long>(lastErr),
+        chars && msg ? static_cast<const char*>(msg) : "<system error text unavailable>");
+    if (msg)
+        LocalFree(msg);
 #endif
 }
 
 LONG WINAPI xrDebug::UnhandledFilter(EXCEPTION_POINTERS* exPtrs)
 {
 #if defined(XR_PLATFORM_WINDOWS)
+    // A first unhandled exception can legitimately follow DEBUG_BREAK in Fail().
+    // Only a recursive unhandled exception is rejected here.
+    if (processingUnhandled)
+        StopRecursiveDiagnostic();
+    DiagnosticGuard unhandledGuard(processingUnhandled);
+
     ScopeLock lock(&failLock);
 
     string256 errMsg;
@@ -526,7 +705,9 @@ LONG WINAPI xrDebug::UnhandledFilter(EXCEPTION_POINTERS* exPtrs)
         for (size_t i = 0; i < stackTrace.size(); i++)
         {
             Log(stackTrace[i].c_str());
-            xr_sprintf(buffer, sizeof(buffer), "%s\r\n", stackTrace[i].c_str());
+//             xr_sprintf(buffer, sizeof(buffer), "%s\r\n", stackTrace[i].c_str());
+            // 2.10.4: bounded formatting in exception handler.
+            DiagnosticBuffer(buffer, sizeof(buffer)).Add("%s\r\n", stackTrace[i].c_str());
 #ifdef DEBUG
             if (!DebuggerIsPresent())
                 os_clipboard::update_clipboard(buffer);
@@ -535,7 +716,9 @@ LONG WINAPI xrDebug::UnhandledFilter(EXCEPTION_POINTERS* exPtrs)
         if (*errMsg)
         {
             Msg("\n%s", errMsg);
-            xr_strcat(errMsg, "\r\n");
+//             xr_strcat(errMsg, "\r\n");
+            // 2.10.4: bounded append in exception handler.
+            DiagnosticBuffer(errMsg, sizeof(errMsg), true).Add("\r\n");
 #ifdef DEBUG
             if (!DebuggerIsPresent())
                 os_clipboard::update_clipboard(buffer);
@@ -617,21 +800,44 @@ static void handler_base(const char* reason)
 static void invalid_parameter_handler(const wchar_t* expression, const wchar_t* function, const wchar_t* file,
                                       unsigned int line, uintptr_t reserved)
 {
+    // 2.10.4: recursive CRT errors must not re-enter the normal diagnostic path.
+    if (processingFailure || processingUnhandled || processingInvalidParameter)
+        StopRecursiveDiagnostic();
+    DiagnosticGuard parameterGuard(processingInvalidParameter);
+
     bool ignoreAlways = false;
     string4096 mbExpression;
     string4096 mbFunction;
     string4096 mbFile;
     size_t convertedChars = 0;
     if (expression)
-        wcstombs_s(&convertedChars, mbExpression, sizeof(mbExpression), expression, (wcslen(expression) + 1) * 2);
+//         wcstombs_s(&convertedChars, mbExpression, sizeof(mbExpression), expression, (wcslen(expression) + 1) * 2);
+        // 2.10.4: truncate wide diagnostic strings instead of requesting an oversized conversion.
+    {
+        mbExpression[0] = '\0';
+        wcstombs_s(&convertedChars, mbExpression, sizeof(mbExpression), expression, _TRUNCATE);
+        mbExpression[sizeof(mbExpression) - 1] = '\0';
+    }
     else
         xr_strcpy(mbExpression, "");
     if (function)
-        wcstombs_s(&convertedChars, mbFunction, sizeof(mbFunction), function, (wcslen(function) + 1) * 2);
+//         wcstombs_s(&convertedChars, mbFunction, sizeof(mbFunction), function, (wcslen(function) + 1) * 2);
+        // 2.10.4: truncate wide diagnostic strings instead of requesting an oversized conversion.
+    {
+        mbFunction[0] = '\0';
+        wcstombs_s(&convertedChars, mbFunction, sizeof(mbFunction), function, _TRUNCATE);
+        mbFunction[sizeof(mbFunction) - 1] = '\0';
+    }
     else
         xr_strcpy(mbFunction, __FUNCTION__);
     if (file)
-        wcstombs_s(&convertedChars, mbFile, sizeof(mbFile), file, (wcslen(file) + 1) * 2);
+//         wcstombs_s(&convertedChars, mbFile, sizeof(mbFile), file, (wcslen(file) + 1) * 2);
+        // 2.10.4: truncate wide diagnostic strings instead of requesting an oversized conversion.
+    {
+        mbFile[0] = '\0';
+        wcstombs_s(&convertedChars, mbFile, sizeof(mbFile), file, _TRUNCATE);
+        mbFile[sizeof(mbFile) - 1] = '\0';
+    }
     else
     {
         line = __LINE__;

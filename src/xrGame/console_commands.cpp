@@ -1205,7 +1205,9 @@ public:
     CCC_ClearLog(LPCSTR N) : IConsole_Command(N) { bEmptyArgsHandled = true; };
     virtual void Execute(LPCSTR)
     {
-        LogFile.clear();
+//         LogFile.clear();
+        // 2.10.3: synchronize clear with log writers and readers.
+        ClearLog();
         FlushLog();
         Msg("* Log file has been cleaned successfully!");
     }
