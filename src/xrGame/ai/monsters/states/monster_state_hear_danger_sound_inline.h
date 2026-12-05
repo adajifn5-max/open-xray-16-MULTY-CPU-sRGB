@@ -53,13 +53,14 @@ void CStateMonsterHearDangerousSoundAbstract::setup_substates()
     {
         SStateHideFromPoint data;
 
-        Fvector run_away_point;
+        /*Fvector run_away_point;
         Fvector dir;
         dir.sub(this->object->Position(), this->object->SoundMemory.GetSound().position);
         dir.normalize_safe();
         run_away_point.mad(this->object->Position(), dir, 1.f);
 
-        data.point = run_away_point;
+        data.point = run_away_point;*/
+        data.point = this->object->SoundMemory.GetSound().position;
         data.accelerated = true;
         data.braking = false;
         data.accel_type = eAT_Aggressive;

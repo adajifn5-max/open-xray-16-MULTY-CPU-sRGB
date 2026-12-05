@@ -48,6 +48,11 @@ void CStateMonsterAttackCampAbstract::critical_finalize()
 TEMPLATE_SPECIALIZATION
 bool CStateMonsterAttackCampAbstract::check_completion()
 {
+        if (this->current_substate == u32(-1) &&
+        this->prev_substate == eStateAttackCamp_StealOut)
+    {
+        return true;
+    }
     if (this->current_substate == eStateAttackCamp_StealOut)
     {
         return this->get_state_current()->check_completion();

@@ -61,7 +61,14 @@ void CBaseMonster::feel_sound_new(IGameObject* who, int eType, const CSound_User
 
     if (entity && (!EnemyMan.is_enemy(entity)))
     {
-        SoundMemory.check_help_sound(eType, entity->ai_location().level_vertex_id());
+       // SoundMemory.check_help_sound(eType, entity->ai_location().level_vertex_id());
+                if (entity->g_Team() == g_Team() ||
+            !is_relation_enemy(entity))
+        {
+            SoundMemory.check_help_sound(
+                eType,
+                entity->ai_location().level_vertex_id());
+        }
         return;
     }
 

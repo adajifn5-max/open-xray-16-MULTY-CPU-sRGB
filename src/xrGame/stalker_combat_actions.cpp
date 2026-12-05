@@ -26,6 +26,7 @@
 #include "sight_manager.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "stalker_movement_manager_smart_cover.h"
+#include "smart_cover.h"
 #include "sound_player.h"
 #include "stalker_planner.h"
 #include "agent_member_manager.h"
@@ -39,7 +40,7 @@
 #include "stalker_animation_manager.h"
 #include "hit_memory_manager.h"
 #include "level_path_manager.h"
-
+#include "Actor.h"
 #define DISABLE_COVER_BEFORE_DETOUR
 
 #if 0 // def DEBUG
@@ -540,6 +541,7 @@ void CStalkerActionTakeCover::execute()
 
     Fvector position = mem_object.m_object_params.m_position;
     const CCoverPoint* point = object().best_cover(position);
+    bool cover_reached = false;
     if (point)
     {
         setup_cover(*point);
@@ -548,8 +550,23 @@ void CStalkerActionTakeCover::execute()
             object().brain().affect_cover(true);
         else
             object().brain().affect_cover(false);*/
-                if (object().movement().path_completed() &&
-            object().Position().distance_to(point->position()) < 1.f)
+             /*   if (object().movement().path_completed() &&
+            object().Position().distance_to(point->position()) < 1.f)*/
+        if (point->m_is_smart_cover)
+        {
+            cover_reached =
+                object().movement().current_params().cover() ==
+                static_cast<const smart_cover::cover*>(point);
+        }
+        else
+        {
+            cover_reached =
+                object().movement().path_completed() &&
+                object().Position().distance_to_sqr(
+                    point->position()) < _sqr(1.f);
+        }
+
+        if (cover_reached)
         {
             object().brain().affect_cover(true);
 
@@ -587,11 +604,33 @@ void CStalkerActionTakeCover::execute()
         object().brain().affect_cover(true);
     }
 
-    //if (object().movement().path_completed()) // && (object().memory().enemy().selected()->Position().distance_to_sqr(object().Position()) >= 10.f))
+    ////if (object().movement().path_completed()) // && (object().memory().enemy().selected()->Position().distance_to_sqr(object().Position()) >= 10.f))
+    ////{
+    ////    object().best_cover_can_try_advance();
+    ////    m_storage->set_property(eWorldPropertyInCover, true);
+    //    if (object().movement().path_completed())
     //{
+    //    if (actor_combat_log_active() &&
+    //        !m_storage->property(eWorldPropertyInCover))
+    //    {
+    //        const float distance = point ?
+    //            object().Position().distance_to(point->position()) :
+    //            -1.f;
+
+    //        Msg("[AC_COVER] t=%u npc=%u "
+    //            "event=in_cover_set vertex=%d "
+    //            "distance=%.3f physically_reached=%u",
+    //            Device.dwTimeGlobal,
+    //            unsigned(object().ID()),
+    //            point ? int(point->level_vertex_id()) : -1,
+    //            distance,
+    //            unsigned(point && distance < 1.f));
+    //    }
+
     //    object().best_cover_can_try_advance();
     //    m_storage->set_property(eWorldPropertyInCover, true);
-        if (object().movement().path_completed())
+    if (cover_reached ||
+        (!point && object().movement().path_completed()))
     {
         if (actor_combat_log_active() &&
             !m_storage->property(eWorldPropertyInCover))
@@ -602,15 +641,19 @@ void CStalkerActionTakeCover::execute()
 
             Msg("[AC_COVER] t=%u npc=%u "
                 "event=in_cover_set vertex=%d "
-                "distance=%.3f physically_reached=%u",
+                "distance=%.3f physically_reached=%u "
+                "smart_cover=%u",
                 Device.dwTimeGlobal,
                 unsigned(object().ID()),
                 point ? int(point->level_vertex_id()) : -1,
                 distance,
-                unsigned(point && distance < 1.f));
+                unsigned(cover_reached),
+                unsigned(point && point->m_is_smart_cover));
         }
 
-        object().best_cover_can_try_advance();
+        if (cover_reached)
+            object().best_cover_can_try_advance();
+
         m_storage->set_property(eWorldPropertyInCover, true);
     }
     
@@ -809,15 +852,33 @@ void CStalkerActionLookOut::execute()
         CSightAction(SightManager::eSightTypePosition,
             look_position, true));
 
+    //object().best_cover(mem_object.m_object_params.m_position);
+
+    ///*if (current_cover_to(m_object, look_position) >= 3.f)
+    //{
+    //    object().movement().set_nearest_accessible_position();
+    //    m_storage->set_property(eWorldPropertyLookedOut, true);
+    //    return;*/
+    //    const float lookout_clearance =
+    //    current_cover_to(m_object, look_position);
+    const bool actor_enemy =
+    smart_cast<const CActor*>(enemy) != nullptr;
+
+if (!actor_enemy)
     object().best_cover(mem_object.m_object_params.m_position);
 
-    /*if (current_cover_to(m_object, look_position) >= 3.f)
-    {
-        object().movement().set_nearest_accessible_position();
-        m_storage->set_property(eWorldPropertyLookedOut, true);
-        return;*/
-        const float lookout_clearance =
-        current_cover_to(m_object, look_position);
+const float lookout_clearance =
+    current_cover_to(m_object, look_position);
+
+if (actor_enemy)
+{
+    object().best_cover(
+        mem_object.m_object_params.m_position,
+        lookout_clearance < 3.f);
+
+    if (!m_storage->property(eWorldPropertyInCover))
+        return;
+}
 
     if (lookout_clearance >= 3.f)
     {
@@ -970,6 +1031,11 @@ void CStalkerActionHoldPosition::execute()
     if (!mem_object.m_object)
         return;
 
+   // object().best_cover(mem_object.m_object_params.m_position);
+    const bool actor_enemy =
+    smart_cast<const CActor*>(enemy) != nullptr;
+
+if (!actor_enemy)
     object().best_cover(mem_object.m_object_params.m_position);
 
     //if (current_cover(m_object) < 3.f)
@@ -1008,8 +1074,20 @@ void CStalkerActionHoldPosition::execute()
 
    /* if (current_cover_to(m_object, look_position) < 3.f)
         m_storage->set_property(eWorldPropertyLookedOut, false);*/
-        const float lookout_clearance =
-        current_cover_to(m_object, look_position);
+        /*const float lookout_clearance =
+        current_cover_to(m_object, look_position);*/
+    const float lookout_clearance =
+    current_cover_to(m_object, look_position);
+
+if (actor_enemy)
+{
+    object().best_cover(
+        mem_object.m_object_params.m_position,
+        lookout_clearance < 3.f);
+
+    if (!m_storage->property(eWorldPropertyInCover))
+        return;
+}
 
     if (lookout_clearance < 3.f)
     {

@@ -114,12 +114,21 @@ void CStatePoltergeistAttackHiddenAbstract::execute()
         this->prev_substate = this->current_substate;
         return;
     }
-    else
+    /*else
     {
         this->current_substate = (u32)eStateUnknown;
         this->prev_substate = this->current_substate;
-    }
+    }*/
+        else
+    {
+        if (this->current_substate != u32(-1))
+        {
+            this->get_state_current()->critical_finalize();
+        }
 
+        this->current_substate = u32(-1);
+        this->prev_substate = this->current_substate;
+    }
     select_target_for_move();
 
     this->object->path().set_target_point(m_target, m_target_vertex);

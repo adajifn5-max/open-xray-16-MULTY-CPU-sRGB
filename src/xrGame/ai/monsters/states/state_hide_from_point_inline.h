@@ -48,7 +48,12 @@ bool CStateMonsterHideFromPointAbstract::check_completion()
     //	if (object->Position().distance_to(data.point) > data.distance)
     //		return true;
     //}
-
+    if (data.distance > 0.f &&
+    this->object->Position().distance_to_sqr(data.point) >=
+        data.distance * data.distance)
+{
+    return true;
+}
     return false;
 }
 

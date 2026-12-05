@@ -76,11 +76,21 @@ void CPsyDog::unregister_phantom(CPsyDogPhantom* phantom)
     if (it == m_storage.end())
         return;
 
-    m_storage.erase(it);
+    /*m_storage.erase(it);
 
     const auto idx = std::distance(m_storage.begin(), it);
     if (idx < m_max_phantoms_count)
-        m_phantoms_die_time[idx] = time();
+        m_phantoms_die_time[idx] = time();*/
+        m_storage.erase(it);
+
+    for (u32 i = 0; i < m_max_phantoms_count; ++i)
+    {
+        if (m_phantoms_die_time[i] == s_phantom_alive_flag)
+        {
+            m_phantoms_die_time[i] = time();
+            break;
+        }
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -115,14 +125,35 @@ bool CPsyDog::spawn_phantom()
 //////////////////////////////////////////////////////////////////////////
 // Destroy all phantoms
 //////////////////////////////////////////////////////////////////////////
+//void CPsyDog::delete_all_phantoms()
+//{
+//    for (xr_vector<CPsyDogPhantom*>::iterator it = m_storage.begin(); it != m_storage.end(); ++it)
+//        (*it)->destroy_from_parent();
+//
+//    m_storage.clear();
+//}
 void CPsyDog::delete_all_phantoms()
 {
-    for (xr_vector<CPsyDogPhantom*>::iterator it = m_storage.begin(); it != m_storage.end(); ++it)
-        (*it)->destroy_from_parent();
+    auto remaining = m_storage.size();
+
+    for (auto* phantom : m_storage)
+        phantom->destroy_from_parent();
 
     m_storage.clear();
-}
 
+    const auto now = time();
+
+    for (u32 i = 0;
+        i < m_max_phantoms_count && remaining > 0;
+        ++i)
+    {
+        if (m_phantoms_die_time[i] == s_phantom_alive_flag)
+        {
+            m_phantoms_die_time[i] = now;
+            --remaining;
+        }
+    }
+}
 void CPsyDog::Think()
 {
     inherited::Think();
@@ -222,7 +253,8 @@ void CPsyDogPhantom::Think()
     if (!m_parent)
     {
         // if there is no parent long period of time - destroy me
-        if (m_time_spawned + pmt_time_wait_parent > time())
+      //  if (m_time_spawned + pmt_time_wait_parent > time())
+        if (time() - m_time_spawned >= pmt_time_wait_parent)
             destroy_me();
         return;
     }

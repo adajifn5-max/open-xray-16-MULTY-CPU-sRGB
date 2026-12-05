@@ -175,7 +175,7 @@ void CStateGroupAttackAbstract::execute()
         aggressive = true;
     }
 
-    if (check_home_point())
+   /* if (check_home_point())
     {
         if (this->prev_substate == eStateAttack_MoveToHomePoint)
         {
@@ -188,6 +188,22 @@ void CStateGroupAttackAbstract::execute()
         {
             this->select_state(eStateAttack_MoveToHomePoint);
         }
+    }*/
+        if (check_home_point())
+    {
+        this->select_state(eStateAttack_MoveToHomePoint);
+    }
+    else if (!this->object->EnemyMan.see_enemy_now() &&
+        Device.dwTimeGlobal -
+            this->object->EnemyMan.get_enemy_time_last_seen() >
+                FIND_ENEMY_DELAY)
+    {
+        if (this->object->get_custom_anim_state())
+        {
+            this->object->anim_end_reinit();
+        }
+
+        this->select_state(eStateAttack_FindEnemy);
     }
     else
     {
@@ -489,6 +505,7 @@ bool CStateGroupAttackAbstract::check_behinder()
                 this->object->EnemyMan.get_enemy(), ANGLE_CONTINUE_CHECK_BEHINDER))
             {
                 m_time_start_check_behinder = 0;
+                return false;
             }
 
             // check if time is not out

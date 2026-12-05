@@ -76,6 +76,10 @@ void CStateControllerAttackAbstract::execute()
 
     if (!this->object->enemy_accessible() && state_id == eStateAttack_Run)
     {
+        if (this->current_substate != u32(-1))
+        {
+            this->get_state_current()->critical_finalize();
+        }
         this->current_substate = (u32)eStateUnknown;
         this->prev_substate = this->current_substate;
 

@@ -184,7 +184,10 @@ void CAI_Stalker::best_cover_can_try_advance()
     m_best_cover_can_try_advance = true;
 }
 
-void CAI_Stalker::update_best_cover_actuality(const Fvector& position_to_cover_from)
+//void CAI_Stalker::update_best_cover_actuality(const Fvector& position_to_cover_from)
+void CAI_Stalker::update_best_cover_actuality(
+    const Fvector& position_to_cover_from,
+    bool allow_advance)
 {
     if (!m_best_cover_actual)
         return;
@@ -313,7 +316,9 @@ void CAI_Stalker::update_best_cover_actuality(const Fvector& position_to_cover_f
 
     //if (false) //! m_best_cover_can_try_advance)
      //   return;
-    if (!m_best_cover_can_try_advance)
+    /*if (!m_best_cover_can_try_advance)
+    return;*/
+    if (!allow_advance || !m_best_cover_can_try_advance)
     return;
     if (m_best_cover_advance_cover == m_best_cover)
         return;
@@ -397,13 +402,18 @@ const CCoverPoint* candidate =
     }
 }
 
-const CCoverPoint* CAI_Stalker::best_cover(const Fvector& position_to_cover_from)
+//const CCoverPoint* CAI_Stalker::best_cover(const Fvector& position_to_cover_from)
+const CCoverPoint* CAI_Stalker::best_cover(
+    const Fvector& position_to_cover_from,
+    bool allow_advance)
 {
     //	shared_str const					&cover_id = movement().current_params().cover_id();
     //	if (cover_id != "")
     //		return							(ai().cover_manager().smart_cover(cover_id));
 
-    update_best_cover_actuality(position_to_cover_from);
+   // update_best_cover_actuality(position_to_cover_from);
+    update_best_cover_actuality(
+    position_to_cover_from, allow_advance);
 
     if (m_best_cover_actual)
     {

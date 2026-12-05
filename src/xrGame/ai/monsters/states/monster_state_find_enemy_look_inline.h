@@ -54,11 +54,16 @@ void CStateMonsterFindEnemyLookAbstract::reselect_state()
 }
 
 TEMPLATE_SPECIALIZATION
+//bool CStateMonsterFindEnemyLookAbstract::check_completion()
+//{
+//    if (current_stage < 5)
+//        return false;
+//    return true;
+//}
 bool CStateMonsterFindEnemyLookAbstract::check_completion()
 {
-    if (current_stage < 5)
-        return false;
-    return true;
+    return current_stage >= 5 &&
+        this->current_substate == u32(-1);
 }
 
 TEMPLATE_SPECIALIZATION

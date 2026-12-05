@@ -625,13 +625,19 @@ public:
 private:
     float best_cover_value(const Fvector& position_to_cover_from);
     void compute_enemy_distances(float& minimum_enemy_distance, float& maximum_enemy_distance);
-    void update_best_cover_actuality(const Fvector& position_to_cover_from);
+ //   void update_best_cover_actuality(const Fvector& position_to_cover_from);
+    void update_best_cover_actuality(
+    const Fvector& position_to_cover_from,
+    bool allow_advance);
     void on_best_cover_changed(const CCoverPoint* new_cover, const CCoverPoint* old_cover);
 
 public:
     void best_cover_invalidate();
     void best_cover_can_try_advance();
-    const CCoverPoint* best_cover(const Fvector& position_to_cover_from);
+  //  const CCoverPoint* best_cover(const Fvector& position_to_cover_from);
+    const CCoverPoint* best_cover(
+    const Fvector& position_to_cover_from,
+    bool allow_advance = true);
     IC CCoverPoint const* const& current_best_cover() const;
 
 public:

@@ -201,17 +201,44 @@ void CMonsterSquad::unlock_cover(u32 node)
 }
 
 u8 CMonsterSquad::get_index(CEntity* m_object) const { return m_object->cast_entity_alive()->m_squad_index; }
-u8 CMonsterSquad::get_count(const CEntity* object, float radius)
+//u8 CMonsterSquad::get_count(const CEntity* object, float radius)
+//{
+//    u8 count = 0;
+//
+//    for (auto it_goal = m_goals.begin(); it_goal != m_goals.end(); ++it_goal)
+//    {
+//        SMemberGoal goal = it_goal->second;
+//        if ((goal.entity != 0) && (goal.entity != object) && (goal.entity->g_Alive()))
+//        {
+//            if (goal.entity->Position().distance_to(object->Position()) < radius)
+//                count++;
+//        }
+//    }
+//
+//    return count;
+//}
+u8 CMonsterSquad::get_count(
+    const CEntity* object, float radius)
 {
     u8 count = 0;
+    const float radius_sqr = radius * radius;
 
-    for (auto it_goal = m_goals.begin(); it_goal != m_goals.end(); ++it_goal)
+    for (const auto& entry : m_goals)
     {
-        SMemberGoal goal = it_goal->second;
-        if ((goal.entity != 0) && (goal.entity != object) && (goal.entity->g_Alive()))
+        const CEntity* member = entry.first;
+
+        if (!member ||
+            member == object ||
+            !member->g_Alive() ||
+            member->getDestroy())
         {
-            if (goal.entity->Position().distance_to(object->Position()) < radius)
-                count++;
+            continue;
+        }
+
+        if (member->Position().distance_to_sqr(
+                object->Position()) < radius_sqr)
+        {
+            ++count;
         }
     }
 

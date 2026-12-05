@@ -50,12 +50,20 @@ struct SoundElem
     SoundElem(const IGameObject* who, const int eType, const Fvector& position, const float power, const TTime time)
         : who(who), type(ConvertSoundType((ESoundTypes)eType)), position(position), power(power), time(time){}
 
-    void CalcValue(const TTime cur_time, const Fvector& cur_pos)
+    /*void CalcValue(const TTime cur_time, const Fvector& cur_pos)
     {
         value = FACTOR_SOUND_TYPE * u32(NONE_DANGEROUS_SOUND - WEAPON_SHOOTING) -
             iFloor(FACTOR_DISTANCE * cur_pos.distance_to(position)) -
             FACTOR_DELTA_TIME * iFloor(float((cur_time - time) / 1000)) + FACTOR_SOUND_POWER * iFloor(power);
-    }
+    }*/
+    void CalcValue(const TTime cur_time, const Fvector& cur_pos)
+{
+    value =
+        FACTOR_SOUND_TYPE * (int(NONE_DANGEROUS_SOUND) - int(type)) -
+        iFloor(FACTOR_DISTANCE * cur_pos.distance_to(position)) -
+        FACTOR_DELTA_TIME * iFloor(float((cur_time - time) / 1000)) +
+        iFloor(FACTOR_SOUND_POWER * power);
+}
 
     [[nodiscard]]
     bool operator<(const SoundElem& s) const { return value < s.value; }

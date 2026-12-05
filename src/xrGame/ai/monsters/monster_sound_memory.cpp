@@ -196,11 +196,21 @@ bool CMonsterSoundMemory::hear_help_sound() const
 
 void CMonsterSoundMemory::check_help_sound(int eType, u32 node)
 {
-    if ((eType & SOUND_TYPE_MONSTER_ATTACKING) != SOUND_TYPE_MONSTER_ATTACKING)
+    /*if ((eType & SOUND_TYPE_MONSTER_ATTACKING) != SOUND_TYPE_MONSTER_ATTACKING)
         return;
     if ((eType & SOUND_TYPE_MONSTER_INJURING) != SOUND_TYPE_MONSTER_INJURING)
         return;
     if ((eType & SOUND_TYPE_MONSTER_DYING) != SOUND_TYPE_MONSTER_DYING)
+        return;*/
+        const bool is_help_sound =
+        ((eType & SOUND_TYPE_MONSTER_ATTACKING) ==
+            SOUND_TYPE_MONSTER_ATTACKING) ||
+        ((eType & SOUND_TYPE_MONSTER_INJURING) ==
+            SOUND_TYPE_MONSTER_INJURING) ||
+        ((eType & SOUND_TYPE_MONSTER_DYING) ==
+            SOUND_TYPE_MONSTER_DYING);
+
+    if (!is_help_sound)
         return;
 
     if (m_time_help_sound)

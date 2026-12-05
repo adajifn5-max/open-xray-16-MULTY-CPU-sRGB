@@ -20,6 +20,11 @@ bool CStateMonsterHearHelpSoundAbstract::check_start_conditions()
 {
     if (!this->object->SoundMemory.hear_help_sound())
         return false;
+     if (!ai().level_graph().valid_vertex_id(
+            this->object->SoundMemory.hear_help_sound_node()))
+    {
+        return false;
+    }
     if (this->object->Home->has_home())
         return this->object->Home->at_home(ai().level_graph().vertex_position(this->object->SoundMemory.hear_help_sound_node()));
 
@@ -27,11 +32,16 @@ bool CStateMonsterHearHelpSoundAbstract::check_start_conditions()
 }
 
 TEMPLATE_SPECIALIZATION
+//bool CStateMonsterHearHelpSoundAbstract::check_completion()
+//{
+//    if (this->current_substate == u32(-1))
+//        return true;
+//    return false;
+//}
 bool CStateMonsterHearHelpSoundAbstract::check_completion()
 {
-    if (this->current_substate == u32(-1))
-        return true;
-    return false;
+    return this->current_substate == u32(-1) &&
+        this->prev_substate == eStateHearHelpSound_LookAround;
 }
 
 TEMPLATE_SPECIALIZATION

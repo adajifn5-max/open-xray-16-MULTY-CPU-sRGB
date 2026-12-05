@@ -132,20 +132,30 @@ void CMonsterEnemyManager::update()
     {
         script_enemy();
     }
-    if (forced)
-    {
-        // проверить валидность force-объекта
-        if (!enemy || enemy->getDestroy() || !enemy->g_Alive())
-        {
-            /*enemy = 0;
-            return;*/
-            enemy = 0;
-log_actor_enemy();
-return;
-        }
-    }
-    else
-    {
+//    if (forced)
+//    {
+//        // проверить валидность force-объекта
+//        if (!enemy || enemy->getDestroy() || !enemy->g_Alive())
+//        {
+//            /*enemy = 0;
+//            return;*/
+//            enemy = 0;
+//log_actor_enemy();
+//return;
+//        }
+//    }
+//    else
+//    {
+    if (forced &&
+    (!enemy || enemy->getDestroy() || !enemy->g_Alive()))
+{
+    enemy = nullptr;
+    forced = false;
+    m_time_start_see_enemy = 0;
+}
+
+if (!forced)
+{
         if (m_script_enemy)
         {
             enemy = m_script_enemy;
@@ -155,27 +165,56 @@ return;
             enemy = monster->EnemyMemory.get_enemy();
         }
 
-        if (enemy)
+        /*if (enemy)
         {
             SMonsterEnemy enemy_info = monster->EnemyMemory.get_enemy_info();
             position = enemy_info.position;
             vertex = enemy_info.vertex;
             time_last_seen = enemy_info.time;
-        }
+        }*/
+        if (enemy)
+{
+    const auto& memory = monster->EnemyMemory.get_memory();
+    const auto it = memory.find(enemy);
+
+    if (it != memory.end())
+    {
+        position = it->second.position;
+        vertex = it->second.vertex;
+        time_last_seen = it->second.time;
+    }
+    else if (m_script_enemy == enemy)
+    {
+        position = enemy->Position();
+        vertex = enemy->ai_location().level_vertex_id();
+        time_last_seen = Device.dwTimeGlobal;
+    }
+}
     }
 
    /* if (!enemy)
     {
         return;
     }*/
+   /* if (!enemy)
+{
+    log_actor_enemy();
+    return;
+}*/
     if (!enemy)
 {
+    m_time_start_see_enemy = 0;
+
     log_actor_enemy();
     return;
 }
 
     // обновить информацию о враге в соответствии со звуковой информацией
-    if (monster->SoundMemory.IsRememberSound())
+ //   if (monster->SoundMemory.IsRememberSound())
+    if ((forced ||
+     m_script_enemy ||
+     !smart_cast<const CActor*>(enemy)) &&
+    monster->SoundMemory.IsRememberSound())
     {
         SoundElem sound_elem;
         if (monster->SoundMemory.get_sound_from_object(enemy, sound_elem))
@@ -195,8 +234,19 @@ return;
     // обновить опасность врага
     danger_type = eNone;
 
-    switch (dwfChooseAction(0, monster->panic_threshold(), 0.f, 0.f, 0.f, monster->g_Team(), monster->g_Squad(),
-        monster->g_Group(), 0, 1, 2, 3, 4, monster, 30.f))
+    /*switch (dwfChooseAction(0, monster->panic_threshold(), 0.f, 0.f, 0.f, monster->g_Team(), monster->g_Squad(),
+        monster->g_Group(), 0, 1, 2, 3, 4, monster, 30.f))*/
+        switch (dwfChooseAction(
+        0,
+        monster->panic_threshold(),
+        0.f, 0.f, 0.f,
+        monster->g_Team(),
+        monster->g_Squad(),
+        monster->g_Group(),
+        0, 1, 2, 3, 4,
+        monster,
+        30.f,
+        enemy))
     {
     case 4:
     case 3:
@@ -245,6 +295,8 @@ return;
         flags._or (FLAG_ENEMY_STATS_NOT_READY);
 
     // сохранить текущего врага
+    if (prev_enemy != enemy)
+    m_time_start_see_enemy = 0;
     prev_enemy = enemy;
     prev_enemy_position = position;
 
@@ -436,6 +488,7 @@ void CMonsterEnemyManager::remove_links(const IGameObject* O)
     if (enemy == O)
 {
     enemy = nullptr;
+    m_time_start_see_enemy = 0;
     log_actor_enemy();
 }
 

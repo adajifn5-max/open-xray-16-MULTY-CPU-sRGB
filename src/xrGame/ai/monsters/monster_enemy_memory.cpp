@@ -11,7 +11,9 @@
 #include "ai_monster_squad_manager.h"
 #include "Actor.h"
 #include "actor_memory.h"
-
+#include "ActorCombatLog.h"
+#include "ai_space.h"
+#include "xrAICore/Navigation/level_graph.h"
 extern CActor* g_actor;
 
 void CMonsterEnemyMemory::update()
@@ -30,7 +32,8 @@ void CMonsterEnemyMemory::update()
                 monster->Position().distance_to(enemy->Position()) <
                     monster->get_feel_enemy_who_just_hit_max_distance())
             {
-                add_enemy(enemy);
+              //  add_enemy(enemy);
+                add_enemy(enemy, "hit_memory");
 
                 bool const self_is_dog = !!smart_cast<const CAI_Dog*>(monster);
                 if (self_is_dog)
@@ -64,20 +67,185 @@ void CMonsterEnemyMemory::update()
 
                 const bool enemy_is_actor = smart_cast<const CActor*>(enemy) != nullptr;
 
-const float xz_dist =
-    monster->Position().distance_to_xz(enemy->Position());
+//const float xz_dist =
+//    monster->Position().distance_to_xz(enemy->Position());
+//
+//const float y_dist =
+//    _abs(monster->Position().y - enemy->Position().y);
+                const Fvector& perception_pos =
+                    enemy_is_actor
+                        ? sound.position
+                        : enemy->Position();
 
-const float y_dist =
-    _abs(monster->Position().y - enemy->Position().y);
+                const float xz_dist =
+                    monster->Position().distance_to_xz(perception_pos);
 
-if (monster->CCustomMonster::useful(&monster->memory().enemy(), enemy) &&
-    y_dist < 10.f &&
-    xz_dist < monster->get_feel_enemy_who_made_sound_max_distance() &&
-    (!enemy_is_actor ||
-        (g_actor && g_actor->memory().visual().visible_now(monster))))
+                const float y_dist =
+                    _abs(monster->Position().y - perception_pos.y);
 
+//if (monster->CCustomMonster::useful(&monster->memory().enemy(), enemy) &&
+//    y_dist < 10.f &&
+//    xz_dist < monster->get_feel_enemy_who_made_sound_max_distance() &&
+//    (!enemy_is_actor ||
+//        (g_actor && g_actor->memory().visual().visible_now(monster))))
+//
+//                {
+const bool useful =
+    monster->CCustomMonster::useful(
+        &monster->memory().enemy(), enemy);
+
+const bool height_ok = y_dist < 10.f;
+
+const float sound_limit =
+    monster->get_feel_enemy_who_made_sound_max_distance();
+
+const bool range_ok = xz_dist < sound_limit;
+
+//int actor_view = -1;
+//
+//if (useful && height_ok && range_ok && enemy_is_actor)
+//{
+//    actor_view = int(
+//        g_actor &&
+//        g_actor->memory().visual().visible_now(monster));
+//}
+//
+//const bool accepted =
+//    useful &&
+//    height_ok &&
+//    range_ok &&
+//    (!enemy_is_actor || actor_view == 1);
+const int actor_view = -1;
+
+const bool accepted =
+    useful &&
+    height_ok &&
+    range_ok;
+
+if (enemy_is_actor &&
+    ActorCombatLogEnabled() &&
+    IsGameTypeSingle())
+{
+    const int result =
+        !useful ? 1 :
+        !height_ok ? 2 :
+        !range_ok ? 3  : 0;
+      //  actor_view != 1 ? 4 : 0;
+
+    if (m_ac_sound_time != sound.time ||
+        m_ac_sound_type != int(sound.type) ||
+        m_ac_sound_result != result)
+    {
+        LPCSTR reason =
+            result == 1 ? "not_useful" :
+            result == 2 ? "height" :
+            result == 3 ? "range" :
+         //   result == 4 ? "actor_view_gate" :
+            "accepted";
+
+        Msg("[AC_SOUND] t=%u kind=mutant "
+            "npc=%u name=%s species=%s enemy=%u "
+            "sound_type=%d sound_time=%u "
+            "sound_age=%u value=%d "
+            "intensity=%.3f "
+            "source_dist=%.3f sound_dist=%.3f "
+            "height=%.3f limit=%.3f "
+            "actor_view=%d accepted=%u reason=%s",
+            Device.dwTimeGlobal,
+            unsigned(monster->ID()),
+            monster->cName().c_str(),
+            monster->cNameSect().c_str(),
+            unsigned(enemy->ID()),
+            int(sound.type),
+            sound.time,
+            Device.dwTimeGlobal - sound.time,
+            sound.value,
+            sound.power,
+         //   xz_dist,
+            monster->Position().distance_to_xz(enemy->Position()),
+            monster->Position().distance_to(sound.position),
+            y_dist,
+            sound_limit,
+            actor_view,
+            unsigned(accepted),
+            reason);
+
+        m_ac_sound_time = sound.time;
+        m_ac_sound_type = int(sound.type);
+        m_ac_sound_result = result;
+    }
+}
+
+//if (accepted)
+//{
+//    add_enemy(enemy, "sound");
+//               //     add_enemy(enemy);
+                if (accepted)
                 {
-                    add_enemy(enemy);
+                    if (!enemy_is_actor)
+                    {
+                        add_enemy(enemy, "sound");
+                    }
+                    else if (sound.type != WEAPON_BULLET_RICOCHET)
+                    {
+                        if (monster->EnemyMan.see_enemy_now(enemy))
+                        {
+                            add_enemy(enemy, "visual_memory");
+                        }
+                        else
+                        {
+                            const auto it = m_objects.find(enemy);
+
+                            if (it == m_objects.end() ||
+                                it->second.time < sound.time)
+                            {
+                                const auto& graph = ai().level_graph();
+
+                                if (graph.valid_vertex_position(sound.position))
+                                {
+                                    const u32 sound_vertex =
+                                        graph.vertex_id(sound.position);
+
+                                    if (graph.valid_vertex_id(sound_vertex))
+                                    {
+                                        add_enemy(
+                                            enemy,
+                                            sound.position,
+                                            sound_vertex,
+                                            sound.time,
+                                            "sound");
+
+                                        if (ActorCombatLogEnabled() &&
+                                            IsGameTypeSingle())
+                                        {
+                                            Msg("[AC_SOUND_POS] t=%u "
+                                                "kind=mutant npc=%u "
+                                                "species=%s enemy=%u "
+                                                "sound_time=%u "
+                                                "sound_age=%u "
+                                                "vertex=%u "
+                                                "pos_x=%.3f "
+                                                "pos_y=%.3f "
+                                                "pos_z=%.3f "
+                                                "actor_offset=%.3f",
+                                                Device.dwTimeGlobal,
+                                                unsigned(monster->ID()),
+                                                monster->cNameSect().c_str(),
+                                                unsigned(enemy->ID()),
+                                                sound.time,
+                                                Device.dwTimeGlobal - sound.time,
+                                                sound_vertex,
+                                                sound.position.x,
+                                                sound.position.y,
+                                                sound.position.z,
+                                                sound.position.distance_to(
+                                                    enemy->Position()));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
 
                     bool const self_is_dog = !!smart_cast<const CAI_Dog*>(monster);
                     if (self_is_dog)
@@ -98,7 +266,10 @@ if (monster->CCustomMonster::useful(&monster->memory().enemy(), enemy) &&
             monster->Position().distance_to(enemy->Position()) < feel_enemy_max_distance;
 
         if (feel_enemy || monster->memory().visual().visible_now(enemy))
-            add_enemy(enemy);
+          //  add_enemy(enemy);
+            add_enemy(
+    enemy,
+    feel_enemy ? "proximity" : "visual_memory");
     }
 
     if (g_actor)
@@ -109,7 +280,8 @@ if (monster->CCustomMonster::useful(&monster->memory().enemy(), enemy) &&
         if (xz_dist < feel_enemy_max_distance && y_dist < 10 && monster->memory().enemy().is_useful(g_actor) &&
             g_actor->memory().visual().visible_now(monster))
         {
-            add_enemy(g_actor);
+          //  add_enemy(g_actor);
+            add_enemy(g_actor, "actor_proximity");
         }
     }
 
@@ -127,7 +299,10 @@ if (monster->CCustomMonster::useful(&monster->memory().enemy(), enemy) &&
     }
 }
 
-void CMonsterEnemyMemory::add_enemy(const CEntityAlive* enemy)
+//void CMonsterEnemyMemory::add_enemy(const CEntityAlive* enemy)
+void CMonsterEnemyMemory::add_enemy(
+    const CEntityAlive* enemy,
+    LPCSTR source)
 {
     SMonsterEnemy enemy_info
     {
@@ -147,10 +322,31 @@ void CMonsterEnemyMemory::add_enemy(const CEntityAlive* enemy)
     {
         // добавить врага в список объектов
         m_objects.insert(std::make_pair(enemy, enemy_info));
+        if (ActorCombatLogEnabled() &&
+    IsGameTypeSingle() &&
+    enemy == g_actor)
+{
+    Msg("[AC_DETECT] t=%u kind=mutant "
+        "npc=%u name=%s species=%s enemy=%u "
+        "source=%s phase=acquire dist=%.3f",
+        Device.dwTimeGlobal,
+        unsigned(monster->ID()),
+        monster->cName().c_str(),
+        monster->cNameSect().c_str(),
+        unsigned(enemy->ID()),
+        source,
+        monster->Position().distance_to(enemy->Position()));
+}
     }
 }
 
-void CMonsterEnemyMemory::add_enemy(const CEntityAlive* enemy, const Fvector& pos, u32 vertex, u32 time)
+//void CMonsterEnemyMemory::add_enemy(const CEntityAlive* enemy, const Fvector& pos, u32 vertex, u32 time)
+void CMonsterEnemyMemory::add_enemy(
+    const CEntityAlive* enemy,
+    const Fvector& pos,
+    u32 vertex,
+    u32 time,
+    LPCSTR source)
 {
     SMonsterEnemy enemy_info
     {
@@ -170,6 +366,23 @@ void CMonsterEnemyMemory::add_enemy(const CEntityAlive* enemy, const Fvector& po
     {
         // добавить врага в список объектов
         m_objects.insert(std::make_pair(enemy, enemy_info));
+        if (ActorCombatLogEnabled() &&
+            IsGameTypeSingle() &&
+            enemy == g_actor)
+        {
+            Msg("[AC_DETECT] t=%u kind=mutant "
+                "npc=%u name=%s species=%s enemy=%u "
+                "source=%s phase=acquire "
+                "dist=%.3f memory_age=%u",
+                Device.dwTimeGlobal,
+                unsigned(monster->ID()),
+                monster->cName().c_str(),
+                monster->cNameSect().c_str(),
+                unsigned(enemy->ID()),
+                source,
+                monster->Position().distance_to(pos),
+                Device.dwTimeGlobal - time);
+        }
     }
 }
 

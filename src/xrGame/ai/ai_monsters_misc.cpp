@@ -24,6 +24,7 @@
 #include "agent_manager.h"
 #include "agent_member_manager.h"
 #include "stalker/ai_stalker.h"
+#include <algorithm>
 
 //bool bfGetActionSuccessProbability(GroupHierarchyHolder::MEMBER_REGISTRY& Members,
 //    const xr_vector<const CEntityAlive*>& VisibleEnemies, float fMinProbability,
@@ -195,7 +196,9 @@ bool bfGetActionSuccessProbability(
 
 u32 dwfChooseAction(u32 dwActionRefreshRate, float fMinProbability0, float fMinProbability1, float fMinProbability2,
     float fMinProbability3, u32 dwTeam, u32 dwSquad, u32 dwGroup, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4,
-    CEntity* tpEntity, float fGroupDistance)
+   // CEntity* tpEntity, float fGroupDistance)
+    CEntity* tpEntity, float fGroupDistance,
+    const CEntityAlive* selected_enemy)
 {
     if (fis_zero(fMinProbability0))
         return (0);
@@ -218,8 +221,31 @@ u32 dwfChooseAction(u32 dwActionRefreshRate, float fMinProbability0, float fMinP
     const CCustomMonster* monster = smart_cast<const CCustomMonster*>(tpEntity);
     VERIFY(monster);
     const CAI_Stalker* stalker = smart_cast<const CAI_Stalker*>(monster);
-    const xr_vector<const CEntityAlive*>& VisibleEnemies = monster->memory().enemy().objects();
+  //  const xr_vector<const CEntityAlive*>& VisibleEnemies = monster->memory().enemy().objects();
+        const auto& known_enemies =
+        monster->memory().enemy().objects();
 
+    xr_vector<const CEntityAlive*> evaluation_enemies;
+
+    const bool add_selected_enemy =
+        selected_enemy &&
+        selected_enemy->g_Alive() &&
+        !selected_enemy->getDestroy() &&
+        std::find(
+            known_enemies.begin(),
+            known_enemies.end(),
+            selected_enemy) == known_enemies.end();
+
+    if (add_selected_enemy)
+    {
+        evaluation_enemies = known_enemies;
+        evaluation_enemies.push_back(selected_enemy);
+    }
+
+    const xr_vector<const CEntityAlive*>& VisibleEnemies =
+        add_selected_enemy
+            ? evaluation_enemies
+            : known_enemies;
     GroupHierarchyHolder::MEMBER_REGISTRY Members;
     if (!tpEntity)
         for (int k = 0; k < (int)Group.members().size(); ++k)
