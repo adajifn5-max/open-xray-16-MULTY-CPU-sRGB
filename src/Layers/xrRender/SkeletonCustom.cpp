@@ -770,11 +770,17 @@ void CKinematics::CalculateWallmarks(bool hud)
                 if (!hud && RImplementation.ViewBase.testSphere_dirty(wm->m_Bounds.P, wm->m_Bounds.R))
                     RImplementation.add_SkeletonWallmark(wm);
             }
+            //else
+            //{
+            //    // remove wallmark
+            //    need_remove = true;
+            //}
             else
-            {
-                // remove wallmark
-                need_remove = true;
-            }
+{
+    // remove expired wallmark
+    wm = nullptr;
+    need_remove = true;
+}
         }
         if (need_remove)
         {

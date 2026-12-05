@@ -114,7 +114,7 @@ void Fvisual::Load(const char* N, IReader* data, u32 dwFlags)
         }
         else
         {
-            R_ASSERT(data->find_chunk(OGF_VERTICES));
+           /* R_ASSERT(data->find_chunk(OGF_VERTICES));
             vBase = 0;
             fvf = data->r_u32();
             vCount = data->r_u32();
@@ -124,7 +124,53 @@ void Fvisual::Load(const char* N, IReader* data, u32 dwFlags)
             p_rm_Vertices = xr_new<VertexStagingBuffer>();
             p_rm_Vertices->Create(vCount * vStride);
             u8* bytes = static_cast<u8*>(p_rm_Vertices->Map());
-            CopyMemory(bytes, data->pointer(), vCount * vStride);
+            CopyMemory(bytes, data->pointer(), vCount * vStride);*/
+            const size_t vertexChunkSize = data->find_chunk(OGF_VERTICES);
+constexpr size_t vertexHeaderSize = 2 * sizeof(u32);
+
+CHECK_OR_EXIT(
+    vertexChunkSize >= vertexHeaderSize,
+    "OGF: missing or truncated vertex header.");
+
+CHECK_OR_EXIT(
+    data->tell() <= data->length() &&
+    vertexChunkSize <= data->length() - data->tell(),
+    "OGF: vertex chunk exceeds file bounds.");
+
+vBase = 0;
+fvf = data->r_u32();
+vCount = data->r_u32();
+
+VERIFY(nullptr == p_rm_Vertices);
+vStride = GetFVFVertexSize(fvf);
+
+CHECK_OR_EXIT(
+    vStride != 0 && vCount != 0,
+    "OGF: invalid vertex count or vertex stride.");
+
+const size_t availableBytes =
+    vertexChunkSize - vertexHeaderSize;
+
+CHECK_OR_EXIT(
+    size_t(vCount) <= availableBytes / vStride,
+    "OGF: truncated vertex data.");
+
+CHECK_OR_EXIT(
+    size_t(vCount) <= size_t(0xffffffffu) / vStride,
+    "OGF: vertex buffer exceeds DX11 ByteWidth limit.");
+
+const size_t vertexBytes = size_t(vCount) * vStride;
+
+p_rm_Vertices = xr_new<VertexStagingBuffer>();
+p_rm_Vertices->Create(vertexBytes);
+
+u8* bytes = static_cast<u8*>(p_rm_Vertices->Map());
+
+CHECK_OR_EXIT(
+    bytes != nullptr,
+    "OGF: failed to map vertex buffer.");
+
+CopyMemory(bytes, data->pointer(), vertexBytes);
             {
                 XR_STUTTER_DISABLED_SCOPE(Phase, "render.visual_vb_upload", N, vCount);
                 p_rm_Vertices->Unmap(true); // upload vertex data

@@ -237,6 +237,11 @@ void CLevel::Load_GameSpecific_CFORM(CDB::TRI* tris, u32 count)
             const auto i = std::find(translator.cbegin(), translator.cend(), (u16)(*I).material);
             if (i != translator.end())
             {
+                CHECK_OR_EXIT(
+    (*i).m_index <= 0x3fffu,
+    make_string(
+        "CFORM material index %u exceeds 14-bit range.",
+        unsigned((*i).m_index)));
                 (*I).material = (*i).m_index;
                 const SGameMtl* mtl = GMLib.GetMaterialByIdx((*i).m_index);
                 (*I).suppress_shadows = mtl->Flags.is(SGameMtl::flSuppressShadows);
@@ -258,6 +263,11 @@ void CLevel::Load_GameSpecific_CFORM(CDB::TRI* tris, u32 count)
             const auto i = std::lower_bound(translator.cbegin(), translator.cend(), (u16)(*I).material);
             if ((i != translator.cend()) && ((*i).m_id == (*I).material))
             {
+                CHECK_OR_EXIT(
+    (*i).m_index <= 0x3fffu,
+    make_string(
+        "CFORM material index %u exceeds 14-bit range.",
+        unsigned((*i).m_index)));
                 (*I).material = (*i).m_index;
                 const SGameMtl* mtl = GMLib.GetMaterialByIdx((*i).m_index);
                 (*I).suppress_shadows = mtl->Flags.is(SGameMtl::flSuppressShadows);
@@ -295,6 +305,11 @@ void CLevel::Load_GameSpecific_CFORM_SetMaterials(CDB::TRI* tris, u32 count, xr_
         auto it = std::find_if(translator.begin(), translator.end(), [=](const translation_struct& mat) { return mat.m_id == (u16)(*I).material; });
         if (it != translator.end())
         {
+            CHECK_OR_EXIT(
+    (*it).m_index <= 0x3fffu,
+    make_string(
+        "CFORM material index %u exceeds 14-bit range.",
+        unsigned((*it).m_index)));
             (*I).material = (*it).m_index;
             (*I).suppress_shadows = (*it).m_suppress_shadows;
             (*I).suppress_wm = (*it).m_suppress_wm;

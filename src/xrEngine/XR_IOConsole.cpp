@@ -468,7 +468,8 @@ void CConsole::ExecuteCommand(pcstr cmd_str, bool record_cmd)
                 }
                 else
                 {
-                    IConsole_Command::TStatus stat;
+          //          IConsole_Command::TStatus stat;
+                    IConsole_Command::TStatus stat{};
                     cc->GetStatus(stat);
                     Msg("- %s %s", cc->Name(), stat);
                 }

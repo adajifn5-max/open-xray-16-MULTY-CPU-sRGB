@@ -664,42 +664,92 @@ game_action* ActionNameToPtr(pcstr name, [[maybe_unused]] bool silent /*= false*
     return nullptr;
 }
 
-bool IsBinded(EGameActions action_id, int dik, EKeyContext context /*= EKeyContext::Undefined*/)
+//bool IsBinded(EGameActions action_id, int dik, EKeyContext context /*= EKeyContext::Undefined*/)
+//{
+//    if (action_id >= kNOTBINDED)
+//        return false;
+//
+//    key_binding* binding = &g_key_bindings[action_id];
+//    for (u8 i = 0; i < bindtypes_count; ++i)
+//    {
+//        if (binding->m_keyboard[i] && binding->m_keyboard[i]->dik == dik)
+//            if (binding->m_action->key_context == context)
+//                return true;
+//    }
+//    return false;
+//}
+bool IsBinded(
+    EGameActions action_id,
+    int dik,
+    EKeyContext context)
 {
-    if (action_id >= kNOTBINDED)
+    if (size_t(action_id) >= bindings_count)
         return false;
 
-    key_binding* binding = &g_key_bindings[action_id];
+    key_binding* binding =
+        &g_key_bindings[action_id];
+
+    if (!binding->m_action)
+        return false;
+
     for (u8 i = 0; i < bindtypes_count; ++i)
     {
-        if (binding->m_keyboard[i] && binding->m_keyboard[i]->dik == dik)
-            if (binding->m_action->key_context == context)
-                return true;
+        if (binding->m_keyboard[i] &&
+            binding->m_keyboard[i]->dik == dik &&
+            binding->m_action->key_context == context)
+        {
+            return true;
+        }
     }
+
     return false;
 }
-
+//int GetActionDik(EGameActions action_id, int idx)
+//{
+//    if (action_id >= kNOTBINDED)
+//        return SDL_SCANCODE_UNKNOWN;
+//
+//    key_binding* binding = &g_key_bindings[action_id];
+//
+//    if (idx == -1)
+//    {
+//        for (u8 i = 0; i < bindtypes_count; ++i)
+//            if (binding->m_keyboard[i])
+//                return binding->m_keyboard[i]->dik;
+//    }
+//    else
+//    {
+//        if (binding->m_keyboard[idx])
+//            return binding->m_keyboard[idx]->dik;
+//    }
+//    return SDL_SCANCODE_UNKNOWN;
+//}
 int GetActionDik(EGameActions action_id, int idx)
 {
-    if (action_id >= kNOTBINDED)
+    if (size_t(action_id) >= bindings_count)
         return SDL_SCANCODE_UNKNOWN;
 
-    key_binding* binding = &g_key_bindings[action_id];
+    if (idx < -1 || idx >= bindtypes_count)
+        return SDL_SCANCODE_UNKNOWN;
+
+    key_binding* binding =
+        &g_key_bindings[action_id];
 
     if (idx == -1)
     {
         for (u8 i = 0; i < bindtypes_count; ++i)
+        {
             if (binding->m_keyboard[i])
                 return binding->m_keyboard[i]->dik;
+        }
     }
-    else
+    else if (binding->m_keyboard[idx])
     {
-        if (binding->m_keyboard[idx])
-            return binding->m_keyboard[idx]->dik;
+        return binding->m_keyboard[idx]->dik;
     }
+
     return SDL_SCANCODE_UNKNOWN;
 }
-
 pcstr DikToKeyname(int dik)
 {
     if (const keyboard_key* kb = DikToPtr(dik, true))

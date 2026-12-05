@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "EventAPI.h"
 #include "XR_IOConsole.h"
-
+#include "xrCore/Threading/ScopeLock.hpp"
 extern void msRead();
 extern void msCreate(pcstr name);
 
@@ -14,7 +14,7 @@ private:
     char* Name;
     xr_vector<IEventReceiver*> Handlers;
     u32 dwRefCount;
-
+    size_t m_signalDepth = 0;
 public:
     CEvent(const char* S);
     ~CEvent();
@@ -27,7 +27,7 @@ public:
         if (std::find(Handlers.begin(), Handlers.end(), H) == Handlers.end())
             Handlers.push_back(H);
     }
-    void Detach(IEventReceiver* H)
+    /*void Detach(IEventReceiver* H)
     {
         xr_vector<IEventReceiver*>::iterator I = std::find(Handlers.begin(), Handlers.end(), H);
         if (I != Handlers.end())
@@ -37,8 +37,69 @@ public:
     {
         for (u32 I = 0; I < Handlers.size(); I++)
             Handlers[I]->OnEvent(this, P1, P2);
+    }*/
+    void Detach(IEventReceiver* H)
+{
+    auto I = std::find(
+        Handlers.begin(), Handlers.end(), H);
+
+    if (I == Handlers.end())
+        return;
+
+    if (m_signalDepth != 0)
+        *I = nullptr;
+    else
+        Handlers.erase(I);
+}
+
+void Signal(u64 P1, u64 P2)
+{
+    ++m_signalDepth;
+
+    struct SignalGuard
+    {
+        CEvent& event;
+
+        ~SignalGuard()
+        {
+            if (--event.m_signalDepth == 0)
+            {
+                auto& handlers = event.Handlers;
+
+                handlers.erase(
+                    std::remove(
+                        handlers.begin(),
+                        handlers.end(),
+                        nullptr),
+                    handlers.end());
+            }
+        }
+    } guard{ *this };
+
+    const size_t count = Handlers.size();
+
+    for (size_t i = 0; i < count; ++i)
+    {
+        auto* handler = Handlers[i];
+
+        if (handler)
+            handler->OnEvent(this, P1, P2);
+    }
+}
+};
+namespace
+{
+struct EventReference
+{
+    CEventAPI& api;
+    EVENT event;
+
+    ~EventReference()
+    {
+        api.Destroy(event);
     }
 };
+}
 //-----------------------------------------
 CEvent::CEvent(const char* S)
 {
@@ -76,20 +137,41 @@ EVENT CEventAPI::Create(const char* N)
     CS.Leave();
     return X;
 }
+//void CEventAPI::Destroy(EVENT& E)
+//{
+//    CS.Enter();
+//    E->dwRefCount--;
+//    if (E->dwRefCount == 0)
+//    {
+//        xr_vector<CEvent*>::iterator I = std::find(Events.begin(), Events.end(), E);
+//        R_ASSERT(I != Events.end());
+//        Events.erase(I);
+//        xr_delete(E);
+//    }
+//    CS.Leave();
+//}
 void CEventAPI::Destroy(EVENT& E)
 {
-    CS.Enter();
-    E->dwRefCount--;
-    if (E->dwRefCount == 0)
-    {
-        xr_vector<CEvent*>::iterator I = std::find(Events.begin(), Events.end(), E);
-        R_ASSERT(I != Events.end());
-        Events.erase(I);
-        xr_delete(E);
-    }
-    CS.Leave();
-}
+    ScopeLock lock(&CS);
 
+    if (!E)
+        return;
+
+    EVENT event = E;
+    E = nullptr;
+
+    if (--event->dwRefCount == 0)
+    {
+        auto I = std::find(
+            Events.begin(), Events.end(), event);
+
+        R_ASSERT(I != Events.end());
+
+        Events.erase(I);
+
+        xr_delete(event);
+    }
+}
 EVENT CEventAPI::Handler_Attach(const char* N, IEventReceiver* H)
 {
     CS.Enter();
@@ -108,19 +190,40 @@ void CEventAPI::Handler_Detach(EVENT& E, IEventReceiver* H)
     Destroy(E);
     CS.Leave();
 }
+//void CEventAPI::Signal(EVENT E, u64 P1, u64 P2)
+//{
+//    CS.Enter();
+//    E->Signal(P1, P2);
+//    CS.Leave();
+//}
 void CEventAPI::Signal(EVENT E, u64 P1, u64 P2)
 {
-    CS.Enter();
+    ScopeLock lock(&CS);
+
+    if (!E)
+        return;
+
+    ++E->dwRefCount;
+
+    EventReference reference{ *this, E };
+
     E->Signal(P1, P2);
-    CS.Leave();
 }
+//void CEventAPI::Signal(pcstr N, u64 P1, u64 P2)
+//{
+//    CS.Enter();
+//    EVENT E = Create(N);
+//    Signal(E, P1, P2);
+//    Destroy(E);
+//    CS.Leave();
+//}
 void CEventAPI::Signal(pcstr N, u64 P1, u64 P2)
 {
-    CS.Enter();
-    EVENT E = Create(N);
-    Signal(E, P1, P2);
-    Destroy(E);
-    CS.Leave();
+    ScopeLock lock(&CS);
+
+    EventReference reference{ *this, Create(N) };
+
+    Signal(reference.event, P1, P2);
 }
 void CEventAPI::Defer(EVENT E, u64 P1, u64 P2)
 {
@@ -165,7 +268,7 @@ void CEventAPI::OnFrame()
 #ifdef DEBUG
     msRead();
 #endif
-    CS.Enter();
+   /* CS.Enter();
     if (Events_Deferred.empty())
     {
         CS.Leave();
@@ -178,7 +281,48 @@ void CEventAPI::OnFrame()
         Destroy(Events_Deferred[I].E);
     }
     Events_Deferred.clear();
-    CS.Leave();
+    CS.Leave();*/
+    ScopeLock lock(&CS);
+
+if (m_processingDeferred)
+    return;
+
+m_processingDeferred = true;
+
+struct ProcessingGuard
+{
+    bool& active;
+
+    ~ProcessingGuard()
+    {
+        active = false;
+    }
+} processing{ m_processingDeferred };
+
+struct DeferredCompletion
+{
+    CEventAPI& api;
+    size_t index;
+
+    ~DeferredCompletion()
+    {
+        api.Destroy(api.Events_Deferred[index].E);
+    }
+};
+
+for (size_t i = 0; i < Events_Deferred.size(); ++i)
+{
+    const Deferred def = Events_Deferred[i];
+
+    if (!def.E)
+        continue;
+
+    DeferredCompletion completion{ *this, i };
+
+    Signal(def.E, def.P1, def.P2);
+}
+
+Events_Deferred.clear();
 }
 
 bool CEventAPI::Peek(pcstr EName)
@@ -192,7 +336,8 @@ bool CEventAPI::Peek(pcstr EName)
     for (u32 I = 0; I < Events_Deferred.size(); I++)
     {
         Deferred& DEF = Events_Deferred[I];
-        if (xr_stricmp(DEF.E->GetFull(), EName) == 0)
+     //   if (xr_stricmp(DEF.E->GetFull(), EName) == 0)
+        if (DEF.E && xr_stricmp(DEF.E->GetFull(), EName) == 0)
         {
             CS.Leave();
             return true;

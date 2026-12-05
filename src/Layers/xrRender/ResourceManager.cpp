@@ -78,43 +78,85 @@ void CResourceManager::ED_UpdateBlender(LPCSTR Name, IBlender* data)
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
+//void CResourceManager::_ParseList(sh_list& dest, LPCSTR names)
+//{
+//    if (nullptr == names || 0 == names[0])
+//        names = "$null";
+//
+//    dest.clear();
+//    char* P = (char*)names;
+//    svector<char, 128> N;
+//
+//    while (*P)
+//    {
+//        if (*P == ',')
+//        {
+//            // flush
+//            N.push_back(0);
+//            xr_strlwr(N.begin());
+//
+//            fix_texture_name(N.begin());
+//            //. andy			if (strext(N.begin())) *strext(N.begin())=0;
+//            dest.push_back(N.begin());
+//            N.clear();
+//        }
+//        else
+//        {
+//            N.push_back(*P);
+//        }
+//        P++;
+//    }
+//    if (N.size())
+//    {
+//        // flush
+//        N.push_back(0);
+//        xr_strlwr(N.begin());
+//
+//        fix_texture_name(N.begin());
+//        //. andy		if (strext(N.begin())) *strext(N.begin())=0;
+//        dest.push_back(N.begin());
+//    }
+//}
 void CResourceManager::_ParseList(sh_list& dest, LPCSTR names)
 {
     if (nullptr == names || 0 == names[0])
         names = "$null";
 
     dest.clear();
-    char* P = (char*)names;
-    svector<char, 128> N;
+
+    const char* P = names;
+
+    xr_vector<char> N;
+    N.reserve(128);
 
     while (*P)
     {
         if (*P == ',')
         {
-            // flush
-            N.push_back(0);
-            xr_strlwr(N.begin());
+            N.push_back('\0');
 
-            fix_texture_name(N.begin());
-            //. andy			if (strext(N.begin())) *strext(N.begin())=0;
-            dest.push_back(N.begin());
+            xr_strlwr(N.data());
+            fix_texture_name(N.data());
+
+            dest.push_back(N.data());
             N.clear();
         }
         else
         {
             N.push_back(*P);
         }
-        P++;
-    }
-    if (N.size())
-    {
-        // flush
-        N.push_back(0);
-        xr_strlwr(N.begin());
 
-        fix_texture_name(N.begin());
-        //. andy		if (strext(N.begin())) *strext(N.begin())=0;
-        dest.push_back(N.begin());
+        ++P;
+    }
+
+    if (!N.empty())
+    {
+        N.push_back('\0');
+
+        xr_strlwr(N.data());
+        fix_texture_name(N.data());
+
+        dest.push_back(N.data());
     }
 }
 

@@ -320,7 +320,7 @@ void CStepManager::material_sound::play_next(
     Fvector sound_pos = object->Position();
     sound_pos.y += 0.5;
 
-    if (last_mtl_pair != mtl_pair || m_last_step_sound_played == u8(-1))
+    /*if (last_mtl_pair != mtl_pair || m_last_step_sound_played == u8(-1))
     {
         m_last_step_sound_played = u8(Random.randI(mtl_pair->StepSounds.size()));
         last_mtl_pair = mtl_pair;
@@ -331,7 +331,28 @@ void CStepManager::material_sound::play_next(
             mtl_pair->StepSounds.size());
 
         m_last_step_sound_played = new_played;
-    }
+    }*/
+    if (last_mtl_pair != mtl_pair ||
+    m_last_step_sound_played == u8(-1))
+{
+    m_last_step_sound_played =
+        u8(Random.randI(mtl_pair->StepSounds.size()));
+
+    last_mtl_pair = mtl_pair;
+}
+else if (mtl_pair->StepSounds.size() == 1)
+{
+    m_last_step_sound_played = 0;
+}
+else
+{
+    const u8 new_played = u8(
+        (m_last_step_sound_played + 1 +
+            Random.randI(mtl_pair->StepSounds.size() - 1)) %
+        mtl_pair->StepSounds.size());
+
+    m_last_step_sound_played = new_played;
+}
 
     float vol = (b_hud_mode) ? volume * psHUDStepSoundVolume : volume;
     if (b_hud_mode)

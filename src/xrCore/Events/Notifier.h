@@ -73,16 +73,23 @@ private:
         public:
             xr_unique_ptr<CEventNotifierCallback> callback;
             bool destroying = false;
-            bool executing = false;
-
+         //   bool executing = false;
+            size_t executionDepth = 0;
             CCallbackWrapper(CEventNotifierCallback* cb) : callback(cb){};
             bool operator==(const CEventNotifierCallback* cb) { return cb == callback.get(); }
-            void Reset()
+          /*  void Reset()
             {
                 callback.reset(nullptr);
                 destroying = false;
                 executing = false;
-            }
+            }*/
+            void Reset()
+{
+    auto oldCallback = std::move(callback);
+
+    destroying = false;
+    executionDepth = 0;
+}
         };
         xr_vector<CCallbackWrapper> m_callbacks;
         Lock m_lock;
@@ -139,7 +146,8 @@ private:
                     m_callbacks[cid].destroying = true;
                 }
 
-                if (!m_callbacks[cid].executing)
+              //  if (!m_callbacks[cid].executing)
+                    if (m_callbacks[cid].executionDepth == 0)
                 {
                     m_callbacks[cid].Reset();
                 }
@@ -147,7 +155,7 @@ private:
             return result;
         }
 
-        void ExecuteCallbacks()
+        /*void ExecuteCallbacks()
         {
             ScopeLock lock(&m_lock);
             for (CEventNotifierCallback::CID i = 0; i < m_callbacks.size(); ++i)
@@ -165,7 +173,41 @@ private:
                     }
                 }
             }
+        }*/
+        void ExecuteCallbacks()
+{
+    ScopeLock lock(&m_lock);
+
+    struct ExecutionGuard
+    {
+        CCallbackStorage& storage;
+        CEventNotifierCallback::CID cid;
+
+        ~ExecutionGuard()
+        {
+            if (--storage.m_callbacks[cid].executionDepth == 0 &&
+                storage.m_callbacks[cid].destroying)
+            {
+                storage.UnregisterCallback(cid);
+            }
         }
+    };
+
+    for (CEventNotifierCallback::CID i = 0;
+         i < m_callbacks.size(); ++i)
+    {
+        auto* callback = m_callbacks[i].callback.get();
+
+        if (!callback || m_callbacks[i].destroying)
+            continue;
+
+        ++m_callbacks[i].executionDepth;
+
+        ExecutionGuard guard{ *this, i };
+
+        callback->ProcessEvent();
+    }
+}
     };
 
     xr_array<CCallbackStorage, CNT> m_callbacks;

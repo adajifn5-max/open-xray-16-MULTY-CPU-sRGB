@@ -780,7 +780,8 @@ void player_hud::update_inertion(Fmatrix& trans) const
         diff_dir.sub(xform.k, st_last_dir);
 
         // clamp by PI_DIV_2
-        Fvector last;
+      //  Fvector last;
+        Fvector last{};
         last.normalize_safe(st_last_dir);
         float dot = last.dotproduct(xform.k);
         if (dot < EPS)

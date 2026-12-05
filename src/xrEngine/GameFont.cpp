@@ -55,7 +55,8 @@ void CGameFont::Initialize(pcstr cShader, pcstr cTextureName)
     else
         xr_strcpy(cTexture, sizeof(cTexture), cTextureName);
 
-    uFlags &= ~fsValid;
+   // uFlags &= ~fsValid;
+    uFlags &= ~(fsValid | fsMultibyte);
     vTS.set(1.f, 1.f); // обязательно !!!
 
     eCurrentAlignment = alLeft;
@@ -255,8 +256,10 @@ u16 CGameFont::GetCutLengthPos(float fTargetWidth, pcstr pszText)
 
 u16 CGameFont::SplitByWidth(u16* puBuffer, u16 uBufferSize, float fTargetWidth, pcstr pszText)
 {
-    VERIFY(puBuffer && uBufferSize && pszText);
-
+ //   VERIFY(puBuffer && uBufferSize && pszText);
+    CHECK_OR_EXIT(
+    puBuffer && uBufferSize && pszText,
+    "SplitByWidth: invalid input parameters.");
     xr_wide_char wsStr[MAX_MB_CHARS], wsPos[MAX_MB_CHARS];
     float fCurWidth = 0.0f, fDelta = 0.0f;
     u16 nLines = 0;
@@ -280,7 +283,10 @@ u16 CGameFont::SplitByWidth(u16* puBuffer, u16 uBufferSize, float fTargetWidth, 
             )
         {
             fCurWidth = fDelta;
-            VERIFY(nLines < uBufferSize);
+          //  VERIFY(nLines < uBufferSize);
+            CHECK_OR_EXIT(
+    nLines < uBufferSize,
+    "SplitByWidth: line marker buffer capacity exceeded.");
             puBuffer[nLines++] = wsPos[i - 1];
         }
         else

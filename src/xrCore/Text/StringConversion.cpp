@@ -20,74 +20,225 @@
 
 #ifdef MB_DUMB_CONVERSION
 
-u16 mbhMulti2WideDumb(xr_wide_char* WideStr, xr_wide_char* WidePos, u16 WideStrSize, const char* MultiStr)
+//u16 mbhMulti2WideDumb(xr_wide_char* WideStr, xr_wide_char* WidePos, u16 WideStrSize, const char* MultiStr)
+//{
+//    u16 spos = 0, dpos = 0;
+//    u8 b1;
+//    xr_wide_char wc = 0;
+//
+//    VERIFY(MultiStr);
+//
+//    if (!MultiStr[0])
+//        return 0;
+//
+//    if (WideStr || WidePos)
+//        VERIFY2(((WideStrSize > 0) && (WideStrSize < 0xFFFF)), make_string("'WideStrSize'=%hu", WideStrSize));
+//
+//    while ((b1 = MultiStr[spos++]) != 0x00)
+//    {
+//        if (WidePos)
+//            WidePos[dpos] = spos;
+//
+//        dpos++;
+//
+//        wc = b1;
+//
+//        if (WideStr)
+//        {
+//            VERIFY2((dpos < WideStrSize), make_string("S1: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
+//            WideStr[dpos] = wc;
+//        }
+//    }
+//
+//    if (WidePos)
+//        WidePos[dpos] = spos;
+//
+//    if (WideStr)
+//    {
+//        VERIFY2((dpos < WideStrSize), make_string("S2: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
+//        WideStr[dpos + 1] = 0x0000;
+//    }
+//
+//    if (WideStr)
+//        WideStr[0] = dpos;
+//
+//    return dpos;
+//}
+u16 mbhMulti2WideDumb(
+    xr_wide_char* WideStr,
+    xr_wide_char* WidePos,
+    u16 WideStrSize,
+    const char* MultiStr)
 {
-    u16 spos = 0, dpos = 0;
-    u8 b1;
-    xr_wide_char wc = 0;
+    CHECK_OR_EXIT(
+        MultiStr != nullptr,
+        "mbhMulti2WideDumb: invalid source string.");
 
-    VERIFY(MultiStr);
+    const size_t length = xr_strlen(MultiStr);
 
-    if (!MultiStr[0])
-        return 0;
+    CHECK_OR_EXIT(
+        length < 0xffffu,
+        "mbhMulti2WideDumb: source exceeds position range.");
 
-    if (WideStr || WidePos)
-        VERIFY2(((WideStrSize > 0) && (WideStrSize < 0xFFFF)), make_string("'WideStrSize'=%hu", WideStrSize));
+    CHECK_OR_EXIT(
+        !WideStr || length + 2 <= WideStrSize,
+        "mbhMulti2WideDumb: character buffer capacity exceeded.");
 
-    while ((b1 = MultiStr[spos++]) != 0x00)
+    CHECK_OR_EXIT(
+        !WidePos || length + 1 <= WideStrSize,
+        "mbhMulti2WideDumb: position buffer capacity exceeded.");
+
+    for (size_t i = 0; i < length; ++i)
     {
         if (WidePos)
-            WidePos[dpos] = spos;
-
-        dpos++;
-
-        wc = b1;
+            WidePos[i] =
+                static_cast<xr_wide_char>(i);
 
         if (WideStr)
-        {
-            VERIFY2((dpos < WideStrSize), make_string("S1: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
-            WideStr[dpos] = wc;
-        }
+            WideStr[i + 1] =
+                static_cast<u8>(MultiStr[i]);
     }
 
     if (WidePos)
-        WidePos[dpos] = spos;
+        WidePos[length] =
+            static_cast<xr_wide_char>(length);
 
     if (WideStr)
     {
-        VERIFY2((dpos < WideStrSize), make_string("S2: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
-        WideStr[dpos + 1] = 0x0000;
+        WideStr[0] =
+            static_cast<xr_wide_char>(length);
+
+        WideStr[length + 1] = 0;
     }
 
-    if (WideStr)
-        WideStr[0] = dpos;
-
-    return dpos;
+    return static_cast<u16>(length);
 }
-
 #endif // MB_DUMB_CONVERSION
 
-u16 mbhMulti2Wide(xr_wide_char* WideStr, xr_wide_char* WidePos, u16 WideStrSize, const char* MultiStr)
+//u16 mbhMulti2Wide(xr_wide_char* WideStr, xr_wide_char* WidePos, u16 WideStrSize, const char* MultiStr)
+//{
+//    u16 spos = 0;
+//    u16 dpos = 0;
+//    u8 b1, b2, b3;
+//    xr_wide_char wc = 0;
+//
+//    VERIFY(MultiStr);
+//
+//    if (!MultiStr[0])
+//        return 0;
+//
+//    if (WideStr || WidePos)
+//        VERIFY2(((WideStrSize > 0) && (WideStrSize < 0xFFFF)), make_string("'WideStrSize'=%hu", WideStrSize));
+//
+//    while ((b1 = MultiStr[spos]) != 0x00)
+//    {
+//        if (WidePos)
+//            WidePos[dpos] = spos;
+//
+//        spos++;
+//
+//        if ((b1 & BITS1_MASK) == BITS1_EXP)
+//        {
+//            wc = b1;
+//        }
+//        else if ((b1 & BITS3_MASK) == BITS3_EXP)
+//        {
+//            b2 = MultiStr[spos++];
+//#ifdef MB_DUMB_CONVERSION
+//            if (!(b2 && ((b2 & BITS2_MASK) == BITS2_EXP)))
+//                return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
+//#else
+//            VERIFY2((b2 && ((b2 & BITS2_MASK) == BITS2_EXP)),
+//                make_string("B2: '%s',@%hu,[%hc][%hc]", MultiStr, spos, b1, b2));
+//#endif
+//            wc = ((b1 & ~BITS3_MASK) << 6) | (b2 & ~BITS2_MASK);
+//        }
+//        else if ((b1 & BITS4_MASK) == BITS4_EXP)
+//        {
+//            b2 = MultiStr[spos++];
+//#ifdef MB_DUMB_CONVERSION
+//            if (!(b2 && ((b2 & BITS2_MASK) == BITS2_EXP)))
+//                return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
+//#else
+//            VERIFY2((b2 && ((b2 & BITS2_MASK) == BITS2_EXP)),
+//                make_string("B31: '%s',@%hu,[%hc][%hc]", MultiStr, spos, b1, b2));
+//#endif
+//            b3 = MultiStr[spos++];
+//#ifdef MB_DUMB_CONVERSION
+//            if (!(b3 && ((b3 & BITS2_MASK) == BITS2_EXP)))
+//                return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
+//#else
+//            VERIFY2((b3 && ((b3 & BITS2_MASK) == BITS2_EXP)),
+//                make_string("B32: '%s',@%hu,[%hc][%hc][%hc]", MultiStr, spos, b1, b2, b3));
+//#endif
+//            wc = ((b1 & ~BITS4_MASK) << 12) | ((b2 & ~BITS2_MASK) << 6) | (b3 & ~BITS2_MASK);
+//        }
+//        else
+//        {
+//#ifdef MB_DUMB_CONVERSION
+//            return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
+//#else
+//            VERIFY2(0, make_string("B1: '%s',@%hu,[%hc]", MultiStr, spos, b1));
+//#endif
+//        }
+//
+//        dpos++;
+//
+//        if (WideStr)
+//        {
+//            VERIFY2((dpos < WideStrSize), make_string("S1: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
+//            WideStr[dpos] = wc;
+//        }
+//    }
+//
+//    if (WidePos)
+//        WidePos[dpos] = spos;
+//
+//    if (WideStr)
+//    {
+//        VERIFY2((dpos < WideStrSize), make_string("S2: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
+//        WideStr[dpos + 1] = 0x0000;
+//    }
+//
+//    if (WideStr)
+//        WideStr[0] = dpos;
+//
+//    return dpos;
+//}
+u16 mbhMulti2Wide(
+    xr_wide_char* WideStr,
+    xr_wide_char* WidePos,
+    u16 WideStrSize,
+    const char* MultiStr)
 {
-    u16 spos = 0;
-    u16 dpos = 0;
-    u8 b1, b2, b3;
-    xr_wide_char wc = 0;
+    CHECK_OR_EXIT(
+        MultiStr != nullptr,
+        "mbhMulti2Wide: invalid source string.");
 
-    VERIFY(MultiStr);
+    const size_t sourceLength = xr_strlen(MultiStr);
 
-    if (!MultiStr[0])
-        return 0;
+    CHECK_OR_EXIT(
+        sourceLength < 0xffffu,
+        "mbhMulti2Wide: source exceeds position range.");
 
-    if (WideStr || WidePos)
-        VERIFY2(((WideStrSize > 0) && (WideStrSize < 0xFFFF)), make_string("'WideStrSize'=%hu", WideStrSize));
+    CHECK_OR_EXIT(
+        !WideStr || WideStrSize >= 2,
+        "mbhMulti2Wide: invalid character buffer size.");
 
-    while ((b1 = MultiStr[spos]) != 0x00)
+    CHECK_OR_EXIT(
+        !WidePos || WideStrSize >= 1,
+        "mbhMulti2Wide: invalid position buffer size.");
+
+    size_t spos = 0;
+    size_t dpos = 0;
+
+    while (spos < sourceLength)
     {
-        if (WidePos)
-            WidePos[dpos] = spos;
+        const size_t start = spos;
+        const u8 b1 = static_cast<u8>(MultiStr[spos++]);
 
-        spos++;
+        xr_wide_char wc = 0;
+        bool valid = true;
 
         if ((b1 & BITS1_MASK) == BITS1_EXP)
         {
@@ -95,69 +246,102 @@ u16 mbhMulti2Wide(xr_wide_char* WideStr, xr_wide_char* WidePos, u16 WideStrSize,
         }
         else if ((b1 & BITS3_MASK) == BITS3_EXP)
         {
-            b2 = MultiStr[spos++];
-#ifdef MB_DUMB_CONVERSION
-            if (!(b2 && ((b2 & BITS2_MASK) == BITS2_EXP)))
-                return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
-#else
-            VERIFY2((b2 && ((b2 & BITS2_MASK) == BITS2_EXP)),
-                make_string("B2: '%s',@%hu,[%hc][%hc]", MultiStr, spos, b1, b2));
-#endif
-            wc = ((b1 & ~BITS3_MASK) << 6) | (b2 & ~BITS2_MASK);
+            if (spos < sourceLength)
+            {
+                const u8 b2 =
+                    static_cast<u8>(MultiStr[spos++]);
+
+                valid =
+                    (b2 & BITS2_MASK) == BITS2_EXP;
+
+                if (valid)
+                {
+                    wc = ((b1 & ~BITS3_MASK) << 6) |
+                         (b2 & ~BITS2_MASK);
+                }
+            }
+            else
+            {
+                valid = false;
+            }
         }
         else if ((b1 & BITS4_MASK) == BITS4_EXP)
         {
-            b2 = MultiStr[spos++];
-#ifdef MB_DUMB_CONVERSION
-            if (!(b2 && ((b2 & BITS2_MASK) == BITS2_EXP)))
-                return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
-#else
-            VERIFY2((b2 && ((b2 & BITS2_MASK) == BITS2_EXP)),
-                make_string("B31: '%s',@%hu,[%hc][%hc]", MultiStr, spos, b1, b2));
-#endif
-            b3 = MultiStr[spos++];
-#ifdef MB_DUMB_CONVERSION
-            if (!(b3 && ((b3 & BITS2_MASK) == BITS2_EXP)))
-                return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
-#else
-            VERIFY2((b3 && ((b3 & BITS2_MASK) == BITS2_EXP)),
-                make_string("B32: '%s',@%hu,[%hc][%hc][%hc]", MultiStr, spos, b1, b2, b3));
-#endif
-            wc = ((b1 & ~BITS4_MASK) << 12) | ((b2 & ~BITS2_MASK) << 6) | (b3 & ~BITS2_MASK);
+            if (sourceLength - spos >= 2)
+            {
+                const u8 b2 =
+                    static_cast<u8>(MultiStr[spos++]);
+
+                const u8 b3 =
+                    static_cast<u8>(MultiStr[spos++]);
+
+                valid =
+                    ((b2 & BITS2_MASK) == BITS2_EXP) &&
+                    ((b3 & BITS2_MASK) == BITS2_EXP);
+
+                if (valid)
+                {
+                    wc = ((b1 & ~BITS4_MASK) << 12) |
+                         ((b2 & ~BITS2_MASK) << 6) |
+                          (b3 & ~BITS2_MASK);
+                }
+            }
+            else
+            {
+                valid = false;
+            }
         }
         else
         {
+            valid = false;
+        }
+
+        if (!valid)
+        {
 #ifdef MB_DUMB_CONVERSION
-            return mbhMulti2WideDumb(WideStr, WidePos, WideStrSize, MultiStr);
+            return mbhMulti2WideDumb(
+                WideStr, WidePos, WideStrSize, MultiStr);
 #else
-            VERIFY2(0, make_string("B1: '%s',@%hu,[%hc]", MultiStr, spos, b1));
+            CHECK_OR_EXIT(
+                false,
+                "mbhMulti2Wide: invalid character sequence.");
+
+            return 0;
 #endif
         }
 
-        dpos++;
+        CHECK_OR_EXIT(
+            !WideStr || dpos + 2 < WideStrSize,
+            "mbhMulti2Wide: character buffer capacity exceeded.");
+
+        CHECK_OR_EXIT(
+            !WidePos || dpos + 1 < WideStrSize,
+            "mbhMulti2Wide: position buffer capacity exceeded.");
+
+        if (WidePos)
+            WidePos[dpos] =
+                static_cast<xr_wide_char>(start);
+
+        ++dpos;
 
         if (WideStr)
-        {
-            VERIFY2((dpos < WideStrSize), make_string("S1: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
             WideStr[dpos] = wc;
-        }
     }
 
     if (WidePos)
-        WidePos[dpos] = spos;
+        WidePos[dpos] =
+            static_cast<xr_wide_char>(spos);
 
     if (WideStr)
     {
-        VERIFY2((dpos < WideStrSize), make_string("S2: '%s',%hu<%hu", MultiStr, dpos, WideStrSize));
-        WideStr[dpos + 1] = 0x0000;
+        WideStr[0] =
+            static_cast<xr_wide_char>(dpos);
+
+        WideStr[dpos + 1] = 0;
     }
 
-    if (WideStr)
-        WideStr[0] = dpos;
-
-    return dpos;
+    return static_cast<u16>(dpos);
 }
-
 xr_string StringFromUTF8(const char* in, const std::locale& locale)
 {
     using wcvt = std::wstring_convert<std::codecvt_utf8<wchar_t>, wchar_t>;

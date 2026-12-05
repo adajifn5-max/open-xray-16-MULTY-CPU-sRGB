@@ -514,9 +514,27 @@ void _vector3<T>::generate_orthonormal_basis(const _vector3<T>& dir, _vector3<T>
 template <typename T>
 void _vector3<T>::generate_orthonormal_basis_normalized(_vector3<T>& dir, _vector3<T>& up, _vector3<T>& right)
 {
-	T fInvLength;
+	/*T fInvLength;
 	dir.normalize();
-	if (fsimilar(dir.y, 1.f, EPS))
+	if (fsimilar(dir.y, 1.f, EPS))*/
+    T fInvLength;
+
+const T length_sqr = dir.square_magnitude();
+
+if (!_valid(length_sqr) ||
+    !(length_sqr > std::numeric_limits<T>::min()))
+{
+    dir.set(0.f, 0.f, 1.f);
+    up.set(0.f, 1.f, 0.f);
+    right.set(1.f, 0.f, 0.f);
+    return;
+}
+
+dir.normalize();
+
+if (fsimilar(dir.y, 1.f, EPS) ||
+    !(dir.x * dir.x + dir.z * dir.z >
+      std::numeric_limits<T>::min()))
 	{
 		up.set(0.f, 0.f, 1.f);
 		fInvLength = 1.f / _sqrt(dir.x*dir.x + dir.y*dir.y);

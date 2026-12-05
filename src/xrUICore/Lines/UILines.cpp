@@ -97,7 +97,7 @@ void CUILines::ParseText(bool force)
             VERIFY(vsz);
             for (size_t i = 0; i < vsz; i++)
             {
-                char* pszTemp;
+              /*  char* pszTemp;
                 const u32 tcolor = line.m_subLines[i].m_color;
                 char szTempLine[MAX_MB_CHARS], *pszSearch = nullptr;
                 [[maybe_unused]] const auto llen = line.m_subLines[i].m_text.size();
@@ -111,7 +111,33 @@ void CUILines::ParseText(bool force)
                     tmp_line.AddSubLine({ pszSearch, tcolor, true });
                     pszSearch = pszTemp + 2;
                 }
-                tmp_line.AddSubLine(pszSearch, tcolor);
+                tmp_line.AddSubLine(pszSearch, tcolor);*/
+                const u32 tcolor = line.m_subLines[i].m_color;
+
+const xr_string& text =
+    line.m_subLines[i].m_text;
+
+size_t start = 0;
+size_t pos;
+
+while ((pos = text.find("\\n", start))
+    != xr_string::npos)
+{
+    bNewLines = true;
+
+    tmp_line.AddSubLine(
+        CUISubLine{
+            text.substr(start, pos - start),
+            tcolor,
+            true
+        });
+
+    start = pos + 2;
+}
+
+tmp_line.AddSubLine(
+    text.substr(start),
+    tcolor);
             }
             line = std::move(tmp_line);
         }
@@ -123,8 +149,8 @@ void CUILines::ParseText(bool force)
     if (m_pFont->IsMultibyte())
     {
 #define UBUFFER_SIZE 100
-        u16 aMarkers[UBUFFER_SIZE];
-        char szTempLine[MAX_MB_CHARS];
+        /*u16 aMarkers[UBUFFER_SIZE];
+        char szTempLine[MAX_MB_CHARS];*/
         float fTargetWidth = 1.0f;
         UI().ClientToScreenScaledWidth(fTargetWidth);
         VERIFY((m_wndSize.x > 0) && (fTargetWidth > 0));
@@ -145,7 +171,7 @@ void CUILines::ParseText(bool force)
             CUILine tmp_line;
             for (size_t i = 0; i < vsz; i++)
             {
-                CUISubLine subLine = line.m_subLines[i];
+              /*  CUISubLine subLine = line.m_subLines[i];
                 const char* pszText = subLine.m_text.c_str();
                 const u32 tcolor = subLine.m_color;
                 u16 uFrom = 0;
@@ -163,7 +189,51 @@ void CUILines::ParseText(bool force)
                     uFrom += uPartLen;
                 }
                 strncpy_s(szTempLine, pszText + uFrom, MAX_MB_CHARS);
-                tmp_line.AddSubLine(szTempLine, tcolor);
+                tmp_line.AddSubLine(szTempLine, tcolor);*/
+                const CUISubLine& subLine = line.m_subLines[i];
+
+const char* pszText = subLine.m_text.c_str();
+const u32 tcolor = subLine.m_color;
+
+size_t uFrom = 0;
+
+const size_t markerCapacity =
+    std::max<size_t>(
+        1,
+        std::min<size_t>(
+            subLine.m_text.size(),
+            MAX_MB_CHARS));
+
+xr_vector<u16> aMarkers(markerCapacity);
+
+const u16 nMarkers = m_pFont->SplitByWidth(
+    aMarkers.data(),
+    static_cast<u16>(aMarkers.size()),
+    fTargetWidth,
+    pszText);
+
+for (u16 j = 0; j < nMarkers; ++j)
+{
+    const size_t uTo = aMarkers[j];
+
+    CHECK_OR_EXIT(
+        uTo > uFrom &&
+        uTo <= subLine.m_text.size(),
+        "UILines: invalid line marker position.");
+
+    tmp_line.AddSubLine(
+        subLine.m_text.substr(uFrom, uTo - uFrom),
+        tcolor);
+
+    m_lines.emplace_back(tmp_line);
+    tmp_line.Clear();
+
+    uFrom = uTo;
+}
+
+tmp_line.AddSubLine(
+    subLine.m_text.substr(uFrom),
+    tcolor);
                 if (subLine.m_last_in_line || i == (vsz -1))
                 {
                     m_lines.emplace_back(tmp_line);

@@ -321,6 +321,7 @@ public:
     virtual void Save(IWriter* F){};
     void GetStatus(TStatus& S) override
     {
+        S[0] = '\0';
         if (!g_pGameLevel)
             return;
 
@@ -331,6 +332,7 @@ public:
     }
     virtual void Info(TInfo& I)
     {
+        I[0] = '\0';
         if (!OnServer())
             return;
         float v = Level().GetGameTimeFactor();
@@ -1572,8 +1574,9 @@ public:
 
     void Execute(pcstr args) override
     {
-        CCC_Float::Execute(args);
-
+       // CCC_Float::Execute(args);
+        if (!TrySetValue(args))
+    return;
         ph_console::ph_step_time = 1.f / m_dummy;
         if (physics_world())
             physics_world()->SetStep(ph_console::ph_step_time);

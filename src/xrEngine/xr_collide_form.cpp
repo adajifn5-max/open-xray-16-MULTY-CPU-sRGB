@@ -40,7 +40,8 @@ bool CCF_Skeleton::_ElementCenter(u16 elem_id, Fvector& e_center)
     {
         return E.elem_id < elem;
     });
-    if (it->elem_id == elem_id)
+   // if (it->elem_id == elem_id)
+    if (it != elements.end() && it->elem_id == elem_id)
     {
         it->center(e_center);
         return true;
@@ -371,7 +372,15 @@ bool CCF_Shape::_RayQuery(const collide::ray_defs& Q, collide::rq_results& R)
             Fbox::ERP_Result rp_res = box.Pick2(S1, D1, P);
             if ((rp_res == Fbox::rpOriginOutside) || (!(Q.flags & CDB::OPT_CULL) && (rp_res == Fbox::rpOriginInside)))
             {
-                float d = P.distance_to_sqr(dS);
+              //  float d = P.distance_to_sqr(dS);
+                Fvector hit_local, hit_world;
+
+shape.data.box.transform_tiny(hit_local, P);
+owner->XFORM().transform_tiny(hit_world, hit_local);
+
+const float d = (rp_res == Fbox::rpOriginInside)
+    ? 0.f
+    : hit_world.distance_to_sqr(Q.start);
                 if (d < range * range)
                 {
                     range = _sqrt(d);

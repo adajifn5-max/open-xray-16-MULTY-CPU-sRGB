@@ -78,6 +78,7 @@ pcstr CConsole::GetString(pcstr cmd) const
         return NULL;
 
     static IConsole_Command::TStatus stat;
+    stat[0] = '\0';
     cc->GetStatus(stat);
     return stat;
 }

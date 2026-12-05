@@ -13,10 +13,19 @@ void FillResolutionsForMonitor(const int monitorID)
 
     for (int i = modeCount - 1; i >= 0; --i)
     {
-        SDL_DisplayMode mode;
+        /*SDL_DisplayMode mode;
         const int result = SDL_GetDisplayMode(monitorID, i, &mode);
-        R_ASSERT3(result == 0, "Failed to find specified display mode", SDL_GetError());
+        R_ASSERT3(result == 0, "Failed to find specified display mode", SDL_GetError());*/
+        SDL_DisplayMode mode{};
 
+if (SDL_GetDisplayMode(monitorID, i, &mode) != 0)
+{
+    Msg("! Failed to obtain display mode %d "
+        "for monitor %d: %s",
+        i, monitorID, SDL_GetError());
+
+    continue;
+}
         string256 buf;
         xr_sprintf(buf, sizeof(buf), "%ux%u (%dHz)", mode.w, mode.h, mode.refresh_rate);
         vid_mode_token[monitorID].emplace_back(xr_strdup(buf), i);
@@ -184,6 +193,32 @@ void CRenderDevice::UpdateWindowRects()
 
 void CRenderDevice::SelectResolution(const bool windowed)
 {
+    if (!GEnv.isDedicatedServer)
+{
+    const int displayCount = SDL_GetNumVideoDisplays();
+
+    CHECK_OR_EXIT(
+        displayCount > 0,
+        "No available video displays.");
+
+    if (psDeviceMode.Monitor >= u32(displayCount))
+    {
+        const int currentMonitor = m_sdlWnd
+            ? SDL_GetWindowDisplayIndex(m_sdlWnd)
+            : -1;
+
+        const u32 fallbackMonitor =
+            currentMonitor >= 0 &&
+            currentMonitor < displayCount
+            ? u32(currentMonitor)
+            : 0u;
+
+        Msg("! Invalid monitor ID %u. Using monitor %u.",
+            psDeviceMode.Monitor, fallbackMonitor);
+
+        psDeviceMode.Monitor = fallbackMonitor;
+    }
+}
     // Dedicated server hardcoded resolution
     // XXX: to be removed
     if (GEnv.isDedicatedServer)
@@ -193,8 +228,16 @@ void CRenderDevice::SelectResolution(const bool windowed)
     }
     else if (psDeviceMode.Width == 0 && psDeviceMode.Height == 0 && psDeviceMode.RefreshRate == 0)
     {
-        SDL_DisplayMode current;
-        SDL_GetCurrentDisplayMode(psDeviceMode.Monitor, &current);
+        /*SDL_DisplayMode current;
+        SDL_GetCurrentDisplayMode(psDeviceMode.Monitor, &current);*/
+        SDL_DisplayMode current{};
+
+CHECK_OR_EXIT(
+    SDL_GetCurrentDisplayMode(
+        psDeviceMode.Monitor, &current) == 0,
+    make_string(
+        "Failed to obtain current display mode: %s",
+        SDL_GetError()));
         psDeviceMode.Width = current.w;
         psDeviceMode.Height = current.h;
         psDeviceMode.RefreshRate = current.refresh_rate;
@@ -204,13 +247,28 @@ void CRenderDevice::SelectResolution(const bool windowed)
         string256 buf;
         xr_sprintf(buf, "%ux%u (%dHz)", psDeviceMode.Width, psDeviceMode.Height, psDeviceMode.RefreshRate);
 
-        auto modes = vid_mode_token[psDeviceMode.Monitor];
-        const auto it = std::find_if(modes.begin(), modes.end(), [&buf](const xr_token& token)
+        //auto modes = vid_mode_token[psDeviceMode.Monitor];
+        //const auto it = std::find_if(modes.begin(), modes.end(), [&buf](const xr_token& token)
+        //{
+        //    return token.name && xr_strcmp(token.name, buf) == 0;
+        //});
+
+        //if (it == modes.end()) // not found
+        const auto modes =
+    vid_mode_token.find(psDeviceMode.Monitor);
+
+const bool modeFound =
+    modes != vid_mode_token.end() &&
+    std::any_of(
+        modes->second.begin(),
+        modes->second.end(),
+        [&buf](const xr_token& token)
         {
-            return token.name && xr_strcmp(token.name, buf) == 0;
+            return token.name &&
+                xr_strcmp(token.name, buf) == 0;
         });
 
-        if (it == modes.end()) // not found
+if (!modeFound)
         {
             SDL_DisplayMode current =
             {
@@ -221,12 +279,23 @@ void CRenderDevice::SelectResolution(const bool windowed)
                 nullptr
             };
 
-            SDL_DisplayMode closest; // try closest or fallback to desktop mode
-            if (!SDL_GetClosestDisplayMode(psDeviceMode.Monitor, &current, &closest))
-            {
-                SDL_GetCurrentDisplayMode(psDeviceMode.Monitor, &closest);
-            }
+            //SDL_DisplayMode closest; // try closest or fallback to desktop mode
+            //if (!SDL_GetClosestDisplayMode(psDeviceMode.Monitor, &current, &closest))
+            //{
+            //    SDL_GetCurrentDisplayMode(psDeviceMode.Monitor, &closest);
+            //}
+            SDL_DisplayMode closest{};
 
+if (!SDL_GetClosestDisplayMode(
+        psDeviceMode.Monitor, &current, &closest))
+{
+    CHECK_OR_EXIT(
+        SDL_GetCurrentDisplayMode(
+            psDeviceMode.Monitor, &closest) == 0,
+        make_string(
+            "Failed to obtain display mode: %s",
+            SDL_GetError()));
+}
             psDeviceMode.Width = closest.w;
             psDeviceMode.Height = closest.h;
             psDeviceMode.RefreshRate = closest.refresh_rate;

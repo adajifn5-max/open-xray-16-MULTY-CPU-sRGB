@@ -18,15 +18,25 @@ pstr _TrimLeft(pstr str, char whatToTrim /*= ' '*/)
     return str;
 }
 
-pstr _TrimRight(pstr str, char whatToTrim /*= ' '*/)
+//pstr _TrimRight(pstr str, char whatToTrim /*= ' '*/)
+//{
+//    pstr p = str + xr_strlen(str);
+//    while ((p != str) && (u8(*p) <= u8(whatToTrim)))
+//        p--;
+//    *(++p) = 0;
+//    return str;
+//}
+pstr _TrimRight(pstr str, char whatToTrim)
 {
     pstr p = str + xr_strlen(str);
-    while ((p != str) && (u8(*p) <= u8(whatToTrim)))
-        p--;
-    *(++p) = 0;
+
+    while (p != str && u8(p[-1]) <= u8(whatToTrim))
+        --p;
+
+    *p = '\0';
+
     return str;
 }
-
 pstr _Trim(pstr str, char whatToTrim /*= ' '*/)
 {
     _TrimLeft(str, whatToTrim);
@@ -78,16 +88,55 @@ int _GetItemCount(pcstr src, char separator)
     return cnt;
 }
 
-pstr _GetItem(pcstr src, int index, pstr dst, u32 const dst_size, char separator, pcstr def, bool trim)
+//pstr _GetItem(pcstr src, int index, pstr dst, u32 const dst_size, char separator, pcstr def, bool trim)
+//{
+//    pcstr ptr;
+//    ptr = _SetPos(src, index, separator);
+//    if (ptr)
+//        _CopyVal(ptr, dst, separator);
+//    else
+//        xr_strcpy(dst, dst_size, def);
+//    if (trim)
+//        _Trim(dst);
+//    return dst;
+//}
+pstr _GetItem(pcstr src, int index, pstr dst,
+    u32 const dst_size, char separator, pcstr def, bool trim)
 {
-    pcstr ptr;
-    ptr = _SetPos(src, index, separator);
-    if (ptr)
-        _CopyVal(ptr, dst, separator);
-    else
-        xr_strcpy(dst, dst_size, def);
+    CHECK_OR_EXIT(
+        dst != nullptr && dst_size > 0,
+        "_GetItem: invalid destination buffer.");
+
+    const pcstr ptr =
+        (src && index >= 0)
+        ? _SetPos(src, index, separator)
+        : nullptr;
+
+    const pcstr value = ptr ? ptr : def;
+
+    CHECK_OR_EXIT(
+        value != nullptr,
+        "_GetItem: invalid source string.");
+
+    const pcstr end = ptr ? strchr(value, separator) : nullptr;
+
+    const size_t length = end
+        ? size_t(end - value)
+        : xr_strlen(value);
+
+    CHECK_OR_EXIT(
+        length < dst_size,
+        make_string(
+            "_GetItem: item %d exceeds destination capacity. "
+            "Length: %zu, capacity: %u.",
+            index, length, dst_size));
+
+    memmove(dst, value, length);
+    dst[length] = '\0';
+
     if (trim)
         _Trim(dst);
+
     return dst;
 }
 

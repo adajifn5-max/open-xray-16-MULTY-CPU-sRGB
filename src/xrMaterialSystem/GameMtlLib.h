@@ -7,6 +7,7 @@
 #include "xrSound/Sound.h"
 #include "Include/xrRender/WallMarkArray.h"
 #include "Include/xrRender/RenderFactory.h"
+#include "xrCore/xrDebug.h"
 
 #ifdef XRAY_STATIC_BUILD
 #   define MTL_EXPORT_API
@@ -300,25 +301,70 @@ public:
         return it != materials.end() ? *it : nullptr;
     }
 
-    [[nodiscard]] u16 GetMaterialIdx(int ID)
+    /*[[nodiscard]] u16 GetMaterialIdx(int ID)
     {
         const auto it = GetMaterialItByID(ID);
         VERIFY(materials.end() != it);
         return u16(it - materials.begin());
-    }
+    }*/
+    [[nodiscard]] u16 GetMaterialIdx(int ID)
+{
+    const auto it = GetMaterialItByID(ID);
 
-    [[nodiscard]] u16 GetMaterialIdx(pcstr name)
+    CHECK_OR_EXIT(
+        it != materials.end(),
+        make_string("Game material ID %d not found.", ID));
+
+    const size_t index = size_t(it - materials.begin());
+
+    CHECK_OR_EXIT(
+        index < GAMEMTL_NONE_IDX,
+        "Game material index exceeds supported range.");
+
+    return static_cast<u16>(index);
+}
+    /*[[nodiscard]] u16 GetMaterialIdx(pcstr name)
     {
         const auto it = GetMaterialIt(name);
         VERIFY(materials.end() != it);
         return u16(it - materials.begin());
-    }
+    }*/
+    [[nodiscard]] u16 GetMaterialIdx(pcstr name)
+{
+    CHECK_OR_EXIT(
+        name != nullptr && name[0] != '\0',
+        "Invalid game material name.");
 
-    [[nodiscard]] SGameMtl* GetMaterialByIdx(u16 idx) const
+    const auto it = GetMaterialIt(name);
+
+    CHECK_OR_EXIT(
+        it != materials.end(),
+        make_string("Game material '%s' not found.", name));
+
+    const size_t index = size_t(it - materials.begin());
+
+    CHECK_OR_EXIT(
+        index < GAMEMTL_NONE_IDX,
+        "Game material index exceeds supported range.");
+
+    return static_cast<u16>(index);
+}
+
+   /* [[nodiscard]] SGameMtl* GetMaterialByIdx(u16 idx) const
     {
         VERIFY(idx < materials.size());
         return materials[idx];
-    }
+    }*/
+    [[nodiscard]] SGameMtl* GetMaterialByIdx(u16 idx) const
+{
+    CHECK_OR_EXIT(
+        idx != GAMEMTL_NONE_IDX && idx < materials.size(),
+        make_string(
+            "Invalid game material index: %u. Material count: %zu.",
+            unsigned(idx), materials.size()));
+
+    return materials[idx];
+}
 
     [[nodiscard]] auto FirstMaterial() { return materials.begin(); }
     [[nodiscard]] auto LastMaterial() { return materials.end(); }
@@ -353,12 +399,28 @@ public:
 
     // game
     [[nodiscard]]
-    SGameMtlPair* GetMaterialPairByIndices(u16 i0, u16 i1) const
+    /*SGameMtlPair* GetMaterialPairByIndices(u16 i0, u16 i1) const
     {
         const auto mtlCount = materials.size();
         R_ASSERT(i0 < mtlCount && i1 < mtlCount);
         return material_pairs_rt[i1 * mtlCount + i0];
-    }
+    }*/
+    SGameMtlPair* GetMaterialPairByIndices(u16 i0, u16 i1) const
+{
+    const size_t mtlCount = materials.size();
+
+    CHECK_OR_EXIT(
+        i0 < mtlCount && i1 < mtlCount,
+        "Invalid game material pair indices.");
+
+    const size_t index = size_t(i1) * mtlCount + i0;
+
+    CHECK_OR_EXIT(
+        index < material_pairs_rt.size(),
+        "Invalid game material pair table index.");
+
+    return material_pairs_rt[index];
+}
 
     [[nodiscard]] GameMtlPairIt FirstMaterialPair() { return material_pairs.begin(); }
     [[nodiscard]] GameMtlPairIt LastMaterialPair() { return material_pairs.end(); }

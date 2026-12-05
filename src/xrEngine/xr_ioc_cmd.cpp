@@ -29,7 +29,8 @@ const xr_token vid_bpp_token[] = {{"16", 16}, {"32", 32}, {0, 0}};
 
 void IConsole_Command::InvalidSyntax()
 {
-    TInfo I;
+  //  TInfo I;
+    TInfo I{};
     Info(I);
     Msg("~ Invalid syntax in call to '%s'", cName);
     Msg("~ Valid arguments: %s", I);
@@ -125,9 +126,11 @@ public:
         for (const auto [name, command] : Console->Commands)
         {
             IConsole_Command& C = *command;
-            TStatus status;
+          //  TStatus status;
+            TStatus status{};
             C.GetStatus(status);
-            TInfo info;
+         //   TInfo info;
+            TInfo info{};
             C.Info(info);
 
             Msg("%-20s (%-10s) --- %s", C.Name(), status, info);
@@ -278,46 +281,153 @@ public:
 CCC_LoadCFG::CCC_LoadCFG(pcstr N) : IConsole_Command(N) {};
 
 
+//void CCC_LoadCFG::Execute(pcstr args)
+//{
+//    Msg("Executing config-script \"%s\"...", args);
+//    string_path cfg_name;
+//
+//    xr_strcpy(cfg_name, args);
+//    if (strext(cfg_name))
+//        *strext(cfg_name) = 0;
+//    xr_strcat(cfg_name, ".ltx");
+//
+//    string_path cfg_full_name;
+//
+//    FS.update_path(cfg_full_name, "$app_data_root$", cfg_name);
+//
+//    if (!FS.exist(cfg_full_name))
+//        FS.update_path(cfg_full_name, "$fs_root$", cfg_name);
+//
+//    if (!FS.exist(cfg_full_name))
+//        xr_strcpy(cfg_full_name, cfg_name);
+//
+//    IReader* F = FS.r_open(cfg_full_name);
+//
+//    string1024 str;
+//    if (F != nullptr)
+//    {
+//        while (!F->eof())
+//        {
+//            F->r_string(str, sizeof(str));
+//            if (allow(str))
+//                Console->Execute(str);
+//        }
+//        FS.r_close(F);
+//        Msg("[%s] successfully loaded.", cfg_full_name);
+//    }
+//    else
+//    {
+//        Msg("! Cannot open script file [%s]", cfg_full_name);
+//    }
+//}
 void CCC_LoadCFG::Execute(pcstr args)
 {
-    Msg("Executing config-script \"%s\"...", args);
+    if (!args || !args[0])
+    {
+        InvalidSyntax();
+        return;
+    }
+
+    constexpr size_t maxDepth = 16;
+
+    static thread_local size_t depth = 0;
+    static thread_local pcstr activePaths[maxDepth]{};
+
+    if (depth >= maxDepth)
+    {
+        Msg("! cfg_load: nesting limit reached.");
+        return;
+    }
+
     string_path cfg_name;
 
+    if (xr_strlen(args) >= sizeof(cfg_name))
+    {
+        Msg("! cfg_load: configuration name is too long.");
+        return;
+    }
+
     xr_strcpy(cfg_name, args);
+
     if (strext(cfg_name))
         *strext(cfg_name) = 0;
+
+    if (xr_strlen(cfg_name) >
+        sizeof(cfg_name) - sizeof(".ltx"))
+    {
+        Msg("! cfg_load: configuration name is too long.");
+        return;
+    }
+
     xr_strcat(cfg_name, ".ltx");
 
     string_path cfg_full_name;
 
-    FS.update_path(cfg_full_name, "$app_data_root$", cfg_name);
+    FS.update_path(
+        cfg_full_name, "$app_data_root$", cfg_name);
 
     if (!FS.exist(cfg_full_name))
-        FS.update_path(cfg_full_name, "$fs_root$", cfg_name);
+    {
+        FS.update_path(
+            cfg_full_name, "$fs_root$", cfg_name);
+    }
 
     if (!FS.exist(cfg_full_name))
         xr_strcpy(cfg_full_name, cfg_name);
 
+    for (size_t i = 0; i < depth; ++i)
+    {
+        if (xr_stricmp(activePaths[i],
+                       cfg_full_name) == 0)
+        {
+            Msg("! cfg_load: cyclic dependency [%s]",
+                cfg_full_name);
+
+            return;
+        }
+    }
+
     IReader* F = FS.r_open(cfg_full_name);
 
-    string1024 str;
-    if (F != nullptr)
+    if (!F)
     {
+        Msg("! Cannot open script file [%s]",
+            cfg_full_name);
+
+        return;
+    }
+
+    Msg("Executing config-script \"%s\"...", args);
+
+    activePaths[depth++] = cfg_full_name;
+
+    {
+        struct LoadGuard
+        {
+            IReader*& reader;
+            size_t& depth;
+            pcstr* paths;
+
+            ~LoadGuard()
+            {
+                FS.r_close(reader);
+                paths[--depth] = nullptr;
+            }
+        } guard{ F, depth, activePaths };
+
+        string1024 str;
+
         while (!F->eof())
         {
             F->r_string(str, sizeof(str));
+
             if (allow(str))
                 Console->Execute(str);
         }
-        FS.r_close(F);
-        Msg("[%s] successfully loaded.", cfg_full_name);
     }
-    else
-    {
-        Msg("! Cannot open script file [%s]", cfg_full_name);
-    }
-}
 
+    Msg("[%s] successfully loaded.", cfg_full_name);
+}
 CCC_LoadCFG_custom::CCC_LoadCFG_custom(pcstr cmd) : CCC_LoadCFG(cmd) { xr_strcpy(m_cmd, cmd); };
 bool CCC_LoadCFG_custom::allow(pcstr cmd) { return (cmd == strstr(cmd, m_cmd)); };
 //-----------------------------------------------------------------------
@@ -428,10 +538,21 @@ class CCC_VidMonitor : public CCC_Token
 public:
     CCC_VidMonitor(pcstr name) : CCC_Token(name, &psDeviceMode.Monitor, nullptr) {}
 
-    const xr_token* GetToken() noexcept override
+    /*const xr_token* GetToken() noexcept override
     {
         return vid_monitor_token.data();
-    }
+    }*/
+    const xr_token* GetToken() noexcept override
+{
+    static const xr_token emptyTokens[] =
+    {
+        { nullptr, -1 }
+    };
+
+    return vid_monitor_token.empty()
+        ? emptyTokens
+        : vid_monitor_token.data();
+}
 };
 //-----------------------------------------------------------------------
 class CCC_VidMode : public CCC_Token
@@ -462,11 +583,28 @@ public:
         }
     }
 
-    const xr_token* GetToken() noexcept override
+    /*const xr_token* GetToken() noexcept override
     {
         return vid_mode_token[psDeviceMode.Monitor].data();
+    }*/
+    const xr_token* GetToken() noexcept override
+{
+    static const xr_token emptyTokens[] =
+    {
+        { nullptr, -1 }
+    };
+
+    const auto it =
+        vid_mode_token.find(psDeviceMode.Monitor);
+
+    if (it == vid_mode_token.end() ||
+        it->second.empty())
+    {
+        return emptyTokens;
     }
 
+    return it->second.data();
+}
     void GetStatus(TStatus& S) override
     {
         xr_sprintf(S, "%ux%u (%uHz)", psDeviceMode.Width, psDeviceMode.Height, psDeviceMode.RefreshRate);
@@ -484,7 +622,8 @@ public:
         tips.push_back(buf);
 
         const xr_token* tok = GetToken();
-        while (tok->name)
+       // while (tok->name)
+        while (tok && tok->name)
         {
             tips.push_back(tok->name);
             tok++;
@@ -680,11 +819,19 @@ public:
         inherited::Save(F);
     }
 
-    const xr_token* GetToken() noexcept override
+    /*const xr_token* GetToken() noexcept override
     {
         tokens = VidQualityToken.data();
         return inherited::GetToken();
-    }
+    }*/
+    const xr_token* GetToken() noexcept override
+{
+    tokens = VidQualityToken.empty()
+        ? nullptr
+        : VidQualityToken.data();
+
+    return inherited::GetToken();
+}
 };
 bool CCC_renderer::cmd_lock = false;
 
@@ -705,6 +852,7 @@ public:
 
     void GetStatus(TStatus& S) override
     {
+        S[0] = '\0';
         GetToken();
         if (!tokens)
             return;
@@ -713,7 +861,9 @@ public:
 
     const xr_token* GetToken() noexcept override
     {
-        tokens = Engine.Sound.GetDevicesList().data();
+       // tokens = Engine.Sound.GetDevicesList().data();
+        const auto& devices = Engine.Sound.GetDevicesList();
+tokens = devices.empty() ? nullptr : devices.data();
         return tokens;
     }
 

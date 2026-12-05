@@ -169,7 +169,7 @@ void CGameMtlLibrary::Load()
 {
     ZoneScoped;
 
-    string_path name;
+    /*string_path name;
     if (!FS.exist(name, _game_data_, GAMEMTL_FILENAME))
     {
         Log("! Can't find game material file: ", name);
@@ -198,7 +198,66 @@ void CGameMtlLibrary::Load()
     material_pair_index = fs.r_u32();
 
     materials.reserve(material_index);
-    material_pairs.reserve(material_pair_index);
+    material_pairs.reserve(material_pair_index);*/
+    string_path name;
+
+CHECK_OR_EXIT(
+    FS.exist(name, _game_data_, GAMEMTL_FILENAME),
+    "Required game material file gamemtl.xr not found.");
+
+CHECK_OR_EXIT(
+    material_pairs.empty() &&
+    materials.empty() &&
+    material_pairs_rt.empty(),
+    "Game material library is already loaded.");
+
+IReader* F = FS.r_open(name);
+
+CHECK_OR_EXIT(
+    F != nullptr,
+    "Failed to open gamemtl.xr.");
+
+IReader& fs = *F;
+
+const size_t versionSize =
+    fs.find_chunk(GAMEMTLS_CHUNK_VERSION);
+
+CHECK_OR_EXIT(
+    versionSize >= sizeof(u16) &&
+    fs.tell() <= fs.length() &&
+    versionSize <= fs.length() - fs.tell(),
+    "Invalid game material version chunk.");
+
+const auto file_version =
+    static_cast<EGameMtlVersion>(fs.r_u16());
+
+CHECK_OR_EXIT(
+    file_version == GAMEMTL_VERSION_COP,
+    make_string(
+        "Unsupported game material library version: %d.",
+        int(file_version)));
+
+CHECK_OR_EXIT(
+    fs.length() <= 0xffffffffu,
+    "Game material library exceeds CRC32 size limit.");
+
+fs.seek(0);
+
+m_library_crc32 = crc32(
+    fs.pointer(),
+    static_cast<u32>(fs.length()));
+
+const size_t autoIncSize =
+    fs.find_chunk(GAMEMTLS_CHUNK_AUTOINC);
+
+CHECK_OR_EXIT(
+    autoIncSize >= 2 * sizeof(u32) &&
+    fs.tell() <= fs.length() &&
+    autoIncSize <= fs.length() - fs.tell(),
+    "Invalid game material auto-increment chunk.");
+
+material_index = fs.r_u32();
+material_pair_index = fs.r_u32();
 
     auto detected_version{ GAMEMTL_VERSION_SOC };
 
@@ -214,6 +273,18 @@ void CGameMtlLibrary::Load()
         }
         OBJ->close();
     }
+    CHECK_OR_EXIT(
+    !materials.empty() &&
+    materials.size() <= GAMEMTL_NONE_IDX,
+    "Invalid or empty game material library.");
+
+CHECK_OR_EXIT(
+    GetMaterial("default") != nullptr,
+    "Required game material 'default' not found.");
+
+CHECK_OR_EXIT(
+    GetMaterial("default_object") != nullptr,
+    "Required game material 'default_object' not found.");
     m_version = detected_version;
 
     OBJ = fs.open_chunk(GAMEMTLS_CHUNK_MTLS_PAIR);
@@ -227,7 +298,7 @@ void CGameMtlLibrary::Load()
         }
         OBJ->close();
     }
-    const auto mtlCount = materials.size();
+    /*const auto mtlCount = materials.size();
     material_pairs_rt.resize(mtlCount * mtlCount, nullptr);
     for (const auto& mtlPair : material_pairs)
     {
@@ -235,6 +306,41 @@ void CGameMtlLibrary::Load()
         const int idx1 = GetMaterialIdx(mtlPair->mtl1) * mtlCount + GetMaterialIdx(mtlPair->mtl0);
         material_pairs_rt[idx0] = mtlPair;
         material_pairs_rt[idx1] = mtlPair;
-    }
+    }*/
+    const size_t mtlCount = materials.size();
+
+CHECK_OR_EXIT(
+    mtlCount != 0 && mtlCount <= GAMEMTL_NONE_IDX,
+    "Invalid game material count.");
+
+CHECK_OR_EXIT(
+    mtlCount <= material_pairs_rt.max_size() / mtlCount,
+    "Game material pair table exceeds supported size.");
+
+material_pairs_rt.resize(mtlCount * mtlCount, nullptr);
+
+for (const auto& mtlPair : material_pairs)
+{
+    const size_t mtl0 = GetMaterialIdx(mtlPair->mtl0);
+    const size_t mtl1 = GetMaterialIdx(mtlPair->mtl1);
+
+    const size_t idx0 = mtl0 * mtlCount + mtl1;
+    const size_t idx1 = mtl1 * mtlCount + mtl0;
+
+    CHECK_OR_EXIT(
+        idx0 < material_pairs_rt.size() &&
+        idx1 < material_pairs_rt.size(),
+        "Game material pair index exceeds table bounds.");
+
+    CHECK_OR_EXIT(
+        material_pairs_rt[idx0] == nullptr &&
+        material_pairs_rt[idx1] == nullptr,
+        make_string(
+            "Duplicate game material pair: %d and %d.",
+            mtlPair->mtl0, mtlPair->mtl1));
+
+    material_pairs_rt[idx0] = mtlPair;
+    material_pairs_rt[idx1] = mtlPair;
+}
     FS.r_close(F);
 }

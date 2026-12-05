@@ -27,7 +27,94 @@
     }
 
 #include "xrCore/xr_token.h"
+#include <cerrno>
+#include <cstdlib>
+#include <cctype>
+#include "xrCore/_std_extensions.h"
 
+namespace console_parse
+{
+inline void SkipSpace(pcstr& p)
+{
+    while (*p &&
+        std::isspace(static_cast<unsigned char>(*p)))
+    {
+        ++p;
+    }
+}
+
+inline bool ReadFloat(pcstr& p, float& result)
+{
+    SkipSpace(p);
+
+    char* end = nullptr;
+
+    errno = 0;
+
+    const float v = std::strtof(p, &end);
+
+    if (end == p || errno == ERANGE || !_valid(v))
+        return false;
+
+    result = v;
+    p = end;
+
+    SkipSpace(p);
+
+    return true;
+}
+
+inline bool Float(pcstr args, float& result)
+{
+    if (!args)
+        return false;
+
+    pcstr p = args;
+
+    return ReadFloat(p, result) && *p == '\0';
+}
+
+template <size_t N>
+inline bool FloatList(pcstr args, float (&result)[N])
+{
+    if (!args)
+        return false;
+
+    pcstr p = args;
+    SkipSpace(p);
+
+    const bool bracketed = (*p == '(');
+
+    if (bracketed)
+        ++p;
+
+    for (size_t i = 0; i < N; ++i)
+    {
+        if (!ReadFloat(p, result[i]))
+            return false;
+
+        if (i + 1 < N)
+        {
+            if (*p != ',')
+                return false;
+
+            ++p;
+        }
+    }
+
+    if (bracketed)
+    {
+        if (*p != ')')
+            return false;
+
+        ++p;
+    }
+
+    SkipSpace(p);
+
+    return *p == '\0';
+}
+}
 extern ENGINE_API bool renderer_allow_override; // allows to change renderer setting
 
 class ENGINE_API IConsole_Command
@@ -72,7 +159,8 @@ public:
     virtual void Info(TInfo& I) { xr_strcpy(I, "(no arguments)"); }
     virtual void Save(IWriter* F)
     {
-        TStatus S;
+      //  TStatus S;
+        TStatus S{};
         GetStatus(S);
         if (S[0])
             F->w_printf("%s %s\r\n", cName, S);
@@ -172,7 +260,7 @@ public:
         if (!tok->name)
             InvalidSyntax();
     }
-    virtual void GetStatus(TStatus& S)
+    /*virtual void GetStatus(TStatus& S)
     {
         const xr_token* tok = GetToken();
         while (tok->name)
@@ -186,58 +274,147 @@ public:
         }
         xr_strcpy(S, "?");
         return;
+    }*/
+    virtual void GetStatus(TStatus& S)
+{
+    S[0] = '\0';
+
+    const xr_token* tok = GetToken();
+
+    if (!tok || !tok->name)
+        return;
+
+    while (tok->name)
+    {
+        if (tok->id == int(*value))
+        {
+            xr_strcpy(S, tok->name);
+            return;
+        }
+
+        ++tok;
     }
+
+    xr_strcpy(S, "?");
+}
+    //virtual void Info(TInfo& I)
+    //{
+    //    auto available_size = (std::intptr_t)std::size(I) - 1;
+
+    //    I[0] = 0;
+    //    const xr_token* tok = GetToken();
+    //    while (tok->name)
+    //    {
+    //        if (I[0])
+    //            xr_strcat(I, "/");
+
+    //        const auto name_size = (std::intptr_t)xr_strlen(tok->name);
+    //        if (name_size > available_size)
+    //        {
+    //            if (available_size >= 3)
+    //                xr_strcat(I, "...");
+    //            break; // don't just crash there, come in
+    //        }
+
+    //        xr_strcat(I, tok->name);
+    //        available_size -= name_size;
+    //        tok++;
+    //    }
+    //}
     virtual void Info(TInfo& I)
+{
+    I[0] = '\0';
+
+    const xr_token* tok = GetToken();
+
+    size_t remaining = sizeof(I) - 1;
+
+    while (tok && tok->name)
     {
-        auto available_size = (std::intptr_t)std::size(I) - 1;
+        const size_t nameSize = xr_strlen(tok->name);
+        const size_t separatorSize = I[0] ? 1 : 0;
 
-        I[0] = 0;
-        const xr_token* tok = GetToken();
-        while (tok->name)
+        if (nameSize > remaining ||
+            separatorSize > remaining - nameSize)
         {
-            if (I[0])
-                xr_strcat(I, "/");
+            if (remaining >= 3)
+                xr_strcat(I, "...");
 
-            const auto name_size = (std::intptr_t)xr_strlen(tok->name);
-            if (name_size > available_size)
-            {
-                if (available_size >= 3)
-                    xr_strcat(I, "...");
-                break; // don't just crash there, come in
-            }
-
-            xr_strcat(I, tok->name);
-            available_size -= name_size;
-            tok++;
+            break;
         }
+
+        if (separatorSize)
+            xr_strcat(I, "/");
+
+        xr_strcat(I, tok->name);
+
+        remaining -= nameSize + separatorSize;
+
+        ++tok;
     }
+}
     virtual const xr_token* GetToken() noexcept { return tokens; }
+    //virtual void fill_tips(vecTips& tips, u32 /*mode*/)
+    //{
+    //    TStatus str;
+    //    bool res = false;
+    //    const xr_token* tok = GetToken();
+    //    while (tok->name && !res)
+    //    {
+    //        if (tok->id == (int)(*value))
+    //        {
+    //            xr_sprintf(str, sizeof(str), "%s (current)", tok->name);
+    //            tips.push_back(str);
+    //            res = true;
+    //        }
+    //        tok++;
+    //    }
+    //    if (!res)
+    //    {
+    //        tips.push_back("--- (current)");
+    //    }
+    //    tok = GetToken();
+    //    while (tok->name)
+    //    {
+    //        tips.push_back(tok->name);
+    //        tok++;
+    //    }
+    //}
     virtual void fill_tips(vecTips& tips, u32 /*mode*/)
+{
+    const xr_token* tok = GetToken();
+
+    if (!tok || !tok->name)
     {
-        TStatus str;
-        bool res = false;
-        const xr_token* tok = GetToken();
-        while (tok->name && !res)
-        {
-            if (tok->id == (int)(*value))
-            {
-                xr_sprintf(str, sizeof(str), "%s (current)", tok->name);
-                tips.push_back(str);
-                res = true;
-            }
-            tok++;
-        }
-        if (!res)
-        {
-            tips.push_back("--- (current)");
-        }
-        tok = GetToken();
-        while (tok->name)
-        {
-            tips.push_back(tok->name);
-            tok++;
-        }
+        tips.push_back("--- (current)");
+        return;
     }
+
+    const xr_token* first = tok;
+
+    TStatus str{};
+    bool res = false;
+
+    while (tok->name && !res)
+    {
+        if (tok->id == int(*value))
+        {
+            xr_sprintf(str, sizeof(str),
+                "%s (current)", tok->name);
+
+            tips.push_back(str);
+            res = true;
+        }
+
+        ++tok;
+    }
+
+    if (!res)
+        tips.push_back("--- (current)");
+
+    for (tok = first; tok->name; ++tok)
+        tips.push_back(tok->name);
+}
 };
 
 class ENGINE_API CCC_Float : public IConsole_Command
@@ -256,17 +433,39 @@ public:
         fmax = max;
     }
 
-    virtual void Execute(pcstr args)
+    /*virtual void Execute(pcstr args)
     {
         float v = float(atof(args));
         if (v < (min - EPS) || v > (max + EPS))
             InvalidSyntax();
         else
             *value = v;
-    }
+    }*/
     virtual void GetStatus(TStatus& S)
     {
         xr_sprintf(S, sizeof(S), "%3.5f", *value);
+    protected:
+    bool TrySetValue(pcstr args)
+    {
+        float v;
+
+        if (!console_parse::Float(args, v) ||
+            v < (min - EPS) ||
+            v > (max + EPS))
+        {
+            InvalidSyntax();
+            return false;
+        }
+
+        *value = v;
+        return true;
+    }
+
+public:
+    virtual void Execute(pcstr args)
+    {
+        TrySetValue(args);
+    }
         while (xr_strlen(S) && ('0' == S[xr_strlen(S) - 1]))
             S[xr_strlen(S) - 1] = 0;
     }
@@ -294,7 +493,7 @@ public:
     };
     const Fvector GetValue() const { return *value; }
     Fvector* GetValuePtr() const { return value; }
-    virtual void Execute(pcstr args)
+   /* virtual void Execute(pcstr args)
     {
         Fvector v;
         if (3 != sscanf(args, "%f,%f,%f", &v.x, &v.y, &v.z))
@@ -316,7 +515,29 @@ public:
             return;
         }
         value->set(v);
+    }*/
+    virtual void Execute(pcstr args)
+{
+    float components[3];
+
+    if (!console_parse::FloatList(args, components))
+    {
+        InvalidSyntax();
+        return;
     }
+
+    Fvector v;
+    v.set(components[0], components[1], components[2]);
+
+    if (v.x < min.x || v.y < min.y || v.z < min.z ||
+        v.x > max.x || v.y > max.y || v.z > max.z)
+    {
+        InvalidSyntax();
+        return;
+    }
+
+    value->set(v);
+}
     virtual void GetStatus(TStatus& S) { xr_sprintf(S, sizeof(S), "(%f, %f, %f)", value->x, value->y, value->z); }
     virtual void Info(TInfo& I)
     {
@@ -348,7 +569,7 @@ public:
     [[nodiscard]]
     Fvector4* GetValuePtr() const { return value; }
 
-    void Execute(pcstr args) override
+   /* void Execute(pcstr args) override
     {
         Fvector4 v;
         if (4 != sscanf(args, "%f,%f,%f,%f", &v.x, &v.y, &v.z, &v.w))
@@ -371,8 +592,32 @@ public:
             return;
         }
         value->set(v);
+    }*/
+    void Execute(pcstr args) override
+{
+    float components[4];
+
+    if (!console_parse::FloatList(args, components))
+    {
+        InvalidSyntax();
+        return;
     }
 
+    Fvector4 v;
+    v.set(components[0], components[1],
+          components[2], components[3]);
+
+    if (v.x < min.x || v.y < min.y ||
+        v.z < min.z || v.w < min.w ||
+        v.x > max.x || v.y > max.y ||
+        v.z > max.z || v.w > max.w)
+    {
+        InvalidSyntax();
+        return;
+    }
+
+    value->set(v);
+}
     void GetStatus(TStatus& S) override
     {
         xr_sprintf(S, "(%f, %f, %f, %f)", value->x, value->y, value->z, value->w);

@@ -11,12 +11,36 @@ class CLevelGraphManager
     bool m_compatibility_mode{};
 
 private:
+    template <typename NodeType>
+static void validate_nodes(
+    IReader* stream, size_t vertex_count, u32 version)
+{
+    CHECK_OR_EXIT(
+        stream->tell() <= stream->length(),
+        "Level graph: invalid reader position.");
+
+    const size_t available_bytes =
+        stream->length() - stream->tell();
+
+    CHECK_OR_EXIT(
+        vertex_count <= available_bytes / sizeof(NodeType),
+        make_string(
+            "Level graph: invalid node data size. "
+            "Version: %u, nodes: %zu, "
+            "node size: %zu, available bytes: %zu",
+            version,
+            vertex_count,
+            sizeof(NodeType),
+            available_bytes));
+}
     template <typename OldNodes>
     CLevelVertex* convert_nodes(IReader* stream, size_t vertex_count, xrAI_Versions version)
     {
+        validate_nodes<OldNodes>(stream, vertex_count, version);
         m_compatibility_mode = true;
 
         auto* nodes = xr_alloc<NodeCompressed>(vertex_count + 1); // additional one, so we don't trigger access violation
+        ZeroMemory(nodes, (vertex_count + 1) * sizeof(NodeCompressed));
         const auto* oldNodes = static_cast<OldNodes*>(stream->pointer());
 
         for (size_t i = 0; i < vertex_count; ++i)
@@ -49,11 +73,13 @@ private:
 public:
     CLevelGraphManager(IReader* stream, size_t vertex_count, u32 version) : m_vertex_count(vertex_count)
     {
-        switch ((xrAI_Versions)version)
+       // switch ((xrAI_Versions)version)
+        switch (version)
         {
         case XRAI_CURRENT_VERSION:
             static_assert(XRAI_CURRENT_VERSION == XRAI_VERSION_SKYLOADER,
                 "If you have changed the xrAI version, don't forget to add backward compatibility with older versions.");
+           validate_nodes<NodeCompressed>(stream, vertex_count, version);
             m_nodes = static_cast<CLevelVertex*>(stream->pointer());
             break;
 
@@ -74,12 +100,15 @@ public:
             m_nodes = convert_nodes<NodeCompressed7>(stream, vertex_count, (xrAI_Versions)version);
             break;
 
-        default:
+       /* default:
             FATAL("Unsupported level graph version.");
-            NODEFAULT;
-        } // switch (version)
+            NODEFAULT;*/
+        //} // switch (version)
+        default:
+    xrDebug::DoExit(
+        make_string("Unsupported level graph version: %u", version));
     }
-
+}
     ~CLevelGraphManager()
     {
         if (m_compatibility_mode)

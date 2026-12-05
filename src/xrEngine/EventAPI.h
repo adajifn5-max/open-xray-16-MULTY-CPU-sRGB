@@ -27,7 +27,7 @@ private:
     xr_vector<EVENT> Events;
     xr_vector<Deferred> Events_Deferred;
     Lock CS;
-
+    bool m_processingDeferred = false;
 public:
 #ifdef CONFIG_PROFILE_LOCKS
     CEventAPI() : CS(MUTEX_PROFILE_ID(CEventAPI)) {}

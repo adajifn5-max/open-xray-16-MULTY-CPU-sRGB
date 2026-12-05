@@ -796,9 +796,19 @@ IRenderVisual* CRender::model_CreateParticles(LPCSTR name)
 }
 void CRender::models_Prefetch() { Models->Prefetch(); }
 void CRender::models_Clear(bool b_complete) { Models->ClearPool(b_complete); }
+//ref_shader CRender::getShader(int id)
+//{
+//    VERIFY(id < int(Shaders.size()));
+//    return Shaders[id];
+//}
 ref_shader CRender::getShader(int id)
 {
-    VERIFY(id < int(Shaders.size()));
+    CHECK_OR_EXIT(
+        id >= 0 && size_t(id) < Shaders.size(),
+        make_string(
+            "Invalid level Shader ID: %d. Shader count: %zu.",
+            id, Shaders.size()));
+
     return Shaders[id];
 }
 //IRenderVisual* CRender::getVisual(int id)
@@ -823,42 +833,99 @@ IRenderVisual* CRender::getVisual(int id)
 }
 
 
+//VertexElement* CRender::getVB_Format(int id, bool alternative)
+//{
+//    if (alternative)
+//    {
+//        VERIFY(id < int(xDC.size()));
+//        return xDC[id].begin();
+//    }
+//    VERIFY(id < int(nDC.size()));
+//    return nDC[id].begin();
+//}
 VertexElement* CRender::getVB_Format(int id, bool alternative)
 {
     if (alternative)
     {
-        VERIFY(id < int(xDC.size()));
+        CHECK_OR_EXIT(
+            id >= 0 && size_t(id) < xDC.size(),
+            "Invalid level alternative Vertex Format ID.");
+
         return xDC[id].begin();
     }
-    VERIFY(id < int(nDC.size()));
+
+    CHECK_OR_EXIT(
+        id >= 0 && size_t(id) < nDC.size(),
+        "Invalid level Vertex Format ID.");
+
     return nDC[id].begin();
 }
-
+//VertexStagingBuffer* CRender::getVB(int id, bool alternative)
+//{
+//    if (alternative)
+//    {
+//        VERIFY(id<int(xVB.size()));
+//        return &xVB[id];
+//    }
+//    VERIFY(id < int(nVB.size()));
+//    return &nVB[id];
+//}
 VertexStagingBuffer* CRender::getVB(int id, bool alternative)
 {
     if (alternative)
     {
-        VERIFY(id<int(xVB.size()));
+        CHECK_OR_EXIT(
+            id >= 0 && size_t(id) < xVB.size(),
+            "Invalid level alternative Vertex Buffer ID.");
+
         return &xVB[id];
     }
-    VERIFY(id < int(nVB.size()));
+
+    CHECK_OR_EXIT(
+        id >= 0 && size_t(id) < nVB.size(),
+        "Invalid level Vertex Buffer ID.");
+
     return &nVB[id];
 }
-
+//IndexStagingBuffer* CRender::getIB(int id, bool alternative)
+//{
+//    if (alternative)
+//    {
+//        VERIFY(id < int(xIB.size()));
+//        return &xIB[id];
+//    }
+//    VERIFY(id < int(nIB.size()));
+//    return &nIB[id];
+//}
 IndexStagingBuffer* CRender::getIB(int id, bool alternative)
 {
     if (alternative)
     {
-        VERIFY(id < int(xIB.size()));
+        CHECK_OR_EXIT(
+            id >= 0 && size_t(id) < xIB.size(),
+            "Invalid level alternative Index Buffer ID.");
+
         return &xIB[id];
     }
-    VERIFY(id < int(nIB.size()));
+
+    CHECK_OR_EXIT(
+        id >= 0 && size_t(id) < nIB.size(),
+        "Invalid level Index Buffer ID.");
+
     return &nIB[id];
 }
 
+//FSlideWindowItem* CRender::getSWI(int id)
+//{
+//    VERIFY(id < int(SWIs.size()));
+//    return &SWIs[id];
+//}
 FSlideWindowItem* CRender::getSWI(int id)
 {
-    VERIFY(id < int(SWIs.size()));
+    CHECK_OR_EXIT(
+        id >= 0 && size_t(id) < SWIs.size(),
+        "Invalid level Slide Window Item ID.");
+
     return &SWIs[id];
 }
 
