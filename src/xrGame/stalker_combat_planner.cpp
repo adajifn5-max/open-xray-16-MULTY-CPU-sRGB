@@ -41,6 +41,8 @@
 #include "Inventory.h"
 #include "WeaponMagazined.h"
 #include "OnlineCombatStandard.h"
+#include "Actor.h"
+#include "ActorCombatLog.h"
 
 using namespace StalkerSpace;
 using namespace StalkerDecisionSpace;
@@ -178,6 +180,62 @@ CStalkerCombatPlanner::~CStalkerCombatPlanner()
 
 void CStalkerCombatPlanner::on_best_cover_changed(const CCoverPoint* new_cover, const CCoverPoint* old_cover)
 {
+        if (ActorCombatLogEnabled() && IsGameTypeSingle())
+    {
+        const auto* enemy =
+            object().memory().enemy().selected();
+
+        if (enemy && smart_cast<const CActor*>(enemy))
+        {
+            const u32 action_id =
+                CScriptActionPlanner::initialized()
+                ? CScriptActionPlanner::current_action_id()
+                : u32(-1);
+
+            const char* action_name = "other";
+
+            switch (action_id)
+            {
+            case eWorldOperatorTakeCover:
+                action_name = "take_cover";
+                break;
+
+            case eWorldOperatorLookOut:
+                action_name = "look_out";
+                break;
+
+            case eWorldOperatorHoldPosition:
+                action_name = "hold_position";
+                break;
+
+            case eWorldOperatorDetourEnemy:
+                action_name = "detour_enemy";
+                break;
+            }
+
+            Msg("[AC_PLAN] t=%u npc=%u "
+                "event=cover_changed action=%s action_id=%d "
+                "old=%d new=%d "
+                "reset_in_cover=%u reset_looked_out=%u "
+                "reset_held=%u reset_detoured=%u",
+                Device.dwTimeGlobal,
+                unsigned(object().ID()),
+                action_name,
+                int(action_id),
+                old_cover ?
+                    int(old_cover->level_vertex_id()) : -1,
+                new_cover ?
+                    int(new_cover->level_vertex_id()) : -1,
+                unsigned(CScriptActionPlanner::m_storage.property(
+                    eWorldPropertyInCover)),
+                unsigned(CScriptActionPlanner::m_storage.property(
+                    eWorldPropertyLookedOut)),
+                unsigned(CScriptActionPlanner::m_storage.property(
+                    eWorldPropertyPositionHolded)),
+                unsigned(CScriptActionPlanner::m_storage.property(
+                    eWorldPropertyEnemyDetoured)));
+        }
+    }
     CScriptActionPlanner::m_storage.set_property(eWorldPropertyInCover, false);
     CScriptActionPlanner::m_storage.set_property(eWorldPropertyLookedOut, false);
     CScriptActionPlanner::m_storage.set_property(eWorldPropertyPositionHolded, false);

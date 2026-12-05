@@ -81,20 +81,20 @@ bool CAgentLocationManager::suitable(CAI_Stalker* object, const CCoverPoint* loc
             if (this->object().member().registered_in_combat(&(*I)->object()))
                 continue;
 
-            if ((*I)->object().Position().distance_to_sqr(location->position()) <= _sqr(3.f)) // _sqr(5.f))
+            if ((*I)->object().Position().distance_to_sqr(location->position()) <= _sqr(1.f)) // _sqr(5.f))
                 return (false);
 
             continue;
         }
 
         // check if member cover is too close
-        if ((*I)->cover()->m_position.distance_to_sqr(location->position()) <= _sqr(3.f))  // _sqr(5.f))
+        if ((*I)->cover()->m_position.distance_to_sqr(location->position()) <= _sqr(1.f))  // _sqr(5.f))
             // so member cover is too close
             //			if ((*I)->object().Position().distance_to_sqr(location->position()) <=
             // object->Position().distance_to_sqr(location->position()))
             // check if member to its cover is more close than we to our cover
             if ((*I)->object().Position().distance_to_sqr((*I)->cover()->m_position) <=
-                object->Position().distance_to_sqr(location->position()) + 2.f)
+                object->Position().distance_to_sqr(location->position()) + 0.7f)
                 return (false);
     }
 
@@ -128,7 +128,7 @@ void CAgentLocationManager::make_suitable(CAI_Stalker* object, const CCoverPoint
             continue;
 
         // check if member cover is too close
-        if ((*I)->cover()->m_position.distance_to_sqr(location->position()) <= _sqr(3.f)) //_sqr(5.f))
+        if ((*I)->cover()->m_position.distance_to_sqr(location->position()) <= _sqr(1.f)) //_sqr(5.f))
         {
             //			Msg						("%6d : object [%s] disabled cover for object
             //[%s]",Device.dwFrame,*object->cName(),*(*I)->object().cName());

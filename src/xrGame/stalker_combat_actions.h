@@ -118,6 +118,8 @@ protected:
 private:
     MonsterSpace::EBodyState m_body_state;
     MonsterSpace::EMovementType m_movement_type;
+        u32 m_ac_last_reached_cover = u32(-1);
+    u32 m_ac_reported_cover = u32(-2);
 
 public:
     CStalkerActionTakeCover(CAI_Stalker* object, LPCSTR action_name = "");
@@ -138,6 +140,8 @@ protected:
 private:
     u32 m_last_change_time;
     CRandom32 m_crouch_look_out_random;
+        u32 m_ac_last_lookout_vertex = u32(-2);
+    bool m_ac_lookout_path_completed = false;
 
 public:
     CStalkerActionLookOut(CAI_Stalker* object, LPCSTR action_name = "");
@@ -154,6 +158,8 @@ class CStalkerActionHoldPosition : public CStalkerActionCombatBase
 {
 protected:
     typedef CStalkerActionCombatBase inherited;
+    private:
+    bool m_ac_hold_wait_logged = false;
 
 public:
     CStalkerActionHoldPosition(CAI_Stalker* object, LPCSTR action_name = "");

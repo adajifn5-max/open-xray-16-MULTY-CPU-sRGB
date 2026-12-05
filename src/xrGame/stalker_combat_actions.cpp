@@ -472,6 +472,7 @@ CStalkerActionTakeCover::CStalkerActionTakeCover(CAI_Stalker* object, LPCSTR act
 void CStalkerActionTakeCover::initialize()
 {
     inherited::initialize();
+        m_ac_reported_cover = u32(-2);
 
     m_body_state = object().movement().body_state();
     //	m_movement_type								= Random.randI(2) ? eMovementTypeRun : eMovementTypeWalk;
@@ -499,7 +500,22 @@ void CStalkerActionTakeCover::initialize()
 #endif
 }
 
-void CStalkerActionTakeCover::finalize() { inherited::finalize(); }
+//void CStalkerActionTakeCover::finalize() { inherited::finalize(); }
+void CStalkerActionTakeCover::finalize()
+{
+    if (actor_combat_log_active())
+    {
+        Msg("[AC_COVER] t=%u npc=%u event=action_end "
+            "in_cover=%u reached_vertex=%d",
+            Device.dwTimeGlobal,
+            unsigned(object().ID()),
+            unsigned(m_storage->property(eWorldPropertyInCover)),
+            m_ac_reported_cover == u32(-2) ?
+                -1 : int(m_ac_reported_cover));
+    }
+
+    inherited::finalize();
+}
 void CStalkerActionTakeCover::execute()
 {
 #ifdef TEST_MENTAL_STATE
@@ -528,8 +544,40 @@ void CStalkerActionTakeCover::execute()
     {
         setup_cover(*point);
 
-        if (object().movement().path_completed() && object().Position().distance_to(point->position()) < 1.f)
+       /* if (object().movement().path_completed() && object().Position().distance_to(point->position()) < 1.f)
             object().brain().affect_cover(true);
+        else
+            object().brain().affect_cover(false);*/
+                if (object().movement().path_completed() &&
+            object().Position().distance_to(point->position()) < 1.f)
+        {
+            object().brain().affect_cover(true);
+
+            if (actor_combat_log_active())
+            {
+                const u32 vertex = point->level_vertex_id();
+
+                if (vertex != m_ac_reported_cover)
+                {
+                    Msg("[AC_COVER] t=%u npc=%u "
+                        "event=reached previous=%d vertex=%u "
+                        "changed=%u x=%.3f y=%.3f z=%.3f",
+                        Device.dwTimeGlobal,
+                        unsigned(object().ID()),
+                        int(m_ac_last_reached_cover),
+                        vertex,
+                        unsigned(
+                            m_ac_last_reached_cover != u32(-1) &&
+                            m_ac_last_reached_cover != vertex),
+                        point->position().x,
+                        point->position().y,
+                        point->position().z);
+
+                    m_ac_last_reached_cover = vertex;
+                    m_ac_reported_cover = vertex;
+                }
+            }
+        }
         else
             object().brain().affect_cover(false);
     }
@@ -539,11 +587,33 @@ void CStalkerActionTakeCover::execute()
         object().brain().affect_cover(true);
     }
 
-    if (object().movement().path_completed()) // && (object().memory().enemy().selected()->Position().distance_to_sqr(object().Position()) >= 10.f))
+    //if (object().movement().path_completed()) // && (object().memory().enemy().selected()->Position().distance_to_sqr(object().Position()) >= 10.f))
+    //{
+    //    object().best_cover_can_try_advance();
+    //    m_storage->set_property(eWorldPropertyInCover, true);
+        if (object().movement().path_completed())
     {
+        if (actor_combat_log_active() &&
+            !m_storage->property(eWorldPropertyInCover))
+        {
+            const float distance = point ?
+                object().Position().distance_to(point->position()) :
+                -1.f;
+
+            Msg("[AC_COVER] t=%u npc=%u "
+                "event=in_cover_set vertex=%d "
+                "distance=%.3f physically_reached=%u",
+                Device.dwTimeGlobal,
+                unsigned(object().ID()),
+                point ? int(point->level_vertex_id()) : -1,
+                distance,
+                unsigned(point && distance < 1.f));
+        }
+
         object().best_cover_can_try_advance();
         m_storage->set_property(eWorldPropertyInCover, true);
     }
+    
 
     if (object().memory().visual().visible_now(enemy))
     {
@@ -611,6 +681,19 @@ void CStalkerActionLookOut::initialize()
 
     set_inertia_time(1000);
     object().brain().affect_cover(true);
+        m_ac_last_lookout_vertex = u32(-2);
+    m_ac_lookout_path_completed = false;
+
+    if (actor_combat_log_active())
+    {
+        Msg("[AC_LOOKOUT] t=%u npc=%u "
+            "event=initialized body=%u movement=%u "
+            "inertia=1000",
+            Device.dwTimeGlobal,
+            unsigned(object().ID()),
+            unsigned(object().movement().body_state()),
+            unsigned(object().movement().movement_type()));
+    }
 }
 
 float current_cover(CAI_Stalker* object)
@@ -625,9 +708,56 @@ float current_cover(CAI_Stalker* object)
         return (100.f);
 
     return (ray_query_result.range);
-}
 
-void CStalkerActionLookOut::finalize() { inherited::finalize(); }
+}
+static float current_cover_to(
+    CAI_Stalker* object,
+    const Fvector& look_position)
+{
+    const Fvector position = object->eye_matrix.c;
+
+    Fvector direction;
+    direction.sub(look_position, position);
+
+    const float distance = direction.magnitude();
+
+    if (distance <= EPS_L)
+        return current_cover(object);
+
+    direction.mul(1.f / distance);
+
+    collide::rq_result ray_query_result;
+
+    const BOOL result = Level().ObjectSpace.RayPick(
+        position,
+        direction,
+        10.f,
+        collide::rqtStatic,
+        ray_query_result,
+        NULL);
+
+    if (!result)
+        return 100.f;
+
+    return ray_query_result.range;
+}
+//void CStalkerActionLookOut::finalize() { inherited::finalize(); }
+void CStalkerActionLookOut::finalize()
+{
+    if (actor_combat_log_active())
+    {
+        Msg("[AC_LOOKOUT] t=%u npc=%u event=end "
+            "in_cover=%u looked_out=%u "
+            "timer_completed=%u",
+            Device.dwTimeGlobal,
+            unsigned(object().ID()),
+            unsigned(m_storage->property(eWorldPropertyInCover)),
+            unsigned(m_storage->property(eWorldPropertyLookedOut)),
+            unsigned(completed()));
+    }
+
+    inherited::finalize();
+}
 void CStalkerActionLookOut::execute()
 {
 #ifdef TEST_MENTAL_STATE
@@ -644,30 +774,71 @@ void CStalkerActionLookOut::execute()
     if (!mem_object.m_object)
         return;
 
-    //Alundaio: Prevent stalkers from staring at floor or ceiling for this action
-    u32 const level_time = object().memory().visual().visible_object_time_last_seen(mem_object.m_object);
-    if (Device.dwTimeGlobal >= level_time + 3000 && _abs(
-        object().Position().y - mem_object.m_object_params.m_position.y) > 3.5f)
+    ////Alundaio: Prevent stalkers from staring at floor or ceiling for this action
+    //u32 const level_time = object().memory().visual().visible_object_time_last_seen(mem_object.m_object);
+    //if (Device.dwTimeGlobal >= level_time + 3000 && _abs(
+    //    object().Position().y - mem_object.m_object_params.m_position.y) > 3.5f)
+    //{
+    //    Fvector3 Vpos = {
+    //        mem_object.m_object_params.m_position.x, object().Position().y + 1.f,
+    //        mem_object.m_object_params.m_position.z
+    //    };
+    //    object().sight().setup(CSightAction(SightManager::eSightTypePosition, Vpos, true));
+    //}
+    //else
+    //    object().sight().setup(CSightAction(SightManager::eSightTypePosition,
+    //                                        mem_object.m_object_params.m_position, true));
+
+    //object().best_cover(mem_object.m_object_params.m_position);
+    ////-Alundaio
+
+    //if (current_cover(m_object) >= 3.f)
+        Fvector look_position = mem_object.m_object_params.m_position;
+
+    const u32 level_time =
+        object().memory().visual().visible_object_time_last_seen(
+            mem_object.m_object);
+
+    if (Device.dwTimeGlobal >= level_time + 3000 &&
+        _abs(object().Position().y - look_position.y) > 3.5f)
     {
-        Fvector3 Vpos = {
-            mem_object.m_object_params.m_position.x, object().Position().y + 1.f,
-            mem_object.m_object_params.m_position.z
-        };
-        object().sight().setup(CSightAction(SightManager::eSightTypePosition, Vpos, true));
+        look_position.y = object().Position().y + 1.f;
     }
-    else
-        object().sight().setup(CSightAction(SightManager::eSightTypePosition,
-                                            mem_object.m_object_params.m_position, true));
+
+    object().sight().setup(
+        CSightAction(SightManager::eSightTypePosition,
+            look_position, true));
 
     object().best_cover(mem_object.m_object_params.m_position);
-    //-Alundaio
 
-    if (current_cover(m_object) >= 3.f)
+    /*if (current_cover_to(m_object, look_position) >= 3.f)
     {
         object().movement().set_nearest_accessible_position();
         m_storage->set_property(eWorldPropertyLookedOut, true);
+        return;*/
+        const float lookout_clearance =
+        current_cover_to(m_object, look_position);
+
+    if (lookout_clearance >= 3.f)
+    {
+        object().movement().set_nearest_accessible_position();
+
+        if (actor_combat_log_active() &&
+            !m_storage->property(eWorldPropertyLookedOut))
+        {
+            Msg("[AC_LOOKOUT] t=%u npc=%u "
+                "event=completed reason=clearance "
+                "clearance=%.3f elapsed=%u",
+                Device.dwTimeGlobal,
+                unsigned(object().ID()),
+                lookout_clearance,
+                Device.dwTimeGlobal - start_level_time());
+        }
+
+        m_storage->set_property(eWorldPropertyLookedOut, true);
         return;
     }
+    
 
     Fvector position = mem_object.m_object_params.m_position;
     object().m_ce_close->setup(position, 0.f, 170.f, 10.f);
@@ -680,7 +851,34 @@ void CStalkerActionLookOut::execute()
             object().Position(), 30.f, *object().m_ce_close); //,CStalkerMovementRestrictor(m_object,true,false));
     }
 
-    if (point)
+    
+            if (actor_combat_log_active())
+    {
+        const u32 vertex =
+            point ? point->level_vertex_id() : u32(-1);
+
+        const bool path_done =
+            object().movement().path_completed();
+
+        if (vertex != m_ac_last_lookout_vertex ||
+            path_done != m_ac_lookout_path_completed)
+        {
+            m_ac_last_lookout_vertex = vertex;
+            m_ac_lookout_path_completed = path_done;
+
+            Msg("[AC_LOOKOUT] t=%u npc=%u event=search_result "
+                "vertex=%d distance=%.3f "
+                "path_completed_before=%u movement=%u",
+                Device.dwTimeGlobal,
+                unsigned(object().ID()),
+                int(vertex),
+                point ? object().Position().distance_to(
+                    point->position()) : -1.f,
+                unsigned(path_done),
+                unsigned(object().movement().movement_type()));
+        }
+        }
+        if (point)
     {
         object().movement().set_level_dest_vertex(point->level_vertex_id());
         object().movement().set_desired_position(&point->position());
@@ -717,11 +915,44 @@ void CStalkerActionHoldPosition::initialize()
 
     aim_ready();
 
-    set_inertia_time(1000 + ::Random32.random(2000));
+    /*set_inertia_time(1000 + ::Random32.random(2000));
+    object().brain().affect_cover(true);*/
+        const u32 hold_time = 1000 + ::Random32.random(2000);
+
+    set_inertia_time(hold_time);
     object().brain().affect_cover(true);
+
+    m_ac_hold_wait_logged = false;
+
+    if (actor_combat_log_active())
+    {
+        Msg("[AC_HOLD] t=%u npc=%u event=initialized "
+            "inertia=%u body=%u",
+            Device.dwTimeGlobal,
+            unsigned(object().ID()),
+            hold_time,
+            unsigned(object().movement().body_state()));
+    }
 }
 
-void CStalkerActionHoldPosition::finalize() { inherited::finalize(); }
+//void CStalkerActionHoldPosition::finalize() { inherited::finalize(); }
+void CStalkerActionHoldPosition::finalize()
+{
+    if (actor_combat_log_active())
+    {
+        Msg("[AC_HOLD] t=%u npc=%u event=end "
+            "in_cover=%u looked_out=%u held=%u "
+            "timer_completed=%u",
+            Device.dwTimeGlobal,
+            unsigned(object().ID()),
+            unsigned(m_storage->property(eWorldPropertyInCover)),
+            unsigned(m_storage->property(eWorldPropertyLookedOut)),
+            unsigned(m_storage->property(eWorldPropertyPositionHolded)),
+            unsigned(completed()));
+    }
+
+    inherited::finalize();
+}
 void CStalkerActionHoldPosition::execute()
 {
 #ifdef TEST_MENTAL_STATE
@@ -741,26 +972,65 @@ void CStalkerActionHoldPosition::execute()
 
     object().best_cover(mem_object.m_object_params.m_position);
 
-    if (current_cover(m_object) < 3.f)
-        m_storage->set_property(eWorldPropertyLookedOut, false);
+    //if (current_cover(m_object) < 3.f)
+    //    m_storage->set_property(eWorldPropertyLookedOut, false);
 
-    //Alundaio: Prevent stalkers from staring at floor or ceiling for this action
-    u32 const level_time = object().memory().visual().visible_object_time_last_seen(mem_object.m_object);
-    if (Device.dwTimeGlobal >= level_time + 3000 && _abs(
-        object().Position().y - mem_object.m_object_params.m_position.y) > 3.5f)
+    ////Alundaio: Prevent stalkers from staring at floor or ceiling for this action
+    //u32 const level_time = object().memory().visual().visible_object_time_last_seen(mem_object.m_object);
+    //if (Device.dwTimeGlobal >= level_time + 3000 && _abs(
+    //    object().Position().y - mem_object.m_object_params.m_position.y) > 3.5f)
+    //{
+    //    Fvector3 Vpos = {
+    //        mem_object.m_object_params.m_position.x, object().Position().y + 1.f,
+    //        mem_object.m_object_params.m_position.z
+    //    };
+    //    object().sight().setup(CSightAction(SightManager::eSightTypePosition, Vpos, true));
+    //}
+    //else
+    //    object().sight().setup(CSightAction(SightManager::eSightTypePosition, mem_object.m_object_params.m_position,
+    //                                        true));
+    
+        Fvector look_position = mem_object.m_object_params.m_position;
+
+    const u32 level_time =
+        object().memory().visual().visible_object_time_last_seen(
+            mem_object.m_object);
+
+    if (Device.dwTimeGlobal >= level_time + 3000 &&
+        _abs(object().Position().y - look_position.y) > 3.5f)
     {
-        Fvector3 Vpos = {
-            mem_object.m_object_params.m_position.x, object().Position().y + 1.f,
-            mem_object.m_object_params.m_position.z
-        };
-        object().sight().setup(CSightAction(SightManager::eSightTypePosition, Vpos, true));
+        look_position.y = object().Position().y + 1.f;
     }
-    else
-        object().sight().setup(CSightAction(SightManager::eSightTypePosition, mem_object.m_object_params.m_position,
-                                            true));
+
+    object().sight().setup(
+        CSightAction(SightManager::eSightTypePosition,
+            look_position, true));
+
+   /* if (current_cover_to(m_object, look_position) < 3.f)
+        m_storage->set_property(eWorldPropertyLookedOut, false);*/
+        const float lookout_clearance =
+        current_cover_to(m_object, look_position);
+
+    if (lookout_clearance < 3.f)
+    {
+        if (actor_combat_log_active() &&
+            m_storage->property(eWorldPropertyLookedOut))
+        {
+            Msg("[AC_HOLD] t=%u npc=%u "
+                "event=reset_looked_out "
+                "reason=blocked_view clearance=%.3f",
+                Device.dwTimeGlobal,
+                unsigned(object().ID()),
+                lookout_clearance);
+        }
+
+        m_storage->set_property(
+            eWorldPropertyLookedOut, false);
+    }
+
     //-Alundaio
 
-    if (completed())
+    /*if (completed())
     {
         if (object().agent_manager().member().can_detour() ||
             !object().agent_manager().member().cover_detouring() ||
@@ -769,6 +1039,49 @@ void CStalkerActionHoldPosition::execute()
         {
             m_storage->set_property(eWorldPropertyPositionHolded, true);
             m_storage->set_property(eWorldPropertyInCover, false);
+        }
+    }*/
+        if (completed())
+    {
+        const char* reason = nullptr;
+
+        if (object().agent_manager().member().can_detour())
+            reason = "can_detour";
+        else if (!object().agent_manager().member().cover_detouring())
+            reason = "no_cover_detouring";
+        else if (!fire_make_sense())
+            reason = "fire_no_sense";
+
+        if (reason)
+        {
+            if (actor_combat_log_active() &&
+                !m_storage->property(eWorldPropertyPositionHolded))
+            {
+                Msg("[AC_HOLD] t=%u npc=%u event=completed "
+                    "reason=%s elapsed=%u",
+                    Device.dwTimeGlobal,
+                    unsigned(object().ID()),
+                    reason,
+                    Device.dwTimeGlobal - start_level_time());
+            }
+
+            m_storage->set_property(
+                eWorldPropertyPositionHolded, true);
+
+            m_storage->set_property(
+                eWorldPropertyInCover, false);
+        }
+        else if (actor_combat_log_active() &&
+                 !m_ac_hold_wait_logged)
+        {
+            m_ac_hold_wait_logged = true;
+
+            Msg("[AC_HOLD] t=%u npc=%u "
+                "event=continue reason=cover_detouring "
+                "elapsed=%u",
+                Device.dwTimeGlobal,
+                unsigned(object().ID()),
+                Device.dwTimeGlobal - start_level_time());
         }
     }
 

@@ -35,6 +35,11 @@ void CMonsterStateManagerAbstract::update()
     }
 
     this->execute();
+    if (this->object->EnemyMan.actor_combat_log_active())
+{
+    this->object->EnemyMan.log_actor_state(
+        u32(this->get_state_type()));
+}
 }
 
 TEMPLATE_SPECIALIZATION
@@ -49,6 +54,11 @@ void CMonsterStateManagerAbstract::execute_script_state()
 {
     // выполнить текущее состояние
     this->get_state_current()->execute();
+    if (this->object->EnemyMan.actor_combat_log_active())
+{
+    this->object->EnemyMan.log_actor_state(
+        u32(this->get_state_type()));
+}
 }
 
 TEMPLATE_SPECIALIZATION

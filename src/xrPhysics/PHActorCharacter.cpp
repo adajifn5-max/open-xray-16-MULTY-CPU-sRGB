@@ -71,7 +71,15 @@ void SPHCharacterRestrictor::Create(CPHCharacter* ch, dVector3 sizes)
         return;
     m_character = ch;
     m_restrictor = dCreateCylinder(0, m_restrictor_radius, sizes[1]);
-    dGeomSetPosition(m_restrictor, 0.f, sizes[1] / 2.f, 0.f);
+ //   dGeomSetPosition(m_restrictor, 0.f, sizes[1] / 2.f, 0.f);
+    const float offset_y =
+    (m_type == rtMonsterMedium) ? ch->FootRadius() : 0.f;
+
+dGeomSetPosition(
+    m_restrictor,
+    0.f,
+    sizes[1] / 2.f - offset_y,
+    0.f);
     m_restrictor_transform = dCreateGeomTransform(0);
     dGeomTransformSetCleanup(m_restrictor_transform, 0);
     dGeomTransformSetInfo(m_restrictor_transform, 1);

@@ -8,7 +8,9 @@
 #include "Actor.h"
 #include "actor_memory.h"
 #include "ai_debug.h"
-
+#include "ActorCombatLog.h"
+#include "EntityCondition.h"
+#include "state_defs.h"
 CMonsterEnemyManager::CMonsterEnemyManager()
 {
     flags.zero();
@@ -19,7 +21,102 @@ void CMonsterEnemyManager::init_external(CBaseMonster* m)
 {
     monster = m;
 }
+void CMonsterEnemyManager::log_actor_enemy()
+{
+    if (!ActorCombatLogEnabled() || !IsGameTypeSingle())
+        return;
 
+    const int next_id = enemy ? int(enemy->ID()) : -1;
+
+    const bool next_is_actor =
+        enemy && smart_cast<const CActor*>(enemy);
+
+    if (next_id == m_ac_enemy_id &&
+        next_is_actor == m_ac_enemy_is_actor)
+    {
+        return;
+    }
+
+    if (m_ac_enemy_is_actor || next_is_actor)
+    {
+        const u32 now = Device.dwTimeGlobal;
+
+        if (m_ac_state_valid)
+        {
+            Msg("[AC_AI] t=%u kind=mutant npc=%u "
+                "enemy=%d phase=end action=\"%s\" "
+                "state_id=%u duration=%u "
+                "reason=enemy_change",
+                now,
+                unsigned(monster->ID()),
+                m_ac_enemy_id,
+                make_xrstr(EMonsterState(m_ac_state)).c_str(),
+                m_ac_state,
+                now - m_ac_state_started);
+        }
+
+        Msg("[AC_ENEMY] t=%u kind=mutant npc=%u "
+            "name=%s species=%s previous=%d next=%d "
+            "dist=%.3f visible=%d forced=%u scripted=%u",
+            now,
+            unsigned(monster->ID()),
+            monster->cName().c_str(),
+            monster->cNameSect().c_str(),
+            m_ac_enemy_id,
+            next_id,
+            enemy ? monster->Position()
+                .distance_to(enemy->Position()) : -1.f,
+            enemy ? int(see_enemy_now()) : -1,
+            unsigned(forced),
+            unsigned(m_script_enemy != nullptr));
+    }
+
+    m_ac_enemy_id = next_id;
+    m_ac_enemy_is_actor = next_is_actor;
+
+    m_ac_state_valid = false;
+    m_ac_state = u32(-1);
+    m_ac_state_started = 0;
+}
+
+void CMonsterEnemyManager::log_actor_state(u32 state)
+{
+    if (!m_ac_enemy_is_actor || !enemy)
+        return;
+
+    if (m_ac_state_valid && m_ac_state == state)
+        return;
+
+    const u32 now = Device.dwTimeGlobal;
+
+    Msg("[AC_AI] t=%u kind=mutant npc=%u "
+        "name=%s species=%s enemy=%u "
+        "phase=change previous=\"%s\" action=\"%s\" "
+        "state_id=%u duration=%d "
+        "dist=%.3f visible=%u visible_recent=%u "
+        "danger=%u hp=%.5f",
+        now,
+        unsigned(monster->ID()),
+        monster->cName().c_str(),
+        monster->cNameSect().c_str(),
+        unsigned(enemy->ID()),
+        m_ac_state_valid
+            ? make_xrstr(EMonsterState(m_ac_state)).c_str()
+            : "none",
+        make_xrstr(EMonsterState(state)).c_str(),
+        state,
+        m_ac_state_valid
+            ? int(now - m_ac_state_started) : -1,
+        monster->Position().distance_to(enemy->Position()),
+        unsigned(see_enemy_now()),
+        unsigned(see_enemy_recently()),
+        unsigned(get_danger_type()),
+        monster->conditions().GetHealth());
+
+    m_ac_state = state;
+    m_ac_state_started = now;
+    m_ac_state_valid = true;
+}
 void CMonsterEnemyManager::update()
 {
     #ifndef MASTER_GOLD
@@ -40,8 +137,11 @@ void CMonsterEnemyManager::update()
         // проверить валидность force-объекта
         if (!enemy || enemy->getDestroy() || !enemy->g_Alive())
         {
+            /*enemy = 0;
+            return;*/
             enemy = 0;
-            return;
+log_actor_enemy();
+return;
         }
     }
     else
@@ -64,10 +164,15 @@ void CMonsterEnemyManager::update()
         }
     }
 
-    if (!enemy)
+   /* if (!enemy)
     {
         return;
-    }
+    }*/
+    if (!enemy)
+{
+    log_actor_enemy();
+    return;
+}
 
     // обновить информацию о враге в соответствии со звуковой информацией
     if (monster->SoundMemory.IsRememberSound())
@@ -155,6 +260,7 @@ void CMonsterEnemyManager::update()
         m_time_start_see_enemy = 0;
 
     m_time_updated = time();
+    log_actor_enemy();
 }
 
 void CMonsterEnemyManager::force_enemy(const CEntityAlive* enemy)
@@ -205,6 +311,11 @@ void CMonsterEnemyManager::reinit()
 
     m_time_updated = 0;
     m_time_start_see_enemy = 0;
+    m_ac_enemy_id = -1;
+m_ac_enemy_is_actor = false;
+m_ac_state_valid = false;
+m_ac_state = u32(-1);
+m_ac_state_started = 0;
 
     script_enemy();
 }
@@ -320,8 +431,13 @@ void CMonsterEnemyManager::script_enemy(const CEntityAlive& enemy)
 
 void CMonsterEnemyManager::remove_links(const IGameObject* O)
 {
+    /*if (enemy == O)
+        enemy = nullptr;*/
     if (enemy == O)
-        enemy = nullptr;
+{
+    enemy = nullptr;
+    log_actor_enemy();
+}
 
     if (prev_enemy == O)
         prev_enemy = nullptr;

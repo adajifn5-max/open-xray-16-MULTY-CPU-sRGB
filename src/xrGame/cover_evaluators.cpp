@@ -172,10 +172,11 @@ bool CCoverEvaluatorBest::threat_on_the_way(Fvector const& cover_position) const
     float const start_to_threat_magnitude = start_to_threat.magnitude();
     float const cos_alpha = projection / start_to_threat_magnitude;
     float const angle = acosf(cos_alpha);
-    if (angle >= PI_DIV_6)
+    //if (angle >= PI_DIV_6)
+    if (angle >= PI / 12.f)
         return (false);
 
-    if (projection > start_to_cover_magnitude * 1.5f)
+    if (projection > start_to_cover_magnitude * 0.9f)
         return (false);
 
     return (true);
@@ -208,10 +209,43 @@ void CCoverEvaluatorBest::evaluate_cover(const CCoverPoint* cover_point, float w
 
     float high_cover_value = ai().level_graph().high_cover_in_direction(y, cover_point->level_vertex_id());
     float low_cover_value = ai().level_graph().low_cover_in_direction(y, cover_point->level_vertex_id());
-    float cover_value = std::min(high_cover_value, low_cover_value);
+    /*float cover_value = std::min(high_cover_value, low_cover_value);   
     float value = cover_value;
     if (ai().level_graph().neighbour_in_direction(direction, cover_point->level_vertex_id()))
         value += 10.f;
+
+    value /= weight;*/
+
+    //float cover_value = std::min(high_cover_value, low_cover_value);
+    float cover_value = std::max(
+    0.01f, std::min(high_cover_value, low_cover_value));
+
+constexpr float optimal_openness = 0.6f;
+constexpr float openness_tolerance = 0.1f;
+constexpr float openness_factor = 2.f;
+
+//float value = cover_value / weight;
+//
+//value += openness_factor *
+//    (_abs(high_cover_value - optimal_openness) -
+//        openness_tolerance);
+const float raw_value = cover_value +
+        openness_factor *
+        (_abs(high_cover_value - optimal_openness) -
+            openness_tolerance);
+
+    const float min_value =
+        0.01f - openness_factor * openness_tolerance;
+
+    const float max_value = std::max(
+        0.01f + openness_factor *
+            (optimal_openness - openness_tolerance),
+        1.f + openness_factor *
+            (1.f - optimal_openness - openness_tolerance));
+
+    float value = 0.01f + 0.99f *
+        (raw_value - min_value) /
+        (max_value - min_value);
 
     value /= weight;
 
@@ -232,6 +266,8 @@ void CCoverEvaluatorBest::evaluate_smart_cover(smart_cover::cover const* smart_c
 #if 0
 	return;
 #else
+    if (fis_zero(weight))
+    return;
     if (!m_can_use_smart_covers)
         return;
 
@@ -240,12 +276,13 @@ void CCoverEvaluatorBest::evaluate_smart_cover(smart_cover::cover const* smart_c
         m_enemy_position, value, false, m_stalker->movement().current_params().cover() == smart_cover);
     if (!best_loophole)
         return;
-
+    value = std::max(0.01f, value);
     value *= g_smart_cover_factor;
+    value /= weight;
     if (value >= m_best_value)
         return;
-
-    m_best_value = value / weight;
+    m_best_value = value;
+   // m_best_value = value / weight;
     m_selected = smart_cover;
     m_loophole = best_loophole;
 //	Msg								("Loophole is NULL CCoverEvaluatorBest::evaluate_cover");
@@ -309,8 +346,8 @@ void CCoverEvaluatorSafe::evaluate_cover(const CCoverPoint* cover_point, float w
     if (m_start_position.distance_to(cover_point->position()) <= m_min_distance)
         return;
 
-    float high_cover_value = ai().level_graph().vertex_high_cover(cover_point->level_vertex_id());
-    float low_cover_value = ai().level_graph().vertex_low_cover(cover_point->level_vertex_id());
+    float high_cover_value = ai().level_graph().vertex_high_cover(cover_point->level_vertex_id()); // see, but not fire
+    float low_cover_value = ai().level_graph().vertex_low_cover(cover_point->level_vertex_id()); 
     float cover_value = std::min(high_cover_value, low_cover_value);
     if (cover_value >= m_best_value)
         return;

@@ -10,6 +10,7 @@
 
 #include "stalker_base_action.h"
 
+
 class CCoverPoint;
 
 class CStalkerActionCombatBase : public CStalkerActionBase
@@ -21,8 +22,15 @@ public:
 
 protected:
     typedef CStalkerActionBase inherited;
-
+    private:
+    bool m_ac_active = false;
+    u32 m_ac_started = 0;
+    u32 m_ac_enemy_id = u32(-1);
 protected:
+        bool actor_combat_log_active() const
+    {
+        return m_ac_active;
+    }
     void setup_cover(CCoverPoint const& cover);
     void select_queue_params(const float& distance, u32& min_queue_size, u32& max_queue_size, u32& min_queue_interval,
         u32& max_queue_interval) const;

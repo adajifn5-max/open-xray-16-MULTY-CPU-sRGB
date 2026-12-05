@@ -168,11 +168,18 @@ void cover::evaluate_loophole(Fvector const& position, smart_cover::loophole*& s
     if (alpha >= source->fov() / 2)
         return;
 
-    if (alpha >= value)
+    /*if (alpha >= value)
         return;
 
     value = 2.f * alpha / source->fov();
-    result = source;
+    result = source;*/
+    const float candidate_value = 2.f * alpha / source->fov();
+
+if (candidate_value >= value)
+    return;
+
+value = candidate_value;
+result = source;
 }
 
 void cover::evaluate_loophole_for_default_usage(

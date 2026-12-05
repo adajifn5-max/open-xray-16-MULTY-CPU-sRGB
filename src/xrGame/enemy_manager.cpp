@@ -27,6 +27,7 @@
 #include "agent_manager.h"
 #include "agent_enemy_manager.h"
 #include "ai_debug.h"
+#include "ActorCombatLog.h"
 
 static const u32 ENEMY_INERTIA_TIME_TO_SOMEBODY = 3000;
 static const u32 ENEMY_INERTIA_TIME_TO_ACTOR = 0;
@@ -388,8 +389,36 @@ void CEnemyManager::try_change_enemy()
             m_last_enemy_change = Device.dwTimeGlobal;
     }
 
+    /*if (selected() != previous_selected)
+        m_object->on_enemy_change(previous_selected);*/
     if (selected() != previous_selected)
-        m_object->on_enemy_change(previous_selected);
+{
+    if (ActorCombatLogEnabled() &&
+        IsGameTypeSingle() &&
+        smart_cast<CAI_Stalker*>(m_object) &&
+        (smart_cast<const CActor*>(selected()) ||
+         smart_cast<const CActor*>(previous_selected)))
+    {
+        const auto* next = selected();
+
+        Msg("[AC_ENEMY] t=%u kind=stalker npc=%u "
+            "name=%s previous=%d next=%d "
+            "dist=%.3f visible=%d visible_recent=%d",
+            Device.dwTimeGlobal,
+            unsigned(m_object->ID()),
+            m_object->cName().c_str(),
+            previous_selected
+                ? int(previous_selected->ID()) : -1,
+            next ? int(next->ID()) : -1,
+            next ? m_object->Position()
+                .distance_to(next->Position()) : -1.f,
+            next ? int(m_object->memory().visual()
+                .visible_right_now(next)) : -1,
+            next ? int(m_object->memory().visual()
+                .visible_now(next)) : -1);
+    }
+     m_object->on_enemy_change(previous_selected);
+}
 }
 
 void CEnemyManager::update()

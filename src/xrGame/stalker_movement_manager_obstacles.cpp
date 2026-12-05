@@ -119,7 +119,8 @@ bool stalker_movement_manager_obstacles::can_build_restricted_path(const obstacl
         type_max<_dist_type>,
         _iteration_type(-1),
         4096,
-        true));
+        //true));
+    false));
 
     remove_border(query);
 

@@ -28,6 +28,12 @@ class CMonsterEnemyManager
 
     u32 m_time_updated{};
     u32 m_time_start_see_enemy{};
+    int m_ac_enemy_id = -1;
+bool m_ac_enemy_is_actor = false;
+
+bool m_ac_state_valid = false;
+u32 m_ac_state = u32(-1);
+u32 m_ac_state_started = 0;
 
 public:
     CMonsterEnemyManager();
@@ -36,6 +42,13 @@ public:
     void reinit();
 
     void update();
+    void log_actor_enemy();
+void log_actor_state(u32 state);
+
+bool actor_combat_log_active() const
+{
+    return m_ac_enemy_is_actor;
+}
 
     void force_enemy(const CEntityAlive* enemy);
     void unforce_enemy();

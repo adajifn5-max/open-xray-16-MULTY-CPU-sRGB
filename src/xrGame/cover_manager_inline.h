@@ -84,7 +84,7 @@ IC const CCoverPoint* CCoverManager::best_cover(
         if (radius_sqr < position.distance_to_sqr((*I)->position()))
             continue;
 
-        if (_abs(position.y - (*I)->position().y) > 3.f)
+        if (_abs(position.y - (*I)->position().y) > 8.f)
             continue;
 
         if (!evaluator.accessible((*I)->position()))

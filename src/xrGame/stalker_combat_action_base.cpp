@@ -23,6 +23,10 @@
 #include "agent_enemy_manager.h"
 #include "inventory_item.h"
 #include "smart_cover.h"
+#include "Actor.h"
+#include "ActorCombatLog.h"
+#include "visual_memory_manager.h"
+#include "EntityCondition.h"
 
 using namespace StalkerSpace;
 
@@ -39,10 +43,53 @@ CStalkerActionCombatBase::CStalkerActionCombatBase(CAI_Stalker* object, LPCSTR a
 //    object().sound().remove_active_sounds(u32(eStalkerSoundMaskNoHumming));
 //}
 
+//void CStalkerActionCombatBase::initialize()
+//{
+//    inherited::initialize();
+//    object().sound().remove_active_sounds(u32(eStalkerSoundMaskNoHumming));
+//
+//    const auto* enemy = object().memory().enemy().selected();
+//
+//    Msg("[OC_AI] t=%u npc=%u enemy=%d action=%s",
+//        m_ac_active = false;
+//
+//if (ActorCombatLogEnabled() &&
+//    IsGameTypeSingle() &&
+//    smart_cast<const CActor*>(enemy))
+//{
+//    m_ac_active = true;
+//    m_ac_started = Device.dwTimeGlobal;
+//    m_ac_enemy_id = enemy->ID();
+//
+//    Msg("[AC_AI] t=%u kind=stalker npc=%u "
+//        "name=%s enemy=%u phase=begin "
+//        "action=\"%s\" dist=%.3f "
+//        "visible=%u visible_recent=%u "
+//        "hp=%.5f rank=%d",
+//        Device.dwTimeGlobal,
+//        unsigned(object().ID()),
+//        object().cName().c_str(),
+//        unsigned(enemy->ID()),
+//        m_action_name,
+//        object().Position().distance_to(enemy->Position()),
+//        unsigned(object().memory().visual()
+//            .visible_right_now(enemy)),
+//        unsigned(object().memory().visual()
+//            .visible_now(enemy)),
+//        object().conditions().GetHealth(),
+//        int(object().Rank()));
+//}
+//        Device.dwTimeGlobal,
+//        object().ID(),
+//        enemy ? int(enemy->ID()) : -1,
+//        m_action_name);
+//}
+
 void CStalkerActionCombatBase::initialize()
 {
     inherited::initialize();
-    object().sound().remove_active_sounds(u32(eStalkerSoundMaskNoHumming));
+    object().sound().remove_active_sounds(
+        u32(eStalkerSoundMaskNoHumming));
 
     const auto* enemy = object().memory().enemy().selected();
 
@@ -51,10 +98,54 @@ void CStalkerActionCombatBase::initialize()
         object().ID(),
         enemy ? int(enemy->ID()) : -1,
         m_action_name);
+
+    m_ac_active = false;
+
+    if (ActorCombatLogEnabled() &&
+        IsGameTypeSingle() &&
+        enemy &&
+        smart_cast<const CActor*>(enemy))
+    {
+        m_ac_active = true;
+        m_ac_started = Device.dwTimeGlobal;
+        m_ac_enemy_id = enemy->ID();
+
+        Msg("[AC_AI] t=%u kind=stalker npc=%u "
+            "name=%s enemy=%u phase=begin "
+            "action=\"%s\" dist=%.3f "
+            "visible=%u visible_recent=%u "
+            "hp=%.5f rank=%d",
+            Device.dwTimeGlobal,
+            unsigned(object().ID()),
+            object().cName().c_str(),
+            unsigned(enemy->ID()),
+            m_action_name,
+            object().Position().distance_to(enemy->Position()),
+            unsigned(object().memory().visual()
+                .visible_right_now(enemy)),
+            unsigned(object().memory().visual()
+                .visible_now(enemy)),
+            object().conditions().GetHealth(),
+            int(object().Rank()));
+    }
 }
 
 void CStalkerActionCombatBase::finalize()
 {
+    if (m_ac_active)
+{
+    Msg("[AC_AI] t=%u kind=stalker npc=%u "
+        "enemy=%u phase=end action=\"%s\" "
+        "duration=%u alive=%u",
+        Device.dwTimeGlobal,
+        unsigned(object().ID()),
+        m_ac_enemy_id,
+        m_action_name,
+        Device.dwTimeGlobal - m_ac_started,
+        unsigned(object().g_Alive()));
+
+    m_ac_active = false;
+}
     inherited::finalize();
 
     if (!object().g_Alive())

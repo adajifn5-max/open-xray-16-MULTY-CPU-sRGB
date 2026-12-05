@@ -64,7 +64,7 @@ bool CPHAICharacter::TryPosition(Fvector pos, bool exact_state)
     bool ret = true;
     int save_gm = dBodyGetGravityMode(m_body);
     dBodySetGravityMode(m_body, 0);
-    for (u32 i = 0; steps_num > i; ++i)
+   /* for (u32 i = 0; steps_num > i; ++i)
     {
         SetVelocity(vel);
         Enable();
@@ -79,7 +79,43 @@ bool CPHAICharacter::TryPosition(Fvector pos, bool exact_state)
     vel.mul(displace, rest / fixed_step / disp_mag);
     SetVelocity(vel);
     Enable();
+    ret = step_single(fixed_step);*/
+
+    for (u32 i = 0; steps_num > i; ++i)
+{
+    Fvector safe_pos;
+    GetPosition(safe_pos);
+
+    SetVelocity(vel);
+    Enable();
+
+    if (!step_single(fixed_step))
+    {
+        SetPosition(safe_pos);
+        SetVelocity(cur_vel);
+
+        ret = false;
+        break;
+    }
+}
+
+if (ret && rest > EPS_L)
+{
+    Fvector safe_pos;
+    GetPosition(safe_pos);
+
+    vel.mul(displace, rest / fixed_step / disp_mag);
+    SetVelocity(vel);
+    Enable();
+
     ret = step_single(fixed_step);
+
+    if (!ret)
+    {
+        SetPosition(safe_pos);
+        SetVelocity(cur_vel);
+    }
+}
 
     dBodySetGravityMode(m_body, save_gm);
     SetVelocity(cur_vel);
