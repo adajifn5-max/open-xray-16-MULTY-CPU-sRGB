@@ -21,7 +21,8 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
  */
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 
 #include "OpenALDeviceList.h"
 #include "SoundRender_Core.h"

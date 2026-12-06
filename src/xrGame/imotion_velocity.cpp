@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "imotion_velocity.h"
 
 #include "xrPhysics/PhysicsShell.h"

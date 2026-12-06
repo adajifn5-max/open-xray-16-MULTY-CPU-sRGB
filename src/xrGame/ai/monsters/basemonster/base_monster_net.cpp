@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "base_monster.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "xrAICore/Navigation/game_graph.h"

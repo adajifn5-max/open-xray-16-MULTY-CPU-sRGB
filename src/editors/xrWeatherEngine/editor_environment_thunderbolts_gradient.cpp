@@ -6,10 +6,12 @@
 // Description : editor environment thunderbolts gradient class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_thunderbolts_gradient.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_manager.hpp"
 #include "editor_environment_detail.hpp"
 

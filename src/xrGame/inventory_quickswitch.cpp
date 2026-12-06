@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Inventory.h"
 #include "Weapon.h"
 #include "Grenade.h"

@@ -6,7 +6,8 @@
 //	Description : Stalker alife task action classes
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "stalker_alife_task_actions.h"
 #include "ai/stalker/ai_stalker.h"

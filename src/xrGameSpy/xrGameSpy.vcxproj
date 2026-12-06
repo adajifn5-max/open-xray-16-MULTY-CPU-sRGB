@@ -22,6 +22,8 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup>
     <ClCompile>
+      <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
+      <PrecompiledHeaderFile>stdafx_g1.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(xrExternals)GameSpy\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_USRDLL;XRGAMESPY_EXPORTS;XRAY_DISABLE_GAMESPY_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DisableSpecificWarnings>4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
@@ -38,7 +40,8 @@
     <ClCompile Include="GameSpy_GP.cpp" />
     <ClCompile Include="GameSpy_HTTP.cpp" />
     <ClCompile Include="GameSpy_QR2.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_g1.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="xrGameSpy.cpp" />
@@ -55,7 +58,8 @@
     <ClInclude Include="GameSpy_HTTP.h" />
     <ClInclude Include="GameSpy_Keys.h" />
     <ClInclude Include="GameSpy_QR2.h" />
-    <ClInclude Include="stdafx.h" />
+    <!-- <ClInclude Include="stdafx.h" /> -->
+    <ClInclude Include="stdafx_g1.h" />
     <ClInclude Include="xrGameSpy.h" />
     <ClInclude Include="xrGameSpy_MainDefs.h" />
   </ItemGroup>

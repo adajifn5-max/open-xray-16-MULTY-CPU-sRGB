@@ -5,7 +5,8 @@
 //	Description : UI Rank Faction info window class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIRankFaction.h"
 
 #include "UIXmlInit.h"

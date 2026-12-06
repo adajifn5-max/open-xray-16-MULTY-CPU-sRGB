@@ -678,7 +678,8 @@
     <ClInclude Include="..\xrRenderDX11\dx11HW.h">
       <Filter>Refactored\HW</Filter>
     </ClInclude>
-    <ClInclude Include="..\xrRenderDX11\CommonTypes.h">
+    <!-- <ClInclude Include="..\xrRenderDX11\CommonTypes.h"> -->
+    <ClInclude Include="..\xrRenderDX11\CommonTypes_r.h">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="..\xrRender\BufferUtils.h">
@@ -699,7 +700,8 @@
     <ClInclude Include="..\xrRender\r__sync_point.h">
       <Filter>Core</Filter>
     </ClInclude>
-    <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h">
+    <!-- <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h"> -->
+    <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks_old.h">
       <Filter>Core_Target</Filter>
     </ClInclude>
     <ClInclude Include="..\xrRender_R2\SMAP_Allocator.h">
@@ -737,7 +739,8 @@
     <ClInclude Include="..\xrRender\SkeletonXVertRender.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_r.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
     <ClCompile Include="..\xrRender\xrRender_console.cpp">
@@ -752,7 +755,8 @@
     <ClCompile Include="..\xrRender\PSLibrary.cpp">
       <Filter>Core</Filter>
     </ClCompile>
-    <ClCompile Include="r2_test_hw.cpp">
+    <!-- <ClCompile Include="r2_test_hw.cpp"> -->
+    <ClCompile Include="r2_test_hw_r.cpp">
       <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="..\xrRender\r__dsgraph_build.cpp">
@@ -1322,7 +1326,8 @@
     <ClCompile Include="..\xrRender_R2\render_phase_sun.cpp">
       <Filter>Core</Filter>
     </ClCompile>
-    <ClCompile Include="..\xrRender_R2\render_phase_sun_old.cpp">
+    <!-- <ClCompile Include="..\xrRender_R2\render_phase_sun_old.cpp"> -->
+    <ClCompile Include="..\xrRender_R2\render_phase_sun_classic.cpp">
       <Filter>Core</Filter>
     </ClCompile>
     <ClCompile Include="..\xrRenderDX11\StateManager\dx11StateCache.cpp">

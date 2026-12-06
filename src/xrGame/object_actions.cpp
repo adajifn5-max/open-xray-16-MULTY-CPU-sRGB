@@ -6,7 +6,8 @@
 //	Description : Object actions
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "object_actions.h"
 #include "Inventory.h"
 #include "ai/stalker/ai_stalker.h"

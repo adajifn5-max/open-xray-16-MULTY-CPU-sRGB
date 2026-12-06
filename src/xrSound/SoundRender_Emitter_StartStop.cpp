@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 #pragma hdrstop
 
 #include "SoundRender_Core.h"

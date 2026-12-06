@@ -1,7 +1,8 @@
 #ifndef PROFILE_PRINTER_INCLUDED
 #define PROFILE_PRINTER_INCLUDED
 
-#include "profile_data_types.h"
+// #include "profile_data_types.h"
+#include "profile_data_types_m3.h"
 #include <iostream>
 
 template <typename Traits>

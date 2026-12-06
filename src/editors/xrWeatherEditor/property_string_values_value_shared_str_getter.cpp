@@ -6,7 +6,8 @@
 //	Description : property string values value shared_str getter class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_string_values_value_shared_str_getter.hpp"
 
 typedef property_string_values_value_shared_str_getter::collection_type collection_type;

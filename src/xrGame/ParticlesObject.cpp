@@ -1,8 +1,10 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 
 #include "ParticlesObject.h"
-#include "xrEngine/defines.h"
+// #include "xrEngine/defines.h"
+#include "xrEngine/defines_e.h"
 #include "Include/xrRender/RenderVisual.h"
 #include "Include/xrRender/ParticleCustom.h"
 #include "xrEngine/Render.h"

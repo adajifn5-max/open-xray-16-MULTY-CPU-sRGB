@@ -7,7 +7,8 @@
 //
 // copyright 2005 GSC Game World
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "UITextureMaster.h"
 #include "xrUICore/XML/xrUIXmlParser.h"
 #include "Static/UIStaticItem.h"

@@ -6,7 +6,8 @@
 //	Description : weapon aimer class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "aimers_weapon.h"
 #include "Include/xrRender/Kinematics.h"
 #include "animation_movement_controller.h"

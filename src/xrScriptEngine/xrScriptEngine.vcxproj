@@ -21,7 +21,8 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup>
     <ClCompile>
-      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_s.hpp</PrecompiledHeaderFile>
       <PreprocessorDefinitions>_USRDLL;XRSCRIPTENGINE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -29,7 +30,8 @@
     <ClInclude Include="BindingsDumper.hpp" />
     <ClInclude Include="Functor.hpp" />
     <ClInclude Include="mslotutils.h" />
-    <ClInclude Include="pch.hpp" />
+    <!-- <ClInclude Include="pch.hpp" /> -->
+    <ClInclude Include="pch_s.hpp" />
     <ClInclude Include="ScriptEngineScript.hpp" />
     <ClInclude Include="ScriptExporter.hpp" />
     <ClInclude Include="ScriptExportMacros.hpp" />
@@ -52,7 +54,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="BindingsDumper.cpp" />
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_s.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="script_callStack.cpp" />

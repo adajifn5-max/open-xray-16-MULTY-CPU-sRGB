@@ -3,7 +3,8 @@
 // BastArtefact - артефакт мочалка
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "BastArtifact.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "xrPhysics/ExtendedGeom.h"

@@ -2397,7 +2397,8 @@
     <ClInclude Include="movement_manager.h">
       <Filter>AI\AComponents\MovementManager</Filter>
     </ClInclude>
-    <ClInclude Include="movement_manager_impl.h">
+    <!-- <ClInclude Include="movement_manager_impl.h"> -->
+    <ClInclude Include="movement_manager_impl_old.h">
       <Filter>AI\AComponents\MovementManager</Filter>
     </ClInclude>
     <ClInclude Include="movement_manager_inline.h">
@@ -2850,7 +2851,8 @@
     <ClInclude Include="alife_interaction_manager.h">
       <Filter>AI\ALife\interaction_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_interaction_manager_inline.h">
+    <!-- <ClInclude Include="alife_interaction_manager_inline.h"> -->
+    <ClInclude Include="alife_interaction_manager_inline_old.h">
       <Filter>AI\ALife\interaction_manager</Filter>
     </ClInclude>
     <ClInclude Include="alife_communication_manager.h">
@@ -3051,7 +3053,8 @@
     <ClInclude Include="..\xrServerEntities\alife_human_brain_inline.h">
       <Filter>AI\ALife\server_entities\human\brain</Filter>
     </ClInclude>
-    <ClInclude Include="alife_human_brain_save.h">
+    <!-- <ClInclude Include="alife_human_brain_save.h"> -->
+    <ClInclude Include="alife_human_brain_save_old.h">
       <Filter>AI\ALife\server_entities\human\brain</Filter>
     </ClInclude>
     <ClInclude Include="alife_human_object_handler.h">
@@ -3060,7 +3063,8 @@
     <ClInclude Include="alife_human_object_handler_inline.h">
       <Filter>AI\ALife\server_entities\human\object_handler</Filter>
     </ClInclude>
-    <ClInclude Include="alife_human_object_handler_save.h">
+    <!-- <ClInclude Include="alife_human_object_handler_save.h"> -->
+    <ClInclude Include="alife_human_object_handler_save_old.h">
       <Filter>AI\ALife\server_entities\human\object_handler</Filter>
     </ClInclude>
     <ClInclude Include="..\xrServerEntities\alife_monster_brain.h">
@@ -3111,7 +3115,8 @@
     <ClInclude Include="AI\ai_monsters_misc.h">
       <Filter>AI\AMonsters\common\miscellaneous</Filter>
     </ClInclude>
-    <ClInclude Include="ai\position_prediction.h">
+    <!-- <ClInclude Include="ai\position_prediction.h"> -->
+    <ClInclude Include="ai\position_prediction_old.h">
       <Filter>AI\AMonsters\common\miscellaneous</Filter>
     </ClInclude>
     <ClInclude Include="script_binder.h">
@@ -3366,7 +3371,8 @@
     <ClInclude Include="ai\monsters\group_states\group_state_squad_move_to_radius_inline.h">
       <Filter>AI\AMonsters\common\monster states\Group Monsters Home</Filter>
     </ClInclude>
-    <ClInclude Include="ai\monsters\group_states\state_adapter.h">
+    <!-- <ClInclude Include="ai\monsters\group_states\state_adapter.h"> -->
+    <ClInclude Include="ai\monsters\group_states\state_adapter_old.h">
       <Filter>AI\AMonsters\common\monster states\Group Monsters Home</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\States\monster_state_find_enemy.h">
@@ -3426,10 +3432,12 @@
     <ClInclude Include="ai\Monsters\States\state_hide_from_point_inline.h">
       <Filter>AI\AMonsters\common\monster states\General\Movement</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\States\state_move_around_point.h">
+    <!-- <ClInclude Include="ai\Monsters\States\state_move_around_point.h"> -->
+    <ClInclude Include="ai\Monsters\States\state_move_around_point_old.h">
       <Filter>AI\AMonsters\common\monster states\General\Movement</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\States\state_move_around_point_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\States\state_move_around_point_inline.h"> -->
+    <ClInclude Include="ai\Monsters\States\state_move_around_point_inline_old.h">
       <Filter>AI\AMonsters\common\monster states\General\Movement</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\States\state_move_to_point.h">
@@ -3468,10 +3476,12 @@
     <ClInclude Include="ai\Monsters\States\state_custom_action_look_inline.h">
       <Filter>AI\AMonsters\common\monster states\General\Custom Action</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\States\state_hit_object.h">
+    <!-- <ClInclude Include="ai\Monsters\States\state_hit_object.h"> -->
+    <ClInclude Include="ai\Monsters\States\state_hit_object_old.h">
       <Filter>AI\AMonsters\common\monster states\General\Test</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\States\state_hit_object_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\States\state_hit_object_inline.h"> -->
+    <ClInclude Include="ai\Monsters\States\state_hit_object_inline_old.h">
       <Filter>AI\AMonsters\common\monster states\General\Test</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\States\state_test_look_actor.h">
@@ -3600,7 +3610,8 @@
     <ClInclude Include="ai\Monsters\telekinesis.h">
       <Filter>AI\AMonsters\common\components\Abilities\Telekinesis</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\telekinesis_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\telekinesis_inline.h"> -->
+    <ClInclude Include="ai\Monsters\telekinesis_inline_old.h">
       <Filter>AI\AMonsters\common\components\Abilities\Telekinesis</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\telekinetic_object.h">
@@ -3636,7 +3647,8 @@
     <ClInclude Include="ai\Monsters\monster_event_manager_defs.h">
       <Filter>AI\AMonsters\common\components\Event Handler</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\custom_events.h">
+    <!-- <ClInclude Include="ai\Monsters\custom_events.h"> -->
+    <ClInclude Include="ai\Monsters\custom_events_old.h">
       <Filter>AI\AMonsters\common\components\Event Handler\Custom Events</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\melee_checker.h">
@@ -3729,13 +3741,16 @@
     <ClInclude Include="steering_behaviour.h">
       <Filter>AI\AMonsters\common\steering behaviours</Filter>
     </ClInclude>
-    <ClInclude Include="steering_behaviour_cohesion.h">
+    <!-- <ClInclude Include="steering_behaviour_cohesion.h"> -->
+    <ClInclude Include="steering_behaviour_cohesion_old.h">
       <Filter>AI\AMonsters\common\steering behaviours\components\cohesion</Filter>
     </ClInclude>
-    <ClInclude Include="steering_behaviour_alignment.h">
+    <!-- <ClInclude Include="steering_behaviour_alignment.h"> -->
+    <ClInclude Include="steering_behaviour_alignment_old.h">
       <Filter>AI\AMonsters\common\steering behaviours\components\alignment</Filter>
     </ClInclude>
-    <ClInclude Include="steering_behaviour_separation.h">
+    <!-- <ClInclude Include="steering_behaviour_separation.h"> -->
+    <ClInclude Include="steering_behaviour_separation_old.h">
       <Filter>AI\AMonsters\common\steering behaviours\components\separation</Filter>
     </ClInclude>
     <ClInclude Include="steering_behaviour_base.h">
@@ -3795,10 +3810,12 @@
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Attack</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide.h">
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide.h"> -->
+    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_old.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Attack</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_inline.h"> -->
+    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_inline_old.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Attack</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_inline.h">
@@ -3903,7 +3920,8 @@
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_threaten_walk_inline.h">
       <Filter>AI\AMonsters\monsters\Chimera\state threaten</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting.h">
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting.h"> -->
+    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_old.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out.h">
@@ -3912,7 +3930,8 @@
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out_inline.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline.h"> -->
+    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline_old.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover.h">
@@ -3984,19 +4003,23 @@
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move.h">
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move.h"> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_old.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_inline.h"> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_inline_old.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_inline.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit.h">
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit.h"> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_old.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_inline.h">
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_inline.h"> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_inline_old.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\Controller\controller_tube.h">
@@ -4035,10 +4058,12 @@
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_moveout_inline.h">
       <Filter>AI\AMonsters\monsters\Controller\State Attack\Cover</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Controller\controller_state_panic.h">
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_panic.h"> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_panic_old.h">
       <Filter>AI\AMonsters\monsters\Controller\State Panic</Filter>
     </ClInclude>
-    <ClInclude Include="controller_state_panic_inline.h">
+    <!-- <ClInclude Include="controller_state_panic_inline.h"> -->
+    <ClInclude Include="controller_state_panic_inline_old.h">
       <Filter>AI\AMonsters\monsters\Controller\State Panic</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\Controller\controller_animation.h">
@@ -5526,16 +5551,19 @@
     <ClInclude Include="game_cl_mp_snd_messages.h">
       <Filter>Core\Server\Games\client\mp</Filter>
     </ClInclude>
-    <ClInclude Include="configs_common.h">
+    <!-- <ClInclude Include="configs_common.h"> -->
+    <ClInclude Include="configs_common_g.h">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClInclude>
-    <ClInclude Include="configs_dump_verifyer.h">
+    <!-- <ClInclude Include="configs_dump_verifyer.h"> -->
+    <ClInclude Include="configs_dump_verifyer_g.h">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClInclude>
     <ClInclude Include="configs_dumper.h">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClInclude>
-    <ClInclude Include="mp_config_sections.h">
+    <!-- <ClInclude Include="mp_config_sections.h"> -->
+    <ClInclude Include="mp_config_sections_g.h">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClInclude>
     <ClInclude Include="game_cl_capture_the_artefact.h">
@@ -5604,7 +5632,8 @@
     <ClInclude Include="player_account.h">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
     </ClInclude>
-    <ClInclude Include="profile_data_types.h">
+    <!-- <ClInclude Include="profile_data_types.h"> -->
+    <ClInclude Include="profile_data_types_g.h">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
     </ClInclude>
     <ClInclude Include="profile_store.h">
@@ -5757,7 +5786,8 @@
     <ClInclude Include="ui\UITalkWnd.h">
       <Filter>UI\Common\TALK</Filter>
     </ClInclude>
-    <ClInclude Include="ui\UICarPanel.h">
+    <!-- <ClInclude Include="ui\UICarPanel.h"> -->
+    <ClInclude Include="ui\UICarPanel_old.h">
       <Filter>UI\Common\MainIngame</Filter>
     </ClInclude>
     <ClInclude Include="ui\UIHudStatesWnd.h">
@@ -6150,7 +6180,8 @@
     <ClInclude Include="ui\ChangeWeatherDialog.hpp">
       <Filter>UI\Multiplayer\Voting</Filter>
     </ClInclude>
-    <ClInclude Include="WeaponHUD.h">
+    <!-- <ClInclude Include="WeaponHUD.h"> -->
+    <ClInclude Include="WeaponHUD_old.h">
       <Filter>Core\Client\Objects\items &amp; weapons\Weapons</Filter>
     </ClInclude>
     <ClInclude Include="Random.hpp">
@@ -6168,7 +6199,8 @@
     <ClInclude Include="..\xrServerEntities\pch_script.h">
       <Filter>PCH</Filter>
     </ClInclude>
-    <ClInclude Include="StdAfx.h">
+    <!-- <ClInclude Include="StdAfx.h"> -->
+    <ClInclude Include="StdAfx_g.h">
       <Filter>PCH</Filter>
     </ClInclude>
     <ClInclude Include="$(xrExternals)GameSpy\src\GameSpy\md5.h" />
@@ -7150,7 +7182,8 @@
     <ClCompile Include="ai\monsters\rats\ai_rat_fire.cpp">
       <Filter>AI\AMonsters\monsters\Rats</Filter>
     </ClCompile>
-    <ClCompile Include="ai\monsters\rats\ai_rat_fsm.cpp">
+    <!-- <ClCompile Include="ai\monsters\rats\ai_rat_fsm.cpp"> -->
+    <ClCompile Include="ai\monsters\rats\ai_rat_fsm_old.cpp">
       <Filter>AI\AMonsters\monsters\Rats</Filter>
     </ClCompile>
     <ClCompile Include="ai\monsters\rats\ai_rat_templates.cpp">
@@ -7597,7 +7630,8 @@
     <ClCompile Include="ScriptXMLInit.cpp">
       <Filter>ScriptClasses\UI</Filter>
     </ClCompile>
-    <ClCompile Include="ui_export_script.cpp">
+    <!-- <ClCompile Include="ui_export_script.cpp"> -->
+    <ClCompile Include="ui_export_script_g.cpp">
       <Filter>ScriptClasses\UI</Filter>
     </ClCompile>
     <ClCompile Include="..\xrServerEntities\script_reader_script.cpp">
@@ -7675,7 +7709,8 @@
     <ClCompile Include="EffectorZoomInertion.cpp">
       <Filter>Core\Client\Effectors\Weapon</Filter>
     </ClCompile>
-    <ClCompile Include="DynamicHeightMap.cpp">
+    <!-- <ClCompile Include="DynamicHeightMap.cpp"> -->
+    <ClCompile Include="DynamicHeightMap_old.cpp">
       <Filter>Core\Client\Effects\Core</Filter>
     </ClCompile>
     <ClCompile Include="GamePersistent.cpp">
@@ -8524,7 +8559,8 @@
     <ClCompile Include="RegistryFuncs.cpp">
       <Filter>Core\Common\Registry</Filter>
     </ClCompile>
-    <ClCompile Include="static_cast_checked_test.cpp">
+    <!-- <ClCompile Include="static_cast_checked_test.cpp"> -->
+    <ClCompile Include="static_cast_checked_test_old.cpp">
       <Filter>Core\Common\debug\static_cast_checked</Filter>
     </ClCompile>
     <ClCompile Include="screenshot_server.cpp">
@@ -8587,16 +8623,19 @@
     <ClCompile Include="game_cl_mp_snd_messages.cpp">
       <Filter>Core\Server\Games\client\mp</Filter>
     </ClCompile>
-    <ClCompile Include="configs_common.cpp">
+    <!-- <ClCompile Include="configs_common.cpp"> -->
+    <ClCompile Include="configs_common_g.cpp">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClCompile>
-    <ClCompile Include="configs_dump_verifyer.cpp">
+    <!-- <ClCompile Include="configs_dump_verifyer.cpp"> -->
+    <ClCompile Include="configs_dump_verifyer_g.cpp">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClCompile>
     <ClCompile Include="configs_dumper.cpp">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClCompile>
-    <ClCompile Include="mp_config_sections.cpp">
+    <!-- <ClCompile Include="mp_config_sections.cpp"> -->
+    <ClCompile Include="mp_config_sections_g.cpp">
       <Filter>Core\Server\Games\client\mp\anticheat</Filter>
     </ClCompile>
     <ClCompile Include="game_cl_capture_the_artefact.cpp">
@@ -8807,6 +8846,9 @@
       <Filter>Core\Server\ServerProcess</Filter>
     </ClCompile>
     <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp">
+      <Filter>Core\Server\xrGameSpyServer</Filter>
+    </ClCompile>
+    <ClCompile Include="GameSpy_Offline_g.cpp">
       <Filter>Core\Server\xrGameSpyServer</Filter>
     </ClCompile>
     <ClCompile Include="xrGameSpyServer.cpp">
@@ -9367,7 +9409,8 @@
     <ClCompile Include="..\xrServerEntities\pch_script.cpp">
       <Filter>PCH</Filter>
     </ClCompile>
-    <ClCompile Include="StdAfx.cpp">
+    <!-- <ClCompile Include="StdAfx.cpp"> -->
+    <ClCompile Include="StdAfx_g.cpp">
       <Filter>PCH</Filter>
     </ClCompile>
     <ClCompile Include="$(xrExternals)GameSpy\src\GameSpy\md5c.c" />
@@ -9393,7 +9436,8 @@
       <Filter>UI\Common\PDA\FractionWar</Filter>
     </ClCompile>
     <ClCompile Include="game_type.cpp" />
-    <ClCompile Include="ai\monsters\state.cpp">
+    <!-- <ClCompile Include="ai\monsters\state.cpp"> -->
+    <ClCompile Include="ai\monsters\state_g.cpp">
       <Filter>AI\AMonsters\common\components\State</Filter>
     </ClCompile>
     <ClCompile Include="ui\UILoadingScreen.cpp">

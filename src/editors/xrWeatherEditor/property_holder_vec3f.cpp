@@ -6,7 +6,8 @@
 //	Description : property holder implementation class (color properties)
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_holder.hpp"
 #include "property_container.hpp"
 #include "property_vec3f.hpp"

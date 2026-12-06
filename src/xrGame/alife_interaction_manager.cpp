@@ -6,7 +6,8 @@
 //	Description : ALife communication manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_interaction_manager.h"
 /**
 #include "xrServer_Objects_ALife_Monsters.h"

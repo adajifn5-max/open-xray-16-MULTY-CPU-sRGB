@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "WeaponAmmo.h"
 
 void CCartridge::DumpActiveParams(shared_str const& section_name, CInifile& dst_ini) const

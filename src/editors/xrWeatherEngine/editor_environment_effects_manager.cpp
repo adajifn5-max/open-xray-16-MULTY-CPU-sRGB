@@ -1,8 +1,10 @@
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_effects_manager.hpp"
 #include "Include/editor/property_holder_base.hpp"
-#include "property_collection.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w1.hpp"
 #include "editor_environment_effects_effect.hpp"
 #include "editor_environment_detail.hpp"
 

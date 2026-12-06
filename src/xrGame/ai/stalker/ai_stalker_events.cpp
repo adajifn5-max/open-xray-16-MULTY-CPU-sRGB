@@ -6,7 +6,8 @@
 //	Description : Events handling for monster "Stalker"
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai_stalker.h"
 #include "PDA.h"
 #include "Inventory.h"

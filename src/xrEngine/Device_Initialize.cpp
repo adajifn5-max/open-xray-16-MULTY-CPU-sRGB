@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "embedded_resources_management.h"
 
 #include "xr_input.h"

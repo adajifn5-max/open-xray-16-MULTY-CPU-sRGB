@@ -3,7 +3,8 @@
 // Silencer - апгрейд оружия глушитель
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "Silencer.h"
 

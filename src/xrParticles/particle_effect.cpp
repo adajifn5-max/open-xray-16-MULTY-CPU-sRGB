@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_p.h"
 
 #include "particle_effect.h"
 

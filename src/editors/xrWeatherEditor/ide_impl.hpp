@@ -12,7 +12,8 @@
 #pragma unmanaged
 #include "xrCore/fastdelegate.h"
 #include <utility>
-#include "include/editor/ide.hpp"
+// #include "include/editor/ide.hpp"
+#include "include/editor/ide_e.hpp"
 #pragma managed
 
 #include <vcclr.h>

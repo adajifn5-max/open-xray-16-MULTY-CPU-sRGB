@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "xrCore/StutterProfile.h"
 #if XRAY_ENABLE_STUTTER_TIMERS
 #include <sstream>
@@ -245,14 +246,14 @@ public:
             IWriter* F = FS.w_open(cfg_full_name);
 
             // SSR settings are used by the OpenGL renderer only.
-            const pcstr renderer = Console->GetString("renderer");
-            const bool isOpenGL =
-                renderer && xr_strcmp(renderer, "renderer_rgl") == 0;
+            // const pcstr renderer = Console->GetString("renderer");
+            // const bool isOpenGL =
+            //     renderer && xr_strcmp(renderer, "renderer_rgl") == 0;
 
             for (const auto& [name, command] : Console->Commands)
             {
                 // Do not save GL-only SSR settings for DX renderers.
-                if (!isOpenGL)
+                // if (!isOpenGL) // OpenGL disabled; always filter these settings.
                 {
                     const pcstr commandName = command->Name();
 
@@ -803,6 +804,12 @@ public:
             return;
         }
 
+        // Migrate obsolete OpenGL values in user.ltx or console input.
+        if (args && xr_strcmp(args, "renderer_rgl") == 0)
+        {
+            Log("! OpenGL is disabled; using renderer_r4");
+            args = "renderer_r4";
+        }
         inherited::Execute(args);
 
         cmd_lock = true;

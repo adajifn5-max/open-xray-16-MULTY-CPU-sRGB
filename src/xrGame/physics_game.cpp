@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ParticlesObject.h"
 #include "xrMaterialSystem/GameMtlLib.h"
 #include "Level.h"

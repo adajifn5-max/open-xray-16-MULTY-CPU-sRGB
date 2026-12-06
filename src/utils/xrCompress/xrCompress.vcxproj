@@ -42,7 +42,8 @@
     <ClCompile Include="xrCompressDifference.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="StdAfx.h" />
+    <!-- <ClInclude Include="StdAfx.h" /> -->
+    <ClInclude Include="StdAfx_c.h" />
     <ClInclude Include="xrCompress.h" />
   </ItemGroup>
   <ItemGroup>

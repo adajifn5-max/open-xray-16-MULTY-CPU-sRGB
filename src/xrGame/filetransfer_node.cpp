@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "filetransfer_node.h"
 #include "Level.h"
 #include "xrServer.h"

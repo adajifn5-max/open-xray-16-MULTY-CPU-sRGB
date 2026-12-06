@@ -45,7 +45,8 @@ target_sources_grouped(
     NAME "Engine\\Core"
     FILES
     Engine.cpp
-    Engine.h
+    # Engine.h
+    Engine_e.h
     EngineAPI.cpp
     EngineAPI.h
     EventAPI.cpp
@@ -225,11 +226,14 @@ target_sources_grouped(
     FILES
     AccessibilityShortcuts.hpp
     defines.cpp
-    defines.h
+    # defines.h
+    defines_e.h
     embedded_resources_management.h
     mp_logging.h
-    stdafx.cpp
-    stdafx.h
+    # stdafx.cpp
+    stdafx_e.cpp
+    # stdafx.h
+    stdafx_e.h
     x_ray.cpp
     x_ray.h
 )
@@ -446,7 +450,8 @@ set_target_properties(xrEngine PROPERTIES
 
 target_precompile_headers(xrEngine
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_e.h
 )
 
 if (BUILD_SHARED_LIBS)

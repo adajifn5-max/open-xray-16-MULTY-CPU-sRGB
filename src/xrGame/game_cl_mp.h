@@ -5,7 +5,8 @@
 #include "Spectator.h"
 #include "file_transfer.h"
 #include "configs_dumper.h"
-#include "configs_dump_verifyer.h"
+// #include "configs_dump_verifyer.h"
+#include "configs_dump_verifyer_g.h"
 #include "screenshot_server.h"
 #include "xrCore/fastdelegate.h"
 

@@ -6,7 +6,8 @@
 //  Description : Server entity wrapper
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "server_entity_wrapper.h"
 #include "xrServer_Objects.h"
 #include "xrMessages.h"

@@ -1,2 +1,2 @@
-#define GIT_INFO_CURRENT_COMMIT "35fb145f4bcd15a67033fc45c0ede7f946cfdadd" 
+#define GIT_INFO_CURRENT_COMMIT "fd90407c8914e75688390bc1ba6c8107dffa2ddf" 
 #define GIT_INFO_CURRENT_BRANCH "experiment2" 

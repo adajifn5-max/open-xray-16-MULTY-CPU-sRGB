@@ -6,7 +6,8 @@
 //	Description : vision client
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "vision_client.h"
 #include "Entity.h"
 #include "visual_memory_manager.h"

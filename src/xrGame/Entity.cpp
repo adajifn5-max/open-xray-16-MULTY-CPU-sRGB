@@ -2,7 +2,8 @@
 
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Entity.h"
 #include "Actor.h"
 #include "xrServer_Objects_ALife_Monsters.h"

@@ -6,7 +6,8 @@
 //	Description : ALife graph registry
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_graph_registry.h"
 #include "xrServerEntities/xrMessages.h"
 

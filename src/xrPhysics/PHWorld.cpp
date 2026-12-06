@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 
 #include "PHWorld.h"
 #include "tri-colliderknoopc/dTriList.h"
@@ -8,7 +9,8 @@
 #include "dRayMotions.h"
 #include "PHCollideValidator.h"
 
-#include "params.h"
+// #include "params.h"
+#include "params_p.h"
 #ifdef DEBUG
 #include "debug_output.h"
 #endif
@@ -23,7 +25,8 @@
 #include "xrCore/FS_internal.h"
 
 #include "xrCDB/xr_area.h"
-#include "xrEngine/defines.h"
+// #include "xrEngine/defines.h"
+#include "xrEngine/defines_e.h"
 #include "xrEngine/device.h"
 #include "xrEngine/GameFont.h"
 #include "xrEngine/PerformanceAlert.hpp"

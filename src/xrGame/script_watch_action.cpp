@@ -6,7 +6,8 @@
 //	Description : Script watch action class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_watch_action.h"
 #include "script_game_object.h"
 

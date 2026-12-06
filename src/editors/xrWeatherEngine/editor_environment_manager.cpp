@@ -6,7 +6,8 @@
 // Description : editor environment manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_manager.hpp"
 #include "editor_environment_suns_manager.hpp"
@@ -17,7 +18,8 @@
 #include "editor_environment_thunderbolts_manager.hpp"
 #include "editor_environment_weathers_manager.hpp"
 #include "editor_environment_detail.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "Common/object_broker.h"
 #include "xrEngine/LightAnimLibrary.h"
 #include "editor_environment_weathers_time.hpp"

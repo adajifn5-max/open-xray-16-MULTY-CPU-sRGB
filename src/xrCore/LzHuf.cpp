@@ -1,7 +1,8 @@
 // LzHuf.cpp : Defines the entry point for the console application.
 //
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 #if defined(XR_PLATFORM_WINDOWS)
 #include <io.h>

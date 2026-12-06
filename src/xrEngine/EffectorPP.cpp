@@ -2,7 +2,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "EffectorPP.h"
 #include "CameraManager.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai/monsters/pseudogigant/pseudo_gigant.h"
 #include "ai/monsters/pseudogigant/pseudo_gigant_step_effector.h"
 #include "Actor.h"

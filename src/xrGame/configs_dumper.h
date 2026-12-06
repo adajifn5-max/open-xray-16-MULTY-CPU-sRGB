@@ -3,7 +3,8 @@
 
 #include "xrCore/Crypto/xr_dsa_signer.h"
 #include "xrEngine/ISheduled.h"
-#include "mp_config_sections.h"
+// #include "mp_config_sections.h"
+#include "mp_config_sections_g.h"
 
 namespace mp_anticheat
 {

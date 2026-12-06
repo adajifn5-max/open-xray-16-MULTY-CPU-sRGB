@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UICellItem.h"
 #include "xrUICore/Cursor/UICursor.h"
 #include "inventory_item.h"

@@ -6,7 +6,8 @@
 //	Description : Patrol point
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 
 #include "patrol_point.h"
 #include "Navigation/level_graph.h"

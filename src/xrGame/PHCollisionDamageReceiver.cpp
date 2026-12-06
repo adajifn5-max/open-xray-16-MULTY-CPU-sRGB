@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "PHCollisionDamageReceiver.h"
 #include "xrPhysics/IPhysicsShellHolder.h"
 #include "xrCore/xr_ini.h"

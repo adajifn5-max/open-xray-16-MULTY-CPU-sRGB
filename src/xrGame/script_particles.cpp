@@ -6,7 +6,8 @@
 //	Description : XRay Script sound class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_particles.h"
 #include "xrEngine/ObjectAnimator.h"
 

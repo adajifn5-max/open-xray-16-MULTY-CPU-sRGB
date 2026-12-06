@@ -6,7 +6,8 @@
 //	Description : ALife schedule registry
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_schedule_registry.h"
 
 CALifeScheduleRegistry::~CALifeScheduleRegistry() {}

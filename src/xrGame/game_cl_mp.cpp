@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_cl_mp.h"
 #include "xrEngine/xr_level_controller.h"
 #include "xrMessages.h"

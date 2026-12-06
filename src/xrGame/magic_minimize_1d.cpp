@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "magic_minimize_1d.h"
 
 //----------------------------------------------------------------------------

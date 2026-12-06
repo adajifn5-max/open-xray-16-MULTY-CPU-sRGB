@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIActorMenu.h"
 #include "UIWeightBar.h"
 #include "UIDragDropListEx.h"

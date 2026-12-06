@@ -6,7 +6,8 @@
 //	Description : property string values value class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_string_values_value_shared_str.hpp"
 
 property_string_values_value_shared_str::property_string_values_value_shared_str(

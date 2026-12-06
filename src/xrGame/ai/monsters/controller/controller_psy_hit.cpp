@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "controller_psy_hit.h"
 #include "ai/monsters/basemonster/base_monster.h"
 #include "controller.h"

@@ -2,7 +2,8 @@
 //						коэффициенты иммунитета для разных типов хитов
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "hit_immunity.h"
 
 CHitImmunity::CHitImmunity()

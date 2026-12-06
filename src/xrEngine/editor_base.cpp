@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #include "editor_base.h"
 #include "editor_helper.h"

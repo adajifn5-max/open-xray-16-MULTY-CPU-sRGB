@@ -6,7 +6,8 @@
 //	Description : Sound player
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 #include "sound_player.h"
 #include "xrScriptEngine/script_engine.hpp"

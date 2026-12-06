@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIMapWndActions.h"
 #include "UIMapWndActionsSpace.h"
 #include "UIMap.h"

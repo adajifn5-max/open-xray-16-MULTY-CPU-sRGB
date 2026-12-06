@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIMapInfo.h"
 #include "xrUICore/ScrollView/UIScrollView.h"
 #include "UIXmlInit.h"

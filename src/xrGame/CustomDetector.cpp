@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "CustomDetector.h"
 #include "ui/ArtefactDetectorUI.h"
 #include "HUDManager.h"

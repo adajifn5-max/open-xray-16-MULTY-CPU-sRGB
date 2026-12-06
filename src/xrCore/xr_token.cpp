@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "xr_token.h"
 
 pcstr get_token_name(const xr_token* tokens, int key)

@@ -6,7 +6,8 @@
 //	Description : Space restriction
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "space_restriction.h"
 #include "space_restriction_manager.h"
 #include "ai_space.h"

@@ -138,7 +138,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_p1.cpp">
       <Filter>kernel</Filter>
     </ClCompile>
     <ClCompile Include="xrPhysics.cpp">
@@ -192,9 +193,11 @@
     <ClCompile Include="PHInterpolation.cpp">
       <Filter>physics\Base\Objects\Utils\Interpolation</Filter>
     </ClCompile>
+    <!--
     <ClCompile Include="MathUtils.cpp">
       <Filter>physics\Base\Objects\Utils\Math</Filter>
     </ClCompile>
+    -->
     <ClCompile Include="PHDynamicData.cpp">
       <Filter>physics\Base\Objects\Utils\Math</Filter>
     </ClCompile>
@@ -335,7 +338,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="stdafx.h">
+    <!-- <ClInclude Include="stdafx.h"> -->
+    <ClInclude Include="StdAfx_p1.h">
       <Filter>kernel</Filter>
     </ClInclude>
     <ClInclude Include="xrPhysics.h">
@@ -566,7 +570,8 @@
     <ClInclude Include="IPHWorld.h">
       <Filter>physics\Base\Objects\World</Filter>
     </ClInclude>
-    <ClInclude Include="params.h">
+    <!-- <ClInclude Include="params.h"> -->
+    <ClInclude Include="params_p.h">
       <Filter>physics\Base\Objects\World</Filter>
     </ClInclude>
     <ClInclude Include="PHItemList.h">

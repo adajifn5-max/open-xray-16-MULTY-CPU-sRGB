@@ -6,7 +6,8 @@
 //	Description : property float enum value class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_float_enum_value.hpp"
 
 using System::String;

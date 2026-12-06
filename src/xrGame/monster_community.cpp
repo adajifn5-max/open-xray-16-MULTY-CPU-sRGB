@@ -3,7 +3,8 @@
 //
 //////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "monster_community.h"
 
 #define MONSTER_RELATIONS_SECT "monster_communities"

@@ -6,7 +6,8 @@
 //	Description : Patrol path parameters class script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 
 #include "patrol_path_params.h"
 

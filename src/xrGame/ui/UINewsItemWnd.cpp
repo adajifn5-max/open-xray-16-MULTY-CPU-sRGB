@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UINewsItemWnd.h"
 #include "UIXmlInit.h"
 #include "xrUICore/Static/UIStatic.h"

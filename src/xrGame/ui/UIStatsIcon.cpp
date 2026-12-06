@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIStatsIcon.h"
 #include "xrUICore/XML/UITextureMaster.h"
 #include "UIInventoryUtilities.h"

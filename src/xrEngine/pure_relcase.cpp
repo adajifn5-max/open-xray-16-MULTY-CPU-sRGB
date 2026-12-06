@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "pure_relcase.h"
 #include "xr_object_list.h"
 #include "IGame_Level.h"

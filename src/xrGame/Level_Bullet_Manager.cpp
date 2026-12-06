@@ -2,7 +2,8 @@
 //								все пули и осколки передаются сюда
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 #include "Level.h"
 #include "Level_Bullet_Manager.h"

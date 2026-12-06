@@ -6,11 +6,14 @@
 // Description : editor environment thunderbolts manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_thunderbolts_manager.hpp"
-#include "ide.hpp"
-#include "property_collection.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w1.hpp"
 #include "editor_environment_thunderbolts_thunderbolt.hpp"
 #include "editor_environment_thunderbolts_thunderbolt_id.hpp"
 #include "editor_environment_thunderbolts_collection.hpp"

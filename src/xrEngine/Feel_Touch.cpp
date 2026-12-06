@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "IGame_Level.h"
 #include "Feel_Touch.h"
 #include "xr_object.h"

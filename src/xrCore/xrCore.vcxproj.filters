@@ -273,7 +273,8 @@
     <ClCompile Include="XML\XMLDocument.cpp">
       <Filter>XML</Filter>
     </ClCompile>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_c2.cpp">
       <Filter>PCH</Filter>
     </ClCompile>
     <ClCompile Include="xr_token.cpp">
@@ -344,7 +345,8 @@
     <ClInclude Include="FTimer.h">
       <Filter>Kernel</Filter>
     </ClInclude>
-    <ClInclude Include="resource.h">
+    <!-- <ClInclude Include="resource.h"> -->
+    <ClInclude Include="resource_c.h">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="xrCore.h">
@@ -626,7 +628,8 @@
     <ClInclude Include="XML\XMLDocument.hpp">
       <Filter>XML</Filter>
     </ClInclude>
-    <ClInclude Include="stdafx.h">
+    <!-- <ClInclude Include="stdafx.h"> -->
+    <ClInclude Include="stdafx_c2.h">
       <Filter>PCH</Filter>
     </ClInclude>
     <ClInclude Include="math_constants.h">

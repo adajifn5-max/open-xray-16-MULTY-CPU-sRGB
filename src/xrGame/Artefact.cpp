@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 #include "Artefact.h"
 #include "xrPhysics/PhysicsShell.h"

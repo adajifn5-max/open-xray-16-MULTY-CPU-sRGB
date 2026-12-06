@@ -141,13 +141,15 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="defines.h">
+    <!-- <ClInclude Include="defines.h"> -->
+    <ClInclude Include="defines_e.h">
       <Filter>General</Filter>
     </ClInclude>
     <ClInclude Include="mp_logging.h">
       <Filter>General</Filter>
     </ClInclude>
-    <ClInclude Include="stdafx.h">
+    <!-- <ClInclude Include="stdafx.h"> -->
+    <ClInclude Include="stdafx_e.h">
       <Filter>General</Filter>
     </ClInclude>
     <ClInclude Include="x_ray.h">
@@ -306,7 +308,8 @@
     <ClInclude Include="xr_ioc_cmd.h">
       <Filter>Engine\Console\commands</Filter>
     </ClInclude>
-    <ClInclude Include="Engine.h">
+    <!-- <ClInclude Include="Engine.h"> -->
+    <ClInclude Include="Engine_e.h">
       <Filter>Engine\Core</Filter>
     </ClInclude>
     <ClInclude Include="EngineAPI.h">
@@ -383,7 +386,8 @@
     <ClCompile Include="defines.cpp">
       <Filter>General</Filter>
     </ClCompile>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_e.cpp">
       <Filter>General</Filter>
     </ClCompile>
     <ClCompile Include="x_ray.cpp">
@@ -479,7 +483,8 @@
     <ClCompile Include="FDemoRecord.cpp">
       <Filter>Game API\Demo</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectDump.cpp">
+	<!-- <ClCompile Include="ObjectDump.cpp"> -->
+    <ClCompile Include="ObjectDump_e.cpp">
       <Filter>Game API\Debug</Filter>
     </ClCompile>
     <ClCompile Include="PS_instance.cpp">

@@ -6,7 +6,8 @@
 //
 // Copyright 2005 GSC GameWorld
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIPdaKillMessage.h"
 #include "UIInventoryUtilities.h"
 #include "Include/xrRender/UIShader.h"

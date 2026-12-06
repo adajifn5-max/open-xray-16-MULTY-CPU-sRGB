@@ -6,7 +6,8 @@
 //	Description : Damage manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "damage_manager.h"
 #include "xrEngine/xr_object.h"
 #include "Include/xrRender/Kinematics.h"

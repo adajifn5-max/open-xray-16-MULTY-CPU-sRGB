@@ -27,7 +27,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="pch.hpp">
+    <!-- <ClInclude Include="pch.hpp"> -->
+    <ClInclude Include="pch_s.hpp">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="xrScriptEngine.hpp">
@@ -98,7 +99,8 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_s.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
     <ClCompile Include="xrScriptEngine.cpp">

@@ -6,7 +6,8 @@
 //	Description : ALife combat manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_combat_manager.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "alife_graph_registry.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "hud_item_object.h"
 
 CHudItemObject::CHudItemObject() {}

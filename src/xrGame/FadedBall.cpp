@@ -3,7 +3,8 @@
 // FadedBall - артефакт блеклый шар
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "FadedBall.h"
 #include "xrPhysics/PhysicsShell.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIDialogWnd.h"
 
 CUIDialogWnd::CUIDialogWnd(pcstr window_name) : CUIWindow(window_name)

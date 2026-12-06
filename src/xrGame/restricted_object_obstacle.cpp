@@ -6,7 +6,8 @@
 //	Description : Restricted object with obstacles' avoidance
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "restricted_object_obstacle.h"
 #include "ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"

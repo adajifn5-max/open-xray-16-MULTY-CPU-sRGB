@@ -6,7 +6,8 @@
 //	Description : property collection getter class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_collection_getter.hpp"
 
 property_collection_getter::property_collection_getter(collection_getter_type const& getter)

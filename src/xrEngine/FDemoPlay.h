@@ -13,20 +13,36 @@ struct SAnimParams;
 // class
 class ENGINE_API CDemoPlay : public CEffectorCam
 {
-    COMotion* m_pMotion;
-    SAnimParams* m_MParam;
+    // 2.12.7 - previous implementation:
+    // COMotion* m_pMotion;
+    COMotion* m_pMotion{};
+    // 2.12.7 - previous implementation:
+    // SAnimParams* m_MParam;
+    SAnimParams* m_MParam{};
 
     xr_vector<Fmatrix> seq;
-    int m_count;
-    float fStartTime;
-    float fSpeed;
-    u32 dwCyclesLeft;
+    // 2.12.7 - previous implementation:
+    // int m_count;
+    int m_count{};
+    // 2.12.7 - previous implementation:
+    // float fStartTime;
+    float fStartTime{};
+    // 2.12.7 - previous implementation:
+    // float fSpeed;
+    float fSpeed{};
+    // 2.12.7 - previous implementation:
+    // u32 dwCyclesLeft;
+    u32 dwCyclesLeft{};
 
     // statistics
-    bool stat_started;
+    // 2.12.7 - previous implementation:
+    // bool stat_started;
+    bool stat_started{};
     CTimer stat_Timer_frame;
     CTimer stat_Timer_total;
-    u32 stat_StartFrame;
+    // 2.12.7 - previous implementation:
+    // u32 stat_StartFrame;
+    u32 stat_StartFrame{};
     xr_vector<float> stat_table;
 
     void stat_Start();

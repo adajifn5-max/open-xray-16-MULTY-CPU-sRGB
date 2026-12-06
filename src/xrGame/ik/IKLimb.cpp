@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "IKLimb.h"
 #include "Common/Noncopyable.hpp"
 #include "Include/xrRender/Kinematics.h"

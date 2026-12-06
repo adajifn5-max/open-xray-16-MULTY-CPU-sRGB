@@ -6,7 +6,8 @@
 //	Description : property file name value class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_file_name_value.hpp"
 
 using System::String;

@@ -6,7 +6,8 @@
 //	Description : Script process class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "script_engine.hpp"
 #include "script_process.hpp"
 #include "script_thread.hpp"

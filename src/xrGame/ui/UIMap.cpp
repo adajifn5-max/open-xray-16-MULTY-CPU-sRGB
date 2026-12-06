@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Level.h"
 #include "map_location.h"
 #include "map_manager.h"

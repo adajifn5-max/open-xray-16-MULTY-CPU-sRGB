@@ -1,7 +1,8 @@
 // Actor_Weapon.cpp:	 для работы с оружием
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "Actor.h"
 #include "ActorEffector.h"

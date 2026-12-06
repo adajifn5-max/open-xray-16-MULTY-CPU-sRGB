@@ -6,7 +6,8 @@
 //	Description : Script particle action class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_particle_action.h"
 #include "ParticlesObject.h"
 

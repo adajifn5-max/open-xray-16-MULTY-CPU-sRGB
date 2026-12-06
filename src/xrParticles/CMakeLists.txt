@@ -5,8 +5,10 @@ target_sources_grouped(
     NAME "Kernel"
     FILES
     "psystem.h"
-    "stdafx.h"
-    "stdafx.cpp"
+    # "stdafx.h"
+    "stdafx_p.h"
+    # "stdafx.cpp"
+    "stdafx_p.cpp"
 )
 
 target_sources_grouped(
@@ -52,7 +54,8 @@ set_target_properties(xrParticles PROPERTIES
 
 target_precompile_headers(xrParticles
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_p.h
 )
 
 if (BUILD_SHARED_LIBS)

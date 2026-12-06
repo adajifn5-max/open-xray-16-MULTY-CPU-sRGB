@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "WeaponBinocularsVision.h"
 #include "WeaponBinoculars.h"
 #include "xrUICore/Windows/UIFrameWindow.h"

@@ -15,7 +15,8 @@
 #include "xrPhysics/ExtendedGeom.h"
 #ifdef DEBUG
 #include "PHDebug.h"
-#include "xrEngine/ObjectDump.h"
+#include "xrEngine/ObjectDump_e.h"
+//#include "xrEngine/ObjectDump.h"
 #endif
 BOOL dbg_draw_doors = false;
 CPhysicObject::CPhysicObject(void)

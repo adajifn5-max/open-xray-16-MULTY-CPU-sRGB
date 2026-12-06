@@ -6,7 +6,8 @@
 //	Description : Script token list class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_token_list.h"
 #include <algorithm>
 

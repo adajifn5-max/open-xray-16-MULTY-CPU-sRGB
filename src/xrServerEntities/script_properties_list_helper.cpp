@@ -6,7 +6,8 @@
 //	Description : Script properties list helper
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_properties_list_helper.h"
 #include "xrServerEntities/script_token_list.h"
 #include "xrServerEntities/xrServer_Object_Base.h"

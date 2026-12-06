@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_n.h"
 
 #include "NET_Common.h"
 #include "NET_Messages.h"

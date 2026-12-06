@@ -6,7 +6,8 @@
 //	Description : actor memory
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "actor_memory.h"
 #include "Actor.h"
 #include "xrEngine/CameraBase.h"

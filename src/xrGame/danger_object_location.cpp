@@ -6,7 +6,8 @@
 //	Description : Danger object location
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "danger_object_location.h"
 #include "GameObject.h"
 

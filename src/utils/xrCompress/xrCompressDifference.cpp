@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "StdAfx_c.h"
 
 string_path target_folder;
 string_path new_folder, old_folder;

@@ -2,7 +2,8 @@
 // InfoDocument.cpp
 // InfoDocument - документ, содержащий сюжетную информацию
 ///////////////////////////////////////////////////////////////
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "InfoDocument.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "PDA.h"

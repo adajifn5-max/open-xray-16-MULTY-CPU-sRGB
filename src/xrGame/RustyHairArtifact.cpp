@@ -3,7 +3,8 @@
 // RustyHairArtefact - артефакт ржавые волосы
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "RustyHairArtifact.h"
 
 CRustyHairArtefact::CRustyHairArtefact(void) {}

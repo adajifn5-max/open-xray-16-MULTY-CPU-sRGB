@@ -13,7 +13,8 @@
 #include <ghttp/ghttp.h>
 #include <GP/gp.h>
 
-#include "profile_data_types.h"
+// #include "profile_data_types.h"
+#include "profile_data_types_m3.h"
 
 #undef max
 

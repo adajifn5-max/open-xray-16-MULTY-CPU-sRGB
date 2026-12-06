@@ -81,11 +81,13 @@ class XRCORE_API NET_Packet
 public:
     IIniFileStream* inistream{};
 
-    void construct(const void* data, unsigned size)
-    {
-        memcpy(B.data, data, size);
-        B.count = size;
-    }
+    // void construct(const void* data, unsigned size)
+    // {
+        // memcpy(B.data, data, size);
+        // B.count = size;
+    // }
+    // 2.13.4/5: validate the packet size before copying in the implementation.
+    void construct(const void* data, unsigned size);
 
     NET_Buffer B{};
     u32 r_pos{};
@@ -251,7 +253,13 @@ public:
     void r_dir(Fvector& A);
 
     void r_sdir(Fvector& A);
-    void r_stringZ(pstr S);
+    // void r_stringZ(pstr S);
+    // 2.13.4: require the destination capacity at compile time; raw pointers must use r_stringZ_s.
+    template <u32 size>
+    inline void r_stringZ(char (&string)[size])
+    {
+        r_stringZ_s(string, size);
+    }
     void r_stringZ(xr_string& dest);
     void r_stringZ(shared_str& dest);
 

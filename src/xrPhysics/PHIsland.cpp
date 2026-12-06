@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "PHIsland.h"
 #include "Physics.h"
 #include "ph_valid_ode.h"

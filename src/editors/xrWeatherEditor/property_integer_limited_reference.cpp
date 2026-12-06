@@ -6,7 +6,8 @@
 //	Description : limited integer property reference implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_integer_limited_reference.hpp"
 
 property_integer_limited_reference::property_integer_limited_reference(int& value, int const % min, int const % max)

@@ -26,8 +26,10 @@ target_sources_grouped(
     Frustum.cpp
     Frustum.h
     Intersect.hpp
-    stdafx.h
-    StdAfx.cpp
+    # stdafx.h
+    stdafx_c1.h
+    # StdAfx.cpp
+    StdAfx_c1.cpp
     xrCDB.cpp
     xrCDB.h
     xrCDB_box.cpp
@@ -62,7 +64,8 @@ set_target_properties(xrCDB PROPERTIES
 
 target_precompile_headers(xrCDB
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_c1.h
 )
 
 if (BUILD_SHARED_LIBS)

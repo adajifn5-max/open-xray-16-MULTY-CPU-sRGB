@@ -2,7 +2,8 @@
 // function responsible for firing with CWeapon
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Weapon.h"
 #include "ParticlesObject.h"
 #include "Entity.h"

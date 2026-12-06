@@ -5,7 +5,8 @@
 // Description : Console`s control-functions class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "XR_IOConsole.h"
 
 void CConsole::add_cmd_history(shared_str const& str)

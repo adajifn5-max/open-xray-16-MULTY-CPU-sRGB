@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #ifdef XR_PLATFORM_WINDOWS
 #define ANSEL_SDK_DELAYLOAD

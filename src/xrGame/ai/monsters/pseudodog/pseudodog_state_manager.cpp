@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai/monsters/pseudodog/pseudodog.h"
 #include "ai/monsters/pseudodog/pseudodog_state_manager.h"
 #include "ai/monsters/control_animation_base.h"

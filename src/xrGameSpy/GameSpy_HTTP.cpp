@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_g1.h"
 #include "GameSpy_HTTP.h"
 
 CGameSpy_HTTP::CGameSpy_HTTP()

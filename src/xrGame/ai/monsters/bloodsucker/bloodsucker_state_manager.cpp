@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "bloodsucker_state_manager.h"
 #include "bloodsucker.h"
 

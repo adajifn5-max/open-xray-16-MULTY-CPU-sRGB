@@ -6,7 +6,8 @@
 //	Description : ALife story registry
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_story_registry.h"
 #include "xrServer_Objects_ALife.h"
 #include "ai_space.h"

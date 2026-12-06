@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "pseudodog.h"
 #include "pseudodog_state_manager.h"
 #include "Include/xrRender/KinematicsAnimated.h"

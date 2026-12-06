@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "WeaponAmmo.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "xrServer_Objects_ALife_Items.h"

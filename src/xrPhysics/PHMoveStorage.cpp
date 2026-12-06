@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "PHMoveStorage.h"
 
 #include "ode/ode/src/collision_kernel.h"

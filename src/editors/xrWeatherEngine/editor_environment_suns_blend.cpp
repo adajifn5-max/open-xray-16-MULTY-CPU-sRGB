@@ -6,7 +6,8 @@
 // Description : editor environment suns blend class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_suns_blend.hpp"
 #include "Include/editor/property_holder_base.hpp"

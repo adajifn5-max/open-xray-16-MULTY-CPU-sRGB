@@ -6,7 +6,8 @@
 //	Description : Date and time routines
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #if 0
 #define CHECK_YEAR(year)                                                 \

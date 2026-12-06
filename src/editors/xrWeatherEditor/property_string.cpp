@@ -6,7 +6,8 @@
 //	Description : string property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_string.hpp"
 
 property_string::property_string(string_getter_type const& getter, string_setter_type const& setter)

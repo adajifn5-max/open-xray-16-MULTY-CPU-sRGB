@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "actor_mp_client.h"
 #include "Inventory.h"
 #include "Level.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "PHActorCharacter.h"
 #include "ExtendedGeom.h"
 #include "PhysicsCommon.h"

@@ -1,7 +1,8 @@
 //----------------------------------------------------
 // file: FileSystem.cpp
 //----------------------------------------------------
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 
 #include "FileSystem.h"

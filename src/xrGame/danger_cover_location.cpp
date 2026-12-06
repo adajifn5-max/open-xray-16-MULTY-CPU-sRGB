@@ -6,7 +6,8 @@
 //	Description : Danger cover location
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "danger_cover_location.h"
 #include "cover_point.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "EliteDetector.h"
 #include "player_hud.h"
 #include "Include/xrRender/UIRender.h"

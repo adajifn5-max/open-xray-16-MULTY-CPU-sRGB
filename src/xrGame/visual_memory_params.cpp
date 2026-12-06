@@ -6,7 +6,8 @@
 //	Description : Visual memory parameters
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "visual_memory_params.h"
 #include "memory_space.h"
 

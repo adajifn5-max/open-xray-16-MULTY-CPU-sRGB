@@ -35,7 +35,8 @@ set_target_properties(xrMaterialSystem PROPERTIES
 
 target_precompile_headers(xrMaterialSystem
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_m.h
 )
 
 if (BUILD_SHARED_LIBS)

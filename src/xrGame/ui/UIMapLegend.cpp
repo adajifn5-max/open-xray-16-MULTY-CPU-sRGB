@@ -5,7 +5,8 @@
 //	Description : UI Map Legend Wnd (PDA : Task) class impl
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIMapLegend.h"
 
 #include "xrUICore/XML/xrUIXmlParser.h"

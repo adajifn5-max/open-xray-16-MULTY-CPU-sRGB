@@ -6,7 +6,8 @@
 ////////////////////////////////////////////////////////////////////////////
 
 #include "pch_script.h"
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "FactionState.h"
 #include "Actor.h"
 #include "character_community.h"

@@ -6,10 +6,12 @@
 // Description : editor environment sound channels source class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_sound_channels_source.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_detail.hpp"
 
 namespace editor::environment::sound_channels

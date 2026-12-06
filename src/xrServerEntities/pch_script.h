@@ -8,6 +8,7 @@
 
 #pragma once
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrScriptEngine/ScriptExporter.hpp"
 #include "xrScriptEngine/script_space.hpp"

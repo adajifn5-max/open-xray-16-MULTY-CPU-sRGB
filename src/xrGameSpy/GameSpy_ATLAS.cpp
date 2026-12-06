@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_g1.h"
 #include "GameSpy_ATLAS.h"
 
 CGameSpy_ATLAS::CGameSpy_ATLAS()

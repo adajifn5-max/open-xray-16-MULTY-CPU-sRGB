@@ -6,7 +6,8 @@
 //	Description : rat state manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "rat_state_manager.h"
 #include "Common/object_broker.h"
 #include "rat_state_base.h"

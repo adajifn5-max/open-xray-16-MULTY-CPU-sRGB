@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "TorridZone.h"
 #include "xrEngine/ObjectAnimator.h"
 #include "xrServer_Objects_ALife_Monsters.h"

@@ -1,8 +1,10 @@
 add_library(xrAPI)
 
 target_sources(xrAPI PRIVATE
-    stdafx.h
-    stdafx.cpp
+    # stdafx.h
+    stdafx_a.h
+    # stdafx.cpp
+    stdafx_a.cpp
     xrAPI.cpp
 )
 
@@ -22,7 +24,8 @@ set_target_properties(xrAPI PROPERTIES
 
 target_precompile_headers(xrAPI
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_a.h
 )
 
 if (BUILD_SHARED_LIBS)

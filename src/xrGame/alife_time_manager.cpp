@@ -6,7 +6,8 @@
 //	Description : ALfie time manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_time_manager.h"
 #include "date_time.h"
 

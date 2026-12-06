@@ -6,7 +6,8 @@
 //	Description : property editor tree values class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_editor_tree_values.hpp"
 #include "property_container.hpp"
 #include "window_tree_values.h"

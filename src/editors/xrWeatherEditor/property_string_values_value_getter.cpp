@@ -6,7 +6,8 @@
 //	Description : property string values value getter class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_string_values_value_getter.hpp"
 
 typedef property_string_values_value_getter::collection_type collection_type;

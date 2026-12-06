@@ -3,7 +3,8 @@
 // ElectricBall - артефакт электрический шар
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ElectricBall.h"
 #include "xrPhysics/PhysicsShell.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "HudItem.h"
 #include "physic_item.h"
 #include "Actor.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xr_time.h"
 #include "ui/UIInventoryUtilities.h"
 #include "Level.h"

@@ -15,8 +15,10 @@
 #ifdef USE_PROFILER
 
 #include "xrCore/xrCore.h"
-#include "xrEngine/Engine.h"
-#include "xrEngine/defines.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
+// #include "xrEngine/defines.h"
+#include "xrEngine/defines_e.h"
 
 class IGameFont;
 

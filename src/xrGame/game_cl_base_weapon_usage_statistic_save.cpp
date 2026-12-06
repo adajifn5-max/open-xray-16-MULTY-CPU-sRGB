@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_cl_base.h"
 #include "Level.h"
 #include "game_cl_base_weapon_usage_statistic.h"

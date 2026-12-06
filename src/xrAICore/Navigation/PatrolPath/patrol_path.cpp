@@ -6,7 +6,8 @@
 //	Description : Patrol path
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 #include "patrol_path.h"
 #include "Common/LevelGameDef.h"
 

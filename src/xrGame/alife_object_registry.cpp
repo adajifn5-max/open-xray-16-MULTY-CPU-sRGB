@@ -6,7 +6,8 @@
 //	Description : ALife object registry
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_object_registry.h"
 #include "ai_debug.h"
 #include "xrServerEntities/xrMessages.h"
@@ -122,7 +123,9 @@ file_stream.r(tNetPacket.B.data, tNetPacket.B.count);
     R_ASSERT2(M_SPAWN == u_id, "Invalid packet ID (!= M_SPAWN)");
 
     string64 s_name;
-    tNetPacket.r_stringZ(s_name);
+    // tNetPacket.r_stringZ(s_name);
+    // 2.13.4: explicit size-aware read of the saved entity section name.
+    tNetPacket.r_stringZ_s(s_name);
 #ifdef DEBUG
     if (psAI_Flags.test(aiALife))
     {

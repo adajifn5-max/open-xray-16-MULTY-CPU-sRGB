@@ -6,7 +6,8 @@
 //	Description : ALife Simulator header
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_simulator_header.h"
 
 CALifeSimulatorHeader::~CALifeSimulatorHeader() {}

@@ -6,7 +6,8 @@
 //	Description : Object handler action planner
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "object_handler_planner.h"
 #include "object_property_evaluators.h"
 #include "object_actions.h"

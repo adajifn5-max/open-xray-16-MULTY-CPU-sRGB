@@ -6,7 +6,8 @@
 //
 // Copyright 2005 GSC Game World
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "UISubLine.h"
 #include "ui_base.h"
 #include "xrEngine/GameFont.h"

@@ -6,7 +6,8 @@
 //	Description : limited integer property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_integer_limited.hpp"
 
 property_integer_limited::property_integer_limited(

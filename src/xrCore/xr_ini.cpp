@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 
 #include "FileSystem.h"
 #include "xrCore/xr_token.h"

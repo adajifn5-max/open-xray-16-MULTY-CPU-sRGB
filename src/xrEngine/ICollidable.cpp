@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "xrCDB/ISpatial.h"
 #include "ICollidable.h"
 #include "xr_collide_form.h"

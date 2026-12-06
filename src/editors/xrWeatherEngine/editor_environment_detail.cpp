@@ -6,7 +6,8 @@
 // Description : editor environment detail namespace
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_detail.hpp"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "CarWeapon.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "PhysicsShellHolder.h"

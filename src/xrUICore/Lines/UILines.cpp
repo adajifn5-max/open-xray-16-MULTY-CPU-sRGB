@@ -6,7 +6,8 @@
 //
 // Copyright 2005 GSC Game World
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "UILines.h"
 #include "XML/UIXmlInitBase.h"
 #include "xrCore/Text/StringConversion.hpp"

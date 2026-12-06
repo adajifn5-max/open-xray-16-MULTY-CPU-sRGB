@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "map_hint.h"
 #include "xrUICore/Static/UIStatic.h"
 #include "UIXmlInit.h"

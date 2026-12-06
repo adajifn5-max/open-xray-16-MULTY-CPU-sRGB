@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_m.h"
 #include "GameMtlLib.h"
 #include "Common/FSMacros.hpp"
 

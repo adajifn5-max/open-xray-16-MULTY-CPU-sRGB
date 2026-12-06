@@ -1,4 +1,5 @@
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "script_debugger.hpp"
 #include "script_lua_helper.hpp"
 #include "mslotutils.h"

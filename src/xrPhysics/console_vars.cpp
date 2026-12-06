@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "console_vars.h"
 
 #include "PhysicsCommon.h"

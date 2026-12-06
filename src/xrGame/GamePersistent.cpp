@@ -33,7 +33,7 @@
 #include "xrEngine/PerformanceAlert.hpp"
 #include "xrEngine/xr_input.h"
 #include "ui/UILoadingScreen.h"
-#include "AnselManager.h"
+// #include "AnselManager.h"
 #include "xrCore/Threading/TaskManager.hpp"
 
 #include "xrPhysics/IPHWorld.h"
@@ -128,9 +128,9 @@ void CGamePersistent::OnAppStart()
     inherited::OnAppStart();
 
 #ifdef XR_PLATFORM_WINDOWS
-    ansel = xr_new<AnselManager>();
-    ansel->Load();
-    ansel->Init();
+    // ansel = xr_new<AnselManager>();
+    // ansel->Load();
+    // ansel->Init();
 #endif
 
 #ifdef XR_PLATFORM_WINDOWS
@@ -155,7 +155,7 @@ void CGamePersistent::OnAppEnd()
     GMLib.Unload();
 
 #ifdef XR_PLATFORM_WINDOWS
-    xr_delete(ansel);
+    // xr_delete(ansel);
 #endif
 }
 

@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "StutterProfile.h"
 
 #if XRAY_ENABLE_STUTTER_TIMERS

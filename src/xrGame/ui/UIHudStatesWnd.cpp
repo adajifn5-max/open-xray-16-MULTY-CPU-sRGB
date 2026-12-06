@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIHudStatesWnd.h"
 #include "Actor.h"
 #include "ActorCondition.h"

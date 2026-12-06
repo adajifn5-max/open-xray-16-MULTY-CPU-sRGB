@@ -4,8 +4,10 @@ target_sources_grouped(
     TARGET xrPhysics
     NAME "Kernel"
     FILES
-    stdafx.cpp
-    StdAfx.h
+    # stdafx.cpp
+    stdafx_p1.cpp
+    # StdAfx.h
+    StdAfx_p1.h
     xrPhysics.cpp
     xrPhysics.h
 )
@@ -301,7 +303,8 @@ target_sources_grouped(
     NAME "Physics\\Base\\Objects\\utils\\Math"
     FILES
     CalculateTriangle.h
-    MathUtils.cpp
+    # MathUtils.cpp
+    MathUtils_p_old.cpp
     MathUtils.h
     MathUtilsOde.h
     matrix_utils.h
@@ -326,7 +329,8 @@ target_sources_grouped(
     GeometryBits.h
     IPHWorld.h
     params.cpp
-    params.h
+    # params.h
+    params_p.h
     PHItemList.h
     PHWorld.cpp
     PHWorld.h
@@ -430,7 +434,8 @@ set_target_properties(xrPhysics PROPERTIES
 
 target_precompile_headers(xrPhysics
     PRIVATE
-    StdAfx.h
+    # StdAfx.h
+    StdAfx_p1.h
 )
 
 if (BUILD_SHARED_LIBS)

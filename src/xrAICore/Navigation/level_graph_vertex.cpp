@@ -6,7 +6,8 @@
 //	Description : Level graph vertex functions
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 #include "level_graph.h"
 #include "game_level_cross_table.h"
 #include "xrCore/_fbox2.h"

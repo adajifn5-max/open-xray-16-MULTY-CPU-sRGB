@@ -5,6 +5,8 @@
 #include "xrCore/math_constants.h"
 #include "xrCore/_vector3d.h"
 #include "xrCommon/xr_vector.h"
+#include <atomic>
+#include <thread>
 
 #ifdef XRAY_STATIC_BUILD
 #   define XRCDB_API
@@ -77,7 +79,10 @@ class XRCDB_API MODEL : Noncopyable
 private:
     Lock* pcs;
     Opcode::OPCODE_Model* tree{};
-    volatile u32 status{ S_INIT }; // 0=ready, 1=init, 2=building
+//     volatile u32 status{ S_INIT }; // 0=ready, 1=init, 2=building
+// 2.11.7: publish completed construction across threads
+    std::atomic<u32> status{ S_INIT }; // 0=ready, 1=init, 2=building
+    std::thread buildThread; // 2.11.7: join before destroying the model or its lock
     u32 model_crc32{};
 
     // tris
@@ -117,12 +122,16 @@ public:
     void load_geom(Fvector* V, u32 Vcnt, TRI* T, u32 Tcnt);
     bool serialize(pcstr fileName, serialize_callback callback = nullptr) const;
     bool deserialize(pcstr fileName, bool skipCrc32Check = false, deserialize_callback callback = nullptr);
-    void deserialize_tree(IReader* rstream);
+//     void deserialize_tree(IReader* rstream);
+// 2.11.7
+    bool deserialize_tree(IReader* rstream);
+    void rebuild_tree();
 
     size_t memory();
 
 private:
     void syncronize_impl() const;
+    bool build_tree(); // 2.11.7: build from owned geometry without copying
 };
 
 // Collider result

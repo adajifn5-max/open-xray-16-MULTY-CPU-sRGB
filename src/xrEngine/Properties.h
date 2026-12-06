@@ -2,6 +2,8 @@
 #define xrPROPERTIES_H
 
 #pragma once
+#include <cstring>
+#include <type_traits>
 #pragma pack(push, 4)
 
 // Parameter/Property specifications
@@ -117,7 +119,13 @@ IC u32 xrPREAD(IReader& fs)
     fs.skip_stringZ();
     return T;
 }
-IC void xrPREAD_MARKER(IReader& fs) { R_ASSERT(xrPID_MARKER == xrPREAD(fs)); }
+// IC void xrPREAD_MARKER(IReader& fs) { R_ASSERT(xrPID_MARKER == xrPREAD(fs)); }
+// 2.13.7: always read and validate the marker, even after a diagnostic failure elsewhere.
+IC void xrPREAD_MARKER(IReader& fs)
+{
+    CHECK_OR_EXIT(xrPID_MARKER == xrPREAD(fs), "xrPREAD_MARKER: unexpected property type");
+}
+/*
 #define xrPREAD_PROP(fs, ID, data)                                                                 \
     \
 {                                                                                           \
@@ -129,6 +137,35 @@ IC void xrPREAD_MARKER(IReader& fs) { R_ASSERT(xrPID_MARKER == xrPREAD(fs)); }
         case xrPID_CLSID: fs.advance(((xrP_CLSID*)&data)->Count * sizeof(CLASS_ID)); break;        \
         };                                                                                         \
     \
+}
+*/
+// 2.13.7: validate typed properties and their remaining payload without type punning.
+template <class T>
+IC void xrPREAD_PROP(IReader& fs, u32 ID, T& data)
+{
+    CHECK_OR_EXIT(ID == xrPREAD(fs), "xrPREAD_PROP: unexpected property type");
+    fs.r(&data, sizeof(data));
+
+    if constexpr (std::is_same_v<T, xrP_TOKEN> || std::is_same_v<T, xrP_CLSID>)
+    {
+        constexpr size_t itemSize = std::is_same_v<T, xrP_TOKEN> ? sizeof(xrP_TOKEN::Item) : sizeof(CLASS_ID);
+        constexpr u32 expected = std::is_same_v<T, xrP_TOKEN> ? xrPID_TOKEN : xrPID_CLSID;
+        CHECK_OR_EXIT(ID == expected, "xrPREAD_PROP: inconsistent array property type");
+        const auto remaining = fs.elapsed();
+        CHECK_OR_EXIT(remaining >= 0 && data.Count <= static_cast<size_t>(remaining) / itemSize,
+            "xrPREAD_PROP: invalid array extent");
+        fs.advance(static_cast<size_t>(data.Count) * itemSize);
+    }
+    else
+    {
+        CHECK_OR_EXIT(ID != xrPID_TOKEN && ID != xrPID_CLSID,
+            "xrPREAD_PROP: inconsistent scalar property type");
+        if constexpr (std::is_array_v<T> && std::is_same_v<std::remove_extent_t<T>, char>)
+        {
+            CHECK_OR_EXIT(std::memchr(data, 0, sizeof(data)) != nullptr,
+                "xrPREAD_PROP: unterminated fixed-size string");
+        }
+    }
 }
 
 // template <class T>

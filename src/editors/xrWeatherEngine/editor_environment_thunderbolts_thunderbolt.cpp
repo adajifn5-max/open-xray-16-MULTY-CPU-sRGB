@@ -6,10 +6,12 @@
 // Description : editor environment thunderbolts thunderbolt class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_thunderbolts_thunderbolt.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_manager.hpp"
 #include "editor_environment_detail.hpp"
 #include "editor_environment_detail.hpp"

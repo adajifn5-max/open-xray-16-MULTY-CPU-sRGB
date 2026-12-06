@@ -5,7 +5,8 @@
 //	Autor		:	Alexander Maniluk
 //	Description	:	artefact activation class
 ////////////////////////////////////////////////////////////////////////////////
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "artefact_activation.h"
 
 #include "xrPhysics/PhysicsShell.h"

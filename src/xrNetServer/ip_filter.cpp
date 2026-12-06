@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_n.h"
 #include "ip_filter.h"
 #include "xrCore/xr_ini.h"
 

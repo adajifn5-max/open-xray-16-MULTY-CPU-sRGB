@@ -6,7 +6,8 @@
 //	Description : Object property evaluators
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "object_property_evaluators.h"
 #include "Weapon.h"
 #include "ai/stalker/ai_stalker.h"

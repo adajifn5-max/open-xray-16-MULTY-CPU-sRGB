@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIMpTradeWnd.h"
 #include "inventory_item.h"
 #include "PhysicsShellHolder.h"

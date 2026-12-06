@@ -2,9 +2,11 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "xrCore/StutterProfile.h"
-#include "Engine.h"
+// #include "Engine.h"
+#include "Engine_e.h"
 
 #include "XR_IOConsole.h"
 #include "xr_ioc_cmd.h"
@@ -40,7 +42,11 @@ void CheckAndSetupRenderer()
     }
 
     if (strstr(Core.Params, "-rgl"))
-        Console->Execute("renderer renderer_rgl");
+    {
+        // Console->Execute("renderer renderer_rgl");
+        Log("! OpenGL is disabled; using renderer_r4 instead of -rgl");
+        Console->Execute("renderer renderer_r4");
+    }
     else if (strstr(Core.Params, "-r4"))
         Console->Execute("renderer renderer_r4");
     else if (strstr(Core.Params, "-r3"))

@@ -1,4 +1,5 @@
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "BindingsDumper.hpp"
 #include <regex>
 

@@ -4,7 +4,8 @@
 //						балоны с газом и т.д.)
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "ExplosiveItem.h"
 

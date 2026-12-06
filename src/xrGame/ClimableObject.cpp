@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ClimableObject.h"
 #include "xrPhysics/IPHStaticGeomShell.h"
 #include "xrServer_Objects_ALife.h"

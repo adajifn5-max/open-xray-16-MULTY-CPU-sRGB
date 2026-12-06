@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "filereceiver_node.h"
 #include "xrCore/buffer_vector.h"
 

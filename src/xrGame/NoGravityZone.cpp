@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "NoGravityZone.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "entity_alive.h"

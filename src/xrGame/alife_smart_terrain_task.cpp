@@ -6,7 +6,8 @@
 //	Description : ALife smart terrain task
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_smart_terrain_task.h"
 #include "ai_space.h"
 #include "xrAICore/Navigation/PatrolPath/patrol_path_storage.h"

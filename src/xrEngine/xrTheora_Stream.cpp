@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "xrTheora_Stream.h"
 
 CTheoraStream::CTheoraStream()

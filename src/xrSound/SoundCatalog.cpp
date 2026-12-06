@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 #include "SoundCatalog.h"
 #include "SoundCatalogCache.h"
 #include "SoundRender.h"

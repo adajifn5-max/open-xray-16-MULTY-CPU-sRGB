@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "EffectorFall.h"
 #include "CameraEffector.h"
 #include "GamePersistent.h"

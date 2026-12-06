@@ -6,7 +6,8 @@
 //	Description : Space restriction base
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "space_restriction_base.h"
 #include "ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"

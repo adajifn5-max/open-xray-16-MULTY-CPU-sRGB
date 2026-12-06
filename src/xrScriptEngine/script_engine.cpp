@@ -6,7 +6,8 @@
 //  Description : XRay Script Engine
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 
 #include "Common/Noncopyable.hpp"
 #include "xrCore/ModuleLookup.hpp"

@@ -4,8 +4,10 @@ target_sources_grouped(
     TARGET xrGameSpy
     NAME "Kernel"
     FILES
-    stdafx.cpp
-    stdafx.h
+    # stdafx.cpp
+    stdafx_g1.cpp
+    # stdafx.h
+    stdafx_g1.h
     xrGameSpy.cpp
     xrGameSpy.h
     xrGameSpy_MainDefs.h
@@ -66,7 +68,8 @@ set_target_properties(xrGameSpy PROPERTIES
 
 target_precompile_headers(xrGameSpy
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_g1.h
 )
 
 if (BUILD_SHARED_LIBS)

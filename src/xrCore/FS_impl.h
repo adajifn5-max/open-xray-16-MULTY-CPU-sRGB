@@ -110,9 +110,19 @@ IC size_t IReaderBase<T>::find_chunk(u32 ID, bool* bCompressed)
 
     if (m_last_pos != 0)
     {
+        // impl().seek(m_last_pos);
+        // dwType = r_u32();
+        // dwSize = r_u32();
+        // 2.13.7: validate the cached header and its payload.
+        CHECK_OR_EXIT(m_last_pos <= impl().length() &&
+            impl().length() - m_last_pos >= 2 * sizeof(u32),
+            "IReaderBase::find_chunk: truncated cached chunk header");
         impl().seek(m_last_pos);
         dwType = r_u32();
         dwSize = r_u32();
+        CHECK_OR_EXIT(impl().tell() <= impl().length() &&
+            dwSize <= impl().length() - impl().tell(),
+            "IReaderBase::find_chunk: invalid cached chunk extent");
 
         if ((dwType & (~CFS_CompressMark)) == ID)
         {
@@ -125,8 +135,17 @@ IC size_t IReaderBase<T>::find_chunk(u32 ID, bool* bCompressed)
         rewind();
         while (!eof())
         {
+            // dwType = r_u32();
+            // dwSize = r_u32();
+            // 2.13.7: a child chunk must fit in its parent reader.
+            CHECK_OR_EXIT(impl().tell() <= impl().length() &&
+                impl().length() - impl().tell() >= 2 * sizeof(u32),
+                "IReaderBase::find_chunk: truncated chunk header");
             dwType = r_u32();
             dwSize = r_u32();
+            CHECK_OR_EXIT(impl().tell() <= impl().length() &&
+                dwSize <= impl().length() - impl().tell(),
+                "IReaderBase::find_chunk: invalid chunk extent");
             if ((dwType & (~CFS_CompressMark)) == ID)
             {
                 success = true;
@@ -145,7 +164,11 @@ IC size_t IReaderBase<T>::find_chunk(u32 ID, bool* bCompressed)
         }
     }
 
-    VERIFY(impl().tell() + dwSize <= impl().length());
+    // VERIFY(impl().tell() + dwSize <= impl().length());
+    // 2.13.7: enforce the bound in Release as well.
+    CHECK_OR_EXIT(impl().tell() <= impl().length() &&
+        dwSize <= impl().length() - impl().tell(),
+        "IReaderBase::find_chunk: invalid result extent");
     if (bCompressed)
         *bCompressed = dwType & CFS_CompressMark;
 

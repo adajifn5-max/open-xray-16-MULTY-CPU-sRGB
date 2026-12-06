@@ -5,7 +5,8 @@
 //	Description : UI Logs (PDA) window class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 #include "UILogsWnd.h"
 #include "UIXmlInit.h"

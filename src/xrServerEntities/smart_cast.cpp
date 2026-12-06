@@ -6,7 +6,8 @@
 //	Description : Smart dynamic cast
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #ifndef PURE_DYNAMIC_CAST
 #ifdef XRGAME_EXPORTS

@@ -6,7 +6,8 @@
 //	Description : Path finding, curve building, position prediction
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "base_monster.h"
 #include "ai/monsters/corpse_cover.h"
 #include "cover_manager.h"

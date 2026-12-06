@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 LPCSTR modify_player_name(LPCSTR src_name, string256& dest)
 {

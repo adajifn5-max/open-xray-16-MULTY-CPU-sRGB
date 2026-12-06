@@ -4,7 +4,8 @@
 #include <fcgi_config.h>
 #include <fcgio.h>
 #include <iostream>
-#include "profile_data_types.h"
+// #include "profile_data_types.h"
+#include "profile_data_types_m3.h"
 
 #define MAX_URI_SIZE 256
 #define MAX_USER_NAME 128

@@ -3,9 +3,11 @@
 #include "xrEngine/IGame_Level.h"
 #include "xrEngine/IGame_Persistent.h"
 #if defined(XR_PLATFORM_WINDOWS)
-#include "xrNetServer/NET_Client.h"
+// #include "xrNetServer/NET_Client.h"
+#include "xrNetServer/NET_Client_n.h"
 #else // XXX: multiplayer on Linux
-#include "xrNetServer/empty/NET_Client.h"
+// #include "xrNetServer/empty/NET_Client.h"
+#include "xrNetServer/empty/NET_Client_n1.h"
 #endif
 #include "xrEngine/StatGraph.h"
 #include "xrMessages.h"

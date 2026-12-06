@@ -6,7 +6,8 @@
 //	Description : property editor file name class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 
 //#define USE_CUSTOM_DIALOG
 

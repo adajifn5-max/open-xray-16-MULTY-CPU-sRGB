@@ -6,12 +6,14 @@
 // Description : editor environment effects effect class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_effects_effect.hpp"
 #include "Include/editor/property_holder_base.hpp"
 #include "editor_environment_manager.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_effects_manager.hpp"
 #include "editor_environment_detail.hpp"
 

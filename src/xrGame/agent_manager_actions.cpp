@@ -6,7 +6,8 @@
 //	Description : Agent manager actions
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "agent_manager_actions.h"
 #include "agent_manager.h"
 #include "agent_member_manager.h"

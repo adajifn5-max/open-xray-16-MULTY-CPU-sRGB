@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIMapList.h"
 #include "UIGameCustom.h"
 #include "xrUICore/ListBox/UIListBox.h"

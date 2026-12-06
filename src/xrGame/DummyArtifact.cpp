@@ -3,7 +3,8 @@
 // DummyArtefact - артефакт пустышка
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "DummyArtifact.h"
 #include "xrPhysics/PhysicsShell.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "zone_effector.h"
 #include "Level.h"
 #include "xrEngine/xr_object.h"

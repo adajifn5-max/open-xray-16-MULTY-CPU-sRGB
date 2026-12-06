@@ -6,7 +6,8 @@
 //	Description : ALife Simulator script engine export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "xrCore/StutterProfile.h"
 #include <cstring>
 #include <cstdio>

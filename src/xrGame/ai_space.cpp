@@ -6,7 +6,8 @@
 //  Description : AI space class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "xrAICore/Navigation/game_graph.h"
 #include "xrAICore/Navigation/game_level_cross_table.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "PHSkeleton.h"
 #include "PhysicsShellHolder.h"
 #include "xrServer_Objects_ALife.h"

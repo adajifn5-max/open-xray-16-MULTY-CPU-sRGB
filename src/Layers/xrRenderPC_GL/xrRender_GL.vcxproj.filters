@@ -1130,7 +1130,8 @@
     <ClInclude Include="..\xrRender_R2\SMAP_Allocator.h">
       <Filter>Lights</Filter>
     </ClInclude>
-    <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h">
+    <!-- <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h"> -->
+    <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks_old.h">
       <Filter>Core_Target</Filter>
     </ClInclude>
     <ClInclude Include="..\xrRender_R2\r2_types.h">

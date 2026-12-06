@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UICDkey.h"
 #include "xrUICore/Lines/UILines.h"
 #include "xrEngine/line_edit_control.h"

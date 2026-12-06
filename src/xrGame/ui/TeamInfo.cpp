@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "TeamInfo.h"
 
 u32 CTeamInfo::team1_color;

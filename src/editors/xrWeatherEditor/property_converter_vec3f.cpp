@@ -6,7 +6,8 @@
 //	Description : property converter vec3f class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_converter_vec3f.hpp"
 #include "property_vec3f.hpp"
 #include "property_container.hpp"

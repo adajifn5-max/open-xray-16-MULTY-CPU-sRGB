@@ -6,7 +6,8 @@
 //	Description : Server objects
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrServer_Objects.h"
 #include "game_base_space.h"
 

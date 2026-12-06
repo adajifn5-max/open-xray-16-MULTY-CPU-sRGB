@@ -8,9 +8,11 @@
 #pragma once
 
 #if defined(XR_PLATFORM_WINDOWS)
-#include "xrNetServer/NET_Server.h"
+// #include "xrNetServer/NET_Server.h"
+#include "xrNetServer/NET_Server_n.h"
 #else // XXX: multiplayer on Linux
-#include "xrNetServer/empty/NET_Server.h"
+// #include "xrNetServer/empty/NET_Server.h"
+#include "xrNetServer/empty/NET_Server_n1.h"
 #endif
 #include "game_sv_base.h"
 #include "id_generator.h"

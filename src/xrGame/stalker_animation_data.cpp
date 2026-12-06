@@ -6,7 +6,8 @@
 //	Description : Stalker animation data
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_animation_data.h"
 #include "spawn_preparation.h"
 

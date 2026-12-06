@@ -3,7 +3,8 @@
 //						стреляющих гранатами и ракетами
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "RocketLauncher.h"
 #include "CustomRocket.h"
 #include "xrServer_Objects_ALife_Items.h"

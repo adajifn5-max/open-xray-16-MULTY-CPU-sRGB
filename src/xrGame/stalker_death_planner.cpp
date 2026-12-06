@@ -6,7 +6,8 @@
 //	Description : Stalker death planner
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_death_planner.h"
 #include "stalker_death_actions.h"
 #include "stalker_decision_space.h"

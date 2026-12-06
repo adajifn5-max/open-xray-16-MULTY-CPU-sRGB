@@ -22,7 +22,8 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>XRAICORE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_a.hpp</PrecompiledHeaderFile>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -132,7 +133,8 @@
     <ClInclude Include="Navigation\vertex_manager_hash_fixed_inline.h" />
     <ClInclude Include="Navigation\vertex_path.h" />
     <ClInclude Include="Navigation\vertex_path_inline.h" />
-    <ClInclude Include="pch.hpp" />
+    <!-- <ClInclude Include="pch.hpp" /> -->
+    <ClInclude Include="pch_a.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AISpaceBase.cpp" />
@@ -146,7 +148,8 @@
     <ClCompile Include="Navigation\PatrolPath\patrol_path_params_script.cpp" />
     <ClCompile Include="Navigation\PatrolPath\patrol_path_storage.cpp" />
     <ClCompile Include="Navigation\PatrolPath\patrol_point.cpp" />
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_a.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>

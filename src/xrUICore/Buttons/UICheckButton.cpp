@@ -2,7 +2,8 @@
 // с галочкой и без
 //////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "UICheckButton.h"
 #include "Hint/UIHint.h"
 #include "xrEngine/xr_input.h"

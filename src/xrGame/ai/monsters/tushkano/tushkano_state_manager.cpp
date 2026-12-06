@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "tushkano.h"
 #include "tushkano_state_manager.h"
 

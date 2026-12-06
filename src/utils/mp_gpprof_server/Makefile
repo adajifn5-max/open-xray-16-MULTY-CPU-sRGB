@@ -1,3 +1,4 @@
+# Previous object entry: $(BIN_DIRECTORY)/entry_point.o
 SHELL		= /bin/sh
 ROOT_DIR	= .
 BIN_DIRECTORY	= $(ROOT_DIR)/bin
@@ -35,7 +36,7 @@ FASTCGI_OBJS 	=\
 	$(BIN_DIRECTORY)/libfcgi/fcgio.o
 
 MP_GPPROF_OBJS = \
-	$(BIN_DIRECTORY)/entry_point.o\
+	$(BIN_DIRECTORY)/entry_point_m3.o\
 	$(BIN_DIRECTORY)/gamespy_sake.o\
 	$(BIN_DIRECTORY)/profile_data_types.o\
 	$(BIN_DIRECTORY)/profile_request.o\

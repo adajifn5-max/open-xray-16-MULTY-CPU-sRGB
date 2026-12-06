@@ -3,7 +3,8 @@
 // структура, хранящая и загружающая статьи в энциклопедию
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "encyclopedia_article.h"
 #include "xrUICore/XML/xrUIXmlParser.h"
 #include "ui/UIXmlInit.h"

@@ -3,7 +3,8 @@
 // реестр новостей: новости симуляции + сюжетные
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_news.h"
 #include "Common/object_broker.h"
 

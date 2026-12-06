@@ -6,7 +6,8 @@
 //	Description : Stalker animation names
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_animation_names.h"
 
 LPCSTR state_names[] = {"cr_", "norm_", "dmg_norm_", 0};

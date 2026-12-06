@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ServerList.h"
 #include "UIXmlInit.h"
 #include "xrEngine/XR_IOConsole.h"

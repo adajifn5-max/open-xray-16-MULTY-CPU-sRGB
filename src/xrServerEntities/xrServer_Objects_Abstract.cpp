@@ -6,7 +6,8 @@
 //  Description : Server objects
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #pragma hdrstop
 
 #include "xrServer_Objects_Abstract.h"

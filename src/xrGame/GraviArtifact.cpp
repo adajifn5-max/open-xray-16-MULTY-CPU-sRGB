@@ -4,7 +4,8 @@
 // и неустойчиво парит над землей
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "GraviArtifact.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "Level.h"

@@ -2,7 +2,8 @@ add_library(xrRenderPC_R4)
 
 target_sources(xrRenderPC_R4 PRIVATE
     packages.config
-    r2_test_hw.cpp
+    # r2_test_hw.cpp
+    r2_test_hw_r.cpp
     r4_rendertarget.h
     r4_rendertarget_accum_direct.cpp
     r4_rendertarget_build_textures.cpp
@@ -12,7 +13,8 @@ target_sources(xrRenderPC_R4 PRIVATE
     r4_shaders.cpp
     R_Backend_LOD.cpp
     R_Backend_LOD.h
-    stdafx.cpp
+    # stdafx.cpp
+    stdafx_r.cpp
     stdafx.h
     xrRender_R4.cpp
 )

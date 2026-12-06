@@ -6,6 +6,7 @@
 #include <cstring>
 #include <cctype>
 #include <cstdint>
+#include <climits>
 #include "Layers/xrRender/ShaderCompileTasks.h"
 #include "Layers/xrRender/ShaderCompileCPU.h"
 #include "xrCore/Threading/TaskManager.hpp"
@@ -147,32 +148,59 @@ if (!FS.try_write_file(
     return _result;
 }
 
+// 2.11.3: one resolver shared by the compiler and CRC scanner.
+static IReader* OpenShaderInclude(pcstr name)
+{
+    string_path pname;
+    const size_t prefixSize = xr_strlen(RImplementation.getShaderPath());
+    if (!name || prefixSize >= sizeof(pname) || xr_strlen(name) >= sizeof(pname) - prefixSize)
+        return nullptr;
+    strconcat(pname, RImplementation.getShaderPath(), name);
+    IReader* reader = FS.r_open("$game_shaders$", pname);
+    return reader ? reader : FS.r_open("$game_shaders$", name);
+}
+
 class includer : public ID3DInclude
 {
 public:
     HRESULT __stdcall Open(
         D3D10_INCLUDE_TYPE IncludeType, LPCSTR pFileName, LPCVOID pParentData, LPCVOID* ppData, UINT* pBytes)
     {
-        string_path pname;
-        strconcat(pname, RImplementation.getShaderPath(), pFileName);
-        IReader* R = FS.r_open("$game_shaders$", pname);
-        if (nullptr == R)
+//         string_path pname;
+//         strconcat(pname, RImplementation.getShaderPath(), pFileName);
+//         IReader* R = FS.r_open("$game_shaders$", pname);
+//         if (nullptr == R)
+//         {
+//             // possibly in shared directory or somewhere else - open directly
+//             R = FS.r_open("$game_shaders$", pFileName);
+//             if (nullptr == R)
+//                 return E_FAIL;
+//         }
+// 2.11.3
+        IReader* R = OpenShaderInclude(pFileName);
+        if (!R)
+            return E_FAIL;
+        if (R->length() > UINT_MAX || R->length() == SIZE_MAX)
         {
-            // possibly in shared directory or somewhere else - open directly
-            R = FS.r_open("$game_shaders$", pFileName);
-            if (nullptr == R)
-                return E_FAIL;
+            FS.r_close(R);
+            return E_FAIL;
         }
 
         // duplicate and zero-terminate
         const size_t size = R->length();
         u8* data = xr_alloc<u8>(size + 1);
+        if (!data)
+        {
+            FS.r_close(R);
+            return E_OUTOFMEMORY;
+        }
         CopyMemory(data, R->pointer(), size);
         data[size] = 0;
         FS.r_close(R);
 
         *ppData = data;
-        *pBytes = size;
+//         *pBytes = size;
+        *pBytes = static_cast<UINT>(size);
         return D3D_OK;
     }
     HRESULT __stdcall Close(LPCVOID pData)
@@ -829,23 +857,35 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
 #endif*/
     }
 
-    string_path shadersFolder;
-    FS.update_path(shadersFolder, "$game_shaders$", RImplementation.getShaderPath());
-
+//     string_path shadersFolder;
+//     FS.update_path(shadersFolder, "$game_shaders$", RImplementation.getShaderPath());
+//
+//     u32 fileCrc = 0;
+//     {
+//         XR_STUTTER_SCOPE(Phase, "render.shader_crc", name);
+//         getFileCrc32(fs, shadersFolder, fileCrc);
+//     }
+// 2.11.3-4
     u32 fileCrc = 0;
+    bool cacheValid = false;
     {
         XR_STUTTER_SCOPE(Phase, "render.shader_crc", name);
-        getFileCrc32(fs, shadersFolder, fileCrc);
+        cacheValid = getShaderFileCrc32(fs, fileCrc, &OpenShaderInclude);
     }
     fs->seek(0);
 
-    if (FS.exist(file_name))
+//     if (FS.exist(file_name))
+// 2.11.3-4
+    if (cacheValid && FS.exist(file_name))
     {
         XR_STUTTER_SCOPE(Phase, "render.shader_cache", name);
         IReader* file = FS.r_open(file_name);
         //if (file->length() > 4)
 
-        if (file && file->length() > 3 * sizeof(u32))
+//         if (file && file->length() > 3 * sizeof(u32))
+// 2.11.3-4
+        if (file && file->length() > 3 * sizeof(u32) &&
+            file->length() - 3 * sizeof(u32) <= UINT_MAX)
 
         {
             const bool dx9compatibility = file->r_u32();
@@ -875,13 +915,18 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
         const auto requestKey = ShaderCompileTasks::Key(file_name, fileCrc, Flags, pFunctionName, pTarget, options.data());
         if (ShaderCompileTasks::Preparing())
         {
-            ShaderCompileTasks::Prepare(requestKey, name, fs, options.data(), pFunctionName, pTarget, Flags);
+//             ShaderCompileTasks::Prepare(requestKey, name, fs, options.data(), pFunctionName, pTarget, Flags);
+// 2.11.3-4
+            if (cacheValid)
+                ShaderCompileTasks::Prepare(requestKey, name, fs, options.data(), pFunctionName, pTarget, Flags);
             return S_OK;
         }
         includer Includer;
         LPD3DBLOB pShaderBuf = NULL;
         LPD3DBLOB pErrorBuf = NULL;
-        auto* prepared = ShaderCompileTasks::Find(requestKey);
+//         auto* prepared = ShaderCompileTasks::Find(requestKey);
+// 2.11.3-4
+        auto* prepared = cacheValid ? ShaderCompileTasks::Find(requestKey) : nullptr;
         if (prepared) ShaderCompileTasks::Join(*prepared);
         if (prepared && SUCCEEDED(prepared->output.status))
         {
@@ -944,7 +989,10 @@ const u32 cacheHeader[3] =
     bytecodeCrc
 };
 
-if (!FS.try_write_file(
+// if (!FS.try_write_file(
+//         file_name,
+// 2.11.3-4
+if (cacheValid && pShaderBuf->GetBufferSize() <= UINT_MAX && !FS.try_write_file(
         file_name,
         cacheHeader,
         sizeof(cacheHeader),

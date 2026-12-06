@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIWeightBar.h"
 #include "UIHelper.h"
 #include "UIInventoryUtilities.h"

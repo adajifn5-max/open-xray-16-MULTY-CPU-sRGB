@@ -6,7 +6,8 @@
 //	Description : XRay Script effector class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "script_effector.h"
 #include "Actor.h"

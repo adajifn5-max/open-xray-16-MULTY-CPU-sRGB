@@ -1,5 +1,6 @@
 #pragma once
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 #include "xrCore/xrCore.h"
 #include "xrEngine/IPerformanceAlert.hpp"
 

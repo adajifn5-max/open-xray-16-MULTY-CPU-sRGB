@@ -6,7 +6,8 @@
 //	Description : Script ini file class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_ini_file.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "ai_space.h"

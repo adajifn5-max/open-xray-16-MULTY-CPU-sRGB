@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_g1.h"
 #include "xrGameSpy.h"
 
 const char* GetGameVersion() { return GAME_VERSION; }

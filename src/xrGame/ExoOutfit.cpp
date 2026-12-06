@@ -3,7 +3,8 @@
 // ExoOutfit - защитный костюм с усилением
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ExoOutfit.h"
 
 CExoOutfit::CExoOutfit() {}

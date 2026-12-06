@@ -12,7 +12,8 @@
     <ClCompile Include="Frustum.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
-    <ClCompile Include="StdAfx.cpp">
+    <!-- <ClCompile Include="StdAfx.cpp"> -->
+    <ClCompile Include="StdAfx_c1.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
     <ClCompile Include="xrCDB.cpp">
@@ -62,7 +63,8 @@
     <ClInclude Include="Frustum.h">
       <Filter>Kernel</Filter>
     </ClInclude>
-    <ClInclude Include="StdAfx.h">
+    <!-- <ClInclude Include="StdAfx.h"> -->
+    <ClInclude Include="stdafx_c1.h">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="xrCDB.h">

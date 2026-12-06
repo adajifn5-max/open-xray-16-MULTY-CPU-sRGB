@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "player_hud.h"
 #include "Level.h"
 #include "debug_renderer.h"

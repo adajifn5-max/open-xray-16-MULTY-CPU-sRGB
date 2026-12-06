@@ -6,7 +6,8 @@
 //	Description : Level change object
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "level_changer.h"
 #include "Hit.h"
 #include "Actor.h"

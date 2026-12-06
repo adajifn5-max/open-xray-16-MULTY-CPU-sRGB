@@ -5,7 +5,8 @@
 //	Description : UI Faction War window class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIFactionWarWnd.h"
 
 #include "UIXmlInit.h"

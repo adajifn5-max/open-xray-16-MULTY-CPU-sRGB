@@ -66,15 +66,19 @@ target_sources_grouped(
     TARGET xrSound
     NAME "Kernel"
     FILES
-    guids.cpp
+    # guids.cpp
+    guids_s.cpp
     Sound.cpp
     Sound.h
     SoundRender.h
-    stdafx.cpp
-    stdafx.h
+    # stdafx.cpp
+    stdafx_s.cpp
+    # stdafx.h
+    stdafx_s.h
 )
 
-set_source_files_properties(guids.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+# set_source_files_properties(guids.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+set_source_files_properties(guids_s.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
 target_sources_grouped(
     TARGET xrSound
@@ -148,7 +152,8 @@ set_target_properties(xrSound PROPERTIES
 
 target_precompile_headers(xrSound
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_s.h
 )
 
 if (BUILD_SHARED_LIBS)

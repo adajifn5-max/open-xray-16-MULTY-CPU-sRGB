@@ -3,7 +3,8 @@
 //									другим персонажам
 //////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "relation_registry.h"
 #include "xrGame/game_type.h"
 

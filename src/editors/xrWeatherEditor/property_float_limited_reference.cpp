@@ -6,7 +6,8 @@
 //	Description : float property reference implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_float_limited_reference.hpp"
 
 property_float_limited_reference::property_float_limited_reference(

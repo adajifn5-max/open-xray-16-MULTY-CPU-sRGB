@@ -6,7 +6,8 @@
 //	Description : IDE implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "ide_impl.hpp"
 #include "window_ide.h"
 #include "window_view.h"

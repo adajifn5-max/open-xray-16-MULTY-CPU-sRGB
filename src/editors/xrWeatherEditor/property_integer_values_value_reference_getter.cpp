@@ -6,7 +6,8 @@
 //	Description : property integer values value getter class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_integer_values_value_reference_getter.hpp"
 
 using System::Collections::IList;

@@ -7,7 +7,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_a.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
     <ClCompile Include="xrAPI.cpp">
@@ -15,7 +16,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="stdafx.h">
+    <!-- <ClInclude Include="stdafx.h"> -->
+    <ClInclude Include="stdafx_a.h">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Include\xrAPI\xrAPI.h">

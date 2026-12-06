@@ -6,7 +6,8 @@
 //	Description : Stalker state animations
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_animation_state.h"
 #include "Common/object_broker.h"
 #include "Include/xrRender/Kinematics.h"

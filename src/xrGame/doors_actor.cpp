@@ -4,7 +4,8 @@
 //	Copyright (C) GSC Game World - 2009
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "doors_actor.h"
 #include "doors_door.h"
 #include "ai/stalker/ai_stalker.h"

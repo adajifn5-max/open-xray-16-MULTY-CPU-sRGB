@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #ifdef IMGUI_ENABLE_VIEWPORTS
 #   include <SDL_syswm.h>

@@ -1,7 +1,8 @@
 //----------------------------------------------------
 // file: TempObject.cpp
 //----------------------------------------------------
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #pragma hdrstop
 
 #include "PS_instance.h"

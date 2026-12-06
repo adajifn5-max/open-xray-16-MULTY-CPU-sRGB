@@ -6,7 +6,8 @@
 //	Description : Eatable item
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "eatable_item.h"
 #include "xrMessages.h"
 #include "physic_item.h"

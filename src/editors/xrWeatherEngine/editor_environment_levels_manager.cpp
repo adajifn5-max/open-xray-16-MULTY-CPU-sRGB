@@ -6,13 +6,16 @@
 // Description : editor environment levels manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_levels_manager.hpp"
 #include "editor_environment_weathers_manager.hpp"
 #include "Include/editor/property_holder_base.hpp"
-#include "Include/editor/ide.hpp"
-#include "ide.hpp"
+// #include "Include/editor/ide.hpp"
+#include "Include/editor/ide_e.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 
 namespace editor::environment::levels
 {

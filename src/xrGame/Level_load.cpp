@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Common/LevelGameDef.h"
 #include "ai_space.h"
 #include "ParticlesObject.h"
@@ -195,6 +196,9 @@ void CLevel::Load_GameSpecific_CFORM_Serialize(IWriter& writer)
 
 bool CLevel::Load_GameSpecific_CFORM_Deserialize(IReader& reader)
 {
+    // 2.11.5: reject a truncated cache before reading the material checksum.
+    if (reader.elapsed() < static_cast<intptr_t>(sizeof(u32)))
+        return false;
     const auto materials_crc32 = GMLib.GetLibraryCrc32();
     const auto cached_materials_crc32 = reader.r_u32();
     return materials_crc32 == cached_materials_crc32;
@@ -288,7 +292,8 @@ void CLevel::Load_GameSpecific_CFORM_SetMaterials(CDB::TRI* tris, u32 count, xr_
     for (const auto& [id, mtlName] : gameMtls)
     {
         SGameMtl* mtl = GMLib.GetMaterial(mtlName.c_str());
-        R_ASSERT2(mtl, make_string("Game material '%s' not found", mtlName.c_str()).c_str());
+//         R_ASSERT2(mtl, make_string("Game material '%s' not found", mtlName.c_str()).c_str());
+        CHECK_OR_EXIT(mtl, make_string("Game material '%s' not found", mtlName.c_str()));
 
         translation_struct mat;
         mat.m_id = id;
@@ -315,7 +320,10 @@ void CLevel::Load_GameSpecific_CFORM_SetMaterials(CDB::TRI* tris, u32 count, xr_
             (*I).suppress_wm = (*it).m_suppress_wm;
         }
         else
-            xrDebug::Fatal(DEBUG_INFO, "Game material '%d' not found", (*I).material);
+        {
+//             xrDebug::Fatal(DEBUG_INFO, "Game material '%d' not found", (*I).material);
+            xrDebug::DoExit(make_string("Game material '%d' not found", (*I).material));
+        }
     }
 }
 

@@ -13,7 +13,8 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 */
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "xrCore/StutterProfile.h"
 
 #include "Task.hpp"

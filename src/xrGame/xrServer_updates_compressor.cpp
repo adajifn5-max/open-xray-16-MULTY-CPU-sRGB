@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Level.h"
 #include "xrServer_updates_compressor.h"
 #include "xrCore/Compression/ppmd_compressor.h"

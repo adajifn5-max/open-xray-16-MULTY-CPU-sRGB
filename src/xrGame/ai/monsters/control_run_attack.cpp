@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "control_run_attack.h"
 #include "basemonster/base_monster.h"
 #include "monster_velocity_space.h"

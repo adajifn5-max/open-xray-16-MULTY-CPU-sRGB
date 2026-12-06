@@ -4,7 +4,8 @@
 // перекатывается с места на место
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "MercuryBall.h"
 #include "xrPhysics/PhysicsShell.h"
 

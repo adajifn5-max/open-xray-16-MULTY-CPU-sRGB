@@ -2,7 +2,8 @@
 #define SAKE_WORKER_INCLUDED
 
 #include "gamespy_sake.h"
-#include "threads.h"
+// #include "threads.h"
+#include "threads_m3.h"
 #include <deque>
 
 class sake_worker

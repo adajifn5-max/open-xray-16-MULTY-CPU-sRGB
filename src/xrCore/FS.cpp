@@ -1,8 +1,10 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 
 #include "FS_internal.h"
 #include "FS_impl.h"
+#include <cstring>
 
 #if defined(XR_PLATFORM_WINDOWS)
 #include <io.h>
@@ -302,7 +304,10 @@ IReader* IReader::open_chunk(u32 ID)
         {
             u8* dest;
             size_t dest_sz;
-            _decompressLZ(&dest, &dest_sz, pointer(), dwSize);
+            // _decompressLZ(&dest, &dest_sz, pointer(), dwSize);
+            // 2.13.7: do not construct a reader from uninitialized output.
+            CHECK_OR_EXIT(_decompressLZ(&dest, &dest_sz, pointer(), dwSize),
+                "IReader::open_chunk: decompression failed");
             return xr_new<CTempReader>(dest, dest_sz, tell() + dwSize);
         }
         else
@@ -346,13 +351,21 @@ IReader* IReader::open_chunk_iterator(u32& ID, IReader* _prev)
     if (elapsed() < 8)
         return NULL;
     ID = r_u32();
+    // const size_t _size = r_u32();
+    // if (ID & CFS_CompressMark)
+    // 2.13.7: validate iterated chunks against their parent.
     const size_t _size = r_u32();
+    CHECK_OR_EXIT(Pos <= Size && _size <= Size - Pos,
+        "IReader::open_chunk_iterator: invalid chunk extent");
     if (ID & CFS_CompressMark)
     {
         // compressed
         u8* dest;
         size_t dest_sz;
-        _decompressLZ(&dest, &dest_sz, pointer(), _size);
+        // _decompressLZ(&dest, &dest_sz, pointer(), _size);
+        // 2.13.7: check decompression before using its output.
+        CHECK_OR_EXIT(_decompressLZ(&dest, &dest_sz, pointer(), _size),
+            "IReader::open_chunk_iterator: decompression failed");
         return xr_new<CTempReader>(dest, dest_sz, tell() + _size);
     }
     else
@@ -364,9 +377,16 @@ IReader* IReader::open_chunk_iterator(u32& ID, IReader* _prev)
 
 void IReader::r(void* p, size_t cnt)
 {
-    VERIFY(Pos + cnt <= Size);
+    // VERIFY(Pos + cnt <= Size);
+    // CopyMemory(p, pointer(), cnt);
+    // advance(cnt);
+    // 2.13.7: validate once before copying and advancing.
+    CHECK_OR_EXIT(Pos <= Size && cnt <= Size - Pos && (cnt == 0 || (data && p)),
+        "IReader::r: invalid destination or buffer overread");
+    if (cnt == 0)
+        return;
     CopyMemory(p, pointer(), cnt);
-    advance(cnt);
+    Pos += cnt;
 };
 
 IC bool is_term(char a) { return (a == 13) || (a == 10); };
@@ -405,33 +425,62 @@ void IReader::r_string(xr_string& dest)
     size_t sz = advance_term_string();
     dest.assign(src, sz);
 }
+namespace
+{
+// 2.13.6: validate the source extent before forming or scanning the pointer.
+size_t ReaderStringSize(const IReader& reader)
+{
+    CHECK_OR_EXIT(reader.begin() && reader.tell() < reader.length(),
+        "IReader::r_stringZ: missing string data");
+    const auto* start = static_cast<pcstr>(reader.pointer());
+    const auto* end = static_cast<pcstr>(std::memchr(start, 0, reader.length() - reader.tell()));
+    CHECK_OR_EXIT(end != nullptr, "IReader::r_stringZ: unterminated string");
+    return static_cast<size_t>(end - start) + 1;
+}
+}
+
 void IReader::r_stringZ(char* dest, size_t tgt_sz)
 {
-    char* src = (char*)data;
-    size_t sz = xr_strlen(src);
-    R_ASSERT2(sz < tgt_sz, "Dest string less than needed.");
-    while ((src[Pos] != 0) && (!eof()))
-        *dest++ = src[Pos++];
-    *dest = 0;
-    Pos++;
+    // char* src = (char*)data;
+    // size_t sz = xr_strlen(src);
+    // R_ASSERT2(sz < tgt_sz, "Dest string less than needed.");
+    // while ((src[Pos] != 0) && (!eof()))
+        // *dest++ = src[Pos++];
+    // *dest = 0;
+    // Pos++;
+    // 2.13.6: measure from Pos and copy only the validated range including the terminator.
+    const size_t size = ReaderStringSize(*this);
+    CHECK_OR_EXIT(dest && size <= tgt_sz, "IReader::r_stringZ: destination too small");
+    r(dest, size);
 }
 void IReader::r_stringZ(shared_str& dest)
 {
-    dest = (char*)(data + Pos);
-    Pos += (dest.size() + 1);
+    // dest = (char*)(data + Pos);
+    // Pos += (dest.size() + 1);
+    // 2.13.6: validate before shared_str uses the source.
+    const size_t size = ReaderStringSize(*this);
+    CHECK_OR_EXIT(size <= type_max<u32>, "IReader::r_stringZ: shared string too large");
+    dest = static_cast<pcstr>(pointer());
+    advance(size);
 }
 void IReader::r_stringZ(xr_string& dest)
 {
-    dest = (char*)(data + Pos);
-    Pos += dest.size() + 1;
+    // dest = (char*)(data + Pos);
+    // Pos += dest.size() + 1;
+    // 2.13.6: use the bounded length.
+    const size_t size = ReaderStringSize(*this);
+    dest.assign(static_cast<pcstr>(pointer()), size - 1);
+    advance(size);
 };
 
 void IReader::skip_stringZ()
 {
-    char* src = (char*)data;
-    while ((src[Pos] != 0) && (!eof()))
-        Pos++;
-    Pos++;
+    // char* src = (char*)data;
+    // while ((src[Pos] != 0) && (!eof()))
+        // Pos++;
+    // Pos++;
+    // 2.13.6: do not read past EOF while skipping a string.
+    advance(ReaderStringSize(*this));
 };
 
 bool IReader::try_r_string(char* dest, size_t tgt_sz)

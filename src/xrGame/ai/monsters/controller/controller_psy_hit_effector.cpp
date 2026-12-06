@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "controller_psy_hit_effector.h"
 
 // void CPsyHitEffectorPP::load(LPCSTR section)

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "DemoInfo_Loader.h"
 #include "xrCore/stream_reader.h"
 #include "Level.h"

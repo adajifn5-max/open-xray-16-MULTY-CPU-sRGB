@@ -6,7 +6,8 @@
 //	Description : obstacles query
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "obstacles_query.h"
 #include "GameObject.h"
 #include "ai_obstacle.h"

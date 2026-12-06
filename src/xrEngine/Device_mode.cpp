@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #include "xrCore/xr_token.h"
 #include "xr_input.h"

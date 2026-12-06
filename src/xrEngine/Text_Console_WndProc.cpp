@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "Text_Console.h"
 
 #if defined(XR_PLATFORM_WINDOWS)

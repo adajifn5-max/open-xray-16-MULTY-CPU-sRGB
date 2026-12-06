@@ -1,6 +1,7 @@
 #pragma once
 
-#include "profile_data_types.h"
+// #include "profile_data_types.h"
+#include "profile_data_types_g.h"
 
 #include "profile_data_types_script.h"
 

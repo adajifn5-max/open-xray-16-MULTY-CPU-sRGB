@@ -1,7 +1,8 @@
 #ifndef PLAYER_ACCOUNT_H
 #define PLAYER_ACCOUNT_H
 
-#include "profile_data_types.h"
+// #include "profile_data_types.h"
+#include "profile_data_types_g.h"
 
 class player_account
 {

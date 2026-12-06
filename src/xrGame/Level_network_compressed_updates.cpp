@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Level.h"
 #include "xrCore/Compression/ppmd_compressor.h"
 #include "xrPhysics/IPHWorld.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIKeyBinding.h"
 #include "UIXmlInit.h"
 #include "xrUICore/XML/xrUIXmlParser.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "searchlight.h"
 #include "xrEngine/LightAnimLibrary.h"
 #include "script_entity_action.h"

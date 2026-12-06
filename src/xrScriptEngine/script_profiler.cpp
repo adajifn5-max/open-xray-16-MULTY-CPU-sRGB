@@ -1,4 +1,5 @@
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "script_profiler.hpp"
 #include "script_engine.hpp"
 

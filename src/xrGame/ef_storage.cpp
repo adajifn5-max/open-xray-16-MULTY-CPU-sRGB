@@ -6,7 +6,8 @@
 //	Description : Evaluation functions storage class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ef_storage.h"
 #include "ef_primary.h"
 #include "ef_pattern.h"

@@ -3,7 +3,8 @@
 //
 //////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "character_info.h"
 
 #include "xrUICore/XML/xrUIXmlParser.h"

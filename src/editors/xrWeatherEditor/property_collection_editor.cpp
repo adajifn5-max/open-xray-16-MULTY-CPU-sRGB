@@ -6,11 +6,13 @@
 //	Description : collection property editor implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_collection_editor.hpp"
 #include "property_container.hpp"
 #include "property_holder.hpp"
-#include "property_collection.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w.hpp"
 #include "ide_impl.hpp"
 #include "window_ide.h"
 #include "window_view.h"

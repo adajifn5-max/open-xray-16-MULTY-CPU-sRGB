@@ -6,7 +6,8 @@
 //	Description : ALife registry container class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_registry_container.h"
 #include "Common/object_interfaces.h"
 #include "alife_space.h"

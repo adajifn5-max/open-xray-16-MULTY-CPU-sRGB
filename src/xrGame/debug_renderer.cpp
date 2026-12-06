@@ -6,7 +6,8 @@
 //	Description : debug renderer
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #ifdef DEBUG
 #include "debug_renderer.h"
 

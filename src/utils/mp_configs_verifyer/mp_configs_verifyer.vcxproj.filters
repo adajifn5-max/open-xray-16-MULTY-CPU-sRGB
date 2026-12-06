@@ -6,21 +6,30 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_m2.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="configs_common.cpp" />
-    <ClCompile Include="configs_dump_verifyer.cpp" />
-    <ClCompile Include="entry_point.cpp" />
-    <ClCompile Include="mp_config_sections.cpp" />
+    <!-- <ClCompile Include="configs_common.cpp" /> -->
+    <ClCompile Include="configs_common_m2.cpp" />
+    <!-- <ClCompile Include="configs_dump_verifyer.cpp" /> -->
+    <ClCompile Include="configs_dump_verifyer_m2.cpp" />
+    <!-- <ClCompile Include="entry_point.cpp" /> -->
+    <ClCompile Include="entry_point_m2.cpp" />
+    <!-- <ClCompile Include="mp_config_sections.cpp" /> -->
+    <ClCompile Include="mp_config_sections_m2.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="pch.h">
+    <!-- <ClInclude Include="pch.h"> -->
+    <ClInclude Include="pch_m2.h">
       <Filter>core</Filter>
     </ClInclude>
-    <ClInclude Include="configs_common.h" />
-    <ClInclude Include="configs_dump_verifyer.h" />
-    <ClInclude Include="mp_config_sections.h" />
+    <!-- <ClInclude Include="configs_common.h" /> -->
+    <ClInclude Include="configs_common_m2.h" />
+    <!-- <ClInclude Include="configs_dump_verifyer.h" /> -->
+    <ClInclude Include="configs_dump_verifyer_m2.h" />
+    <!-- <ClInclude Include="mp_config_sections.h" /> -->
+    <ClInclude Include="mp_config_sections_m2.h" />
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="..\..\OpenXRay.natvis" />

@@ -6,7 +6,8 @@
 //	Description : Script world property script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 
 #include "operator_abstract.h"
 #include "Navigation/graph_engine_space.h"

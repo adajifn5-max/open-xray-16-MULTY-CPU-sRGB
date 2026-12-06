@@ -8,7 +8,8 @@
 #include <array>
 
 #include "xrCore/clsid.h"
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 
 class IGame_Persistent;
 

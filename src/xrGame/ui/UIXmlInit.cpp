@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIXmlInit.h"
 #include "Level.h"
 #include "xrUICore/Windows/UIFrameWindow.h"

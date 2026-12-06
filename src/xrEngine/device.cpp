@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "xrCore/StutterProfile.h"
 
 #include "Render.h"

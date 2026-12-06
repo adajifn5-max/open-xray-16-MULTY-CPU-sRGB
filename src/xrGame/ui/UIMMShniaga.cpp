@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIMMShniaga.h"
 #include "xrUICore/Cursor/UICursor.h"
 #include "xrUICore/Static/UIStatic.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai/monsters/snork/snork.h"
 #include "ai/monsters/snork/snork_state_manager.h"
 #include "detail_path_manager_space.h"

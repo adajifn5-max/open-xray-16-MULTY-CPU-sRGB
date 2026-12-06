@@ -6,7 +6,8 @@
 //	Description : Script thread class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "script_thread.hpp"
 #include "script_engine.hpp"
 

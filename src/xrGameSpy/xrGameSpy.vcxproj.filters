@@ -12,7 +12,8 @@
     <ClCompile Include="xrGameSpy.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_g1.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
     <ClCompile Include="GameSpy_ATLAS.cpp">
@@ -53,7 +54,8 @@
     <ClInclude Include="xrGameSpy_MainDefs.h">
       <Filter>Kernel</Filter>
     </ClInclude>
-    <ClInclude Include="stdafx.h">
+    <!-- <ClInclude Include="stdafx.h"> -->
+    <ClInclude Include="stdafx_g1.h">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="GameSpy_ATLAS.h">

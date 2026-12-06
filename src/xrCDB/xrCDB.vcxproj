@@ -22,6 +22,8 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup>
     <ClCompile>
+      <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
+      <PrecompiledHeaderFile>stdafx_c1.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(xrExternals)sse2neon\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="$(Configuration.Contains('Master Gold'))">OPCODE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions>_USRDLL;XRCDB_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -35,7 +37,8 @@
     <ClCompile Include="ISpatial_q_frustum.cpp" />
     <ClCompile Include="ISpatial_q_ray.cpp" />
     <ClCompile Include="ISpatial_verify.cpp" />
-    <ClCompile Include="StdAfx.cpp">
+    <!-- <ClCompile Include="StdAfx.cpp"> -->
+    <ClCompile Include="StdAfx_c1.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="xrCDB.cpp" />
@@ -63,7 +66,8 @@
     <ClInclude Include="Intersect.hpp" />
     <ClInclude Include="Frustum.h" />
     <ClInclude Include="ISpatial.h" />
-    <ClInclude Include="StdAfx.h" />
+    <!-- <ClInclude Include="StdAfx.h" /> -->
+    <ClInclude Include="stdafx_c1.h" />
     <ClInclude Include="xrCDB.h" />
     <ClInclude Include="xrXRC.h" />
     <ClInclude Include="xr_area.h" />

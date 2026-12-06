@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "stream_reader.h"
 #include "xrCore/_std_extensions.h"
 

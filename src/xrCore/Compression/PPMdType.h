@@ -29,7 +29,8 @@ defined(_UNKNOWN_ENVIRONMENT_) != \
 #if defined(_WIN32_ENVIRONMENT_)
 #include <windows.h>
 #else /* _DOS32_ENVIRONMENT_ || _POSIX_ENVIRONMENT_ || _UNKNOWN_ENVIRONMENT_ */
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 //typedef int BOOL;
 //#define FALSE 0
 //#define TRUE 1

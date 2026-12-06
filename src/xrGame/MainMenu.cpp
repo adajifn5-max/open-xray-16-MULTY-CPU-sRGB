@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "MainMenu.h"
 #include "ui/UIDialogWnd.h"
 #include "ui/UIMessageBoxEx.h"
@@ -553,6 +554,7 @@ void CMainMenu::OnFrame()
             Console->Show();
     }
 
+#if !defined(XRAY_NO_GAMESPY) // Original online-service polling.
     if (IsActive() || m_sPDProgress.IsInProgress)
     {
         GSUpdateStatus status = m_pGameSpyFull->Update();
@@ -565,6 +567,7 @@ void CMainMenu::OnFrame()
         case GSUpdateStatus::OutOfService: SetErrorDialog(ErrGSServiceFailed); break;
         }
     }
+#endif
 
     if (IsActive())
     {

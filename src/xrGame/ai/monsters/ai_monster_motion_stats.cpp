@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai_monster_motion_stats.h"
 #include "basemonster/base_monster.h"
 

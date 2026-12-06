@@ -21,6 +21,8 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup>
     <ClCompile>
+      <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
+      <PrecompiledHeaderFile>StdAfx_p1.h</PrecompiledHeaderFile>
       <PreprocessorDefinitions>_USRDLL;XRPHYSICS_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>$(xrExternals)ode/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <FloatingPointModel Condition="'$(Platform)'=='x64'">Precise</FloatingPointModel>
@@ -43,7 +45,7 @@
     <ClCompile Include="Geometry.cpp" />
     <ClCompile Include="GeometryBits.cpp" />
     <ClCompile Include="IActivationShape.cpp" />
-    <ClCompile Include="MathUtils.cpp" />
+    <!-- <ClCompile Include="MathUtils.cpp" /> -->
     <ClCompile Include="MovementBoxDynamicActivate.cpp" />
     <ClCompile Include="params.cpp" />
     <ClCompile Include="PHActivationShape.cpp" />
@@ -86,7 +88,8 @@
     <ClCompile Include="PhysicsShellAnimator.cpp" />
     <ClCompile Include="PhysicsShellScript.cpp" />
     <ClCompile Include="ShellHit.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_p1.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="tri-colliderknoopc\dcTriListCollider.cpp">
@@ -132,7 +135,8 @@
     <ClInclude Include="MovementBoxDynamicActivate.h" />
     <ClInclude Include="ode_include.h" />
     <ClInclude Include="ode_redefine.h" />
-    <ClInclude Include="params.h" />
+    <!-- <ClInclude Include="params.h" /> -->
+    <ClInclude Include="params_p.h" />
     <ClInclude Include="PHActivationShape.h" />
     <ClInclude Include="PHActorCharacter.h" />
     <ClInclude Include="PHActorCharacterInline.h" />
@@ -180,7 +184,8 @@
     <ClInclude Include="PhysicsShellAnimatorBoneData.h" />
     <ClInclude Include="ph_valid_ode.h" />
     <ClInclude Include="SpaceUtils.h" />
-    <ClInclude Include="stdafx.h" />
+    <!-- <ClInclude Include="stdafx.h" /> -->
+    <ClInclude Include="StdAfx_p1.h" />
     <ClInclude Include="tri-colliderknoopc\dcTriangle.h" />
     <ClInclude Include="tri-colliderknoopc\dcTriListCollider.h" />
     <ClInclude Include="tri-colliderknoopc\dSortTriPrimitive.h" />

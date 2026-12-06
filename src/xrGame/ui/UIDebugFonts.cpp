@@ -6,7 +6,8 @@
 //
 // Copyright 2005 GSC Game World
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "UIDebugFonts.h"
 

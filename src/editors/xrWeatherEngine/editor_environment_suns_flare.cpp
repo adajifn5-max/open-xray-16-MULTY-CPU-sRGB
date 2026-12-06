@@ -6,11 +6,14 @@
 // Description : editor environment suns flare class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_suns_flare.hpp"
-#include "Include/editor/ide.hpp"
-#include "ide.hpp"
+// #include "Include/editor/ide.hpp"
+#include "Include/editor/ide_e.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_detail.hpp"
 
 namespace editor::environment::suns

@@ -6,7 +6,8 @@
 //	Description : AI Behaviour for monster "Rat"
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai_rat.h"
 #include "ai_rat_impl.h"
 #include "rat_state_manager.h"

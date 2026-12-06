@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIGameMP.h"
 #include "ui/UIDemoPlayControl.h"
 #include "ui/UIServerInfo.h"

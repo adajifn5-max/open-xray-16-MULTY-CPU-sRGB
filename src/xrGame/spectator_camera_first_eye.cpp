@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "spectator_camera_first_eye.h"
 #include "xrEngine/xr_level_controller.h"
 #include "xrEngine/xr_object.h"

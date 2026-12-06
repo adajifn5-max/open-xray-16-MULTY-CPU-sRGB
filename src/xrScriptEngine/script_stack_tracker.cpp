@@ -6,7 +6,8 @@
 //	Description : Script stack tracker
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "script_stack_tracker.hpp"
 #include "script_engine.hpp"
 

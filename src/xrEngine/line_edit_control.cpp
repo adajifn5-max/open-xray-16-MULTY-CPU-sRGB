@@ -5,7 +5,8 @@
 // Description : line edit control class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "line_edit_control.h"
 
 #include "xrCore/os_clipboard.h"

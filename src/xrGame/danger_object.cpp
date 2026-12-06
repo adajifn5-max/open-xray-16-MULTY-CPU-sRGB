@@ -6,7 +6,8 @@
 //	Description : Danger object
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "danger_object.h"
 
 CDangerObject::~CDangerObject() {}

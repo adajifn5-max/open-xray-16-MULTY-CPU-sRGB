@@ -6,7 +6,8 @@
 //	Description : property color base class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_color_base.hpp"
 #include "property_container.hpp"
 #include "property_float_limited.hpp"

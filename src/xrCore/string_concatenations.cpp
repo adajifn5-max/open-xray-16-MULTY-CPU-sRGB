@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "string_concatenations.h"
 
 #if !defined(XR_PLATFORM_WINDOWS) // XXX: remove or cleanup

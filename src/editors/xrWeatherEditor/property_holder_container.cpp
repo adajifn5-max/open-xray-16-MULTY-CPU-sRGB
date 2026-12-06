@@ -6,7 +6,8 @@
 //	Description : property holder implementation class (container properties)
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_holder.hpp"
 #include "property_container.hpp"
 #include "property_property_container.hpp"

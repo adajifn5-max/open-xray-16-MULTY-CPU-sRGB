@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "Image.hpp"
 
 #if __has_include(<jpeglib.h>)

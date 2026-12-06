@@ -1,10 +1,13 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Level.h"
 #include "Level_Bullet_Manager.h"
 #include "xrServer.h"
 #include "game_cl_base.h"
 #include "xrMessages.h"
+#if !defined(XRAY_NO_GAMESPY)
 #include "xrGameSpyServer.h"
+#endif
 #include "xrEngine/device.h"
 #include "xrEngine/IGame_Persistent.h"
 #include "xrEngine/XR_IOConsole.h"
@@ -102,6 +105,17 @@ bool CLevel::net_start1()
 {
     ZoneScoped;
 
+#if defined(XRAY_NO_GAMESPY)
+    // Only the original local single-player server is supported in this build.
+    // Use the existing failed-start path; never create an unauthenticated MP server.
+    if (!m_caServerOptions.size() || xr_strcmp(g_pGamePersistent->m_game_params.m_game_type, "single"))
+    {
+        Msg("! Multiplayer is disabled in this build");
+        net_start_result_total = false;
+        return true;
+    }
+#endif
+
     // Start client and server if need it
     if (m_caServerOptions.size())
     {
@@ -114,10 +128,12 @@ bool CLevel::net_start1()
         {
             Server = xr_new<xrServer>();
         }
+#if !defined(XRAY_NO_GAMESPY)
         else
         {
             Server = xr_new<xrGameSpyServer>();
         }
+#endif
 
         if (xr_strcmp(p.m_alife, "alife"))
         {

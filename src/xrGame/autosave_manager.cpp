@@ -6,7 +6,8 @@
 //	Description : Autosave manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "autosave_manager.h"
 #include "date_time.h"
 #include "ai_space.h"

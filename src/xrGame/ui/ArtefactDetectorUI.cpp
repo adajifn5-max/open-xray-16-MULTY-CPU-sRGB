@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ArtefactDetectorUI.h"
 #include "UIXmlInit.h"
 #include "xrUICore/XML/xrUIXmlParser.h"

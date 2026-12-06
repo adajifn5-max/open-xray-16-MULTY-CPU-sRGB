@@ -6,7 +6,8 @@
 //	Description : purchase list class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "purchase_list.h"
 #include "InventoryOwner.h"
 #include "GameObject.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "phantom.h"
 #include "Level.h"
 #include "xrServerEntities/xrServer_Objects_ALife_Monsters.h"

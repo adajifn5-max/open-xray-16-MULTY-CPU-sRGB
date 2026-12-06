@@ -6,7 +6,8 @@
 //	Description : Script object class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_object.h"
 
 CScriptObject::CScriptObject() {}

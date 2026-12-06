@@ -2,7 +2,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "IGame_Level.h"
 #include "FDemoPlay.h"
 #include "XR_IOConsole.h"
@@ -17,11 +18,19 @@
 CDemoPlay::CDemoPlay(const char* name, float ms, u32 cycles, float life_time)
     : CEffectorCam(cefDemo, life_time /*,false*/)
 {
+    // 2.12.7 - previous implementation:
+    // Msg("*** Playing demo: %s", name);
+    // 
+    // Console->Execute("hud_weapon 0");
+    // if (g_bBenchmark)
+    //     Console->Execute("hud_draw 0");
+    if (!name || !*name || xr_strlen(name) >= sizeof(string_path))
+    {
+        Log("! Invalid demo file name.");
+        fLifeTime = 0.0f;
+        return;
+    }
     Msg("*** Playing demo: %s", name);
-
-    Console->Execute("hud_weapon 0");
-    if (g_bBenchmark)
-        Console->Execute("hud_draw 0");
 
     fSpeed = ms;
     dwCyclesLeft = cycles ? cycles : 1;
@@ -37,45 +46,95 @@ CDemoPlay::CDemoPlay(const char* name, float ms, u32 cycles, float life_time)
     if (FS.exist(fn, "$level$", nm) || FS.exist(fn, "$game_anims$", nm))
     {
         m_pMotion = xr_new<COMotion>();
-        m_pMotion->LoadMotion(fn);
+        // 2.12.7 - previous implementation:
+        // m_pMotion->LoadMotion(fn);
+        if (!m_pMotion->LoadMotion(fn))
+        {
+            xr_delete(m_pMotion);
+            Msg("! Failed to load demo motion: %s", fn);
+            fLifeTime = 0.0f;
+            return;
+        }
         m_MParam = xr_new<SAnimParams>();
         m_MParam->Set(m_pMotion);
         m_MParam->Play();
     }
     else
     {
-        if (!FS.exist(name))
+        // 2.12.7 - previous implementation:
+        // if (!FS.exist(name))
+        // {
+        //     g_pGameLevel->Cameras().RemoveCamEffector(cefDemo);
+        //     return;
+        // }
+        // IReader* fs = FS.r_open(name);
+        // u32 sz = fs->length();
+        // if (sz % sizeof(Fmatrix) != 0)
+        // {
+        //     FS.r_close(fs);
+        //     g_pGameLevel->Cameras().RemoveCamEffector(cefDemo);
+        //     return;
+        // }
+        // 
+        // seq.resize(sz / sizeof(Fmatrix));
+        // m_count = seq.size();
+        // CopyMemory(&*seq.begin(), fs->pointer(), sz);
+        if (!_valid(fSpeed) || fSpeed <= 0.0f)
         {
-            g_pGameLevel->Cameras().RemoveCamEffector(cefDemo);
+            Log("! Invalid demo playback speed.");
+            fLifeTime = 0.0f;
             return;
         }
         IReader* fs = FS.r_open(name);
-        u32 sz = fs->length();
-        if (sz % sizeof(Fmatrix) != 0)
+        if (!fs)
+        {
+            Msg("! Cannot open demo: %s", name);
+            fLifeTime = 0.0f;
+            return;
+        }
+        const size_t sz = fs->length();
+        if (!sz || sz % sizeof(Fmatrix) != 0 || sz / sizeof(Fmatrix) > size_t(type_max<int>))
         {
             FS.r_close(fs);
-            g_pGameLevel->Cameras().RemoveCamEffector(cefDemo);
+            Msg("! Invalid demo size: %s", name);
+            fLifeTime = 0.0f;
             return;
         }
 
         seq.resize(sz / sizeof(Fmatrix));
-        m_count = seq.size();
-        CopyMemory(&*seq.begin(), fs->pointer(), sz);
+        m_count = static_cast<int>(seq.size());
+        CopyMemory(seq.data(), fs->pointer(), sz);
         FS.r_close(fs);
         Log("~ Total key-frames: ", m_count);
     }
+    // 2.12.7 - change HUD only after successful loading.
+    Console->Execute("hud_weapon 0");
+    if (g_bBenchmark)
+        Console->Execute("hud_draw 0");
+
     stat_started = false;
     Device.PreCache(50, false);
 }
 
 CDemoPlay::~CDemoPlay()
 {
+    // 2.12.7 - previous implementation:
+    // stat_Stop();
+    // xr_delete(m_pMotion);
+    // xr_delete(m_MParam);
+    // Console->Execute("hud_weapon 1");
+    // if (g_bBenchmark)
+    //     Console->Execute("hud_draw 1");
+    const bool loaded = m_MParam != nullptr || !seq.empty();
     stat_Stop();
     xr_delete(m_pMotion);
     xr_delete(m_MParam);
-    Console->Execute("hud_weapon 1");
-    if (g_bBenchmark)
-        Console->Execute("hud_draw 1");
+    if (loaded)
+    {
+        Console->Execute("hud_weapon 1");
+        if (g_bBenchmark)
+            Console->Execute("hud_draw 1");
+    }
 }
 
 void CDemoPlay::stat_Start()
@@ -215,6 +274,10 @@ static void spline1(float t, Fvector* p, Fvector* ret)
 
 bool CDemoPlay::ProcessCam(SCamEffectorInfo& info)
 {
+    // 2.12.7 - let CCameraManager release failed effectors before starting statistics.
+    if ((!m_pMotion || !m_MParam) && seq.empty())
+        return false;
+
     // skeep a few frames before counting
     if (Device.dwPrecacheFrame)
         return true;
@@ -247,11 +310,14 @@ bool CDemoPlay::ProcessCam(SCamEffectorInfo& info)
     }
     else
     {
+        // 2.12.7 - previous implementation:
+        // if (seq.empty())
+        // {
+        //     g_pGameLevel->Cameras().RemoveCamEffector(cefDemo);
+        //     return true;
+        // }
         if (seq.empty())
-        {
-            g_pGameLevel->Cameras().RemoveCamEffector(cefDemo);
-            return true;
-        }
+            return false;
 
         fStartTime += Device.fTimeDelta;
 

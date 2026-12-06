@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c1.h"
 #include "ISpatial.h"
 
 extern Fvector c_spatial_offset[8];

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ChangeWeatherDialog.hpp"
 #include "UIXmlInit.h"
 #include "xrUICore/Buttons/UI3tButton.h"

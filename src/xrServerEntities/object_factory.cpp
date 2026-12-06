@@ -6,7 +6,8 @@
 //	Description : Object factory
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "object_factory.h"
 #include "Common/object_broker.h"
 

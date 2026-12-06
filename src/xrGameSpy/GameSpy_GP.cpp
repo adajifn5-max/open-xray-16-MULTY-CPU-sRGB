@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_g1.h"
 #include "GameSpy_GP.h"
 
 shared_str CGameSpy_GP::TryToTranslate(GPResult const& res)

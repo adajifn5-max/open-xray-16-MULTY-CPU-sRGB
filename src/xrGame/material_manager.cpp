@@ -6,7 +6,8 @@
 //	Description : Material manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "material_manager.h"
 #include "alife_space.h"
 #include "PHMovementControl.h"

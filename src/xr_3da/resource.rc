@@ -2,7 +2,8 @@
 //
 #pragma code_page(65001)
 
-#include "resource.h"
+// #include "resource.h"
+#include "resource_d.h"
 
 #define APSTUDIO_READONLY_SYMBOLS
 /////////////////////////////////////////////////////////////////////////////
@@ -50,7 +51,8 @@ IDI_ICON_SOC            ICON                    "stalker_soc.ico"
 
 1 TEXTINCLUDE 
 BEGIN
-    "resource.h\0"
+    // "resource.h\0"
+    "resource_d.h\0"
 END
 
 2 TEXTINCLUDE 

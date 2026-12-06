@@ -6,7 +6,8 @@
 //	Description : Movement manager for level paths
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "movement_manager.h"
 #include "xrEngine/profiler.h"
 #include "level_location_selector.h"

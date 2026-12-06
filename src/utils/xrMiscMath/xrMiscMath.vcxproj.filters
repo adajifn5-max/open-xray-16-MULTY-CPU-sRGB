@@ -17,7 +17,8 @@
     <ClCompile Include="vector.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="matrix.cpp">
+    <!-- <ClCompile Include="matrix.cpp"> -->
+    <ClCompile Include="matrix_m.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="quaternion.cpp">
@@ -26,10 +27,12 @@
     <ClCompile Include="vector3d_ext.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="pch.cpp" />
+    <!-- <ClCompile Include="pch.cpp" /> -->
+    <ClCompile Include="pch_m.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="pch.hpp" />
+    <!-- <ClInclude Include="pch.hpp" /> -->
+    <ClInclude Include="pch_m.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="..\..\OpenXRay.natvis" />

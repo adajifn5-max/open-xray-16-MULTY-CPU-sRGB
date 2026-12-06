@@ -6,7 +6,8 @@
 //	Description : property editor color class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_editor_color.hpp"
 #include "property_container.hpp"
 #include "property_color_base.hpp"

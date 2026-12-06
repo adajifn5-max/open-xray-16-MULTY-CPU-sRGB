@@ -158,16 +158,19 @@
     <ClInclude Include="libraries\gamespy\sake\sakeRequest.h" />
     <ClInclude Include="libraries\gamespy\sake\sakeRequestInternal.h" />
     <ClInclude Include="profiles_cache.h" />
-    <ClInclude Include="profile_data_types.h" />
+    <!-- <ClInclude Include="profile_data_types.h" /> -->
+    <ClInclude Include="profile_data_types_m3.h" />
     <ClInclude Include="profile_printer.h" />
     <ClInclude Include="profile_request.h" />
     <ClInclude Include="requests_processor.h" />
     <ClInclude Include="sake_worker.h" />
-    <ClInclude Include="threads.h" />
+    <!-- <ClInclude Include="threads.h" /> -->
+    <ClInclude Include="threads_m3.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="atlas_stalkercoppc_v1.c" />
-    <ClCompile Include="entry_point.cpp" />
+    <!-- <ClCompile Include="entry_point.cpp" /> -->
+    <ClCompile Include="entry_point_m3.cpp" />
     <ClCompile Include="gamespy_sake.cpp" />
     <ClCompile Include="libraries\fcgi-2.4.0\libfcgi\fcgiapp.c" />
     <ClCompile Include="libraries\fcgi-2.4.0\libfcgi\fcgio.cpp" />

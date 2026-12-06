@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "xrSheduler.h"
 #include "xr_object.h"
 #include "GameFont.h"

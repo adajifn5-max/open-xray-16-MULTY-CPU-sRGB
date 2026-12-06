@@ -6,7 +6,8 @@
 //	Description : Game graph class script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 
 #include "game_graph.h"
 #include "AISpaceBase.hpp"

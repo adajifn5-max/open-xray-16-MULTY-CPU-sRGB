@@ -5,7 +5,8 @@
 //	Description : UI ActorMenu actions implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIActorMenu.h"
 #include "UIActorStateInfo.h"
 #include "Actor.h"

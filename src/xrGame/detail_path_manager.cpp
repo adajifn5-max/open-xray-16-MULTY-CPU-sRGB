@@ -6,7 +6,8 @@
 //	Description : Detail path manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "detail_path_manager.h"
 #include "ai_space.h"
 #include "xrAICore/Navigation/ai_object_location.h"

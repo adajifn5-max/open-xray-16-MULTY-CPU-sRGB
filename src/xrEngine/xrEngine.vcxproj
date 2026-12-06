@@ -21,6 +21,8 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup>
     <ClCompile>
+      <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
+      <PrecompiledHeaderFile>stdafx_e.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(xrExternals)imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>ENGINE_BUILD;INGAME_EDITOR;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
@@ -38,7 +40,8 @@
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="cf_dynamic_mesh.h" />
     <ClInclude Include="CustomHUD.h" />
-    <ClInclude Include="defines.h" />
+    <!-- <ClInclude Include="defines.h" /> -->
+    <ClInclude Include="defines_e.h" />
     <ClInclude Include="device.h" />
     <ClInclude Include="editor_base.h" />
     <ClInclude Include="editor_helper.h" />
@@ -46,7 +49,8 @@
     <ClInclude Include="Effector.h" />
     <ClInclude Include="EffectorPP.h" />
     <ClInclude Include="embedded_resources_management.h" />
-    <ClInclude Include="Engine.h" />
+    <!-- <ClInclude Include="Engine.h" /> -->
+    <ClInclude Include="Engine_e.h" />
     <ClInclude Include="EngineAPI.h" />
     <ClInclude Include="EnnumerateVertices.h" />
     <ClInclude Include="Environment.h" />
@@ -75,7 +79,8 @@
     <ClInclude Include="line_edit_control.h" />
     <ClInclude Include="mp_logging.h" />
     <ClInclude Include="ObjectAnimator.h" />
-    <ClInclude Include="ObjectDump.h" />
+	<!-- <ClInclude Include="ObjectDump.h" /> -->
+    <ClInclude Include="ObjectDump_e.h" />
     <ClInclude Include="PerformanceAlert.hpp" />
     <ClInclude Include="perlin.h" />
     <ClInclude Include="profiler.h" />
@@ -89,7 +94,8 @@
     <ClInclude Include="ShadersExternalData.h" />
     <ClInclude Include="StatGraph.h" />
     <ClInclude Include="Stats.h" />
-    <ClInclude Include="stdafx.h" />
+    <!-- <ClInclude Include="stdafx.h" /> -->
+    <ClInclude Include="stdafx_e.h" />
     <ClInclude Include="StringTable\StringTable.h" />
     <ClInclude Include="Text_Console.h" />
     <ClInclude Include="thunderbolt.h" />
@@ -156,10 +162,12 @@
     <ClCompile Include="line_edit_control.cpp" />
     <ClCompile Include="mailSlot.cpp" />
     <ClCompile Include="ObjectAnimator.cpp" />
-    <ClCompile Include="ObjectDump.cpp" />
+    <!-- <ClCompile Include="ObjectDump.cpp" /> -->
+	<ClCompile Include="ObjectDump_e.cpp" />
     <ClCompile Include="PerformanceAlert.cpp" />
     <ClCompile Include="perlin.cpp" />
-    <ClCompile Include="phdebug.cpp" />
+	<!-- <ClCompile Include="phdebug.cpp" /> -->
+    <ClCompile Include="phdebug_e.cpp" />
     <ClCompile Include="profiler.cpp" />
     <ClCompile Include="PS_instance.cpp" />
     <ClCompile Include="pure.cpp" />
@@ -168,7 +176,8 @@
     <ClCompile Include="Render.cpp" />
     <ClCompile Include="StatGraph.cpp" />
     <ClCompile Include="Stats.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_e.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="StringTable\StringTable.cpp" />
@@ -234,9 +243,11 @@
     <ProjectReference Include="$(SolutionDir)xrMaterialSystem\xrMaterialSystem.vcxproj">
       <Project>{2c419512-6eee-4707-bc51-2e834855552e}</Project>
     </ProjectReference>
+    <!-- Discord integration disabled.
     <ProjectReference Include="$(xrExternals)DiscordGameSDK\DiscordGameSDK.vcxproj">
       <Project>{cff9f0dd-c2fc-424c-800b-bfba35003932}</Project>
     </ProjectReference>
+    -->
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="..\OpenXRay.natvis" />

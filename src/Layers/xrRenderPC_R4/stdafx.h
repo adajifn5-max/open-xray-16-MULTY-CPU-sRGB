@@ -2,7 +2,8 @@
 
 #include "Common/Common.hpp"
 
-#include "xrEngine/stdafx.h"
+// #include "xrEngine/stdafx.h"
+#include "xrEngine/stdafx_e.h"
 
 #include "xrEngine/vis_common.h"
 #include "xrEngine/Render.h"
@@ -42,7 +43,8 @@
 #define R_R4 4
 #define RENDER R_R4
 
-#include "Layers/xrRenderDX11/CommonTypes.h"
+// #include "Layers/xrRenderDX11/CommonTypes.h"
+#include "Layers/xrRenderDX11/CommonTypes_r.h"
 
 #include "Layers/xrRenderDX11/dx11HW.h"
 

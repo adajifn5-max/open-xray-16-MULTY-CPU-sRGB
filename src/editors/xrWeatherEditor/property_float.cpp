@@ -6,7 +6,8 @@
 //	Description : float property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_float.hpp"
 
 property_float::property_float(

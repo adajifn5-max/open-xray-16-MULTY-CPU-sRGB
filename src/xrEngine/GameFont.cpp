@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #pragma hdrstop
 
 #include "GameFont.h"
@@ -207,8 +208,13 @@ std::pair<u32, u32> CGameFont::get_actions_text_length(pcstr s)
         if (s[0] == GAME_ACTION_MARK)
         {
             static_assert(kLASTACTION < type_max<u8>, "Modify the code to have more than 255 actions.");
+            // 2.12.6 - previous implementation:
+            // ++s;
+            // const EGameActions actionId = static_cast<EGameActions>(s[0]);
+            if (!s[1])
+                break;
             ++s;
-            const EGameActions actionId = static_cast<EGameActions>(s[0]);
+            const EGameActions actionId = static_cast<EGameActions>(static_cast<u8>(s[0]));
 
             cpcstr binding = GetActionBinding(actionId);
             length += xr_strlen(binding);
@@ -380,8 +386,13 @@ float CGameFont::SizeOf_(pcstr s)
             if (s[j] == GAME_ACTION_MARK)
             {
                 static_assert(kLASTACTION < type_max<u8>, "Modify the code to have more than 255 actions.");
+                // 2.12.6 - previous implementation:
+                // ++j;
+                // const EGameActions actionId = static_cast<EGameActions>(s[j]);
+                if (j + 1 >= len)
+                    break;
                 ++j;
-                const EGameActions actionId = static_cast<EGameActions>(s[j]);
+                const EGameActions actionId = static_cast<EGameActions>(static_cast<u8>(s[j]));
 
                 pcstr binding = GetActionBinding(actionId);
                 while (binding[0])
@@ -414,6 +425,11 @@ float CGameFont::SizeOf_(const xr_wide_char* wsStr)
             if (wsStr[j] == GAME_ACTION_MARK)
             {
                 static_assert(kLASTACTION < type_max<u8>, "Modify the code to have more than 255 actions.");
+                // 2.12.6 - previous implementation:
+                // ++j;
+                // const EGameActions actionId = static_cast<EGameActions>(wsStr[j]);
+                if (j == len)
+                    break;
                 ++j;
                 const EGameActions actionId = static_cast<EGameActions>(wsStr[j]);
 

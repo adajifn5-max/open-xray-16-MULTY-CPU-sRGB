@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "anomaly_detector.h"
 #include "basemonster/base_monster.h"
 #include "restricted_object.h"

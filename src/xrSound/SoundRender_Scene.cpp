@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 
 #include "Common/LevelStructure.hpp"
 #include "xrCDB/Intersect.hpp"

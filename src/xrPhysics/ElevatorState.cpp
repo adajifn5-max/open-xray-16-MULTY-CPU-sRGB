@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "ElevatorState.h"
 #include "IClimableObject.h"
 #include "PHCharacter.h"

@@ -30,7 +30,8 @@
 
  */
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "aint.h"
 #include "jtlimits.h"
 

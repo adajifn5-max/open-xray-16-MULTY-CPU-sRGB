@@ -6,15 +6,19 @@
 // Description : editor environment suns manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_suns_manager.hpp"
 #include "editor_environment_suns_sun.hpp"
-#include "Include/editor/ide.hpp"
+// #include "Include/editor/ide.hpp"
+#include "Include/editor/ide_e.hpp"
 #include "Include/editor/property_holder_base.hpp"
 #include "Common/object_broker.h"
-#include "ide.hpp"
-#include "property_collection.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w1.hpp"
 #include "editor_environment_detail.hpp"
 
 using suns_manager = editor::environment::suns::manager;

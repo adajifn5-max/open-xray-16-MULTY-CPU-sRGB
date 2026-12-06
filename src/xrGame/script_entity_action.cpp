@@ -6,5 +6,6 @@
 //	Description : Script entity action class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_entity_action.h"

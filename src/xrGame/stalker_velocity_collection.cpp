@@ -6,7 +6,8 @@
 //	Description : Stalker velocity collection
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_velocity_collection.h"
 
 using namespace MonsterSpace;

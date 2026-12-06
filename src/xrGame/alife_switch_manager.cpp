@@ -6,7 +6,8 @@
 //	Description : ALife Simulator switch manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 #include "alife_switch_manager.h"
 #include "xrServer_Objects_ALife.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UISpawnWnd.h"
 #include "UIXmlInit.h"
 #include "Level.h"

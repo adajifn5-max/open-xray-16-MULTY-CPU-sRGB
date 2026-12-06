@@ -6,7 +6,8 @@
 //	Description : boolean property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_boolean.hpp"
 
 property_boolean::property_boolean(boolean_getter_type const& getter, boolean_setter_type const& setter)

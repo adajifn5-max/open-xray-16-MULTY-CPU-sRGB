@@ -1,7 +1,8 @@
 // XR_IOConsole.cpp: implementation of the CConsole class.
 // modify 15.05.2008 sea
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "XR_IOConsole.h"
 #include "line_edit_control.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Common/LevelStructure.hpp"
 #include "Level.h"
 #include "xrServer.h"

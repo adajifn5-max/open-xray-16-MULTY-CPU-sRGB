@@ -12,7 +12,7 @@
 #include <GameSpy/sake/sake.h>
 #include <GameSpy/sc/sc.h>
 
-#ifdef XRAY_STATIC_BUILD
+#if defined(XRAY_NO_GAMESPY) || defined(XRAY_STATIC_BUILD) // #ifdef XRAY_STATIC_BUILD
 #   define XRGAMESPY_API
 #else
 #   ifdef XRGAMESPY_EXPORTS

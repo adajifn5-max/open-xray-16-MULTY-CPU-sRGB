@@ -6,7 +6,8 @@
 //	Description : integer property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_integer.hpp"
 
 property_integer::property_integer(integer_getter_type const& getter, integer_setter_type const& setter)

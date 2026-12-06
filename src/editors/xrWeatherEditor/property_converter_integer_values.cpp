@@ -6,7 +6,8 @@
 //	Description : property converter integer values class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_converter_integer_values.hpp"
 #include "property_integer_values_value_base.hpp"
 #include "property_container.hpp"

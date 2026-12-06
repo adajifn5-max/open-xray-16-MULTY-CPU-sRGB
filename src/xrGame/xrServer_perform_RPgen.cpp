@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrServer.h"
 
 BOOL xrServer::PerformRP(CSE_Abstract* EEE)

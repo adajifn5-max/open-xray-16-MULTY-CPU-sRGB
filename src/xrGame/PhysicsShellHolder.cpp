@@ -21,7 +21,8 @@
 #include "PHCollisionDamageReceiver.h"
 #include "xrEngine/IPhysicsShell.h"
 #ifdef DEBUG
-#include "xrEngine/ObjectDump.h"
+//#include "xrEngine/ObjectDump.h"
+#include "xrEngine/ObjectDump_e.h"
 #endif
 
 CPhysicsShellHolder::CPhysicsShellHolder()

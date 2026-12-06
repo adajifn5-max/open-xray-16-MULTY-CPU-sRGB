@@ -6,7 +6,8 @@
 //	Description : Animations for monsters of biting class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "base_monster.h"
 #include "Include/xrRender/KinematicsAnimated.h"
 #include "sound_player.h"

@@ -6,7 +6,8 @@
 //	Description : float property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_float_limited.hpp"
 
 property_float_limited::property_float_limited(float_getter_type const& getter, float_setter_type const& setter,

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "PHJointDestroyInfo.h"
 #include "PhysicsCommon.h"
 #include "MathUtilsOde.h"

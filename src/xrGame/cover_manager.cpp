@@ -6,7 +6,8 @@
 //	Description : Cover manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "xrCore/Threading/ParallelFor.hpp"
 

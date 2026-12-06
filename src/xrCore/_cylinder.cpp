@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 
 #include "xrCore/_cylinder.h"
 #include "xrCommon/math_funcs_inline.h"

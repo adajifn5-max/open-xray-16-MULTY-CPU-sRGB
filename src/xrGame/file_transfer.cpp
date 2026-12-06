@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrMessages.h"
 #include "file_transfer.h"
 #include "Level.h"

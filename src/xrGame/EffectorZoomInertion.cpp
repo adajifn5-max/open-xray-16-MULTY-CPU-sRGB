@@ -2,7 +2,8 @@
 //							 приближения
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "EffectorZoomInertion.h"
 
 #define EFFECTOR_ZOOM_SECTION "zoom_inertion_effector"

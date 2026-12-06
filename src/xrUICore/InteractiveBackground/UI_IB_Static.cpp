@@ -7,7 +7,8 @@
 
 // Copyright 2005 GSC Game World
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "UI_IB_Static.h"
 
 void CUI_IB_Static::SetTextureOffset(float x, float y)

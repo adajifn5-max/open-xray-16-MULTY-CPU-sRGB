@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UITeamPanels.h"
 #include "ui/UIStatsIcon.h"
 #include "xrUICore/Windows/UIFrameLineWnd.h"

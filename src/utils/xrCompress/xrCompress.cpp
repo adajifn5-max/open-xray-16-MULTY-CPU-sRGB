@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "StdAfx_c.h"
 #include "xrCompress.h"
 
 xrCompressor::~xrCompressor()

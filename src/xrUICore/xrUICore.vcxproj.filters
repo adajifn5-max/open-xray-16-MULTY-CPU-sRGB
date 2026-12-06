@@ -81,7 +81,8 @@
     <ClCompile Include="arrow\ui_arrow.cpp">
       <Filter>arrow</Filter>
     </ClCompile>
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_u.cpp">
       <Filter>PCH</Filter>
     </ClCompile>
     <ClCompile Include="Static\UIAnimatedStatic.cpp">
@@ -238,13 +239,15 @@
     <ClCompile Include="ui_styles.cpp" />
     <ClCompile Include="ui_debug.cpp" />
     <ClCompile Include="ui_focus.cpp" />
-    <ClCompile Include="ui_export_script.cpp" />
+    <!-- <ClCompile Include="ui_export_script.cpp" /> -->
+    <ClCompile Include="ui_export_script_u.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="arrow\ui_arrow.h">
       <Filter>arrow</Filter>
     </ClInclude>
-    <ClInclude Include="pch.hpp">
+    <!-- <ClInclude Include="pch.hpp"> -->
+    <ClInclude Include="pch_u.hpp">
       <Filter>PCH</Filter>
     </ClInclude>
     <ClInclude Include="Static\UIAnimatedStatic.h">

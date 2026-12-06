@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Common/LevelGameDef.h"
 #include "xrScriptEngine/script_process.hpp"
 #include "xrServer_Objects_ALife_Monsters.h"
@@ -12,7 +13,9 @@
 #include "xrNetServer/NET_Messages.h"
 
 #include "debug_renderer.h"
+#if !defined(XRAY_NO_GAMESPY)
 #include "xrGameSpyServer.h"
+#endif
 
 #define MAPROT_LIST_NAME "maprot_list.ltx"
 string_path MAPROT_LIST = "";
@@ -773,6 +776,12 @@ void game_sv_GameState::OnEvent(NET_Packet& tNetPacket, u16 type, u32 time, Clie
 
 bool game_sv_GameState::CheckNewPlayer(xrClientData* CL)
 {
+#if defined(XRAY_NO_GAMESPY)
+    // This is the multiplayer profile-creation path; SP uses the local server.
+    if (CL)
+        m_server->SendProfileCreationError(CL, "mp_please_login");
+    return false;
+#else // Original GameSpy implementation retained for other configurations.
     xrGameSpyServer* gs_server = smart_cast<xrGameSpyServer*>(m_server);
     R_ASSERT(gs_server);
 
@@ -813,6 +822,7 @@ bool game_sv_GameState::CheckNewPlayer(xrClientData* CL)
         return false;
     }
     return true;
+#endif
 }
 
 void game_sv_GameState::OnSwitchPhase(u32 old_phase, u32 new_phase)

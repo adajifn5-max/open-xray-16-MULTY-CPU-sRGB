@@ -6,7 +6,8 @@
 //	Description : Attachment owner
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "attachment_owner.h"
 #include "attachable_item.h"
 #include "Include/xrRender/Kinematics.h"

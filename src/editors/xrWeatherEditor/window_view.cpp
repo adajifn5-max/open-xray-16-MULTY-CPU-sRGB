@@ -1,4 +1,5 @@
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "engine_include.hpp"
 #include "window_ide.h"
 #include "window_view.h"
@@ -6,7 +7,8 @@
 #include "property_container.hpp"
 #include "property_color_base.hpp"
 
-#include "resource.h"
+// #include "resource.h"
+#include "resource_w.h"
 
 #pragma comment(lib, "gdi32.lib")
 

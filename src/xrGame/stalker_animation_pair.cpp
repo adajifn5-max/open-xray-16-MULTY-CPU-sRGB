@@ -6,7 +6,8 @@
 //	Description : Stalker animation pair
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_animation_pair.h"
 #include "stalker_animation_manager.h"
 #include "stalker_animation_manager_impl.h"

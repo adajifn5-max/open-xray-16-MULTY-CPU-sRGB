@@ -7,7 +7,8 @@
 //  Copyright (C) GSC Game World - 2018
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UILoadingScreen.h"
 #include "UILoadingScreenHardcoded.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "weaponBM16.h"
 
 CWeaponBM16::~CWeaponBM16() {}

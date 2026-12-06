@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIStatsPlayerList.h"
 #include "game_cl_base.h"
 #include "game_cl_artefacthunt.h"

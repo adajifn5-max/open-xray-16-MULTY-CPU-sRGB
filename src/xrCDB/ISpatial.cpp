@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c1.h"
 
 #include "ISpatial.h"
 
@@ -6,7 +7,8 @@
 #include "xrCore/Threading/Lock.hpp"
 #include "xrCore/Threading/ScopeLock.hpp"
 
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 
 #ifdef DEBUG
 #include "xrEngine/xr_object.h"

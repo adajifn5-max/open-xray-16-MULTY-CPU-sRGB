@@ -6,7 +6,8 @@
 //	Description : Script world state script export
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 
 #include "condition_state.h"
 #include "Navigation/graph_engine_space.h"

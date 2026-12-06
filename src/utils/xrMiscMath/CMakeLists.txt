@@ -1,13 +1,16 @@
 add_library(xrMiscMath STATIC)
 
 target_sources(xrMiscMath PRIVATE
-    matrix.cpp
+    # matrix.cpp
+    matrix_m.cpp
     quaternion.cpp
     vector.cpp
     vector3d_ext.cpp
     xrMiscMath.cpp
-    pch.hpp
-    pch.cpp
+    # pch.hpp
+    pch_m.hpp
+    # pch.cpp
+    pch_m.cpp
 )
 
 target_include_directories(xrMiscMath
@@ -21,5 +24,6 @@ set_target_properties(xrMiscMath PROPERTIES
 
 target_precompile_headers(xrMiscMath
     PRIVATE
-    pch.hpp
+    # pch.hpp
+    pch_m.hpp
 )

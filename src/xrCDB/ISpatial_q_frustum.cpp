@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c1.h"
 #include "ISpatial.h"
 #include "Frustum.h"
 #include "xrCore/_fbox.h"

@@ -5,7 +5,8 @@
 // Oles - Oles Shishkovtsov
 // AlexMX - Alexander Maksimchuk
 //-----------------------------------------------------------------------------
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #include "x_ray.h"
 
@@ -29,8 +30,9 @@
 #ifdef XR_PLATFORM_WINDOWS
 #include <locale>
 
-#include "DiscordGameSDK/discord.h"
-#define USE_DISCORD_INTEGRATION
+// #include "DiscordGameSDK/discord.h"
+// #define USE_DISCORD_INTEGRATION
+// Discord integration disabled for the DX11 single-player build.
 
 #include "xrCore/Text/StringConversion.hpp"
 #endif
@@ -218,6 +220,10 @@ CApplication::CApplication(pcstr commandLine, GameModule* game, const std::array
         u32 flags = SDL_INIT_VIDEO;
         if (!strstr(commandLine, "-no_gamepad"))
             flags |= SDL_INIT_GAMECONTROLLER;
+#ifdef XR_PLATFORM_WINDOWS
+        // Native WinMain is provided by XR_3DA; SDL2main.lib is not linked.
+        SDL_SetMainReady();
+#endif
         R_ASSERT3(SDL_Init(flags) == 0, "Unable to initialize SDL", SDL_GetError());
     }
 
@@ -274,7 +280,7 @@ CApplication::CApplication(pcstr commandLine, GameModule* game, const std::array
     Console->OnDeviceInitialize();
 
     execUserScript();
-    InitializeDiscord();
+    // InitializeDiscord();
 
     TaskScheduler->Wait(createSoundDevicesList);
     Engine.Sound.Create();
@@ -432,7 +438,7 @@ int CApplication::Run()
 
         Device.ProcessFrame();
 
-        UpdateDiscordStatus();
+        // UpdateDiscordStatus();
         FrameMarkEnd(FRAME_MARK_APPLICATION_RUN);
     } // while (!SDL_QuitRequested())
 
@@ -479,7 +485,7 @@ void CApplication::SplashProc()
     }
     while (!m_should_exit.load(std::memory_order_acquire))
     {
-        UpdateDiscordStatus();
+        // UpdateDiscordStatus();
         Sleep(SPLASH_FRAMERATE);
     }
 }

@@ -12,7 +12,8 @@
     <ClInclude Include="GameMtlLib.h">
       <Filter>Kernel</Filter>
     </ClInclude>
-    <ClInclude Include="stdafx.h">
+    <!-- <ClInclude Include="stdafx.h"> -->
+    <ClInclude Include="stdafx_m.h">
       <Filter>PCH</Filter>
     </ClInclude>
   </ItemGroup>
@@ -23,7 +24,8 @@
     <ClCompile Include="GameMtlLib_Engine.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_m.cpp">
       <Filter>PCH</Filter>
     </ClCompile>
   </ItemGroup>

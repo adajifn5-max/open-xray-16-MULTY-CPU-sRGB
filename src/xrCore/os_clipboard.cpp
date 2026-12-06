@@ -8,7 +8,8 @@
 // Modified by : Xottab_DUTY
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 
 #include "os_clipboard.h"
 #include "Text/StringConversion.hpp"

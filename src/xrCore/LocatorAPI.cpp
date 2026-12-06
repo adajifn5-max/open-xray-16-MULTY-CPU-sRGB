@@ -2,7 +2,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop // huh?
 
 #if defined(XR_PLATFORM_WINDOWS)

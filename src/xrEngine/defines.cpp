@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #ifdef DEBUG
 ECORE_API bool bDebug = false;

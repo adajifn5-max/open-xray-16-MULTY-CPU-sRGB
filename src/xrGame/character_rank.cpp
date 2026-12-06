@@ -3,7 +3,8 @@
 //						ними
 //////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "character_rank.h"
 
 #define GAME_RELATIONS_SECT "game_relations"

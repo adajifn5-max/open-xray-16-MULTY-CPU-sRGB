@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "psy_dog_aura.h"
 #include "psy_dog.h"
 #include "Actor.h"

@@ -6,7 +6,8 @@
 //	Description : Script object binder
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "script_binder_object.h"
 #include "script_game_object.h"
 

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "gsc_dsigned_ltx.h"
 #include "xrCore/xr_ini.h"
 

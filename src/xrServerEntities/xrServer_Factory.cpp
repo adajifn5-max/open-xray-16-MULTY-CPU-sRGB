@@ -6,7 +6,8 @@
 //	Description : Server objects factory
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "object_factory.h"
 
 CSE_Abstract* F_entity_Create(LPCSTR section)

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_cl_deathmatch.h"
 #include "Level.h"
 #include "Actor.h"

@@ -6,7 +6,8 @@
 //	Description : Location manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "location_manager.h"
 #include "GameObject.h"
 

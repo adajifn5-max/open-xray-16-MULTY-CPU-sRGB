@@ -6,7 +6,8 @@
 //	Description : string property for shared_str implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_string_shared_str.hpp"
 #include "engine_include.hpp"
 

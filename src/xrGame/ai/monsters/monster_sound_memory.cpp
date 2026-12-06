@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "monster_sound_memory.h"
 #include "basemonster/base_monster.h"
 

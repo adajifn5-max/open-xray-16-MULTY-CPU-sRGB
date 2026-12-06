@@ -6,10 +6,12 @@
 // Description : editor environment sound channels manager class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_sound_channels_manager.hpp"
-#include "property_collection.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w1.hpp"
 #include "editor_environment_sound_channels_channel.hpp"
 #include "editor_environment_detail.hpp"
 

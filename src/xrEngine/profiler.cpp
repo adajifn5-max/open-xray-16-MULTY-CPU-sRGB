@@ -6,7 +6,8 @@
 //	Description : Profiler
 ////////////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #include "profiler.h"
 

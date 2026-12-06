@@ -6,7 +6,8 @@
 //	Description : Primary evaluation function classes
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Weapon.h"
 #include "entity_alive.h"
 #include "InventoryOwner.h"

@@ -6,7 +6,8 @@
 //	Description : Stalker base action
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_base_action.h"
 #include "ai/stalker/ai_stalker.h"
 #include "script_game_object.h"

@@ -3,7 +3,8 @@
 //						(умеет лететь, светиться и отыгрывать партиклы)
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "CustomRocket.h"
 #include "ParticlesObject.h"
 #include "xrPhysics/PhysicsShell.h"

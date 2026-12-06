@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "dTriColliderCommon.h"
 #include "xrPhysics/dcylinder/dCylinder.h"
 #include "dTriCylinder.h"

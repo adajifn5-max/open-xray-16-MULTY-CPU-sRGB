@@ -1,7 +1,8 @@
 // NET_Compressor.cpp: implementation of the NET_Compressor class.
 //
 //////////////////////////////////////////////////////////////////////
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_n.h"
 
 #include "NET_Common.h"
 #include "NET_Compressor.h"

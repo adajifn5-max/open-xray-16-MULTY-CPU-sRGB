@@ -6,7 +6,8 @@
 //	Description : car memory
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "car_memory.h"
 #include "Car.h"
 

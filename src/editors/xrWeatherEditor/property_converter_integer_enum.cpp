@@ -6,7 +6,8 @@
 //	Description : property converter integer enum class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_converter_integer_enum.hpp"
 #include "property_integer_enum_value.hpp"
 #include "property_container.hpp"

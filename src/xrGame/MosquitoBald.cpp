@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "MosquitoBald.h"
 #include "ParticlesObject.h"
 #include "Level.h"

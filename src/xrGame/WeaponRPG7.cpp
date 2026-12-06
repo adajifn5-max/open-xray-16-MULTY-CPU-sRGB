@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "WeaponRPG7.h"
 #include "xrServer_Objects_ALife_Items.h"
 #include "ExplosiveRocket.h"

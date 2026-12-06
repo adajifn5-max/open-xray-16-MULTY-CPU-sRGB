@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "HUDManager.h"
 #include "HUDTarget.h"
 #include "Actor.h"

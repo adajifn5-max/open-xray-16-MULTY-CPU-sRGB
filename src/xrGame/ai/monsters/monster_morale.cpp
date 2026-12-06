@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "monster_morale.h"
 
 void CMonsterMorale::init_external(CBaseMonster* obj) { m_object = obj; }

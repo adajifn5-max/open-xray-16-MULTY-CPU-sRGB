@@ -6,7 +6,8 @@
 //	Description : ALife monster brain class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_monster_brain.h"
 #include "Common/object_broker.h"
 #include "xrServer_Objects_ALife_Monsters.h"

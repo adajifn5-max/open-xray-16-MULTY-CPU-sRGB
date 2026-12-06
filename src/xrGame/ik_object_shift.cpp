@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ik_object_shift.h"
 #include "pose_extrapolation.h"
 #include "xrPhysics/MathUtils.h"

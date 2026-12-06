@@ -3,7 +3,8 @@
 //						(оружие и осколочные гранаты)
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "ShootingObject.h"
 

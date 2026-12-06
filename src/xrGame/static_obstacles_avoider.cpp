@@ -6,7 +6,8 @@
 //	Description : obstacles avoider
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "static_obstacles_avoider.h"
 #include "ai_space.h"
 #include "moving_objects.h"

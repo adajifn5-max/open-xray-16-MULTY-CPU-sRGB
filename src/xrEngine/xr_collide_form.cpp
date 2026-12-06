@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "IGame_Level.h"
 #include "xr_collide_form.h"
 #include "xr_object.h"
@@ -16,7 +17,8 @@ IC float DET(const Fmatrix& a)
     return ((a._11 * (a._22 * a._33 - a._23 * a._32) - a._12 * (a._21 * a._33 - a._23 * a._31) +
         a._13 * (a._21 * a._32 - a._22 * a._31)));
 }
-#include "ObjectDump.h"
+//#include "ObjectDump.h"
+#include "ObjectDump_e.h"
 #endif
 
 using namespace collide;

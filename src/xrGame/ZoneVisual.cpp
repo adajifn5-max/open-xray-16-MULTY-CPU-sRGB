@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "CustomZone.h"
 #include "Include/xrRender/KinematicsAnimated.h"
 #include "ZoneVisual.h"

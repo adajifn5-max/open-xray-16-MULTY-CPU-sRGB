@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "melee_checker.h"
 #include "basemonster/base_monster.h"
 #include "Include/xrRender/KinematicsAnimated.h"

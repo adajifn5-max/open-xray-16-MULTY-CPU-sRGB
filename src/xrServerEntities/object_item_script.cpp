@@ -8,7 +8,8 @@
 
 #include "pch_script.h"
 
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 #include "xrScriptEngine/Functor.hpp"
 
 #include "object_item_script.h"

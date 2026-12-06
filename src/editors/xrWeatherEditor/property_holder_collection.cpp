@@ -6,10 +6,12 @@
 //	Description : property holder implementation class (collection properties)
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_holder.hpp"
 #include "property_container.hpp"
-#include "property_collection.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w.hpp"
 #include "property_collection_getter.hpp"
 
 using Flobbster::Windows::Forms::PropertySpec;

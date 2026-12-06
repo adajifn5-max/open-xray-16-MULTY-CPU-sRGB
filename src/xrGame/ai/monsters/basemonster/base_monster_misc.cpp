@@ -6,7 +6,8 @@
 //	Description : Miscellanious functions for all the biting monsters
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "base_monster.h"
 #include "EntityCondition.h"
 

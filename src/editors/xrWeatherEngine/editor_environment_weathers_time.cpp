@@ -6,10 +6,12 @@
 // Description : editor environment weathers time class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_weathers_time.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_weathers_weather.hpp"
 #include "editor_environment_detail.hpp"
 #include "editor_environment_manager.hpp"

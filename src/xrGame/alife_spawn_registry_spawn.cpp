@@ -6,7 +6,8 @@
 //	Description : ALife spawn registry spawn routines
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "alife_spawn_registry.h"
 #include "Random.hpp"
 

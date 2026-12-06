@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "PHDestroyableNotificate.h"
 #include "alife_space.h"
 #include "Hit.h"

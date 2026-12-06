@@ -6,7 +6,8 @@
 //	Description : Agent member manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "agent_member_manager.h"
 #include "ai/stalker/ai_stalker.h"
 #include "Common/object_broker.h"

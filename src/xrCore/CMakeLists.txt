@@ -230,7 +230,8 @@ target_sources_grouped(
     FTimer.h
     ModuleLookup.cpp
     ModuleLookup.hpp
-    resource.h
+    # resource.h
+    resource_c.h
     xr_shortcut.h
     xrCore.cpp
     xrCore.h
@@ -357,8 +358,10 @@ target_sources_grouped(
     TARGET xrCore
     NAME "PCH"
     FILES
-    stdafx.cpp
-    stdafx.h
+    # stdafx.cpp
+    stdafx_c2.cpp
+    # stdafx.h
+    stdafx_c2.h
 )
 
 target_sources_grouped(
@@ -499,7 +502,8 @@ set_target_properties(xrCore PROPERTIES
 
 target_precompile_headers(xrCore
     PRIVATE
-    stdafx.h
+    # stdafx.h
+    stdafx_c2.h
 )
 
 if (BUILD_SHARED_LIBS)

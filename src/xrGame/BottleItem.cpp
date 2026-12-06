@@ -3,7 +3,8 @@
 // BottleItem - бутылка с напитком, которую можно разбить
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "BottleItem.h"
 #include "xrMessages.h"
 #include "entity_alive.h"

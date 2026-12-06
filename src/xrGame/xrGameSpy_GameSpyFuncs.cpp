@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrGameSpyServer.h"
 #include "xrMessages.h"
 #include "gamespy/GameSpy_QR2_callbacks.h"

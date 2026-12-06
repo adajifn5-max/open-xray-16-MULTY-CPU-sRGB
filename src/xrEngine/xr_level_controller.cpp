@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #include "xr_level_controller.h"
 #include "xr_input.h"
@@ -7,6 +8,7 @@
 
 #include "xrEngine/XR_IOConsole.h"
 #include "xrEngine/xr_ioc_cmd.h"
+#include <cctype>
 
 constexpr size_t bindings_count = kLASTACTION;
 
@@ -847,6 +849,11 @@ EGameActions GetBindedAction(int dik, EKeyContext context /*= EKeyContext::Undef
 
 ENGINE_API pcstr GetActionBinding(EGameActions action)
 {
+    // 2.12.6 - previous implementation:
+    // auto& binding = g_action_bindings[action];
+    if (static_cast<size_t>(action) >= bindings_count || !pInput)
+        return "";
+
     auto& binding = g_action_bindings[action];
 
     switch (pInput->GetCurrentInputType())
@@ -898,12 +905,50 @@ public:
         *action = 0;
         *key = 0;
 
-        sscanf(args, "%s %s", action, key);
-        if (!*action)
+        // 2.12.5 - previous implementation:
+        // sscanf(args, "%s %s", action, key);
+        // if (!*action)
+        //     return;
+        // 
+        // if (!*key)
+        //     return;
+        if (!args || m_workIdx < 0 || m_workIdx >= bindtypes_count)
+        {
+            InvalidSyntax();
             return;
+        }
 
-        if (!*key)
+        pcstr cursor = args;
+        const auto skipSpace = [&cursor]()
+        {
+            while (*cursor && std::isspace(static_cast<unsigned char>(*cursor)))
+                ++cursor;
+        };
+        const auto readToken = [&cursor, &skipSpace](pstr buffer, size_t capacity)
+        {
+            skipSpace();
+            const pcstr begin = cursor;
+            while (*cursor && !std::isspace(static_cast<unsigned char>(*cursor)))
+                ++cursor;
+            const size_t length = static_cast<size_t>(cursor - begin);
+            if (!length || length >= capacity)
+                return false;
+            CopyMemory(buffer, begin, length);
+            buffer[length] = '\0';
+            return true;
+        };
+
+        if (!readToken(action, sizeof(action)) || !readToken(key, sizeof(key)))
+        {
+            InvalidSyntax();
             return;
+        }
+        skipSpace();
+        if (*cursor)
+        {
+            InvalidSyntax();
+            return;
+        }
 
         if (!g_remapped)
         {
@@ -915,8 +960,12 @@ public:
         if (!ActionNameToPtr(action))
             return;
 
-        int actionId = ActionNameToId(action);
-        if (actionId == kNOTBINDED)
+        // 2.12.5 - previous implementation:
+        // int actionId = ActionNameToId(action);
+        // if (actionId == kNOTBINDED)
+        //     return;
+        const auto actionId = ActionNameToId(action);
+        if (static_cast<size_t>(actionId) >= bindings_count)
             return;
 
         keyboard_key* keyboard = KeynameToPtr(key);
@@ -967,8 +1016,25 @@ public:
 
     virtual void Execute(LPCSTR args)
     {
-        int actionId = ActionNameToId(args);
+        // 2.12.4 - previous implementation:
+        // int actionId = ActionNameToId(args);
+        // key_binding* binding = &g_key_bindings[actionId];
+        if (!args || !*args || m_workIdx < 0 || m_workIdx >= bindtypes_count)
+        {
+            InvalidSyntax();
+            return;
+        }
+
+        const auto actionId = ActionNameToId(args);
+        if (static_cast<size_t>(actionId) >= bindings_count)
+        {
+            InvalidSyntax();
+            return;
+        }
+
         key_binding* binding = &g_key_bindings[actionId];
+        if (!binding->m_action)
+            return;
         binding->m_keyboard[m_workIdx] = nullptr;
         TranslateBinding(g_key_bindings[actionId], g_action_bindings[actionId]);
     }

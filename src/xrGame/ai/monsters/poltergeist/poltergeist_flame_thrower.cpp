@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "poltergeist.h"
 #include "xrServerEntities/xrMessages.h"
 #include "xrAICore/Navigation/ai_object_location.h"

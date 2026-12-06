@@ -6,7 +6,8 @@
 //	Description : integer property reference implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_integer_reference.hpp"
 
 property_integer_reference::property_integer_reference(int& value) : m_value(xr_new<value_holder<int>>(value)) {}

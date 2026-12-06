@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "actor_mp_client.h"
 
 void CActorMP::DumpActiveParams(shared_str const& section_name, CInifile& dst_ini) const

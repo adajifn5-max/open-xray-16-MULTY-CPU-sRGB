@@ -10,7 +10,8 @@
 // This code shows how to evaluate envelopes in standalone programs.
 //======================================================================
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 
 #include "Envelope.hpp"

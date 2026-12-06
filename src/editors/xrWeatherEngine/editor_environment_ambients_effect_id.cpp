@@ -6,10 +6,12 @@
 // Description : editor environment ambients effect identifier class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_ambients_effect_id.hpp"
-#include "ide.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
 #include "editor_environment_effects_manager.hpp"
 
 namespace editor

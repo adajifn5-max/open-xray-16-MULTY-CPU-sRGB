@@ -22,7 +22,8 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <PreprocessorDefinitions>XRUICORE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_u.hpp</PrecompiledHeaderFile>
       <AdditionalOptions Condition="'$(EnableUnitySupport)'=='true'">/bigobj %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -86,7 +87,8 @@
     <ClInclude Include="MessageBox\UIMessageBox.h" />
     <ClInclude Include="Options\UIOptionsItem.h" />
     <ClInclude Include="Options\UIOptionsManager.h" />
-    <ClInclude Include="pch.hpp" />
+    <!-- <ClInclude Include="pch.hpp" /> -->
+    <ClInclude Include="pch_u.hpp" />
     <ClInclude Include="ProgressBar\UIDoubleProgressBar.h" />
     <ClInclude Include="ProgressBar\UIProgressBar.h" />
     <ClInclude Include="ProgressBar\UIProgressShape.h" />
@@ -147,7 +149,8 @@
     <ClCompile Include="MessageBox\UIMessageBox.cpp" />
     <ClCompile Include="Options\UIOptionsItem.cpp" />
     <ClCompile Include="Options\UIOptionsManager.cpp" />
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_u.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="ProgressBar\UIDoubleProgressBar.cpp" />
@@ -169,7 +172,8 @@
     <ClCompile Include="TabControl\UITabControl.cpp" />
     <ClCompile Include="TrackBar\UITrackBar.cpp" />
     <ClCompile Include="ui_debug.cpp" />
-    <ClCompile Include="ui_export_script.cpp" />
+    <!-- <ClCompile Include="ui_export_script.cpp" /> -->
+    <ClCompile Include="ui_export_script_u.cpp" />
     <ClCompile Include="ui_focus.cpp" />
     <ClCompile Include="ui_styles.cpp" />
     <ClCompile Include="ui_base.cpp" />

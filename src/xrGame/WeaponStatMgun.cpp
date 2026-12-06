@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "WeaponStatMgun.h"
 #include "Include/xrRender/Kinematics.h"
 #include "xrPhysics/PhysicsShell.h"

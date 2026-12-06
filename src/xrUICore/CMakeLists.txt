@@ -1,14 +1,17 @@
 add_library(xrUICore)
 
 target_sources(xrUICore PRIVATE
-    pch.cpp
-    pch.hpp
+    # pch.cpp
+    pch_u.cpp
+    # pch.hpp
+    pch_u.hpp
     ui_base.cpp
     ui_base.h
     ui_debug.cpp
     ui_debug.h
     ui_defs.h
-    ui_export_script.cpp
+    # ui_export_script.cpp
+    ui_export_script_u.cpp
     ui_focus.cpp
     ui_focus.h
     ui_styles.cpp
@@ -151,7 +154,8 @@ set_target_properties(xrUICore PROPERTIES
 
 target_precompile_headers(xrUICore
     PRIVATE
-    pch.hpp
+    # pch.hpp
+    pch_u.hpp
 )
 
 if (BUILD_SHARED_LIBS)

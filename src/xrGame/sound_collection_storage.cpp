@@ -6,7 +6,8 @@
 //	Description : sound collection storage
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrCore/StutterProfile.h"
 #include "sound_collection_storage.h"
 #include "xrSound/SoundCatalog.h"

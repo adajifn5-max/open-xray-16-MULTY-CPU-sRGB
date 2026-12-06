@@ -6,7 +6,8 @@
 //	Description : Squad hierarchy holder
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "squad_hierarchy_holder.h"
 #include "group_hierarchy_holder.h"
 #include "Common/object_broker.h"

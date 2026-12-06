@@ -6,7 +6,8 @@
 //	Description : property converter boolean values class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_converter_boolean_values.hpp"
 #include "property_boolean_values_value.hpp"
 #include "property_container.hpp"

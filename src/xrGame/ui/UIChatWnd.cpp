@@ -1,4 +1,5 @@
-#include <StdAfx.h>
+// #include <StdAfx.h>
+#include <StdAfx_g.h>
 #include "UIChatWnd.h"
 #include "UIGameLog.h"
 #include "xrUICore/EditBox/UIEditBox.h"

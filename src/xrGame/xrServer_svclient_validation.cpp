@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrServer_svclient_validation.h"
 #include "GameObject.h"
 #include "Level.h"

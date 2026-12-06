@@ -321,7 +321,10 @@ public:
         const size_t dwSize = ((implementation_type*)this)->find_chunk(ID);
         if (dwSize != 0)
         {
-            R_ASSERT(dwSize == dest_size);
+            // R_ASSERT(dwSize == dest_size);
+            // 2.13.7: a size mismatch must not continue to the copy.
+            CHECK_OR_EXIT(dwSize == dest_size,
+                "IReaderBase::r_chunk_safe: unexpected chunk size");
             r(dest, dwSize);
             return true;
         }
@@ -370,12 +373,21 @@ protected:
     size_t advance_term_string();
 
 public:
-    IC intptr_t elapsed() const { return Size - Pos; }
+    // IC intptr_t elapsed() const { return Size - Pos; }
+    // 2.13.6/7: avoid unsigned underflow.
+    IC intptr_t elapsed() const
+    {
+        CHECK_OR_EXIT(Pos <= Size, "IReader::elapsed: invalid cursor");
+        return static_cast<intptr_t>(Size - Pos);
+    }
     IC size_t tell() const { return Pos; }
     IC void seek(size_t ptr)
     {
+        // Pos = ptr;
+        // VERIFY(Pos <= Size);
+        // 2.13.7: validate the new cursor before writing it.
+        CHECK_OR_EXIT(ptr <= Size, "IReader::seek: invalid position");
         Pos = ptr;
-        VERIFY(Pos <= Size);
     }
     IC size_t length() const { return Size; }
     IC void* pointer() const { return &(data[Pos]); }
@@ -383,8 +395,12 @@ public:
     IC void* end() const { return data + Size; }
     IC void advance(size_t cnt)
     {
+        // Pos += cnt;
+        // VERIFY(Pos <= Size);
+        // 2.13.7: guard before adding; no unsigned wraparound.
+        CHECK_OR_EXIT(Pos <= Size && cnt <= Size - Pos,
+            "IReader::advance: buffer overread");
         Pos += cnt;
-        VERIFY(Pos <= Size);
     }
 
 public:

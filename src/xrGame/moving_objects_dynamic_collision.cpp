@@ -6,7 +6,8 @@
 //	Description : moving objects with dynamic objects collision, i.e. objects with predictable behaviour
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "moving_objects.h"
 #include "ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"

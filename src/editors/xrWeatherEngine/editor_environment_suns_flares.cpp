@@ -6,11 +6,13 @@
 // Description : editor environment suns flares class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_suns_flares.hpp"
 #include "Include/editor/property_holder_base.hpp"
-#include "property_collection.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w1.hpp"
 #include "editor_environment_suns_flare.hpp"
 #include "editor_environment_suns_manager.hpp"
 #include "editor_environment_manager.hpp"

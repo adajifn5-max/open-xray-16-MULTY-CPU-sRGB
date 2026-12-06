@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "flesh.h"
 #include "ai_space.h"
 #include "flesh_state_manager.h"

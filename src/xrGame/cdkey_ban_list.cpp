@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "cdkey_ban_list.h"
 #include "Common/object_broker.h"
 

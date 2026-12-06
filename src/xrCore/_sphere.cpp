@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 
 #include "_sphere.h"
 #include "xrCommon/xr_list.h"

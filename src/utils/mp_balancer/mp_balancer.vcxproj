@@ -39,7 +39,8 @@
   </ImportGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_m1.h</PrecompiledHeaderFile>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -47,16 +48,19 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_m1.h</PrecompiledHeaderFile>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="entry_point.cpp" />
+    <!-- <ClCompile Include="entry_point.cpp" /> -->
+    <ClCompile Include="entry_point_m1.cpp" />
     <ClCompile Include="iostreams_proxy.cpp" />
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_m1.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
     </ClCompile>
@@ -66,7 +70,8 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="iostreams_proxy.h" />
-    <ClInclude Include="pch.h" />
+    <!-- <ClInclude Include="pch.h" /> -->
+    <ClInclude Include="pch_m1.h" />
     <ClInclude Include="statistics_collector.hpp" />
     <ClInclude Include="tools.hpp" />
     <ClInclude Include="wpn_collection.hpp" />

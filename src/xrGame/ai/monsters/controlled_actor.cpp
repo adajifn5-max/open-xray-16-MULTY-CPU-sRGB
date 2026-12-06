@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "controlled_actor.h"
 #include "Actor.h"
 #include "xrEngine/CameraBase.h"

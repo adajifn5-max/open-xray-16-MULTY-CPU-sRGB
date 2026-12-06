@@ -39,22 +39,62 @@ void dxFontRender::OnRender(CGameFont& owner)
         owner.uFlags |= CGameFont::fsValid;
     }
 
+    // 2.12.6 - Count the glyphs which the render loop can actually emit.
+    const auto glyphCount = [&owner](pcstr text) -> u32
+    {
+        xr_wide_char wide[MAX_MB_CHARS];
+        const bool multibyte = owner.IsMultibyte();
+        const size_t len = multibyte ? mbhMulti2Wide(wide, nullptr, MAX_MB_CHARS, text) : xr_strlen(text);
+        const auto character = [&](size_t i) -> u16
+        {
+            return multibyte ? wide[i + 1] : static_cast<u8>(text[i]);
+        };
+        u32 count = 0;
+        for (size_t j = 0; j < len; ++j)
+        {
+            if (character(j) != GAME_ACTION_MARK)
+            {
+                ++count;
+                continue;
+            }
+            if (j + 1 >= len)
+                break;
+            const pcstr binding = GetActionBinding(static_cast<EGameActions>(character(++j)));
+            count += multibyte ? mbhMulti2Wide(nullptr, nullptr, 0, binding) : xr_strlen(binding);
+        }
+        return count;
+    };
+    // QuadIB uses 16-bit indices (16,384 quads). Keep the original normal batch limit.
+    const u32 maxQuads = _min(16384u, RImplementation.Vertex.GetSize() / pGeom.stride() / 4u);
+
     for (u32 i = 0; i < owner.strings.size();)
     {
         // calculate first-fit
         int count = 1;
 
-        u32 length = owner.smart_strlen(owner.strings[i].string);
-        auto [actionsCount, actionsLength] = owner.get_actions_text_length(owner.strings[i].string);
-        length += actionsLength - actionsCount * 2;
+        // 2.12.6 - previous implementation:
+        // u32 length = owner.smart_strlen(owner.strings[i].string);
+        // auto [actionsCount, actionsLength] = owner.get_actions_text_length(owner.strings[i].string);
+        // length += actionsLength - actionsCount * 2;
+        u32 length = glyphCount(owner.strings[i].string);
+        if (!length || length > maxQuads)
+        {
+            // Do not issue a zero-sized lock or overrun the dynamic buffer/QuadIB.
+            ++i;
+            continue;
+        }
 
         while ((i + count) < owner.strings.size())
         {
-            u32 L = owner.smart_strlen(owner.strings[i + count].string);
-            auto [aC, aL] = owner.get_actions_text_length(owner.strings[i].string);
-            L += aL - aC * 2;
+            // 2.12.6 - previous implementation:
+            // u32 L = owner.smart_strlen(owner.strings[i + count].string);
+            // auto [aC, aL] = owner.get_actions_text_length(owner.strings[i].string);
+            // L += aL - aC * 2;
+            // 
+            // if ((L + length) < MAX_MB_CHARS)
+            const u32 L = glyphCount(owner.strings[i + count].string);
 
-            if ((L + length) < MAX_MB_CHARS)
+            if (L <= maxQuads - length && (L + length) < MAX_MB_CHARS)
             {
                 count++;
                 length += L;
@@ -119,6 +159,11 @@ void dxFontRender::OnRender(CGameFont& owner)
                         if (wsStr[1 + j] == GAME_ACTION_MARK)
                         {
                             static_assert(kLASTACTION < type_max<u8>, "Modify the code to have more than 255 actions.");
+                            // 2.12.6 - previous implementation:
+                            // ++j;
+                            // const EGameActions actionId = static_cast<EGameActions>(wsStr[1 + j]);
+                            if (j + 1 >= len)
+                                break;
                             ++j;
                             const EGameActions actionId = static_cast<EGameActions>(wsStr[1 + j]);
 
@@ -144,8 +189,13 @@ void dxFontRender::OnRender(CGameFont& owner)
                         if (PS.string[j] == GAME_ACTION_MARK)
                         {
                             static_assert(kLASTACTION < type_max<u8>, "Modify the code to have more than 255 actions.");
+                            // 2.12.6 - previous implementation:
+                            // ++j;
+                            // const EGameActions actionId = static_cast<EGameActions>(PS.string[j]);
+                            if (j + 1 >= len)
+                                break;
                             ++j;
-                            const EGameActions actionId = static_cast<EGameActions>(PS.string[j]);
+                            const EGameActions actionId = static_cast<EGameActions>(static_cast<u8>(PS.string[j]));
 
                             pcstr binding = GetActionBinding(actionId);
 

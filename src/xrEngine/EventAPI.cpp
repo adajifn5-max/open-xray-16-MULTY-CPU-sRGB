@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "EventAPI.h"
 #include "XR_IOConsole.h"
 #include "xrCore/Threading/ScopeLock.hpp"

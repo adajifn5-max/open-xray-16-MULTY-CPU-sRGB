@@ -99,7 +99,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_w1.cpp">
       <Filter>pch</Filter>
     </ClCompile>
     <ClCompile Include="editor_environment_suns_manager.cpp">
@@ -188,7 +189,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="pch.hpp">
+    <!-- <ClInclude Include="pch.hpp"> -->
+    <ClInclude Include="pch_w1.hpp">
       <Filter>pch</Filter>
     </ClInclude>
     <ClInclude Include="editor_environment_suns_manager.hpp">
@@ -269,10 +271,12 @@
     <ClInclude Include="editor_environment_detail.hpp">
       <Filter>editor\environment\detail</Filter>
     </ClInclude>
-    <ClInclude Include="ide.hpp">
+    <!-- <ClInclude Include="ide.hpp"> -->
+    <ClInclude Include="ide_w.hpp">
       <Filter>editor\ide</Filter>
     </ClInclude>
-    <ClInclude Include="property_collection.hpp">
+    <!-- <ClInclude Include="property_collection.hpp"> -->
+    <ClInclude Include="property_collection_w1.hpp">
       <Filter>editor\property_collection</Filter>
     </ClInclude>
     <ClInclude Include="property_collection_forward.hpp">

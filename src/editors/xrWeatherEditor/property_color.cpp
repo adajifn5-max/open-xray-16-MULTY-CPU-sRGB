@@ -6,7 +6,8 @@
 //	Description : color property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_color.hpp"
 
 using XRay::Editor::color;

@@ -6,7 +6,8 @@
 // Description : editor environment suns gradient class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_suns_gradient.hpp"
 #include "Include/editor/property_holder_base.hpp"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_cl_teamdeathmatch.h"
 #include "xrMessages.h"
 #include "Level.h"

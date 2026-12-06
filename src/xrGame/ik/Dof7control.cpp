@@ -30,7 +30,8 @@
   MODIFICATIONS.
 
  */
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Dof7control.h"
 #include "mathTrig.h"
 

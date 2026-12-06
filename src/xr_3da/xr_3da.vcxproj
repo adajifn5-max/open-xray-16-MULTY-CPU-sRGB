@@ -37,6 +37,8 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
+      <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
+      <PrecompiledHeaderFile>stdafx_d.h</PrecompiledHeaderFile>
     </ClCompile>
     <Link>
       <ProgramDatabaseFile>$(OutDir)$(ProjectName).pdb</ProgramDatabaseFile>
@@ -48,8 +50,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="entry_point.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="entry_point.cpp" /> -->
+    <ClCompile Include="entry_point_d.cpp" />
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_d.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>
@@ -63,9 +67,11 @@
     <ProjectReference Include="$(SolutionDir)Layers\xrAPI\xrAPI.vcxproj">
       <Project>{1daec516-e52c-4a3c-a4da-ae3553e6e0f8}</Project>
     </ProjectReference>
+    <!-- OpenGL disabled for the Windows x64 DX11 build.
     <ProjectReference Include="..\Layers\xrRenderPC_GL\xrRender_GL.vcxproj">
       <Project>{2c5af8c8-96a6-45b2-860b-5e9c9911ddd6}</Project>
     </ProjectReference>
+    -->
     <ProjectReference Include="..\Layers\xrRenderPC_R4\xrRender_R4.vcxproj">
       <Project>{ac9b12ed-a2d7-4337-a981-5bd8430e96d8}</Project>
     </ProjectReference>
@@ -74,8 +80,10 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="resource.h" />
-    <ClInclude Include="stdafx.h" />
+    <!-- <ClInclude Include="resource.h" /> -->
+    <ClInclude Include="resource_d.h" />
+    <!-- <ClInclude Include="stdafx.h" /> -->
+    <ClInclude Include="stdafx_d.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="resource.rc" />
@@ -108,12 +116,16 @@
     <CopyFileToFolders Include="..\..\Externals\AGS_SDK\ags_lib\lib\amd_ags_$(PlatformShortName).dll">
       <FileType>Document</FileType>
     </CopyFileToFolders>
+    <!--
     <CopyFileToFolders Include="..\..\sdk\binaries\$(PlatformShortName)\discord_game_sdk.dll">
       <FileType>Document</FileType>
     </CopyFileToFolders>
+    -->
+    <!--
     <CopyFileToFolders Include="..\..\sdk\binaries\$(PlatformShortName)\AnselSDK$(PlatformArchitecture).dll">
       <FileType>Document</FileType>
     </CopyFileToFolders>
+    -->
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="..\OpenXRay.natvis" />

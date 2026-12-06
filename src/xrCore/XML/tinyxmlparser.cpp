@@ -21,7 +21,8 @@ must not be misrepresented as being the original software.
 3. This notice may not be removed or altered from any source
 distribution.
 */
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 
 #include <ctype.h>
 #include <stddef.h>

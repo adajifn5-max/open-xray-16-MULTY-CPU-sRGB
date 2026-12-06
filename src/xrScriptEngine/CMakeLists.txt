@@ -48,8 +48,10 @@ target_sources_grouped(
     TARGET xrScriptEngine
     NAME "Kernel"
     FILES
-    pch.cpp
-    pch.hpp
+    # pch.cpp
+    pch_s.cpp
+    # pch.hpp
+    pch_s.hpp
     xrScriptEngine.cpp
     xrScriptEngine.hpp
 )
@@ -116,7 +118,8 @@ set_target_properties(xrScriptEngine PROPERTIES
 
 target_precompile_headers(xrScriptEngine
     PRIVATE
-    pch.hpp
+    # pch.hpp
+    pch_s.hpp
 )
 
 if (BUILD_SHARED_LIBS)

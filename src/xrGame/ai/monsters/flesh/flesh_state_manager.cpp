@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai/monsters/flesh/flesh.h"
 #include "ai/monsters/flesh/flesh_state_manager.h"
 #include "ai/monsters/control_animation_base.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "chimera.h"
 #include "chimera_state_manager.h"
 #include "detail_path_manager.h"

@@ -4,7 +4,8 @@
 #include <mutex>
 #include <array>
 
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 
 struct SDL_Window;
 struct SDL_Surface;

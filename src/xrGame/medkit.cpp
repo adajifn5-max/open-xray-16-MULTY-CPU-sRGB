@@ -3,7 +3,8 @@
 // Medkit - аптечка, повышающая здоровье
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 
 #include "medkit.h"
 #include "xrPhysics/PhysicsShell.h"

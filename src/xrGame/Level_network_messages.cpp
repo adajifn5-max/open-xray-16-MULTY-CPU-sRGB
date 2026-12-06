@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Entity.h"
 #include "xrServer_Objects.h"
 #include "Level.h"
@@ -333,7 +334,13 @@ void CLevel::ClientReceive()
         case M_SAVE_GAME: { ClientSave();
         }
         break;
-        case M_GAMESPY_CDKEY_VALIDATION_CHALLENGE: { OnGameSpyChallenge(P);
+        case M_GAMESPY_CDKEY_VALIDATION_CHALLENGE: {
+#if defined(XRAY_NO_GAMESPY)
+            // The online protocol is unavailable. Do not produce a fake response.
+            Msg("! Ignoring unsupported GameSpy challenge in single-player build");
+#else
+            OnGameSpyChallenge(P);
+#endif
         }
         break;
         case M_AUTH_CHALLENGE:

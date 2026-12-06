@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "death_anims.h"
 #include "Include/xrRender/KinematicsAnimated.h"
 #include "entity_alive.h"

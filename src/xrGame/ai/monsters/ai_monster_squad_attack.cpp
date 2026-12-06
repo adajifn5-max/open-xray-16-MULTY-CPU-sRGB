@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai_monster_squad.h"
 #include "Entity.h"
 #include "entity_alive.h"

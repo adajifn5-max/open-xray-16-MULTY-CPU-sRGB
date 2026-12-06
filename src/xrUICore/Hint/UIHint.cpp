@@ -5,7 +5,8 @@
 //	Description : UI Hint (for UIHintWindow) window class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "UIHint.h"
 
 #include "Static/UIStatic.h"

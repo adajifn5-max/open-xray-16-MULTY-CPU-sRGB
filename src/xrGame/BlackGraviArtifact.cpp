@@ -4,7 +4,8 @@
 // такой же как и обычный, но при получении хита
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "BlackGraviArtifact.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "entity_alive.h"

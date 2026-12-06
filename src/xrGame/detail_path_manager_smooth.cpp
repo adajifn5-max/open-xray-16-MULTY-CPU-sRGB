@@ -6,7 +6,8 @@
 //	Description : Detail path manager criteria path builder
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "detail_path_manager.h"
 #include "ai_space.h"
 #include "xrEngine/profiler.h"

@@ -278,8 +278,10 @@ target_sources_grouped(
     TARGET xrAICore
     NAME "Kernel"
     FILES
-    pch.cpp
-    pch.hpp
+    # pch.cpp
+    pch_a.cpp
+    # pch.hpp
+    pch_a.hpp
 )
 
 
@@ -310,7 +312,8 @@ set_target_properties(xrAICore PROPERTIES
 
 target_precompile_headers(xrAICore
     PRIVATE
-    pch.hpp
+    # pch.hpp
+    pch_a.hpp
 )
 
 if (BUILD_SHARED_LIBS)

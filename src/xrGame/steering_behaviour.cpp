@@ -6,7 +6,8 @@
 //	Description : steering behaviour classes
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "steering_behaviour.h"
 
 //----------------------------------------------------------

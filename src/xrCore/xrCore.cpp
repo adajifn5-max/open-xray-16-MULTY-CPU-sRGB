@@ -1,6 +1,7 @@
 // xrCore.cpp : Defines the entry point for the DLL application.
 //
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 
 #if defined(XR_PLATFORM_WINDOWS)
@@ -411,9 +412,13 @@ void SDLLogOutput(void* /*userdata*/, int category, SDL_LogPriority priority, co
     }
 
     static constexpr pcstr format = "%c [sdl][%s][%s]: %s";
-    const size_t size = sizeof(mark) + sizeof(from) + sizeof(type) + sizeof(format) + sizeof(message);
-    pstr buf = (pstr)xr_alloca(size);
-
-    xr_sprintf(buf, size, format, mark, from, type, message);
-    Log(buf);
+    // 2.12.3 - previous implementation:
+    // const size_t size = sizeof(mark) + sizeof(from) + sizeof(type) + sizeof(format) + sizeof(message);
+    // pstr buf = (pstr)xr_alloca(size);
+    // 
+    // xr_sprintf(buf, size, format, mark, from, type, message);
+    // Log(buf);
+    // Msg uses bounded formatting (including the terminating zero).
+    // Keep SDL diagnostics on the existing synchronized logging path.
+    Msg(format, mark, from, type, message ? message : "");
 }

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai/monsters/pseudodog/psy_dog.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "ai_space.h"

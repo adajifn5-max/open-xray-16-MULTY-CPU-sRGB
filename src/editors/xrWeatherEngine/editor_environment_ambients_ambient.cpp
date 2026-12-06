@@ -6,11 +6,14 @@
 // Description : editor environment ambients ambient class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w1.hpp"
 
 #include "editor_environment_ambients_ambient.hpp"
-#include "ide.hpp"
-#include "property_collection.hpp"
+// #include "ide.hpp"
+#include "ide_w.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w1.hpp"
 #include "editor_environment_ambients_effect_id.hpp"
 #include "editor_environment_ambients_sound_id.hpp"
 #include "editor_environment_ambients_manager.hpp"

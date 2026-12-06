@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "WeaponBinoculars.h"
 
 #include "xrEngine/CustomHUD.h"

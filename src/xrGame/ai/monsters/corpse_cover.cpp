@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "corpse_cover.h"
 #include "cover_point.h"
 #include "ai_space.h"

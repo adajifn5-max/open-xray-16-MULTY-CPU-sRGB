@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "player_account.h"
 #include "MainMenu.h"
 #include "login_manager.h"

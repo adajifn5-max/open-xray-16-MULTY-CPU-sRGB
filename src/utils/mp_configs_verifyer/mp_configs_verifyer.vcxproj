@@ -30,26 +30,36 @@
   </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
-      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_m2.h</PrecompiledHeaderFile>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="configs_common.cpp" />
-    <ClCompile Include="configs_dump_verifyer.cpp" />
-    <ClCompile Include="entry_point.cpp" />
-    <ClCompile Include="mp_config_sections.cpp" />
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="configs_common.cpp" /> -->
+    <ClCompile Include="configs_common_m2.cpp" />
+    <!-- <ClCompile Include="configs_dump_verifyer.cpp" /> -->
+    <ClCompile Include="configs_dump_verifyer_m2.cpp" />
+    <!-- <ClCompile Include="entry_point.cpp" /> -->
+    <ClCompile Include="entry_point_m2.cpp" />
+    <!-- <ClCompile Include="mp_config_sections.cpp" /> -->
+    <ClCompile Include="mp_config_sections_m2.cpp" />
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_m2.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="configs_common.h" />
-    <ClInclude Include="configs_dump_verifyer.h" />
-    <ClInclude Include="mp_config_sections.h" />
-    <ClInclude Include="pch.h" />
+    <!-- <ClInclude Include="configs_common.h" /> -->
+    <ClInclude Include="configs_common_m2.h" />
+    <!-- <ClInclude Include="configs_dump_verifyer.h" /> -->
+    <ClInclude Include="configs_dump_verifyer_m2.h" />
+    <!-- <ClInclude Include="mp_config_sections.h" /> -->
+    <ClInclude Include="mp_config_sections_m2.h" />
+    <!-- <ClInclude Include="pch.h" /> -->
+    <ClInclude Include="pch_m2.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(SolutionDir)xrCore\xrCore.vcxproj">

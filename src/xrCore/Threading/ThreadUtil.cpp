@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "ThreadUtil.h"
 
 #if defined(XR_PLATFORM_POSIX)

@@ -3,6 +3,7 @@
 
 #include "ResourceManager.h"
 #include "Blender.h"
+#include <cstring>
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -100,8 +101,15 @@ void CResourceManager::OnDeviceCreate(IReader* F)
 
         while ((chunk = fs->open_chunk(chunk_id)) != nullptr)
         {
+            // CBlender_DESC desc;
+            // chunk->r(&desc, sizeof(desc));
+            // 2.13.7: validate the descriptor before creating a blender or using its name.
             CBlender_DESC desc;
+            CHECK_OR_EXIT(chunk->elapsed() >= static_cast<intptr_t>(sizeof(desc)),
+                "shaders.xr: truncated blender descriptor");
             chunk->r(&desc, sizeof(desc));
+            CHECK_OR_EXIT(std::memchr(desc.cName, 0, sizeof(desc.cName)) != nullptr,
+                "shaders.xr: unterminated blender name");
             if (IBlender* B = IBlender::Create(desc.CLS))
             {
 #ifndef MASTER_GOLD
@@ -146,7 +154,11 @@ void CResourceManager::OnDeviceCreate(LPCSTR shName)
     string32 ID = "shENGINE";
     string32 id;
     IReader* F = FS.r_open(shName);
-    R_ASSERT2(F, shName);
+    // R_ASSERT2(F, shName);
+    // F->r(&id, 8);
+    // 2.13.7: reject missing or truncated libraries before reading.
+    CHECK_OR_EXIT(F, shName);
+    CHECK_OR_EXIT(F->elapsed() >= 8, "shaders.xr: truncated library header");
     F->r(&id, 8);
     if (0 == strncmp(id, ID, 8))
     {

@@ -6,7 +6,8 @@
 //	Description : vec3f property reference implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_vec3f_reference.hpp"
 
 using XRay::Editor::vec3f;

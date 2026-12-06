@@ -243,7 +243,8 @@
     <ClInclude Include="gamespy_sake.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="profile_data_types.h">
+    <!-- <ClInclude Include="profile_data_types.h"> -->
+    <ClInclude Include="profile_data_types_m3.h">
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="profile_printer.h">
@@ -261,7 +262,8 @@
     <ClInclude Include="sake_worker.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="threads.h">
+    <!-- <ClInclude Include="threads.h"> -->
+    <ClInclude Include="threads_m3.h">
       <Filter>src</Filter>
     </ClInclude>
   </ItemGroup>
@@ -467,7 +469,8 @@
     <ClCompile Include="atlas_stalkercoppc_v1.c">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="entry_point.cpp">
+    <!-- <ClCompile Include="entry_point.cpp"> -->
+    <ClCompile Include="entry_point_m3.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="gamespy_sake.cpp">

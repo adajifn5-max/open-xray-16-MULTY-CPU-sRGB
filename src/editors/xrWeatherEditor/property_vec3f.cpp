@@ -6,7 +6,8 @@
 //	Description : vec3f property implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_vec3f.hpp"
 
 using XRay::Editor::vec3f;

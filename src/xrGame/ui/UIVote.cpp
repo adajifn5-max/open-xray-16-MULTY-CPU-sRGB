@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIVote.h"
 #include "xrUICore/Static/UIStatic.h"
 #include "xrUICore/Buttons/UI3tButton.h"

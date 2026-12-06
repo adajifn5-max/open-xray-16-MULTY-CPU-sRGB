@@ -6,7 +6,8 @@
 //	Description : Text tree for onscreen debugging
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "debug_text_tree.h"
 #include "Level.h"
 #include "xrUICore/ui_base.h"

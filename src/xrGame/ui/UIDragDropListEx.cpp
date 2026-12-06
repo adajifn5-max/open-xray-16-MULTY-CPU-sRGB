@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIDragDropListEx.h"
 #include "xrUICore/ScrollBar/UIScrollBar.h"
 #include "Common/object_broker.h"

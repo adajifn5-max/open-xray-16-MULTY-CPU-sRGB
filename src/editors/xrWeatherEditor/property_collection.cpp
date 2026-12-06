@@ -6,8 +6,10 @@
 //	Description : property collection class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
-#include "property_collection.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
+// #include "property_collection.hpp"
+#include "property_collection_w.hpp"
 #include "property_collection_enumerator.hpp"
 #include "property_holder.hpp"
 #include "property_container.hpp"

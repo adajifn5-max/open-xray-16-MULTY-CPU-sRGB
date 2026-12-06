@@ -6,7 +6,8 @@
 //	Description : property integer values value class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_integer_values_value.hpp"
 
 using System::String;

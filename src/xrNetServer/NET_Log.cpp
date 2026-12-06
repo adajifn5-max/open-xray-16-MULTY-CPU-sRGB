@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_n.h"
 #include "NET_Log.h"
 #include "xrCore/Threading/Lock.hpp"
 //---------------------------------------------------------

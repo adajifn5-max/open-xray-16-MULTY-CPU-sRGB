@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "Include/xrRender/DrawUtils.h"
 #include "Render.h"
 #include "xrCDB/xrXRC.h"

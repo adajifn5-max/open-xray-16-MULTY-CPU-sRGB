@@ -1,5 +1,6 @@
 //---------------------------------------------------------------------------
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #pragma hdrstop
 
 #include "LightAnimLibrary.h"

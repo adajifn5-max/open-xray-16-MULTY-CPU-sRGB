@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_sv_mp.h"
 #include "xrServer.h"
 #include "xrMessages.h"
@@ -18,7 +19,9 @@
 #include "MPPlayersBag.h"
 #include "WeaponKnife.h"
 #include "game_cl_base_weapon_usage_statistic.h"
+#if !defined(XRAY_NO_GAMESPY)
 #include "xrGameSpyServer.h"
+#endif
 #include "xrNetServer/NET_Messages.h"
 #include "xrCore/xr_token.h"
 
@@ -1898,6 +1901,9 @@ void game_sv_mp::RejectGameItem(CSE_Abstract* entity)
 
 void game_sv_mp::DumpOnlineStatistic()
 {
+#if defined(XRAY_NO_GAMESPY)
+    // Online statistics are unavailable in this build.
+#else // Original GameSpy implementation retained for other configurations.
     xrGameSpyServer* srv = smart_cast<xrGameSpyServer*>(m_server);
 
     string_path fn;
@@ -1966,6 +1972,7 @@ void game_sv_mp::DumpOnlineStatistic()
     tmp_functor.player_index = 0;
     m_server->ForEachClientDo(tmp_functor);
     WriteGameState(ini, current_section.c_str(), false);
+#endif
 }
 
 void game_sv_mp::WritePlayerStats(CInifile& ini, LPCSTR sect, xrClientData* pCl)
@@ -2073,6 +2080,9 @@ bool game_sv_mp::CheckStatisticsReady()
 
 void game_sv_mp::StartToDumpStatistics()
 {
+#if defined(XRAY_NO_GAMESPY)
+    // No online statistics session in this build.
+#else // Original GameSpy implementation retained for other configurations.
     if (!g_sv_mp_iDumpStatsPeriod)
         return;
 
@@ -2089,6 +2099,7 @@ void game_sv_mp::StartToDumpStatistics()
     xr_strcat(round_statistics_dump_fn, DELIMITER "games" DELIMITER "dmp");
     xr_strcat(round_statistics_dump_fn, t_stamp);
     xr_strcat(round_statistics_dump_fn, ".ltx");
+#endif
 }
 
 void game_sv_mp::StopToDumpStatistics()
@@ -2273,6 +2284,9 @@ void game_sv_mp::SetCanOpenBuyMenu(ClientID id)
 
 void game_sv_mp::OnPlayerChangeName(NET_Packet& P, ClientID sender)
 {
+#if defined(XRAY_NO_GAMESPY)
+    // Multiplayer name changes are unavailable in this build.
+#else // Original GameSpy implementation retained for other configurations.
     string1024 received_name = "";
     P.r_stringZ_s(received_name);
     string256 NewName;
@@ -2323,4 +2337,5 @@ void game_sv_mp::OnPlayerChangeName(NET_Packet& P, ClientID sender)
     Game().m_WeaponUsageStatistic->ChangePlayerName(old_name.c_str(), ps->getName());
 
     signal_Syncronize();
+#endif
 };

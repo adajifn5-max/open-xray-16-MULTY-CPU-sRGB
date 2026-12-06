@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "poltergeist.h"
 #include "poltergeist_state_manager.h"
 

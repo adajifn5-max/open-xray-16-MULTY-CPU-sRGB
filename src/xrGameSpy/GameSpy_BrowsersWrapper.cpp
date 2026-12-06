@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_g1.h"
 #include "GameSpy_BrowsersWrapper.h"
 #include "xrCommon/xr_array.h"
 #include "xrCore/Threading/ScopeLock.hpp"

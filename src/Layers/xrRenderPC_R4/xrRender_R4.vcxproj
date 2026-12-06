@@ -98,7 +98,8 @@
     <ClInclude Include="..\xrRenderDX11\StateManager\dx11StateCache.h" />
     <ClInclude Include="..\xrRenderDX11\StateManager\dx11StateCacheImpl.h" />
     <ClInclude Include="..\xrRenderDX11\StateManager\dx11StateManager.h" />
-    <ClInclude Include="..\xrRenderDX11\CommonTypes.h" />
+    <!-- <ClInclude Include="..\xrRenderDX11\CommonTypes.h" /> -->
+    <ClInclude Include="..\xrRenderDX11\CommonTypes_r.h" />
     <ClInclude Include="..\xrRender\Animation.h" />
     <ClInclude Include="..\xrRender\Blender.h" />
     <ClInclude Include="..\xrRender\Blender_CLSID.h" />
@@ -226,7 +227,8 @@
     <ClInclude Include="..\xrRender\blenders\blender_luminance.h" />
     <ClInclude Include="..\xrRender\blenders\blender_ssao.h" />
     <ClInclude Include="..\xrRender_R2\r2.h" />
-    <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h" />
+    <!-- <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h" /> -->
+    <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks_old.h" />
     <ClInclude Include="..\xrRender_R2\r2_R_sun_support.h" />
     <ClInclude Include="..\xrRender_R2\r2_types.h" />
     <ClInclude Include="..\xrRender_R2\SMAP_Allocator.h" />
@@ -420,7 +422,8 @@
     <ClCompile Include="..\xrRender_R2\r3_rendertarget_phase_ssao.cpp" />
     <ClCompile Include="..\xrRender_R2\r3_R_rain.cpp" />
     <ClCompile Include="..\xrRender_R2\render_phase_sun.cpp" />
-    <ClCompile Include="..\xrRender_R2\render_phase_sun_old.cpp" />
+    <!-- <ClCompile Include="..\xrRender_R2\render_phase_sun_old.cpp" /> -->
+    <ClCompile Include="..\xrRender_R2\render_phase_sun_classic.cpp" />
     <ClCompile Include="..\xrRender\blenders\dx11HDAOCSBlender.cpp" />
     <ClCompile Include="..\xrRender\blenders\dx11MinMaxSMBlender.cpp" />
     <ClCompile Include="..\xrRender\light_GI.cpp" />
@@ -430,7 +433,8 @@
     <ClCompile Include="..\xrRender\light_vis.cpp" />
     <ClCompile Include="r4_rendertarget_build_textures.cpp" />
     <ClCompile Include="r4_rendertarget_u_set_rt.cpp" />
-    <ClCompile Include="r2_test_hw.cpp" />
+    <!-- <ClCompile Include="r2_test_hw.cpp" /> -->
+    <ClCompile Include="r2_test_hw_r.cpp" />
     <ClCompile Include="r4_rendertarget_accum_direct.cpp" />
     <ClCompile Include="r4_rendertarget_phase_combine.cpp" />
     <ClCompile Include="r4_rendertarget_phase_hdao.cpp" />
@@ -438,7 +442,8 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="R_Backend_LOD.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <!-- <ClCompile Include="stdafx.cpp"> -->
+    <ClCompile Include="stdafx_r.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="xrRender_R4.cpp" />

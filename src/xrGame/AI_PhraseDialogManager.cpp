@@ -5,7 +5,8 @@
 //
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "AI_PhraseDialogManager.h"
 #include "PhraseDialog.h"
 #include "InventoryOwner.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "controller_direction.h"
 #include "controller.h"
 #include "game_object_space.h"

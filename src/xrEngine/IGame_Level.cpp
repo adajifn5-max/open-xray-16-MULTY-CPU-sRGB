@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "IGame_Level.h"
 #include "xrSound/SoundCatalog.h"
 #include "IGame_Persistent.h"

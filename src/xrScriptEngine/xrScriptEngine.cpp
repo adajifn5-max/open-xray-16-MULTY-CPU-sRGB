@@ -1,4 +1,5 @@
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_s.hpp"
 #include "xrScriptEngine.hpp"
 
 size_t luabind_it_distance(luabind::iterator first, const luabind::iterator& last)

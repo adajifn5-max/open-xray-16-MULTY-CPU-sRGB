@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 #include "xrCore/SoundProfileLite.h" //gpt code
 #include "Include/xrAPI/xrAPI.h"
 #include "Common/LevelStructure.hpp"

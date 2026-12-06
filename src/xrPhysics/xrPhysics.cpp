@@ -1,7 +1,8 @@
 // xrPhysics.cpp : Defines the entry point for the DLL application.
 //
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "xrPhysics.h"
 #include <ode/memory.h>
 

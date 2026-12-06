@@ -1,10 +1,13 @@
 add_executable(xr_3da)
 
 target_sources(xr_3da PRIVATE
-    entry_point.cpp
-    stdafx.h
+    # entry_point.cpp
+    entry_point_d.cpp
+    # stdafx.h
+    stdafx_d.h
 
-    resource.h
+    # resource.h
+    resource_d.h
     resource.rc
 
     splash_oxr.bmp

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIStatsPlayerInfo.h"
 #include "xrUICore/Static/UIStatic.h"
 #include "game_cl_base.h"

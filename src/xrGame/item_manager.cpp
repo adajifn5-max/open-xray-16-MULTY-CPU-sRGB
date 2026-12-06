@@ -6,7 +6,8 @@
 //	Description : Item manager
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "item_manager.h"
 #include "inventory_item.h"
 #include "CustomMonster.h"

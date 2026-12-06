@@ -6,7 +6,8 @@
 //	Description : Space restriction composition
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "space_restriction_composition.h"
 #include "space_restriction_holder.h"
 #include "space_restriction_bridge.h"

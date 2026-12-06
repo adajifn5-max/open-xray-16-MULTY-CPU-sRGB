@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ai/monsters/control_path_builder_base.h"
 #include "cover_point.h"
 #include "cover_manager.h"

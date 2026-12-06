@@ -6,7 +6,8 @@
 //	Description : property file name value shared_str class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_file_name_value_shared_str.hpp"
 
 using System::String;

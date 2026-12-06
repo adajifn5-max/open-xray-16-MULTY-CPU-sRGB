@@ -17,7 +17,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="StdAfx.h">
+    <!-- <ClInclude Include="StdAfx.h"> -->
+    <ClInclude Include="StdAfx_c.h">
       <Filter>Main</Filter>
     </ClInclude>
     <ClInclude Include="xrCompress.h">

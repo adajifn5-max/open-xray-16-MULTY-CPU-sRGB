@@ -6,7 +6,8 @@
 //
 // copyright 2005 GSC Game World
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_u.hpp"
 #include "Buttons/UI3tButton.h"
 #include "Windows/UIFrameLineWnd.h"
 #include "Lines/UILines.h"

@@ -246,7 +246,8 @@ target_sources(xrRender_GL PRIVATE
     ../xrRender/blenders/Blender_Editor_Wire.h
     #../xrRender/blenders/Blender_LaEmB.cpp
     #../xrRender/blenders/Blender_LaEmB.h
-    ../xrRender/blenders/blender_light_direct_cascade.cpp
+    # ../xrRender/blenders/blender_light_direct_cascade.cpp
+    ../xrRender/blenders/blender_light_direct_cascade_old.cpp
     ../xrRender/blenders/blender_light_direct_cascade.h
     ../xrRender/blenders/blender_light_direct.cpp
     ../xrRender/blenders/blender_light_direct.h
@@ -322,7 +323,8 @@ target_sources(xrRender_GL PRIVATE
     ../xrRender_R2/r2_rendertarget_phase_luminance.cpp
     ../xrRender_R2/r2_rendertarget_phase_PP.cpp
     ../xrRender_R2/r2_rendertarget_phase_smap_S.cpp
-    ../xrRender_R2/r2_rendertarget_wallmarks.h
+    # ../xrRender_R2/r2_rendertarget_wallmarks.h
+    ../xrRender_R2/r2_rendertarget_wallmarks_old.h
     ../xrRender_R2/r2_types.h
     ../xrRender_R2/r3_R_rain.cpp
     ../xrRender_R2/r3_rendertarget_accum_point.cpp

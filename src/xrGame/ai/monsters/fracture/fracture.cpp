@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "fracture.h"
 #include "fracture_state_manager.h"
 #include "ai/monsters/monster_velocity_space.h"

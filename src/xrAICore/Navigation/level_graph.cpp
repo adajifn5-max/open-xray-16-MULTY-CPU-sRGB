@@ -6,7 +6,8 @@
 //	Description : Level graph
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 #include "level_graph.h"
 #include "xrEngine/profiler.h"
 

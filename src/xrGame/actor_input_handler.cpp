@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "actor_input_handler.h"
 #include "Actor.h"
 #include "Level.h"

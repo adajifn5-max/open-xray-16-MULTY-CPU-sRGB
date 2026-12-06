@@ -1,6 +1,7 @@
 #pragma once
 
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 #include "xrCDB/Frustum.h"
 #include "xrCDB/ISpatial.h"
 #include "vis_common.h"

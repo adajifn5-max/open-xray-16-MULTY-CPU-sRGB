@@ -6,7 +6,8 @@
 //	Description : Level graph debug functions
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "LevelGraphDebugRender.hpp"
 #ifdef DEBUG
 #include "xrAICore/Navigation/game_graph.h"

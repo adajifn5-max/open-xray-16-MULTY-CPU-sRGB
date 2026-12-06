@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 #include "xrCore/StutterProfile.h"
 #include <cstdio>
 #include "PHActivationShape.h"

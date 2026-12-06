@@ -3,7 +3,8 @@
 // класс, описывающий фразу (элемент диалога)
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Phrase.h"
 
 #include "ai_space.h"

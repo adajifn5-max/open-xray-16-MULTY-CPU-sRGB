@@ -1,7 +1,8 @@
 #pragma once
 
 #pragma warning(disable:4995)
-#include "xrEngine/stdafx.h"
+// #include "xrEngine/stdafx.h"
+#include "xrEngine/stdafx_e.h"
 #pragma warning(default:4995)
 #pragma warning(disable:4714)
 #pragma warning( 4 : 4018 )

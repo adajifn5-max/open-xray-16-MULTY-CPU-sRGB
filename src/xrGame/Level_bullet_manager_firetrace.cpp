@@ -3,7 +3,8 @@
 //								(для просчета столкновений и их визуализации)
 //////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "Level_Bullet_Manager.h"
 #include "Entity.h"
 #include "xrMaterialSystem/GameMtlLib.h"

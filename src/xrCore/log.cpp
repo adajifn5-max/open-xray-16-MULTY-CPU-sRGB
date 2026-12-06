@@ -1,8 +1,10 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 
 #include <time.h>
-#include "resource.h"
+// #include "resource.h"
+#include "resource_c.h"
 #include "log.h"
 #include "xrCore/Threading/Lock.hpp"
 #include "xrCore/Threading/ScopeLock.hpp"

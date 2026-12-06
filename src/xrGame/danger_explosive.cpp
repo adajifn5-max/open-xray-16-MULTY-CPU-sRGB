@@ -6,7 +6,8 @@
 //	Description : Danger explosive class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "danger_explosive.h"
 #include "GameObject.h"
 #include "Explosive.h"

@@ -6,7 +6,8 @@
 //	Description : collection property converter implementation class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_collection_converter.hpp"
 
 using System::Object;

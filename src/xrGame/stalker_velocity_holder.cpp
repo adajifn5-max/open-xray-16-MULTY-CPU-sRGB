@@ -6,7 +6,8 @@
 //	Description : Stalker velocity holder inline functions
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "stalker_velocity_holder.h"
 #include "Common/object_broker.h"
 #include "stalker_velocity_collection.h"

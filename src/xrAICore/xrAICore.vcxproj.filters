@@ -357,7 +357,8 @@
     <ClInclude Include="AISpaceBase.hpp">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="pch.hpp">
+    <!-- <ClInclude Include="pch.hpp"> -->
+    <ClInclude Include="pch_a.hpp">
       <Filter>Kernel</Filter>
     </ClInclude>
     <ClInclude Include="Navigation\level_graph_manager.h">
@@ -398,7 +399,8 @@
     <ClCompile Include="AISpaceBase.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_a.cpp">
       <Filter>Kernel</Filter>
     </ClCompile>
   </ItemGroup>

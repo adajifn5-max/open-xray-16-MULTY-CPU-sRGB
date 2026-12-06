@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 #include "Feel_Vision.h"
 #include "Render.h"
 #include "xr_object.h"

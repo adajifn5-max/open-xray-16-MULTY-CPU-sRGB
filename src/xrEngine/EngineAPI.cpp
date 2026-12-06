@@ -3,7 +3,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_e.h"
 
 #include "EngineAPI.h"
 #include "XR_IOConsole.h"

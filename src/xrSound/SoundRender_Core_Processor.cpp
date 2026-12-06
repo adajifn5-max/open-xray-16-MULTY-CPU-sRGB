@@ -1,6 +1,8 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 
-#include "xrEngine/Engine.h"
+// #include "xrEngine/Engine.h"
+#include "xrEngine/Engine_e.h"
 #include "xrEngine/GameFont.h"
 #include "xrEngine/PerformanceAlert.hpp"
 #include "xrCDB/Intersect.hpp"

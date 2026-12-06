@@ -1,9 +1,11 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c1.h"
 
 #include "xr_area.h"
 #include "xrEngine/xr_object.h"
 #include "Common/LevelStructure.hpp"
 #include "xrEngine/xr_collide_form.h"
+#include <cstring>
 
 
 //----------------------------------------------------------------------
@@ -100,7 +102,10 @@ void CObjectSpace::Load(LPCSTR path, LPCSTR fname,
     CDB::remapping_materials_callback remapping_materials_callback)
 {
     IReader* F = FS.r_open(path, fname);
-    R_ASSERT(F);
+//     R_ASSERT(F);
+//     Load(F, build_callback, serialize_callback, deserialize_callback, remapping_materials_callback);
+// 2.11.5-7
+    CHECK_OR_EXIT(F, "Required level collision file not found.");
     Load(F, build_callback, serialize_callback, deserialize_callback, remapping_materials_callback);
 }
 
@@ -112,23 +117,50 @@ void CObjectSpace::Load(IReader* F,
 {
     ZoneScoped;
 
+//     static const bool use_cache = !strstr(Core.Params, "-no_cdb_cache");
+//     if (use_cache)
+//         Static.set_model_crc32(crc32(F->pointer(), F->length()));
+//
+//     hdrCFORM H;
+//     F->r(&H, sizeof(hdrCFORM));
+//
+//     Fvector* verts = (Fvector*)F->pointer();
+//     CDB::TRI* tris = (CDB::TRI*)(verts + H.vertcount);
+//
+//     // SkyLoader: Check for the new format
+//     IReader* cacheStream = nullptr;
+//     size_t totalGeomSize = (static_cast<size_t>(H.vertcount) * sizeof(Fvector)) + (H.facecount * sizeof(CDB::TRI));
+//     F->advance(totalGeomSize);
+//     if (F->elapsed() > sizeof(u32))
+//     {
+//         u32 version = F->r_u32();
+//         if (version == CFORM_CACHE_CURRENT_VERSION)
+//             cacheStream = F;
+//     }
+// 2.11.5-7
+    CHECK_OR_EXIT(F && F->elapsed() >= static_cast<intptr_t>(sizeof(hdrCFORM)), "Invalid CFORM header.");
     static const bool use_cache = !strstr(Core.Params, "-no_cdb_cache");
     if (use_cache)
-        Static.set_model_crc32(crc32(F->pointer(), F->length()));
-
+    {
+        CHECK_OR_EXIT(F->elapsed() <= 0xffffffffll, "CFORM exceeds CRC32 length limit.");
+        Static.set_model_crc32(crc32(F->pointer(), static_cast<u32>(F->elapsed())));
+    }
     hdrCFORM H;
     F->r(&H, sizeof(hdrCFORM));
-
-    Fvector* verts = (Fvector*)F->pointer();
-    CDB::TRI* tris = (CDB::TRI*)(verts + H.vertcount);
-
-    // SkyLoader: Check for the new format
+    CHECK_OR_EXIT(CFORM_CURRENT_VERSION == H.version && H.vertcount >= 4 && H.facecount >= 2,
+        "Invalid CFORM version or geometry counts.");
+    const size_t vertsSize = size_t(H.vertcount) * sizeof(Fvector);
+    const size_t trisSize = size_t(H.facecount) * sizeof(CDB::TRI);
+    const auto remaining = F->elapsed();
+    CHECK_OR_EXIT(remaining >= 0 && vertsSize <= size_t(remaining) && trisSize <= size_t(remaining) - vertsSize,
+        "Truncated CFORM geometry.");
+    auto* verts = static_cast<Fvector*>(F->pointer());
+    auto* tris = reinterpret_cast<CDB::TRI*>(reinterpret_cast<u8*>(verts) + vertsSize);
     IReader* cacheStream = nullptr;
-    size_t totalGeomSize = (static_cast<size_t>(H.vertcount) * sizeof(Fvector)) + (H.facecount * sizeof(CDB::TRI));
-    F->advance(totalGeomSize);
-    if (F->elapsed() > sizeof(u32))
+    F->advance(vertsSize + trisSize);
+    if (F->elapsed() >= static_cast<intptr_t>(sizeof(u32)))
     {
-        u32 version = F->r_u32();
+        const u32 version = F->r_u32();
         if (version == CFORM_CACHE_CURRENT_VERSION)
             cacheStream = F;
     }
@@ -155,31 +187,86 @@ void CObjectSpace::Create(Fvector* verts, CDB::TRI* tris, const hdrCFORM& H,
     strconcat(file_name, "cdb_cache" DELIMITER, FS.get_path("$level$")->m_Add, "objspace.bin");
     FS.update_path(file_name, "$app_data_root$", file_name);
 
-    if (use_cache && cacheStream)
+//     if (use_cache && cacheStream)
+//     {
+// #ifndef MASTER_GOLD
+//         Msg("* Loading ObjectSpace cache from level.cform...");
+// #endif
+//
+//         // Load geometry
+//         Static.load_geom(verts, H.vertcount, tris, H.facecount);
+//
+//         // Read game material list
+//         xr_map<u16, shared_str> gameMtls;
+//         u32 cnt = cacheStream->r_u32();
+//         for (u32 i = 0; i < cnt; i++)
+//         {
+//             u16 idx = cacheStream->r_u16();
+//             shared_str mtlName;
+//             cacheStream->r_stringZ(mtlName);
+//             gameMtls[idx] = mtlName;
+//         }
+//
+//         if (remapping_materials_callback)
+//             remapping_materials_callback(Static.get_tris(), Static.get_tris_count(), gameMtls);
+//
+//         // Load OPCODE tree
+//         Static.deserialize_tree(cacheStream);
+//     }
+//     else if (use_cache && FS.exist(file_name) && Static.deserialize(file_name, skip_crc32_check, deserialize_callback))
+//     {
+// #ifndef MASTER_GOLD
+//         Msg("* Loaded ObjectSpace cache (%s)...", file_name);
+// #endif
+//     }
+//     else
+//     {
+// #ifndef MASTER_GOLD
+//         Msg("* ObjectSpace cache for '%s' was not loaded. "
+//             "Building the model from scratch..", file_name);
+// #endif
+//         Static.build(verts, H.vertcount, tris, H.facecount, build_callback);
+//
+//         if (use_cache)
+//             Static.serialize(file_name, serialize_callback);
+//     }
+// 2.11.5-7
+    // Material names belong to the source geometry, independently of the cache flag.
+    if (cacheStream)
     {
-#ifndef MASTER_GOLD
-        Msg("* Loading ObjectSpace cache from level.cform...");
-#endif
-
-        // Load geometry
         Static.load_geom(verts, H.vertcount, tris, H.facecount);
-
-        // Read game material list
         xr_map<u16, shared_str> gameMtls;
-        u32 cnt = cacheStream->r_u32();
-        for (u32 i = 0; i < cnt; i++)
+        CHECK_OR_EXIT(cacheStream->elapsed() >= static_cast<intptr_t>(sizeof(u32)), "Truncated CFORM material count.");
+        const u32 cnt = cacheStream->r_u32();
+        CHECK_OR_EXIT(cnt <= 16384 && cacheStream->elapsed() >= 0 &&
+            size_t(cnt) <= size_t(cacheStream->elapsed()) / (sizeof(u16) + 1), "Invalid CFORM material count.");
+        for (u32 i = 0; i < cnt; ++i)
         {
-            u16 idx = cacheStream->r_u16();
-            shared_str mtlName;
-            cacheStream->r_stringZ(mtlName);
-            gameMtls[idx] = mtlName;
+            CHECK_OR_EXIT(cacheStream->elapsed() >= static_cast<intptr_t>(sizeof(u16) + 1), "Truncated CFORM material entry.");
+            const u16 idx = cacheStream->r_u16();
+            const auto* name = static_cast<const char*>(cacheStream->pointer());
+            const auto* end = static_cast<const char*>(std::memchr(name, 0, size_t(cacheStream->elapsed())));
+            CHECK_OR_EXIT(end && end != name && idx <= 0x3fffu && gameMtls.find(idx) == gameMtls.end(),
+                "Invalid CFORM material entry.");
+            gameMtls.emplace(idx, shared_str(name));
+            cacheStream->advance(size_t(end - name) + 1);
         }
-
         if (remapping_materials_callback)
             remapping_materials_callback(Static.get_tris(), Static.get_tris_count(), gameMtls);
+        // Without a name-remapping callback the caller owns material interpretation.
 
-        // Load OPCODE tree
-        Static.deserialize_tree(cacheStream);
+        if (use_cache && Static.deserialize_tree(cacheStream))
+        {
+#ifndef MASTER_GOLD
+            Msg("* Loaded ObjectSpace tree from level.cform.");
+#endif
+        }
+        else
+        {
+            Msg("* Rebuilding ObjectSpace tree from loaded geometry.");
+            Static.rebuild_tree();
+        }
+        // Avoid writing a redundant external cache for embedded geometry.
     }
     else if (use_cache && FS.exist(file_name) && Static.deserialize(file_name, skip_crc32_check, deserialize_callback))
     {
@@ -190,11 +277,9 @@ void CObjectSpace::Create(Fvector* verts, CDB::TRI* tris, const hdrCFORM& H,
     else
     {
 #ifndef MASTER_GOLD
-        Msg("* ObjectSpace cache for '%s' was not loaded. "
-            "Building the model from scratch..", file_name);
+        Msg("* ObjectSpace cache for '%s' was not loaded. Building the model from scratch..", file_name);
 #endif
         Static.build(verts, H.vertcount, tris, H.facecount, build_callback);
-
         if (use_cache)
             Static.serialize(file_name, serialize_callback);
     }

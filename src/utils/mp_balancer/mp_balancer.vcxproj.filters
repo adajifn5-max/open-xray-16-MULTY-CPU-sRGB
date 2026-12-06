@@ -9,13 +9,15 @@
     <ClCompile Include="iostreams_proxy.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_m1.cpp">
       <Filter>core</Filter>
     </ClCompile>
     <ClCompile Include="xr_ini_ex.cpp">
       <Filter>core</Filter>
     </ClCompile>
-    <ClCompile Include="entry_point.cpp" />
+    <!-- <ClCompile Include="entry_point.cpp" /> -->
+    <ClCompile Include="entry_point_m1.cpp" />
     <ClCompile Include="statistics_collector.cpp" />
     <ClCompile Include="wpn_collection.cpp" />
   </ItemGroup>
@@ -23,7 +25,8 @@
     <ClInclude Include="iostreams_proxy.h">
       <Filter>core</Filter>
     </ClInclude>
-    <ClInclude Include="pch.h">
+    <!-- <ClInclude Include="pch.h"> -->
+    <ClInclude Include="pch_m1.h">
       <Filter>core</Filter>
     </ClInclude>
     <ClInclude Include="xr_ini_ex.h">

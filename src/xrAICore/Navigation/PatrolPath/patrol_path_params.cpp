@@ -6,7 +6,8 @@
 //	Description : Patrol path parameters class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_a.hpp"
 
 #include "patrol_path_params.h"
 #include "patrol_path_storage.h"

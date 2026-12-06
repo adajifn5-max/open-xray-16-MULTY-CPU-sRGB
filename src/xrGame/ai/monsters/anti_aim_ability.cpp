@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "anti_aim_ability.h"
 #include "basemonster/base_monster.h"
 #include "Actor.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "poltergeist_movement.h"
 #include "poltergeist.h"
 #include "detail_path_manager.h"

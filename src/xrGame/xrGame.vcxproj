@@ -24,6 +24,8 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup>
     <ClCompile>
+      <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
+      <PrecompiledHeaderFile>StdAfx_g.h</PrecompiledHeaderFile>
       <AdditionalIncludeDirectories>$(SolutionDir)xrServerEntities;$(xrExternals)ode/include;$(xrExternals)GameSpy\src;$(xrExternals)OpenAutomate\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_USRDLL;XRGAME_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DisableSpecificWarnings>4237;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
@@ -33,13 +35,18 @@
       <MaxFilesInUnityFile Condition="$(Configuration.Contains('Release'))">50</MaxFilesInUnityFile>
     </ClCompile>
     <Link>
-      <DelayLoadDLLs>AnselSDK$(PlatformArchitecture).dll;</DelayLoadDLLs>
-      <AdditionalDependencies>AnselSDK$(PlatformArchitecture).lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- <DelayLoadDLLs>AnselSDK$(PlatformArchitecture).dll;</DelayLoadDLLs> -->
+      <!-- <AdditionalDependencies>AnselSDK$(PlatformArchitecture).lib;%(AdditionalDependencies)</AdditionalDependencies> -->
     </Link>
     <Lib>
-      <DelayLoadDLLs>AnselSDK$(PlatformArchitecture).dll;</DelayLoadDLLs>
-      <AdditionalDependencies>AnselSDK$(PlatformArchitecture).lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- <DelayLoadDLLs>AnselSDK$(PlatformArchitecture).dll;</DelayLoadDLLs> -->
+      <!-- <AdditionalDependencies>AnselSDK$(PlatformArchitecture).lib;%(AdditionalDependencies)</AdditionalDependencies> -->
     </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">
+    <ClCompile>
+      <PreprocessorDefinitions>XRAY_NO_GAMESPY;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="$(xrExternals)GameSpy\src\GameSpy\md5.h" />
@@ -188,8 +195,10 @@
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_alien.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state.h" />
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide.h" />
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide.h" /> -->
+    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_old.h" />
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_hide_inline_old.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_inline.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_inline.h" />
@@ -231,10 +240,12 @@
     <ClInclude Include="ai\Monsters\Chimera\chimera.h" />
     <ClInclude Include="ai\monsters\chimera\chimera_attack_state.h" />
     <ClInclude Include="ai\monsters\chimera\chimera_attack_state_inline.h" />
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting.h" />
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting.h" /> -->
+    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_old.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out_inline.h" />
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline_old.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover_inline.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_manager.h" />
@@ -257,8 +268,10 @@
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_camp.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_camp_inline.h" />
-    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move.h" />
-    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move.h" /> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_old.h" />
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fast_move_inline_old.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fire.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_fire_inline.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_hide.h" />
@@ -268,10 +281,13 @@
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_inline.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_moveout.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_attack_moveout_inline.h" />
-    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit.h" />
-    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit.h" /> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_old.h" />
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_control_hit_inline_old.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_state_manager.h" />
-    <ClInclude Include="ai\Monsters\Controller\controller_state_panic.h" />
+    <!-- <ClInclude Include="ai\Monsters\Controller\controller_state_panic.h" /> -->
+    <ClInclude Include="ai\Monsters\Controller\controller_state_panic_old.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_tube.h" />
     <ClInclude Include="ai\Monsters\Controller\controller_tube_inline.h" />
     <ClInclude Include="ai\Monsters\control_animation.h" />
@@ -295,7 +311,8 @@
     <ClInclude Include="ai\Monsters\control_sequencer.h" />
     <ClInclude Include="ai\Monsters\control_threaten.h" />
     <ClInclude Include="ai\Monsters\corpse_cover.h" />
-    <ClInclude Include="ai\Monsters\custom_events.h" />
+    <!-- <ClInclude Include="ai\Monsters\custom_events.h" /> -->
+    <ClInclude Include="ai\Monsters\custom_events_old.h" />
     <ClInclude Include="ai\Monsters\Dog\dog.h" />
     <ClInclude Include="ai\Monsters\Dog\dog_state_manager.h" />
     <ClInclude Include="ai\Monsters\energy_holder.h" />
@@ -329,7 +346,8 @@
     <ClInclude Include="ai\monsters\group_states\group_state_rest_inline.h" />
     <ClInclude Include="ai\monsters\group_states\group_state_squad_move_to_radius.h" />
     <ClInclude Include="ai\monsters\group_states\group_state_squad_move_to_radius_inline.h" />
-    <ClInclude Include="ai\monsters\group_states\state_adapter.h" />
+    <!-- <ClInclude Include="ai\monsters\group_states\state_adapter.h" /> -->
+    <ClInclude Include="ai\monsters\group_states\state_adapter_old.h" />
     <ClInclude Include="ai\Monsters\invisibility.h" />
     <ClInclude Include="ai\Monsters\melee_checker.h" />
     <ClInclude Include="ai\Monsters\melee_checker_inline.h" />
@@ -466,14 +484,18 @@
     <ClInclude Include="ai\Monsters\States\state_data.h" />
     <ClInclude Include="ai\Monsters\States\state_hide_from_point.h" />
     <ClInclude Include="ai\Monsters\States\state_hide_from_point_inline.h" />
-    <ClInclude Include="ai\Monsters\States\state_hit_object.h" />
-    <ClInclude Include="ai\Monsters\States\state_hit_object_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\States\state_hit_object.h" /> -->
+    <ClInclude Include="ai\Monsters\States\state_hit_object_old.h" />
+    <!-- <ClInclude Include="ai\Monsters\States\state_hit_object_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\States\state_hit_object_inline_old.h" />
     <ClInclude Include="ai\Monsters\States\state_look_point.h" />
     <ClInclude Include="ai\Monsters\States\state_look_point_inline.h" />
     <ClInclude Include="ai\Monsters\States\state_look_unprotected_area.h" />
     <ClInclude Include="ai\Monsters\States\state_look_unprotected_area_inline.h" />
-    <ClInclude Include="ai\Monsters\States\state_move_around_point.h" />
-    <ClInclude Include="ai\Monsters\States\state_move_around_point_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\States\state_move_around_point.h" /> -->
+    <ClInclude Include="ai\Monsters\States\state_move_around_point_old.h" />
+    <!-- <ClInclude Include="ai\Monsters\States\state_move_around_point_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\States\state_move_around_point_inline_old.h" />
     <ClInclude Include="ai\Monsters\States\state_move_to_point.h" />
     <ClInclude Include="ai\Monsters\States\state_move_to_point_inline.h" />
     <ClInclude Include="ai\Monsters\States\state_move_to_restrictor.h" />
@@ -486,7 +508,8 @@
     <ClInclude Include="ai\Monsters\state_inline.h" />
     <ClInclude Include="ai\Monsters\state_manager.h" />
     <ClInclude Include="ai\Monsters\telekinesis.h" />
-    <ClInclude Include="ai\Monsters\telekinesis_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\telekinesis_inline.h" /> -->
+    <ClInclude Include="ai\Monsters\telekinesis_inline_old.h" />
     <ClInclude Include="ai\Monsters\telekinetic_object.h" />
     <ClInclude Include="ai\Monsters\Tushkano\tushkano.h" />
     <ClInclude Include="ai\Monsters\Tushkano\tushkano_state_manager.h" />
@@ -495,7 +518,8 @@
     <ClInclude Include="ai\Monsters\Zombie\zombie_state_attack_run_inline.h" />
     <ClInclude Include="ai\Monsters\Zombie\zombie_state_manager.h" />
     <ClInclude Include="ai\phantom\phantom.h" />
-    <ClInclude Include="ai\position_prediction.h" />
+    <!-- <ClInclude Include="ai\position_prediction.h" /> -->
+    <ClInclude Include="ai\position_prediction_old.h" />
     <ClInclude Include="Ai\Stalker\ai_stalker.h" />
     <ClInclude Include="ai\stalker\ai_stalker_impl.h" />
     <ClInclude Include="ai\stalker\ai_stalker_inline.h" />
@@ -522,12 +546,15 @@
     <ClInclude Include="alife_graph_registry_inline.h" />
     <ClInclude Include="alife_group_registry.h" />
     <ClInclude Include="alife_group_registry_inline.h" />
-    <ClInclude Include="alife_human_brain_save.h" />
+    <!-- <ClInclude Include="alife_human_brain_save.h" /> -->
+    <ClInclude Include="alife_human_brain_save_old.h" />
     <ClInclude Include="alife_human_object_handler.h" />
     <ClInclude Include="alife_human_object_handler_inline.h" />
-    <ClInclude Include="alife_human_object_handler_save.h" />
+    <!-- <ClInclude Include="alife_human_object_handler_save.h" /> -->
+    <ClInclude Include="alife_human_object_handler_save_old.h" />
     <ClInclude Include="alife_interaction_manager.h" />
-    <ClInclude Include="alife_interaction_manager_inline.h" />
+    <!-- <ClInclude Include="alife_interaction_manager_inline.h" /> -->
+    <ClInclude Include="alife_interaction_manager_inline_old.h" />
     <ClInclude Include="alife_level_registry.h" />
     <ClInclude Include="alife_level_registry_inline.h" />
     <ClInclude Include="alife_monster_detail_path_manager.h" />
@@ -617,10 +644,13 @@
     <ClInclude Include="client_spawn_manager.h" />
     <ClInclude Include="client_spawn_manager_inline.h" />
     <ClInclude Include="ClimableObject.h" />
-    <ClInclude Include="configs_common.h" />
+    <!-- <ClInclude Include="configs_common.h" /> -->
+    <ClInclude Include="configs_common_g.h" />
     <ClInclude Include="configs_dumper.h" />
-    <ClInclude Include="configs_dump_verifyer.h" />
-    <ClInclude Include="controller_state_panic_inline.h" />
+    <!-- <ClInclude Include="configs_dump_verifyer.h" /> -->
+    <ClInclude Include="configs_dump_verifyer_g.h" />
+    <!-- <ClInclude Include="controller_state_panic_inline.h" /> -->
+    <ClInclude Include="controller_state_panic_inline_old.h" />
     <ClInclude Include="control_action.h" />
     <ClInclude Include="control_action_inline.h" />
     <ClInclude Include="cover_evaluators.h" />
@@ -885,7 +915,8 @@
     <ClInclude Include="monster_community.h" />
     <ClInclude Include="MosquitoBald.h" />
     <ClInclude Include="movement_manager.h" />
-    <ClInclude Include="movement_manager_impl.h" />
+    <!-- <ClInclude Include="movement_manager_impl.h" /> -->
+    <ClInclude Include="movement_manager_impl_old.h" />
     <ClInclude Include="movement_manager_inline.h" />
     <ClInclude Include="movement_manager_space.h" />
     <ClInclude Include="moving_bones_snd_player.h" />
@@ -895,7 +926,8 @@
     <ClInclude Include="moving_objects_inline.h" />
     <ClInclude Include="moving_object_inline.h" />
     <ClInclude Include="MPPlayersBag.h" />
-    <ClInclude Include="mp_config_sections.h" />
+    <!-- <ClInclude Include="mp_config_sections.h" /> -->
+    <ClInclude Include="mp_config_sections_g.h" />
     <ClInclude Include="mt_config.h" />
     <ClInclude Include="Needles.h" />
     <ClInclude Include="NET_Queue.h" />
@@ -952,7 +984,8 @@
     <ClInclude Include="PostprocessAnimator.h" />
     <ClInclude Include="pp_effector_custom.h" />
     <ClInclude Include="pp_effector_distance.h" />
-    <ClInclude Include="profile_data_types.h" />
+    <!-- <ClInclude Include="profile_data_types.h" /> -->
+    <ClInclude Include="profile_data_types_g.h" />
     <ClInclude Include="profile_data_types_script.h" />
     <ClInclude Include="profile_store.h" />
     <ClInclude Include="property_evaluator.h" />
@@ -1195,13 +1228,17 @@
     <ClInclude Include="static_cast_checked.hpp" />
     <ClInclude Include="static_obstacles_avoider.h" />
     <ClInclude Include="static_obstacles_avoider_inline.h" />
-    <ClInclude Include="StdAfx.h" />
+    <!-- <ClInclude Include="StdAfx.h" /> -->
+    <ClInclude Include="StdAfx_g.h" />
     <ClInclude Include="steering_behaviour.h" />
-    <ClInclude Include="steering_behaviour_alignment.h" />
+    <!-- <ClInclude Include="steering_behaviour_alignment.h" /> -->
+    <ClInclude Include="steering_behaviour_alignment_old.h" />
     <ClInclude Include="steering_behaviour_base.h" />
     <ClInclude Include="steering_behaviour_base_inline.h" />
-    <ClInclude Include="steering_behaviour_cohesion.h" />
-    <ClInclude Include="steering_behaviour_separation.h" />
+    <!-- <ClInclude Include="steering_behaviour_cohesion.h" /> -->
+    <ClInclude Include="steering_behaviour_cohesion_old.h" />
+    <!-- <ClInclude Include="steering_behaviour_separation.h" /> -->
+    <ClInclude Include="steering_behaviour_separation_old.h" />
     <ClInclude Include="step_manager.h" />
     <ClInclude Include="step_manager_defs.h" />
     <ClInclude Include="team_base_zone.h" />
@@ -1258,7 +1295,8 @@
     <ClInclude Include="ui\UIBuyWeaponTab.h" />
     <ClInclude Include="ui\UIBuyWndBase.h" />
     <ClInclude Include="ui\UIBuyWndShared.h" />
-    <ClInclude Include="ui\UICarPanel.h" />
+    <!-- <ClInclude Include="ui\UICarPanel.h" /> -->
+    <ClInclude Include="ui\UICarPanel_old.h" />
     <ClInclude Include="ui\UICDkey.h" />
     <ClInclude Include="ui\UICellCustomItems.h" />
     <ClInclude Include="ui\UICellItem.h" />
@@ -1365,7 +1403,8 @@
     <ClInclude Include="WeaponFORT.h" />
     <ClInclude Include="WeaponGroza.h" />
     <ClInclude Include="WeaponHPSA.h" />
-    <ClInclude Include="WeaponHUD.h" />
+    <!-- <ClInclude Include="WeaponHUD.h" /> -->
+    <ClInclude Include="WeaponHUD_old.h" />
     <ClInclude Include="WeaponKnife.h" />
     <ClInclude Include="WeaponLR300.h" />
     <ClInclude Include="WeaponMagazined.h" />
@@ -1535,7 +1574,10 @@
     </ClCompile>
     <ClCompile Include="..\xrServerEntities\xrServer_Object_Base.cpp" />
     <ClCompile Include="account_manager.cpp" />
-    <ClCompile Include="account_manager_console.cpp" />
+    <!-- <ClCompile Include="account_manager_console.cpp" /> -->
+    <ClCompile Include="account_manager_console.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="account_manager_script.cpp" />
     <ClCompile Include="action_base_script.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
@@ -1800,13 +1842,15 @@
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
-    <ClCompile Include="ai\monsters\rats\ai_rat_fsm.cpp">
+    <!-- <ClCompile Include="ai\monsters\rats\ai_rat_fsm.cpp"> -->
+    <ClCompile Include="ai\monsters\rats\ai_rat_fsm_old.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="ai\monsters\rats\ai_rat_templates.cpp">
-      <PrecompiledHeaderFile Condition="'$(Configuration)'=='Debug'">stdafx.h</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile Condition="'$(Configuration)'=='Debug'">stdafx.h</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile Condition="'$(Configuration)'=='Debug'">StdAfx_g.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile Condition="'$(Configuration)'=='Debug'">$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="ai\monsters\rats\rat_state_activation.cpp">
@@ -1828,7 +1872,8 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="ai\Monsters\Snork\snork_state_manager.cpp" />
-    <ClCompile Include="ai\monsters\state.cpp" />
+    <!-- <ClCompile Include="ai\monsters\state.cpp" /> -->
+    <ClCompile Include="ai\monsters\state_g.cpp" />
     <ClCompile Include="ai\Monsters\telekinesis.cpp" />
     <ClCompile Include="ai\Monsters\telekinetic_object.cpp" />
     <ClCompile Include="ai\Monsters\Tushkano\tushkano.cpp" />
@@ -1889,7 +1934,8 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="ai_debug_variables.cpp">
-      <PrecompiledHeaderFile Condition="'$(Configuration)'=='Debug'">stdafx.h</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile Condition="'$(Configuration)'=='Debug'">stdafx.h</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile Condition="'$(Configuration)'=='Debug'">StdAfx_g.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile Condition="'$(Configuration)'=='Debug'">$(IntDir)$(ProjectName).pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="ai_obstacle.cpp" />
@@ -1978,7 +2024,10 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="animation_utils.cpp" />
-    <ClCompile Include="AnselManager.cpp" />
+    <!-- <ClCompile Include="AnselManager.cpp" /> -->
+    <ClCompile Include="AnselManager.cpp">
+      <ExcludedFromBuild>true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="antirad.cpp" />
     <ClCompile Include="Artefact.cpp" />
     <ClCompile Include="artefact_activation.cpp" />
@@ -2040,9 +2089,11 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="ClimableObject.cpp" />
-    <ClCompile Include="configs_common.cpp" />
+    <!-- <ClCompile Include="configs_common.cpp" /> -->
+    <ClCompile Include="configs_common_g.cpp" />
     <ClCompile Include="configs_dumper.cpp" />
-    <ClCompile Include="configs_dump_verifyer.cpp" />
+    <!-- <ClCompile Include="configs_dump_verifyer.cpp" /> -->
+    <ClCompile Include="configs_dump_verifyer_g.cpp" />
     <ClCompile Include="console_commands.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
@@ -2104,7 +2155,8 @@
     </ClCompile>
     <ClCompile Include="doors_manager.cpp" />
     <ClCompile Include="DummyArtifact.cpp" />
-    <ClCompile Include="DynamicHeightMap.cpp">
+    <!-- <ClCompile Include="DynamicHeightMap.cpp"> -->
+    <ClCompile Include="DynamicHeightMap_old.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="dynamic_obstacles_avoider.cpp" />
@@ -2165,7 +2217,11 @@
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
-    <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp" />
+    <!-- <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp" /> -->
+    <ClCompile Include="GameSpy_Offline_g.cpp" Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')" />
+    <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="GameTask.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
@@ -2382,7 +2438,10 @@
     <ClCompile Include="Level_bullet_manager_firetrace.cpp" />
     <ClCompile Include="level_changer.cpp" />
     <ClCompile Include="level_debug.cpp" />
-    <ClCompile Include="Level_GameSpy_Funcs.cpp" />
+    <!-- <ClCompile Include="Level_GameSpy_Funcs.cpp" /> -->
+    <ClCompile Include="Level_GameSpy_Funcs.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="LevelGraphDebugRender.cpp" />
     <ClCompile Include="Level_input.cpp" />
     <ClCompile Include="Level_load.cpp" />
@@ -2475,7 +2534,8 @@
     <ClCompile Include="moving_objects_static.cpp" />
     <ClCompile Include="mpactor_dump_impl.cpp" />
     <ClCompile Include="MPPlayersBag.cpp" />
-    <ClCompile Include="mp_config_sections.cpp" />
+    <!-- <ClCompile Include="mp_config_sections.cpp" /> -->
+    <ClCompile Include="mp_config_sections_g.cpp" />
     <ClCompile Include="Needles.cpp" />
     <ClCompile Include="NoGravityZone.cpp" />
     <ClCompile Include="object_actions.cpp" />
@@ -2994,11 +3054,13 @@
     </ClCompile>
     <ClCompile Include="stalker_velocity_collection.cpp" />
     <ClCompile Include="stalker_velocity_holder.cpp" />
-    <ClCompile Include="static_cast_checked_test.cpp">
+    <!-- <ClCompile Include="static_cast_checked_test.cpp"> -->
+    <ClCompile Include="static_cast_checked_test_old.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="static_obstacles_avoider.cpp" />
-    <ClCompile Include="StdAfx.cpp">
+    <!-- <ClCompile Include="StdAfx.cpp"> -->
+    <ClCompile Include="StdAfx_g.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="steering_behaviour.cpp" />
@@ -3234,7 +3296,8 @@
     </ClCompile>
     <ClCompile Include="ui\UIXmlInit.cpp" />
     <ClCompile Include="ui\ui_af_params.cpp" />
-    <ClCompile Include="ui_export_script.cpp">
+    <!-- <ClCompile Include="ui_export_script.cpp"> -->
+    <ClCompile Include="ui_export_script_g.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
@@ -3287,9 +3350,18 @@
     <ClCompile Include="Wound.cpp" />
     <ClCompile Include="xrClientsPool.cpp" />
     <ClCompile Include="xrGame.cpp" />
-    <ClCompile Include="xrGameSpyServer.cpp" />
-    <ClCompile Include="xrGameSpyServer_callbacks.cpp" />
-    <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp" />
+    <!-- <ClCompile Include="xrGameSpyServer.cpp" /> -->
+    <ClCompile Include="xrGameSpyServer.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
+    </ClCompile>
+    <!-- <ClCompile Include="xrGameSpyServer_callbacks.cpp" /> -->
+    <ClCompile Include="xrGameSpyServer_callbacks.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
+    </ClCompile>
+    <!-- <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp" /> -->
+    <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp">
+      <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="xrgame_dll_detach.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
@@ -3333,7 +3405,10 @@
     <ProjectReference Include="$(SolutionDir)Layers\xrAPI\xrAPI.vcxproj">
       <Project>{1daec516-e52c-4a3c-a4da-ae3553e6e0f8}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj">
+      <Project>{5535f6b4-7ae6-4b66-8aea-cc31c14d7ab7}</Project>
+    </ProjectReference> -->
+    <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj" Condition="!('$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release'))">
       <Project>{5535f6b4-7ae6-4b66-8aea-cc31c14d7ab7}</Project>
     </ProjectReference>
     <ProjectReference Include="$(SolutionDir)xrNetServer\xrNetServer.vcxproj">

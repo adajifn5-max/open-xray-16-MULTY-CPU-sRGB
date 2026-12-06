@@ -1,6 +1,7 @@
 #pragma once
 
-#include "xr_3da/resource.h"
+// #include "xr_3da/resource.h"
+#include "xr_3da/resource_d.h"
 
 #ifdef XR_PLATFORM_WINDOWS
 #   include <SDL_syswm.h>

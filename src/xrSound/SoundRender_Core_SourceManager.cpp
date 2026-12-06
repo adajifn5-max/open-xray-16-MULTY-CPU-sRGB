@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_s.h"
 #include "xrCore/SoundProfileLite.h" //
 #include "SoundRender_Core.h"
 #include "SoundRender_Source.h"

@@ -6,7 +6,8 @@
 //	Description : Team base zone object
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "team_base_zone.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "Hit.h"

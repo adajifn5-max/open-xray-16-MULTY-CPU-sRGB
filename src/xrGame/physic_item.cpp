@@ -6,7 +6,8 @@
 //	Description : Physic item
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "physic_item.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "xrServer_Objects.h"

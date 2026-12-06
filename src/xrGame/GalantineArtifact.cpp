@@ -3,7 +3,8 @@
 // GalantineArtefact - артефакт ведбмин студень
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "GalantineArtifact.h"
 
 CGalantineArtefact::CGalantineArtefact(void) {}

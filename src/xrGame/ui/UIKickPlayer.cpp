@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIKickPlayer.h"
 #include "UIVotingCategory.h"
 #include "UIXmlInit.h"

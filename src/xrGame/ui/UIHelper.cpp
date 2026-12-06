@@ -5,7 +5,8 @@
 //	Description : UI Helper class implementation
 ////////////////////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIHelper.h"
 #include "UIXmlInit.h"
 

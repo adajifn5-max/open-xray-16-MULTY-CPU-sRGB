@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "poses_blending.h"
 #include "xrCore/_quaternion.h"
 

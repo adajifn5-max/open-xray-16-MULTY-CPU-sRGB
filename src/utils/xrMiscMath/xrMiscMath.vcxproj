@@ -25,12 +25,15 @@
   <ItemDefinitionGroup>
     <ClCompile>
       <DisableSpecificWarnings>4251;4275;4458;4244</DisableSpecificWarnings>
-      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+      <!-- <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile> -->
+      <PrecompiledHeaderFile>pch_m.hpp</PrecompiledHeaderFile>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="matrix.cpp" />
-    <ClCompile Include="pch.cpp">
+    <!-- <ClCompile Include="matrix.cpp" /> -->
+    <ClCompile Include="matrix_m.cpp" />
+    <!-- <ClCompile Include="pch.cpp"> -->
+    <ClCompile Include="pch_m.cpp">
       <PrecompiledHeader>Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="quaternion.cpp" />
@@ -39,7 +42,8 @@
     <ClCompile Include="xrMiscMath.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="pch.hpp" />
+    <!-- <ClInclude Include="pch.hpp" /> -->
+    <ClInclude Include="pch_m.hpp" />
   </ItemGroup>
   <ItemGroup>
     <Natvis Include="..\..\OpenXRay.natvis" />

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UIOutfitSlot.h"
 #include "UICellItem.h"
 #include "CustomOutfit.h"

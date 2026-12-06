@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #include "trivial_encryptor.h"
 #include "Math/Random32.hpp"
 

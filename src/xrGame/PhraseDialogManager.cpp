@@ -4,7 +4,8 @@
 // между собой
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "PhraseDialogManager.h"
 #include "PhraseDialog.h"
 

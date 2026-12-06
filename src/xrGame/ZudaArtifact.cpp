@@ -3,7 +3,8 @@
 // ZudaArtefact - артефакт "зуда"
 ///////////////////////////////////////////////////////////////
 
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "ZudaArtifact.h"
 #include "xrPhysics/PhysicsShell.h"
 

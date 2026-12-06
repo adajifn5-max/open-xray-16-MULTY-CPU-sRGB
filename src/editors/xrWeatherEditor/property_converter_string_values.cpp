@@ -6,7 +6,8 @@
 //	Description : property converter string values class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_converter_string_values.hpp"
 #include "property_string_values_value_base.hpp"
 #include "property_container.hpp"

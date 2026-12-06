@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "game_sv_event_queue.h"
 #include "xrCore/Threading/Lock.hpp"
 

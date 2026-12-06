@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_c2.h"
 #pragma hdrstop
 
 XRCORE_API void CLSID2TEXT(CLASS_ID id, pstr text)

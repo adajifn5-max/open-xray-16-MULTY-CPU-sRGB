@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_p1.h"
 
 #include "PHDynamicData.h"
 #include "ExtendedGeom.h"
@@ -10,7 +11,8 @@
 
 #include "SpaceUtils.h"
 
-#include "params.h"
+// #include "params.h"
+#include "params_p.h"
 #include "MathUtils.h"
 
 #include "IPhysicsShellHolder.h"

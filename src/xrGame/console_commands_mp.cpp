@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "xrEngine/XR_IOConsole.h"
 #include "xrEngine/xr_ioc_cmd.h"
 #include "Level.h"
@@ -2224,8 +2225,10 @@ void register_mp_console_commands()
     CMD1(CCC_SvChat, "chat");
 
     //-----------------
+#if !defined(XRAY_NO_GAMESPY)
     CMD4(CCC_Integer, "sv_max_suspicious_actions", (int*)&g_sv_max_suspicious_actions, 1, 30);
     CMD3(CCC_Token, "sv_suspicious_actions_ban_time", &g_sv_suspicious_actions_ban_time, g_ban_times); // min
+#endif
 
     CMD3(CCC_Token, "sv_adm_menu_ban_time", &g_sv_adm_menu_ban_time, g_ban_times); // min
     //	CMD4(CCC_Integer,		"sv_adm_menu_ban_time",			(int*)&g_sv_adm_menu_ban_time, 1, 60); //min
@@ -2246,6 +2249,7 @@ void register_mp_console_commands()
     CMD4(CCC_SV_Integer, "cl_dbg_max_ping", (int*)&lag_simmulator_max_ping, 0, 1000);
 #endif
 
+#if !defined(XRAY_NO_GAMESPY)
     // GameSpy Presence and Messaging
     CMD1(CCC_CreateGameSpyAccount, "gs_create_account");
     CMD1(CCC_GapySpyListProfiles, "gs_list_profiles");
@@ -2256,6 +2260,7 @@ void register_mp_console_commands()
     CMD1(CCC_GameSpySuggestUNicks, "gs_suggest_unicks");
     CMD1(CCC_GameSpyRegisterUniqueNick, "gs_register_unique_nick");
     CMD1(CCC_GameSpyProfile, "gs_profile");
+#endif
     CMD4(CCC_Integer, "sv_write_update_bin", &g_sv_write_updates_bin, 0, 1);
     CMD1(CCC_TrafficOptimizationLevel, "sv_traffic_optimization_level");
 }

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "PhysicsShellHolder.h"
 #include "telekinetic_object.h"
 #include "xrPhysics/PhysicsShell.h"

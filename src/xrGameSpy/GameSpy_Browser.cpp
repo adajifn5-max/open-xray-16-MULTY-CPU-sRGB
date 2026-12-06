@@ -1,4 +1,5 @@
-#include "stdafx.h"
+// #include "stdafx.h"
+#include "stdafx_g1.h"
 #include "GameSpy_Browser.h"
 #include "xrServerEntities/gametype_chooser.h"
 #include "GameSpy_Keys.h"

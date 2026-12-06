@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "UICellCustomItems.h"
 #include "UIInventoryUtilities.h"
 #include "Weapon.h"

@@ -1,4 +1,5 @@
-#include "StdAfx.h"
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
 #include "monster_corpse_memory.h"
 #include "basemonster/base_monster.h"
 #include "memory_manager.h"

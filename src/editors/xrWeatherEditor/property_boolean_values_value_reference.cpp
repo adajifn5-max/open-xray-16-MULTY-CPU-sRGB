@@ -6,7 +6,8 @@
 //	Description : property boolean values value reference class
 ////////////////////////////////////////////////////////////////////////////
 
-#include "pch.hpp"
+// #include "pch.hpp"
+#include "pch_w.hpp"
 #include "property_boolean_values_value_reference.hpp"
 
 using System::String;
