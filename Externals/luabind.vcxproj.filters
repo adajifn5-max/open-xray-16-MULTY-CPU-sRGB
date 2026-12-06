@@ -32,7 +32,12 @@
     <ClCompile Include="luabind\src\create_class.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <!--
     <ClCompile Include="luabind\src\error.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    -->
+    <ClCompile Include="luabind\src\error_s1.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="luabind\src\exception_handler.cpp">
@@ -80,7 +85,12 @@
     <ClCompile Include="luabind\src\wrapper_base.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <!--
     <ClCompile Include="luabind\src\memory.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    -->
+    <ClCompile Include="luabind\src\memory_s1.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>
@@ -157,15 +167,22 @@
     <ClInclude Include="luabind\luabind\detail\most_derived.hpp">
       <Filter>include\detail</Filter>
     </ClInclude>
+    <!--
     <ClInclude Include="luabind\luabind\detail\object.hpp">
+      <Filter>include\detail</Filter>
+    </ClInclude>
+    -->
+    <ClInclude Include="luabind\luabind\detail\object_d.hpp">
       <Filter>include\detail</Filter>
     </ClInclude>
     <ClInclude Include="luabind\luabind\detail\object_rep.hpp">
       <Filter>include\detail</Filter>
     </ClInclude>
+    <!--
     <ClInclude Include="luabind\luabind\detail\open.hpp">
       <Filter>include\detail</Filter>
     </ClInclude>
+    -->
     <ClInclude Include="luabind\luabind\detail\operator_id.hpp">
       <Filter>include\detail</Filter>
     </ClInclude>
@@ -250,18 +267,18 @@
     <ClInclude Include="luabind\luabind\config.hpp">
       <Filter>include</Filter>
     </ClInclude>
-    <ClInclude Include="luabind\luabind\container_policy.hpp">
+    <!-- <ClInclude Include="luabind\luabind\container_policy.hpp">
       <Filter>include</Filter>
-    </ClInclude>
-    <ClInclude Include="luabind\luabind\copy_policy.hpp">
+    </ClInclude> -->
+    <!-- <ClInclude Include="luabind\luabind\copy_policy.hpp">
       <Filter>include</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="luabind\luabind\dependency_policy.hpp">
       <Filter>include</Filter>
     </ClInclude>
-    <ClInclude Include="luabind\luabind\discard_result_policy.hpp">
+    <!-- <ClInclude Include="luabind\luabind\discard_result_policy.hpp">
       <Filter>include</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="luabind\luabind\error.hpp">
       <Filter>include</Filter>
     </ClInclude>
@@ -340,9 +357,9 @@
     <ClInclude Include="luabind\luabind\prefix.hpp">
       <Filter>include</Filter>
     </ClInclude>
-    <ClInclude Include="luabind\luabind\raw_policy.hpp">
+    <!-- <ClInclude Include="luabind\luabind\raw_policy.hpp">
       <Filter>include</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="luabind\luabind\return_reference_to_policy.hpp">
       <Filter>include</Filter>
     </ClInclude>
@@ -358,9 +375,9 @@
     <ClInclude Include="luabind\luabind\typeid.hpp">
       <Filter>include</Filter>
     </ClInclude>
-    <ClInclude Include="luabind\luabind\version.hpp">
+    <!-- <ClInclude Include="luabind\luabind\version.hpp">
       <Filter>include</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="luabind\luabind\weak_ref.hpp">
       <Filter>include</Filter>
     </ClInclude>

@@ -187,7 +187,7 @@
 #include "xrGame/setup_manager.h"
 #include "xrGame/sight_action.h"
 #include "xrGame/sight_manager.h"
-#include "xrGame/smart_cover.h"
+// #include "xrGame/smart_cover.h"
 #include "xrGame/smart_cover_animation_planner.h"
 #include "xrGame/sound_player.h"
 #include "xrGame/space_restrictor.h"

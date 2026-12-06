@@ -9,9 +9,9 @@
 #include "xrEngine/xrTheora_Surface.h"
 #include "StateManager/dx11ShaderResourceStateCache.h"
 
-#define PRIORITY_HIGH 12
-#define PRIORITY_NORMAL 8
-#define PRIORITY_LOW 4
+// #define PRIORITY_HIGH 12
+// #define PRIORITY_NORMAL 8
+// #define PRIORITY_LOW 4
 
 namespace xray::render::RENDER_NAMESPACE
 {

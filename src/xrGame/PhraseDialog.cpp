@@ -192,8 +192,8 @@ void CPhraseDialog::Load(shared_str dialog_id)
     inherited_shared::load_shared(m_DialogId, NULL);
 }
 
-#include "xrScriptEngine/script_engine.hpp"
-#include "ai_space.h"
+// #include "xrScriptEngine/script_engine.hpp"
+// #include "ai_space.h"
 
 void CPhraseDialog::load_shared(LPCSTR)
 {

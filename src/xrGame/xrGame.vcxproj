@@ -202,8 +202,8 @@
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state_inline.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_inline.h" />
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite.h" />
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite.h" /> -->
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite_inline.h" /> -->
     <ClInclude Include="ai\monsters\bloodsucker\bloodsucker_state_capture_jump.h" />
     <ClInclude Include="ai\monsters\bloodsucker\bloodsucker_state_capture_jump_inline.h" />
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_state_manager.h" />
@@ -242,12 +242,12 @@
     <ClInclude Include="ai\monsters\chimera\chimera_attack_state_inline.h" />
     <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting.h" /> -->
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_old.h" />
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out.h" />
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out.h" /> -->
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out_inline.h" /> -->
     <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline.h" /> -->
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline_old.h" />
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover.h" />
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover_inline.h" />
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover.h" /> -->
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover_inline.h" /> -->
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_manager.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_threaten.h" />
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_threaten_inline.h" />
@@ -540,7 +540,7 @@
     <ClInclude Include="alife_combat_manager.h" />
     <ClInclude Include="alife_combat_manager_inline.h" />
     <ClInclude Include="alife_communication_manager.h" />
-    <ClInclude Include="alife_communication_manager_inline.h" />
+    <!-- <ClInclude Include="alife_communication_manager_inline.h" /> -->
     <ClInclude Include="alife_communication_space.h" />
     <ClInclude Include="alife_graph_registry.h" />
     <ClInclude Include="alife_graph_registry_inline.h" />
@@ -701,7 +701,7 @@
     <ClInclude Include="doors_door.h" />
     <ClInclude Include="doors_manager.h" />
     <ClInclude Include="DummyArtifact.h" />
-    <ClInclude Include="DynamicHeightMap.h" />
+    <!-- <ClInclude Include="DynamicHeightMap.h" /> -->
     <ClInclude Include="dynamic_obstacles_avoider.h" />
     <ClInclude Include="dynamic_obstacles_avoider_inline.h" />
     <ClInclude Include="eatable_item.h" />
@@ -744,7 +744,7 @@
     <ClInclude Include="GalantineArtifact.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GamePersistent.h" />
-    <ClInclude Include="GameSpy\GameSpy_QR2_callbacks.h" />
+    <!-- <ClInclude Include="GameSpy\GameSpy_QR2_callbacks.h" /> -->
     <ClInclude Include="GameTask.h" />
     <ClInclude Include="GameTaskDefs.h" />
     <ClInclude Include="GametaskManager.h" />
@@ -1233,8 +1233,8 @@
     <ClInclude Include="steering_behaviour.h" />
     <!-- <ClInclude Include="steering_behaviour_alignment.h" /> -->
     <ClInclude Include="steering_behaviour_alignment_old.h" />
-    <ClInclude Include="steering_behaviour_base.h" />
-    <ClInclude Include="steering_behaviour_base_inline.h" />
+    <!-- <ClInclude Include="steering_behaviour_base.h" /> -->
+    <!-- <ClInclude Include="steering_behaviour_base_inline.h" /> -->
     <!-- <ClInclude Include="steering_behaviour_cohesion.h" /> -->
     <ClInclude Include="steering_behaviour_cohesion_old.h" />
     <!-- <ClInclude Include="steering_behaviour_separation.h" /> -->
@@ -1428,7 +1428,7 @@
     <ClInclude Include="xrClientsPool.h" />
     <ClInclude Include="xrGame.h" />
     <ClInclude Include="xrGameSpyServer.h" />
-    <ClInclude Include="xrGameSpyServer_callbacks.h" />
+    <!-- <ClInclude Include="xrGameSpyServer_callbacks.h" /> -->
     <ClInclude Include="xrServer.h" />
     <ClInclude Include="xrServerMapSync.h" />
     <ClInclude Include="xrServer_info.h" />
@@ -2646,7 +2646,19 @@
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>
     <ClCompile Include="ScientificOutfit.cpp" />
+    <!--
     <ClCompile Include="Scope.cpp">
+      <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
+    -->
+    <!--
+    <ClCompile Include="Scope_game.cpp">
+      <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
+    -->
+    <ClCompile Include="Scope_g.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
     </ClCompile>

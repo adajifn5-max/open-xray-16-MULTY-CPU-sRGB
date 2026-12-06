@@ -59,7 +59,12 @@
     <ClInclude Include="ode\ode\src\mat.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <!--
     <ClInclude Include="ode\ode\src\objects.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    -->
+    <ClInclude Include="ode\ode\src\objects_s.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="ode\ode\src\obstack.h">
@@ -71,9 +76,11 @@
     <ClInclude Include="ode\ode\src\quickstep.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <!--
     <ClInclude Include="ode\ode\src\stack.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    -->
     <ClInclude Include="ode\ode\src\step.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -175,7 +182,12 @@
     <ClCompile Include="ode\contrib\msvc7\ode_default\de_padf_integration.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <!--
     <ClCompile Include="ode\ode\src\error.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    -->
+    <ClCompile Include="ode\ode\src\error_s2.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ode\ode\src\export-dif.cpp">
@@ -208,7 +220,12 @@
     <ClCompile Include="ode\ode\src\matrix.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <!--
     <ClCompile Include="ode\ode\src\memory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    -->
+    <ClCompile Include="ode\ode\src\memory_s2.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ode\ode\src\misc.cpp">

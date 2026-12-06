@@ -23,7 +23,8 @@
 #ifndef _ODE_OBSTACK_H_
 #define _ODE_OBSTACK_H_
 
-#include "objects.h" 
+// #include "objects.h" 
+#include "objects_s.h" 
 
 // each obstack Arena pointer points to a block of this many bytes
 #define dOBSTACK_ARENA_SIZE 16384

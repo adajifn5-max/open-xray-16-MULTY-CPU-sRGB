@@ -20,7 +20,7 @@
 
 #include "Common/object_broker.h"
 
-#include "WeaponKnife.h"
+// #include "WeaponKnife.h"
 
 #include "ui/UISkinSelector.h"
 #include "ui/UIPdaWnd.h"
@@ -34,7 +34,7 @@
 #include "ui/UIMessageBoxEx.h"
 #include "ui/UIVoteStatusWnd.h"
 #include "ui/UIActorMenu.h"
-#include "ui/UISkinSelector.h"
+// #include "ui/UISkinSelector.h"
 #include "ui/UIHelper.h"
 
 #define CTA_GAME_WND_XML "ui_game_cta.xml"

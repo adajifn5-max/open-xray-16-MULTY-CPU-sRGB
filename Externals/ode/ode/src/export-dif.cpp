@@ -34,7 +34,8 @@
 
 
 #include "ode/ode.h"
-#include "objects.h"
+// #include "objects.h"
+#include "objects_s.h"
 #include "joint.h"
 #include "collision_kernel.h"
 

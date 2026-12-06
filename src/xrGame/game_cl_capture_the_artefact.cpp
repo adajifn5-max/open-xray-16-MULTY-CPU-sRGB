@@ -14,7 +14,7 @@
 #include "game_base_menu_events.h"
 #include "game_cl_capture_the_artefact.h"
 #include "clsid_game.h"
-#include "Actor.h"
+// #include "Actor.h"
 #include "Weapon.h"
 #include "game_cl_base_weapon_usage_statistic.h"
 #include "xrNetServer/NET_Messages.h"

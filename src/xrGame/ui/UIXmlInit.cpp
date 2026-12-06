@@ -12,7 +12,7 @@
 #include "UILabel.h"
 #include "xrUICore/Static/UIAnimatedStatic.h"
 #include "UISleepStatic.h"
-#include "UIXmlInit.h"
+// #include "UIXmlInit.h"
 #include "xrUICore/ListBox/UIListBox.h"
 #include "xrUICore/ComboBox/UIComboBox.h"
 #include "xrUICore/TrackBar/UITrackBar.h"

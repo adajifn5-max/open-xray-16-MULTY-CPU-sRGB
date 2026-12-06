@@ -36,7 +36,7 @@ CStateManagerCat::CStateManagerCat(CCat* obj) : inherited(obj)
 }
 
 CStateManagerCat::~CStateManagerCat() {}
-#define ROTATION_JUMP_DELAY 3000
+// #define ROTATION_JUMP_DELAY 3000
 
 void CStateManagerCat::execute()
 {

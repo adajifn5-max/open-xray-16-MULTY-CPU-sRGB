@@ -13,7 +13,7 @@
 #include "xrUICore/XML/xrUIXmlParser.h"
 #include "Static/UIStaticItem.h"
 #include "uiabstract.h"
-#include "xrUIXmlParser.h"
+// #include "xrUIXmlParser.h"
 #include "Include/xrRender/UIShader.h"
 #include "xrCore/Threading/Lock.hpp"
 #include "xrCore/Threading/ScopeLock.hpp"

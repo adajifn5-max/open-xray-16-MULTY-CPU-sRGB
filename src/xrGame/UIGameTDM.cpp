@@ -14,7 +14,7 @@
 #include "ui/UIMoneyIndicator.h"
 #include "ui/UIRankIndicator.h"
 
-#define MSGS_OFFS 510
+// #define MSGS_OFFS 510
 #define TEAM_PANELS_TDM_XML_NAME "ui_team_panels_tdm.xml"
 
 //--------------------------------------------------------------------

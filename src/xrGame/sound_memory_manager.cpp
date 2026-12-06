@@ -23,7 +23,7 @@
 #include "ai/stalker/ai_stalker_impl.h"
 #include "xrEngine/profiler.h"
 #include "client_spawn_manager.h"
-#include "memory_manager.h"
+// #include "memory_manager.h"
 #include "xrEngine/IGame_Persistent.h"
 
 #ifndef MASTER_GOLD

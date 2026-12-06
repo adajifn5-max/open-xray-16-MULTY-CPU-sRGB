@@ -23,7 +23,8 @@
 #ifndef _ODE_UTIL_H_
 #define _ODE_UTIL_H_
 
-#include "objects.h"
+// #include "objects.h"
+#include "objects_s.h"
 
 #if defined(_MSC_VER) || defined(__MINGW_FPCLASS_DEFINED)
 #include <float.h>

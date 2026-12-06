@@ -377,7 +377,7 @@ pcstr game_cl_TeamDeathmatch::getTeamSection(int Team)
     };
 };
 
-#include "ui/TeamInfo.h"
+// #include "ui/TeamInfo.h"
 
 void game_cl_TeamDeathmatch::shedule_Update(u32 dt)
 {

@@ -75,7 +75,7 @@ typedef unsigned int u32;
 #undef VERIFY_is_defined_in_ppmdtype_h
 #endif // VERIFY_is_defined_in_ppmdtype_h
 
-#include "compression_ppmd_stream.h"
+// #include "compression_ppmd_stream.h"
 typedef compression::ppmd::stream _PPMD_FILE;
 #define _PPMD_E_GETC(fp) fp->get_char()
 #define _PPMD_E_PUTC(c, fp) fp->put_char((c))

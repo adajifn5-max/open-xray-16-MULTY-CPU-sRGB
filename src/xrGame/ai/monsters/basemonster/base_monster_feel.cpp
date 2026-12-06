@@ -24,7 +24,7 @@
 #include "xrUICore/Static/UIStatic.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "xrEngine/profiler.h"
-#include "ActorEffector.h"
+// #include "ActorEffector.h"
 #include "xrEngine/CameraBase.h"
 
 void CBaseMonster::feel_sound_new(IGameObject* who, int eType, const CSound_UserDataPtr& user_data,

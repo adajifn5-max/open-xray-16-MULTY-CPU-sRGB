@@ -108,7 +108,7 @@ bool CInventoryBox::net_Spawn(CSE_Abstract* DC)
 }
 
 void CInventoryBox::net_Relcase(IGameObject* O) { inherited::net_Relcase(O); }
-#include "inventory_item.h"
+// #include "inventory_item.h"
 void CInventoryBox::AddAvailableItems(TIItemContainer& items_container) const
 {
     xr_vector<u16>::const_iterator it = m_items.begin();

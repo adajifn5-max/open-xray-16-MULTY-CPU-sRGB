@@ -46,11 +46,11 @@
 #include "stalker_animation_names.h"
 #include "agent_corpse_manager.h"
 #include "CharacterPhysicsSupport.h"
-#include "stalker_planner.h"
-#include "stalker_decision_space.h"
-#include "script_game_object.h"
+// #include "stalker_planner.h"
+// #include "stalker_decision_space.h"
+// #include "script_game_object.h"
 #include "script_game_object_impl.h"
-#include "Inventory.h"
+// #include "Inventory.h"
 #include "trajectories.h"
 
 using namespace StalkerSpace;

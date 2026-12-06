@@ -80,10 +80,13 @@
     <ClInclude Include="ode\ode\src\lcp.h" />
     <ClInclude Include="ode\ode\src\Lcp33.h" />
     <ClInclude Include="ode\ode\src\mat.h" />
+    <!--
     <ClInclude Include="ode\ode\src\objects.h" />
+    -->
+    <ClInclude Include="ode\ode\src\objects_s.h" />
     <ClInclude Include="ode\ode\src\obstack.h" />
     <ClInclude Include="ode\ode\src\quickstep.h" />
-    <ClInclude Include="ode\ode\src\stack.h" />
+    <!-- <ClInclude Include="ode\ode\src\stack.h" /> -->
     <ClInclude Include="ode\ode\src\step.h" />
     <ClInclude Include="ode\ode\src\StepJointInternal.h" />
     <ClInclude Include="ode\ode\src\testing.h" />
@@ -103,7 +106,10 @@
     </ClCompile>
     <ClCompile Include="ode\ode\src\collision_transform.cpp" />
     <ClCompile Include="ode\ode\src\collision_util.cpp" />
+    <!--
     <ClCompile Include="ode\ode\src\error.cpp" />
+    -->
+    <ClCompile Include="ode\ode\src\error_s2.cpp" />
     <ClCompile Include="ode\ode\src\export-dif.cpp" />
     <ClCompile Include="ode\ode\src\fastdot.c" />
     <ClCompile Include="ode\ode\src\fastldlt.c" />
@@ -114,7 +120,10 @@
     <ClCompile Include="ode\ode\src\mass.cpp" />
     <ClCompile Include="ode\ode\src\mat.cpp" />
     <ClCompile Include="ode\ode\src\matrix.cpp" />
+    <!--
     <ClCompile Include="ode\ode\src\memory.cpp" />
+    -->
+    <ClCompile Include="ode\ode\src\memory_s2.cpp" />
     <ClCompile Include="ode\ode\src\misc.cpp" />
     <ClCompile Include="ode\ode\src\obstack.cpp" />
     <ClCompile Include="ode\ode\src\ode.cpp" />

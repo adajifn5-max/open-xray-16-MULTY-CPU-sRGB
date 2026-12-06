@@ -833,8 +833,8 @@ void CUIMapWnd::Reset()
 }
 
 #include "GametaskManager.h"
-#include "Actor.h"
-#include "map_spot.h"
+// #include "Actor.h"
+// #include "map_spot.h"
 #include "GameTask.h"
 
 void CUIMapWnd::SpotSelected(CUIWindow* w)

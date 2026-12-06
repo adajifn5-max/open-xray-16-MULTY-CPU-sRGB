@@ -18,7 +18,7 @@
 #include "ExtendedGeom.h"
 #include "PHElement.h"
 #include "PHShell.h"
-#include "PHCollideValidator.h"
+// #include "PHCollideValidator.h"
 #include "PHElementInline.h"
 #include "PhysicsShellAnimator.h"
 #include "PHShellBuildJoint.h"

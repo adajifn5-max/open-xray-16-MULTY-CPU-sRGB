@@ -13,7 +13,7 @@
 #include "script_game_object.h"
 #include "Include/xrRender/KinematicsAnimated.h"
 #include "stalker_animation_manager.h"
-#include "smart_cover_planner_actions.h"
+// #include "smart_cover_planner_actions.h"
 #include "stalker_movement_manager_smart_cover.h"
 #include "Inventory.h"
 #include "smart_cover.h"

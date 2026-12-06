@@ -27,7 +27,8 @@
 // this source file is mostly concerned with the data structures, not the
 // numerics.
 
-#include "objects.h"
+// #include "objects.h"
+#include "objects_s.h"
 #include <ode/ode.h>
 #include "joint.h"
 #include <ode/odemath.h>

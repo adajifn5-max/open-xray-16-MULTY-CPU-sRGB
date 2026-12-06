@@ -53,7 +53,11 @@
     <ClInclude Include="..\xrCommon\xr_vector.h" />
     <ClInclude Include="Common.hpp" />
     <ClInclude Include="Compiler.inl" />
-    <ClInclude Include="Config.hpp" />
+    <!-- <ClInclude Include="Config.hpp" /> -->
+    <!--
+    <ClInclude Include="Config_common.hpp" />
+    -->
+    <ClInclude Include="Config_c.hpp" />
     <ClInclude Include="d3d9compat.hpp" />
     <ClInclude Include="face_smoth_flags.h" />
     <ClInclude Include="FSMacros.hpp" />
@@ -61,10 +65,10 @@
     <ClInclude Include="LevelGameDef.h" />
     <ClInclude Include="LevelStructure.hpp" />
     <ClInclude Include="Noncopyable.hpp" />
-    <ClInclude Include="NvMender2003\convert.h" />
-    <ClInclude Include="NvMender2003\mender_input_output.h" />
-    <ClInclude Include="NvMender2003\NVMeshMender.h" />
-    <ClInclude Include="NvMender2003\remove_isolated_verts.h" />
+    <!-- <ClInclude Include="NvMender2003\convert.h" /> -->
+    <!-- <ClInclude Include="NvMender2003\mender_input_output.h" /> -->
+    <!-- <ClInclude Include="NvMender2003\NVMeshMender.h" /> -->
+    <!-- <ClInclude Include="NvMender2003\remove_isolated_verts.h" /> -->
     <ClInclude Include="object_broker.h" />
     <ClInclude Include="object_cloner.h" />
     <ClInclude Include="object_comparer.h" />
@@ -81,7 +85,7 @@
     <ClInclude Include="_d3d_extensions.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="NvMender2003\NVMeshMender.cpp" />
+    <!-- <ClCompile Include="NvMender2003\NVMeshMender.cpp" /> -->
   </ItemGroup>
   <ItemGroup>
     <None Include="PlatformApple.inl" />

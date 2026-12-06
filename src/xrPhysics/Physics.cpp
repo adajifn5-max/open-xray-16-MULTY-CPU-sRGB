@@ -23,7 +23,8 @@ bool IsPlacementQueryActive() noexcept { return placementQueryGeom != nullptr; }
 ///////////////////////////////////////////////////////////////
 #include "ode/ode/src/collision_kernel.h"
 #include "ode/ode/src/joint.h"
-#include "ode/ode/src/objects.h"
+// #include "ode/ode/src/objects.h"
+#include "ode/ode/src/objects_s.h"
 
 extern CPHWorld* ph_world;
 ///////////////////////////////////////////////////////////////////

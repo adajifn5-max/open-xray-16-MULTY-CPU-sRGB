@@ -17,7 +17,8 @@ target_sources(xrODE PRIVATE
     ode/src/collision_trimesh_internal.h
     ode/src/collision_util.cpp
     ode/src/collision_util.h
-    ode/src/error.cpp
+    # ode/src/error.cpp
+    ode/src/error_s2.cpp
     ode/src/export-dif.cpp
     ode/src/fastdot.c
     ode/src/fastldlt.c
@@ -33,9 +34,11 @@ target_sources(xrODE PRIVATE
     ode/src/mat.cpp
     ode/src/mat.h
     ode/src/matrix.cpp
-    ode/src/memory.cpp
+    # ode/src/memory.cpp
+    ode/src/memory_s2.cpp
     ode/src/misc.cpp
-    ode/src/objects.h
+    # ode/src/objects.h
+    ode/src/objects_s.h
     ode/src/obstack.cpp
     ode/src/obstack.h
     ode/src/ode.cpp
@@ -43,7 +46,7 @@ target_sources(xrODE PRIVATE
     ode/src/quickstep.cpp
     ode/src/quickstep.h
     ode/src/rotation.cpp
-    ode/src/stack.h
+    # ode/src/stack.h
     ode/src/step.cpp
     ode/src/stepfast.cpp
     ode/src/step.h

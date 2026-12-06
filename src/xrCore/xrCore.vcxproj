@@ -29,8 +29,11 @@
     </ClCompile>
     <Link>
       <AdditionalDependencies>BugTrap.lib;FaultRep.lib;lzo.lib;libcrypto.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalDependencies Condition="!$(Configuration.Contains('Debug'))">mimalloc-static.lib;E:\xray-17\xray-16\sdk\libraries\x64\Relese\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalDependencies Condition="$(Configuration.Contains('Debug'))">mimalloc-static-debug.lib;E:\xray-17\xray-16\sdk\libraries\x64\Debug\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- <AdditionalDependencies Condition="!$(Configuration.Contains('Debug'))">mimalloc-static.lib;E:\xray-17\xray-16\sdk\libraries\x64\Relese\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies> -->
+      <!-- <AdditionalDependencies Condition="!$(Configuration.Contains('Debug'))">mimalloc-static.lib;E:\xray-17\xray-16\sdk\libraries\x64\Release\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies> -->
+      <AdditionalDependencies Condition="!$(Configuration.Contains('Debug'))">mimalloc-static.lib;$(xrSdkDir)libraries\$(xrPlatform)\Release\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- <AdditionalDependencies Condition="$(Configuration.Contains('Debug'))">mimalloc-static-debug.lib;E:\xray-17\xray-16\sdk\libraries\x64\Debug\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies> -->
+      <AdditionalDependencies Condition="$(Configuration.Contains('Debug'))">mimalloc-static-debug.lib;$(xrSdkDir)libraries\$(xrPlatform)\Debug\jpeg-static.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Lib>
       <AdditionalDependencies>BugTrap.lib;FaultRep.lib;lzo.lib;jpeg-static.lib;libcrypto.lib;%(AdditionalDependencies)</AdditionalDependencies>

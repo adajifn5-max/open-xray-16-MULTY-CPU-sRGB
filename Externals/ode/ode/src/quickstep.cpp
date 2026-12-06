@@ -20,7 +20,8 @@
  *                                                                       *
  *************************************************************************/
 
-#include "objects.h"
+// #include "objects.h"
+#include "objects_s.h"
 #include "joint.h"
 #include <ode/config.h>
 #include <ode/odemath.h>

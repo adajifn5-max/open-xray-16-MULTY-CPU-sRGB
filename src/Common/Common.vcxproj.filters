@@ -2,7 +2,11 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClInclude Include="_d3d_extensions.h" />
-    <ClInclude Include="Config.hpp" />
+    <!-- <ClInclude Include="Config.hpp" /> -->
+    <!--
+    <ClInclude Include="Config_common.hpp" />
+    -->
+    <ClInclude Include="Config_c.hpp" />
     <ClInclude Include="face_smoth_flags.h" />
     <ClInclude Include="FSMacros.hpp" />
     <ClInclude Include="GUID.hpp" />
@@ -18,18 +22,18 @@
     <ClInclude Include="object_saver.h" />
     <ClInclude Include="object_type_traits.h" />
     <ClInclude Include="Util.hpp" />
-    <ClInclude Include="NvMender2003\convert.h">
+    <!-- <ClInclude Include="NvMender2003\convert.h">
       <Filter>NvMender2003</Filter>
-    </ClInclude>
-    <ClInclude Include="NvMender2003\mender_input_output.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="NvMender2003\mender_input_output.h">
       <Filter>NvMender2003</Filter>
-    </ClInclude>
-    <ClInclude Include="NvMender2003\NVMeshMender.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="NvMender2003\NVMeshMender.h">
       <Filter>NvMender2003</Filter>
-    </ClInclude>
-    <ClInclude Include="NvMender2003\remove_isolated_verts.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="NvMender2003\remove_isolated_verts.h">
       <Filter>NvMender2003</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="Platform.hpp">
       <Filter>Platform</Filter>
     </ClInclude>
@@ -109,9 +113,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="NvMender2003\NVMeshMender.cpp">
+    <!-- <ClCompile Include="NvMender2003\NVMeshMender.cpp">
       <Filter>NvMender2003</Filter>
-    </ClCompile>
+    </ClCompile> -->
   </ItemGroup>
   <ItemGroup>
     <None Include="PlatformBSD.inl">

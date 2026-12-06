@@ -1035,7 +1035,9 @@ target_sources(xrGame PRIVATE
     saved_game_wrapper_script.cpp
     ScientificOutfit.cpp
     ScientificOutfit.h
-    Scope.cpp
+    # Scope.cpp
+    # Scope_game.cpp
+    Scope_g.cpp
     Scope.h
     screenshot_server.cpp
     screenshot_server.h

@@ -21,7 +21,7 @@
 #include "stalker_movement_manager_smart_cover.h"
 #include "movement_manager_space.h"
 #include "property_storage.h"
-#include "smart_cover_planner_actions.h"
+// #include "smart_cover_planner_actions.h"
 #include "smart_cover_evaluators.h"
 #include "smart_cover_animation_selector.h"
 #include "clsid_game.h"

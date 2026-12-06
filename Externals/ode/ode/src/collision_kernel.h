@@ -32,7 +32,8 @@ internal data structures and functions for collision detection.
 #include <ode/common.h>
 #include <ode/contact.h>
 #include <ode/collision.h>
-#include "objects.h"
+// #include "objects.h"
+#include "objects_s.h"
 
 //****************************************************************************
 // constants and macros

@@ -44,7 +44,7 @@
 #include "holder_custom.h"
 #include "actor_memory.h"
 #include "actor_statistic_mgr.h"
-#include "CharacterPhysicsSupport.h"
+// #include "CharacterPhysicsSupport.h"
 #include "game_cl_base_weapon_usage_statistic.h"
 #include "xrEngine/xr_collide_form.h"
 #ifdef DEBUG

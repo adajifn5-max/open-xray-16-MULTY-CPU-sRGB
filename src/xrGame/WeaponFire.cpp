@@ -24,7 +24,7 @@
 
 #include "game_cl_mp.h"
 
-#define FLAME_TIME 0.05f
+// #define FLAME_TIME 0.05f
 
 float _nrand(float sigma)
 {

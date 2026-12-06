@@ -66,12 +66,16 @@
     <CopyFileToFolders Include="..\..\Externals\AGS_SDK\ags_lib\lib\amd_ags_$(PlatformShortName).dll">
       <Filter>dependencies</Filter>
     </CopyFileToFolders>
+    <!--
     <CopyFileToFolders Include="..\..\sdk\binaries\$(PlatformShortName)\discord_game_sdk.dll">
       <Filter>dependencies</Filter>
     </CopyFileToFolders>
+    -->
+    <!--
     <CopyFileToFolders Include="..\..\sdk\binaries\$(PlatformShortName)\AnselSDK$(PlatformArchitecture).dll">
       <Filter>dependencies</Filter>
     </CopyFileToFolders>
+    -->
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

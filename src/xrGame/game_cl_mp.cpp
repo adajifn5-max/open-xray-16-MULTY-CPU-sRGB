@@ -45,8 +45,8 @@
 #define BLOODLOSS_ICONS "ui" DELIMITER "ui_mn_wounds_hard"
 #define RANK_ICONS "ui" DELIMITER "ui_mp_icon_rank"
 
-#define KILLEVENT_GRID_WIDTH 64
-#define KILLEVENT_GRID_HEIGHT 64
+// #define KILLEVENT_GRID_WIDTH 64
+// #define KILLEVENT_GRID_HEIGHT 64
 
 BOOL g_draw_downloads = FALSE;
 

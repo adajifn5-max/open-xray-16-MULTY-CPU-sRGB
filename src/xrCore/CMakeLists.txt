@@ -22,7 +22,9 @@ target_sources_grouped(
     NAME "Common"
     FILES
     ../Common/Common.hpp
-    ../Common/Config.hpp
+    # ../Common/Config.hpp
+    # ../Common/Config_common.hpp
+    ../Common/Config_c.hpp
     ../Common/face_smoth_flags.h
     ../Common/FSMacros.hpp
     ../Common/LevelGameDef.h

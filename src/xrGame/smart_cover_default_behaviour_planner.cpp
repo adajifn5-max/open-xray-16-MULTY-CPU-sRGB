@@ -14,7 +14,7 @@
 #include "stalker_decision_space.h"
 #include "ai/stalker/ai_stalker.h"
 #include "stalker_property_evaluators.h"
-#include "script_game_object.h"
+// #include "script_game_object.h"
 
 
 namespace smart_cover

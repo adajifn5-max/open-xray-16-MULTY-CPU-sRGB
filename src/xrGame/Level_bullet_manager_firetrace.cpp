@@ -21,7 +21,7 @@
 #include "xrEngine/xr_collide_form.h"
 #include "Weapon.h"
 #include "ik/math3d.h"
-#include "Actor.h"
+// #include "Actor.h"
 #include "ai/monsters/basemonster/base_monster.h"
 
 extern ENGINE_API int ps_r__WallmarksOnSkeleton;
@@ -29,8 +29,8 @@ extern ENGINE_API int ps_r__WallmarksOnSkeleton;
 //константы ShootFactor, определяющие
 //поведение пули при столкновении с объектом
 // XXX: review
-#define RICOCHET_THRESHOLD 0.1
-#define STUCK_THRESHOLD 0.4
+// #define RICOCHET_THRESHOLD 0.1
+// #define STUCK_THRESHOLD 0.4
 
 //расстояния не пролетев которого пуля не трогает того кто ее пустил
 extern float gCheckHitK;

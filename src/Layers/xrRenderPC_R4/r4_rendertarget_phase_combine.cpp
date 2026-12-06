@@ -3,7 +3,7 @@
 #include "xrEngine/Environment.h"
 #include "Layers/xrRender/dxEnvironmentRender.h"
 
-#define STENCIL_CULL 0
+// #define STENCIL_CULL 0
 
 namespace xray::render::RENDER_NAMESPACE
 {

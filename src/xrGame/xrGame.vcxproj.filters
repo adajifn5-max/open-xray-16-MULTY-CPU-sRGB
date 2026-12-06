@@ -2858,9 +2858,9 @@
     <ClInclude Include="alife_communication_manager.h">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_communication_manager_inline.h">
+    <!-- <ClInclude Include="alife_communication_manager_inline.h">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="alife_communication_space.h">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
     </ClInclude>
@@ -3753,12 +3753,12 @@
     <ClInclude Include="steering_behaviour_separation_old.h">
       <Filter>AI\AMonsters\common\steering behaviours\components\separation</Filter>
     </ClInclude>
-    <ClInclude Include="steering_behaviour_base.h">
+    <!-- <ClInclude Include="steering_behaviour_base.h">
       <Filter>AI\AMonsters\common\steering behaviours\base</Filter>
-    </ClInclude>
-    <ClInclude Include="steering_behaviour_base_inline.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="steering_behaviour_base_inline.h">
       <Filter>AI\AMonsters\common\steering behaviours\base</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="trajectories.h">
       <Filter>AI\AMonsters\common\trajectories</Filter>
     </ClInclude>
@@ -3801,12 +3801,12 @@
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_inline.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Predator State</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite.h">
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Predator State</Filter>
-    </ClInclude>
-    <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite_inline.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_predator_lite_inline.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Predator State</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="ai\Monsters\Bloodsucker\bloodsucker_attack_state.h">
       <Filter>AI\AMonsters\monsters\Bloodsucker\Attack</Filter>
     </ClInclude>
@@ -3924,22 +3924,22 @@
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_old.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out.h">
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
-    </ClInclude>
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out_inline.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_come_out_inline.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline.h"> -->
     <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_inline_old.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover.h">
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
-    </ClInclude>
-    <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover_inline.h">
+    </ClInclude> -->
+    <!-- <ClInclude Include="ai\Monsters\Chimera\chimera_state_hunting_move_to_cover_inline.h">
       <Filter>AI\AMonsters\monsters\Chimera\state hunting</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="ai\Monsters\PseudoGigant\pseudo_gigant.h">
       <Filter>AI\AMonsters\monsters\PseudoGigant</Filter>
     </ClInclude>
@@ -4636,9 +4636,9 @@
     <ClInclude Include="EffectorZoomInertion.h">
       <Filter>Core\Client\Effectors\Weapon</Filter>
     </ClInclude>
-    <ClInclude Include="DynamicHeightMap.h">
+    <!-- <ClInclude Include="DynamicHeightMap.h">
       <Filter>Core\Client\Effects\Core</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="GamePersistent.h">
       <Filter>Core\Client\Game Persistent</Filter>
     </ClInclude>
@@ -5642,9 +5642,9 @@
     <ClInclude Include="queued_async_method.h">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
     </ClInclude>
-    <ClInclude Include="GameSpy\GameSpy_QR2_callbacks.h">
+    <!-- <ClInclude Include="GameSpy\GameSpy_QR2_callbacks.h">
       <Filter>Core\Server\QR2 callbacks</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="id_generator.h">
       <Filter>Core\Server\ID_Generator</Filter>
     </ClInclude>
@@ -5690,9 +5690,9 @@
     <ClInclude Include="xrGameSpyServer.h">
       <Filter>Core\Server\xrGameSpyServer</Filter>
     </ClInclude>
-    <ClInclude Include="xrGameSpyServer_callbacks.h">
+    <!-- <ClInclude Include="xrGameSpyServer_callbacks.h">
       <Filter>Core\Server\xrGameSpyServer</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="file_transfer.h">
       <Filter>Core\Server\filetransfer</Filter>
     </ClInclude>
@@ -8130,7 +8130,17 @@
     <ClCompile Include="Missile.cpp">
       <Filter>Core\Client\Objects\items &amp; weapons\Weapons\Custom Weapon\Grenades &amp; Missiles</Filter>
     </ClCompile>
+    <!--
     <ClCompile Include="Scope.cpp">
+      <Filter>Core\Client\Objects\items &amp; weapons\Weapons\Custom Weapon\Addons\Scope</Filter>
+    </ClCompile>
+    -->
+    <!--
+    <ClCompile Include="Scope_game.cpp">
+      <Filter>Core\Client\Objects\items &amp; weapons\Weapons\Custom Weapon\Addons\Scope</Filter>
+    </ClCompile>
+    -->
+    <ClCompile Include="Scope_g.cpp">
       <Filter>Core\Client\Objects\items &amp; weapons\Weapons\Custom Weapon\Addons\Scope</Filter>
     </ClCompile>
     <ClCompile Include="Silencer.cpp">

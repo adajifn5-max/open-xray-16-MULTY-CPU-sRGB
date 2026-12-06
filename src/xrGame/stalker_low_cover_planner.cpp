@@ -18,7 +18,7 @@
 #include "ai_monster_space.h"
 #include "stalker_movement_manager_smart_cover.h"
 #include "movement_manager_space.h"
-#include "stalker_decision_space.h"
+// #include "stalker_decision_space.h"
 #include "detail_path_manager_space.h"
 #include "stalker_planner.h"
 #include "memory_space.h"

@@ -11,7 +11,7 @@
 #include "UIDragDropListEx.h"
 #include "UIDragDropReferenceList.h"
 #include "UICellCustomItems.h"
-#include "UIItemInfo.h"
+// #include "UIItemInfo.h"
 #include "UIOutfitInfo.h"
 #include "xrUICore/Windows/UIFrameLineWnd.h"
 #include "xrUICore/PropertiesBox/UIPropertiesBox.h"
