@@ -6238,9 +6238,9 @@
     <ClInclude Include="ui\UISleepStatic.h">
       <Filter>UI\UIWindows\Static</Filter>
     </ClInclude>
-    <ClInclude Include="AnselManager.h">
+    <!-- <ClInclude Include="AnselManager.h">
       <Filter>Core\Client\Ansel</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="ui\UILoadingScreenHardcoded.h">
       <Filter>UI\Common\LoadingScreen</Filter>
     </ClInclude>
@@ -7719,9 +7719,9 @@
     <ClCompile Include="Level.cpp">
       <Filter>Core\Client\Level</Filter>
     </ClCompile>
-    <ClCompile Include="Level_GameSpy_Funcs.cpp">
+    <!-- <ClCompile Include="Level_GameSpy_Funcs.cpp">
       <Filter>Core\Client\Level</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="Level_input.cpp">
       <Filter>Core\Client\Level</Filter>
     </ClCompile>
@@ -8701,9 +8701,9 @@
     <ClCompile Include="account_manager.cpp">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
     </ClCompile>
-    <ClCompile Include="account_manager_console.cpp">
+    <!-- <ClCompile Include="account_manager_console.cpp">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="account_manager_script.cpp">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
     </ClCompile>
@@ -8728,9 +8728,9 @@
     <ClCompile Include="profile_store_script.cpp">
       <Filter>Core\Server\Games\PlayerAccounts</Filter>
     </ClCompile>
-    <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp">
+    <!-- <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp">
       <Filter>Core\Server\QR2 callbacks</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="..\xrServerEntities\gametype_chooser.cpp">
       <Filter>Core\Server\ServerEntities</Filter>
     </ClCompile>
@@ -8845,18 +8845,18 @@
     <ClCompile Include="xrServer_svclient_validation.cpp">
       <Filter>Core\Server\ServerProcess</Filter>
     </ClCompile>
-    <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp">
+    <!-- <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp">
       <Filter>Core\Server\xrGameSpyServer</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="GameSpy_Offline_g.cpp">
       <Filter>Core\Server\xrGameSpyServer</Filter>
     </ClCompile>
-    <ClCompile Include="xrGameSpyServer.cpp">
+    <!-- <ClCompile Include="xrGameSpyServer.cpp">
       <Filter>Core\Server\xrGameSpyServer</Filter>
-    </ClCompile>
-    <ClCompile Include="xrGameSpyServer_callbacks.cpp">
+    </ClCompile> -->
+    <!-- <ClCompile Include="xrGameSpyServer_callbacks.cpp">
       <Filter>Core\Server\xrGameSpyServer</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="file_transfer.cpp">
       <Filter>Core\Server\filetransfer</Filter>
     </ClCompile>
@@ -9449,9 +9449,9 @@
     <ClCompile Include="ui\UISleepStatic.cpp">
       <Filter>UI\UIWindows\Static</Filter>
     </ClCompile>
-    <ClCompile Include="AnselManager.cpp">
+    <!-- <ClCompile Include="AnselManager.cpp">
       <Filter>Core\Client\Ansel</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="ui\UIRankFaction.cpp">
       <Filter>UI\Common\PDA\Statistics &amp; Rankings</Filter>
     </ClCompile>

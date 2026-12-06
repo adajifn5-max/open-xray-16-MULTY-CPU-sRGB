@@ -5,7 +5,7 @@ target_sources(xrGame PRIVATE
     abstract_location_selector_inline.h
     abstract_path_manager.h
     abstract_path_manager_inline.h
-    account_manager_console.cpp
+    # account_manager_console.cpp
     account_manager_console.h
     account_manager.cpp
     account_manager.h
@@ -46,7 +46,7 @@ target_sources(xrGame PRIVATE
     Actor_Flags.h
     # ActorFollowers.cpp
     ActorFollowers_old.cpp
-    ActorFollowers.h
+    # ActorFollowers.h
     Actor.h
     ActorHelmet.cpp
     ActorHelmet.h
@@ -347,7 +347,7 @@ target_sources(xrGame PRIVATE
     console_commands_mp.cpp
     # ContextMenu.cpp
     ContextMenu_old.cpp
-    ContextMenu.h
+    # ContextMenu.h
     control_action.h
     control_action_inline.h
     # controller_state_panic_inline.h
@@ -744,7 +744,7 @@ target_sources(xrGame PRIVATE
     level_debug.h
     #LevelFogOfWar.cpp
     #LevelFogOfWar.h
-    Level_GameSpy_Funcs.cpp
+    # Level_GameSpy_Funcs.cpp
     LevelGraphDebugRender.cpp
     LevelGraphDebugRender.hpp
     Level.h
@@ -1576,10 +1576,10 @@ target_sources(xrGame PRIVATE
     xrGame.cpp
     xrGame.h
     xrgame_dll_detach.cpp
-    xrGameSpy_GameSpyFuncs.cpp
-    xrGameSpyServer_callbacks.cpp
+    # xrGameSpy_GameSpyFuncs.cpp
+    # xrGameSpyServer_callbacks.cpp
     xrGameSpyServer_callbacks.h
-    xrGameSpyServer.cpp
+    # xrGameSpyServer.cpp
     xrGameSpyServer.h
     xrServer_balance.cpp
     xrServer_CL_connect.cpp
@@ -2218,7 +2218,7 @@ target_sources(xrGame PRIVATE
     ui/UIChatWnd.h
     # ui/UIColorAnimatorWrapper.cpp
     ui/UIColorAnimatorWrapper_old.cpp
-    ui/UIColorAnimatorWrapper.h
+    # ui/UIColorAnimatorWrapper.h
     ui/UIDebugFonts.cpp
     ui/UIDebugFonts.h
     ui/UIDemoPlayControl.cpp
@@ -2406,7 +2406,7 @@ target_sources(xrGame PRIVATE
     ui/UIWpnParams.h
     ui/UIXmlInit.cpp
     ui/UIXmlInit.h
-    gamespy/GameSpy_QR2_callbacks.cpp
+    # gamespy/GameSpy_QR2_callbacks.cpp
     gamespy/GameSpy_QR2_callbacks.h
     ../xrServerEntities/ai_sounds.h
     ../xrServerEntities/alife_human_brain.cpp
@@ -2542,7 +2542,7 @@ target_link_libraries(xrGame
     xrUICore
     xrSound
     xrScriptEngine
-    xrGameSpy
+    # xrGameSpy
     xrCDB
     xrPhysics
     xrNetServer

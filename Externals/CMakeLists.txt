@@ -12,7 +12,7 @@ add_subdirectory(ode)
 # Silence all warnings for external libraries
 add_compile_options(${XRAY_DISABLE_WARNINGS})
 
-add_subdirectory(GameSpy)
+# add_subdirectory(GameSpy)
 add_subdirectory(imgui-proj)
 
 if (NOT TARGET xrLuabind)

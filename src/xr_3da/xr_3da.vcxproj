@@ -147,4 +147,28 @@
     <Error Condition="!Exists('..\packages\sdl2.nuget.2.32.4\build\native\sdl2.nuget.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\sdl2.nuget.2.32.4\build\native\sdl2.nuget.targets'))" />
     <Error Condition="!Exists('..\packages\directxtex_desktop_2019.2024.10.29.1\build\native\directxtex_desktop_2019.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\directxtex_desktop_2019.2024.10.29.1\build\native\directxtex_desktop_2019.targets'))" />
   </Target>
+  <!-- Keep CopyCppRuntimeToOutputDir=true and its required CRT/OpenMP files.
+       The VS2022 v170 build log shows ReferenceCopyLocalPaths feeding _CopyFilesMarkedCopyLocal.
+       Filter only audited optional redistributables, never the entire runtime. -->
+  <Target Name="XRayFilterUnusedCppRuntime" BeforeTargets="_CopyFilesMarkedCopyLocal"
+          Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">
+    <ItemGroup Condition="'$(Configuration)'=='Debug'">
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'concrt140d')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'vcamp140d')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'vccorlib140d')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'msvcp140_1d')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'msvcp140_2d')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'msvcp140d_codecvt_ids')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'libomp140.x86_64')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'libomp140d.x86_64')->WithMetadataValue('Extension', '.dll'))" />
+    </ItemGroup>
+    <ItemGroup Condition="'$(Configuration)'=='Release'">
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'concrt140')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'vcamp140')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'vccorlib140')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'msvcp140_1')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'msvcp140_2')->WithMetadataValue('Extension', '.dll'))" />
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths->WithMetadataValue('Filename', 'msvcp140_codecvt_ids')->WithMetadataValue('Extension', '.dll'))" />
+    </ItemGroup>
+  </Target>
 </Project>

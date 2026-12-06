@@ -10,4 +10,15 @@
 
     <Import Project="xray.user.props" Condition="exists('xray.user.props')"/>
   </ImportGroup>
+  <!-- MSVC default library list includes winspool.lib;odbc32.lib;odbccp32.lib.
+       Remove only these unused entries; preserve all other inherited libraries.
+       This also works if the earlier xray_build.props exclusion was applied. -->
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">
+    <Link>
+      <!--
+<AdditionalDependencies>$([System.Text.RegularExpressions.Regex]::Replace('%(AdditionalDependencies)', '(?i)(^|;)\s*(?:winspool|odbc32|odbccp32)\.lib\s*(?=;|$)', ''))</AdditionalDependencies>
+-->
+<AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
 </Project>

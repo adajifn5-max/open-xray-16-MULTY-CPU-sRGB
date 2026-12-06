@@ -701,9 +701,11 @@
       <Filter>Core</Filter>
     </ClInclude>
     <!-- <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks.h"> -->
+    <!--
     <ClInclude Include="..\xrRender_R2\r2_rendertarget_wallmarks_old.h">
       <Filter>Core_Target</Filter>
     </ClInclude>
+    -->
     <ClInclude Include="..\xrRender_R2\SMAP_Allocator.h">
       <Filter>Lights</Filter>
     </ClInclude>
@@ -733,7 +735,7 @@
     <ClInclude Include="..\xrRender\FoliageLod.h" />
     <ClInclude Include="..\xrRenderDX11\dx11ColorSpace.h" />
     <ClInclude Include="..\xrRenderDX11\dx11TextureMipSelection.h" />
-    <ClInclude Include="..\xrRenderDX11\dx11IBLTexture.h" />
+    <!-- <ClInclude Include="..\xrRenderDX11\dx11IBLTexture.h" /> -->
     <ClInclude Include="..\xrRender\dx11IBLTexture.h" />
     <ClInclude Include="..\xrRender\MeshIndexView.h" />
     <ClInclude Include="..\xrRender\SkeletonXVertRender.h" />

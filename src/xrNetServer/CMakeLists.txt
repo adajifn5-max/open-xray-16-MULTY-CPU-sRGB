@@ -25,11 +25,11 @@ target_sources(xrNetServer PRIVATE
     # stdafx.h
     stdafx_n.h
     # empty/NET_Client.cpp
-    empty/NET_Client_n1.cpp
+    # empty/NET_Client_n1.cpp
     # empty/NET_Client.h
     empty/NET_Client_n1.h
     # empty/NET_Server.cpp
-    empty/NET_Server_n1.cpp
+    # empty/NET_Server_n1.cpp
     # empty/NET_Server.h
     empty/NET_Server_n1.h
 )

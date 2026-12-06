@@ -603,7 +603,7 @@
     <ClInclude Include="animation_movement_controller.h" />
     <ClInclude Include="animation_script_callback.h" />
     <ClInclude Include="animation_utils.h" />
-    <ClInclude Include="AnselManager.h" />
+    <!-- <ClInclude Include="AnselManager.h" /> -->
     <ClInclude Include="anticheat_dumpable_object.h" />
     <ClInclude Include="antirad.h" />
     <ClInclude Include="Artefact.h" />
@@ -1575,9 +1575,9 @@
     <ClCompile Include="..\xrServerEntities\xrServer_Object_Base.cpp" />
     <ClCompile Include="account_manager.cpp" />
     <!-- <ClCompile Include="account_manager_console.cpp" /> -->
-    <ClCompile Include="account_manager_console.cpp">
+    <!-- <ClCompile Include="account_manager_console.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="account_manager_script.cpp" />
     <ClCompile Include="action_base_script.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
@@ -2025,9 +2025,9 @@
     </ClCompile>
     <ClCompile Include="animation_utils.cpp" />
     <!-- <ClCompile Include="AnselManager.cpp" /> -->
-    <ClCompile Include="AnselManager.cpp">
+    <!-- <ClCompile Include="AnselManager.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="antirad.cpp" />
     <ClCompile Include="Artefact.cpp" />
     <ClCompile Include="artefact_activation.cpp" />
@@ -2219,9 +2219,9 @@
     </ClCompile>
     <!-- <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp" /> -->
     <ClCompile Include="GameSpy_Offline_g.cpp" Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')" />
-    <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp">
+    <!-- <ClCompile Include="GameSpy\GameSpy_QR2_callbacks.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="GameTask.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
@@ -2439,9 +2439,9 @@
     <ClCompile Include="level_changer.cpp" />
     <ClCompile Include="level_debug.cpp" />
     <!-- <ClCompile Include="Level_GameSpy_Funcs.cpp" /> -->
-    <ClCompile Include="Level_GameSpy_Funcs.cpp">
+    <!-- <ClCompile Include="Level_GameSpy_Funcs.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="LevelGraphDebugRender.cpp" />
     <ClCompile Include="Level_input.cpp" />
     <ClCompile Include="Level_load.cpp" />
@@ -3351,17 +3351,17 @@
     <ClCompile Include="xrClientsPool.cpp" />
     <ClCompile Include="xrGame.cpp" />
     <!-- <ClCompile Include="xrGameSpyServer.cpp" /> -->
-    <ClCompile Include="xrGameSpyServer.cpp">
+    <!-- <ClCompile Include="xrGameSpyServer.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <!-- <ClCompile Include="xrGameSpyServer_callbacks.cpp" /> -->
-    <ClCompile Include="xrGameSpyServer_callbacks.cpp">
+    <!-- <ClCompile Include="xrGameSpyServer_callbacks.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <!-- <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp" /> -->
-    <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp">
+    <!-- <ClCompile Include="xrGameSpy_GameSpyFuncs.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release')">true</ExcludedFromBuild>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="xrgame_dll_detach.cpp">
       <PrecompiledHeaderFile>pch_script.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(IntDir)$(ProjectName)_script.pch</PrecompiledHeaderOutputFile>
@@ -3408,9 +3408,9 @@
     <!-- <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj">
       <Project>{5535f6b4-7ae6-4b66-8aea-cc31c14d7ab7}</Project>
     </ProjectReference> -->
-    <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj" Condition="!('$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release'))">
+    <!-- <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj" Condition="!('$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release'))">
       <Project>{5535f6b4-7ae6-4b66-8aea-cc31c14d7ab7}</Project>
-    </ProjectReference>
+    </ProjectReference> -->
     <ProjectReference Include="$(SolutionDir)xrNetServer\xrNetServer.vcxproj">
       <Project>{435bac9a-b225-457d-ab40-c9bd0cc8838c}</Project>
     </ProjectReference>
