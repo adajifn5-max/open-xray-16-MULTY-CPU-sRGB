@@ -3433,7 +3433,8 @@
     <ProjectReference Include="$(xrSourceDir)xrAICore\xrAICore.vcxproj">
       <Project>{5cb057d8-4464-40a6-af10-c26b826d1d90}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(xrExternals)LuaJIT-proj\LuaJIT.vcxproj">
+    <!-- <ProjectReference Include="$(xrExternals)LuaJIT-proj\LuaJIT.vcxproj"> -->
+    <ProjectReference Include="$(xrExternals)LuaJIT-proj\LuaJIT.vcxproj" Condition="'$(Platform)'!='x64' or ('$(Configuration)'!='Debug' and '$(Configuration)'!='Release')">
       <Project>{632aeeb6-dc06-4e15-9551-b2b09a4b73c5}</Project>
     </ProjectReference>
     <!-- <ProjectReference Include="$(SolutionDir)utils\xrMiscMath\xrMiscMath.vcxproj"> -->
@@ -3455,6 +3456,8 @@
     <!-- <ProjectReference Include="$(SolutionDir)xrScriptEngine\xrScriptEngine.vcxproj"> -->
     <ProjectReference Include="$(xrSourceDir)xrScriptEngine\xrScriptEngine.vcxproj">
       <Project>{132c62de-de85-4978-9675-c78ed4da46f0}</Project>
+      <LinkLibraryDependencies Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">true</LinkLibraryDependencies>
+      <UseLibraryDependencyInputs Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</UseLibraryDependencyInputs>
     </ProjectReference>
     <!-- <ProjectReference Include="$(SolutionDir)xrPhysics\xrPhysics.vcxproj"> -->
     <ProjectReference Include="$(xrSourceDir)xrPhysics\xrPhysics.vcxproj">
@@ -3464,7 +3467,8 @@
     <ProjectReference Include="$(xrSourceDir)xrSound\xrSound.vcxproj">
       <Project>{ccca7859-eb86-493e-9b53-c4235f45b3c5}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(xrExternals)luabind.vcxproj">
+    <!-- <ProjectReference Include="$(xrExternals)luabind.vcxproj"> -->
+    <ProjectReference Include="$(xrExternals)luabind.vcxproj" Condition="'$(Platform)'!='x64' or ('$(Configuration)'!='Debug' and '$(Configuration)'!='Release')">
       <Project>{ccd4afae-aa10-42c6-a452-fdee497ccdf1}</Project>
     </ProjectReference>
     <!-- <ProjectReference Include="$(SolutionDir)xrUICore\xrUICore.vcxproj"> -->
@@ -3485,6 +3489,12 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
+  <!-- Do not resolve old Lua DLL import libraries through default-library directives. -->
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">
+    <Link>
+      <IgnoreSpecificDefaultLibraries>LuaJIT.lib;luabind.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
     <Import Project="..\packages\sdl2.nuget.redist.2.32.4\build\native\sdl2.nuget.redist.targets" Condition="Exists('..\packages\sdl2.nuget.redist.2.32.4\build\native\sdl2.nuget.redist.targets')" />

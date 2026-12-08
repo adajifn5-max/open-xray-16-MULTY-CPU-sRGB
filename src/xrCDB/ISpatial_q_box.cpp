@@ -40,11 +40,16 @@ public:
         for (auto& it : N->items)
         {
             ISpatial* S = it;
-            if (0 == (S->GetSpatialData().type & mask))
+            // if (0 == (S->GetSpatialData().type & mask))
+            //     continue;
+            // Fvector& sC = S->GetSpatialData().sphere.P;
+            // float sR = S->GetSpatialData().sphere.R;
+            auto& spatialData = S->GetSpatialData();
+            if (0 == (spatialData.type & mask))
                 continue;
 
-            Fvector& sC = S->GetSpatialData().sphere.P;
-            float sR = S->GetSpatialData().sphere.R;
+            Fvector& sC = spatialData.sphere.P;
+            float sR = spatialData.sphere.R;
             Fbox sB;
             sB.set(sC.x - sR, sC.y - sR, sC.z - sR, sC.x + sR, sC.y + sR, sC.z + sR);
             if (!sB.intersect(box))

@@ -163,9 +163,10 @@ bool CObjectSpace::_RayPick(
 #ifdef DEBUG
                 if (bDebug())
                 {
-                    Fsphere S;
-                    S.P = spatial->GetSpatialData().sphere.P;
-                    S.R = spatial->GetSpatialData().sphere.R;
+                    // Fsphere S;
+                    // S.P = spatial->GetSpatialData().sphere.P;
+                    // S.R = spatial->GetSpatialData().sphere.R;
+                    Fsphere S = spatial->GetSpatialData().sphere;
                     (*m_pRender)->dbgAddSphere(S, C);
                     // dbg_S.push_back	(std::make_pair(S, C));
                 }

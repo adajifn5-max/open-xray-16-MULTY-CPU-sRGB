@@ -27,6 +27,7 @@
       <AdditionalIncludeDirectories>$(xrExternals)sse2neon\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions Condition="$(Configuration.Contains('Master Gold'))">OPCODE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions>_USRDLL;XRCDB_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">OPCODE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <FloatingPointModel Condition="'$(Platform)'=='x64'">Precise</FloatingPointModel>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -84,6 +85,8 @@
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)OPCODE\OPCODE.vcxproj">
       <Project>{dafd6d98-3dcd-40ad-bc85-ec71797b6767}</Project>
+      <LinkLibraryDependencies Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">true</LinkLibraryDependencies>
+      <UseLibraryDependencyInputs Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</UseLibraryDependencyInputs>
     </ProjectReference>
     <!-- <ProjectReference Include="$(SolutionDir)utils\xrMiscMath\xrMiscMath.vcxproj"> -->
     <ProjectReference Include="$(xrSourceDir)utils\xrMiscMath\xrMiscMath.vcxproj">

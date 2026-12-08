@@ -24,6 +24,8 @@
       <!-- <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile> -->
       <PrecompiledHeaderFile>pch_s.hpp</PrecompiledHeaderFile>
       <PreprocessorDefinitions>_USRDLL;XRSCRIPTENGINE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- Use local definitions, not dllimport, for luabind in the owning DLL. -->
+      <PreprocessorDefinitions Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">LUABIND_BUILDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -82,9 +84,15 @@
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)luabind.vcxproj">
       <Project>{ccd4afae-aa10-42c6-a452-fdee497ccdf1}</Project>
+      <!-- Build order only: never embed another runtime archive in this library. -->
+      <LinkLibraryDependencies Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</LinkLibraryDependencies>
+      <UseLibraryDependencyInputs Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</UseLibraryDependencyInputs>
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)LuaJIT-proj\LuaJIT.vcxproj">
       <Project>{632aeeb6-dc06-4e15-9551-b2b09a4b73c5}</Project>
+      <!-- Build order only: never embed another runtime archive in this library. -->
+      <LinkLibraryDependencies Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</LinkLibraryDependencies>
+      <UseLibraryDependencyInputs Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</UseLibraryDependencyInputs>
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)xrLuaFix\xrLuaFix.vcxproj">
       <Project>{4e076feb-dc78-4bf7-99c7-ac8267247989}</Project>
@@ -93,6 +101,15 @@
   <ItemGroup>
     <Natvis Include="..\OpenXRay.natvis" />
   </ItemGroup>
+  <!-- Only xrScriptEngine owns the LuaJIT and luabind implementations. -->
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">
+    <Link>
+      <AdditionalDependencies>$(xrLibDir)LuaJIT_static.lib;$(xrLibDir)luabind_static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- Include exported functions even when they are only used by another DLL. -->
+      <AdditionalOptions>/WHOLEARCHIVE:"$(xrLibDir)LuaJIT_static.lib" /WHOLEARCHIVE:"$(xrLibDir)luabind_static.lib" %(AdditionalOptions)</AdditionalOptions>
+      <IgnoreSpecificDefaultLibraries>LuaJIT.lib;luabind.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+    </Link>
+  </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

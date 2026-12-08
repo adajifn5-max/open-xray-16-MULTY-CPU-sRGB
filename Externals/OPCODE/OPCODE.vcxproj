@@ -12,6 +12,12 @@
   <ImportGroup Label="PropertySheets">
     <Import Project="..\..\src\xray_project_configuration.props" />
   </ImportGroup>
+  <!-- Preserve the inherited project type for all other configurations. -->
+  <PropertyGroup Label="Configuration" Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <!-- Do not reuse the old OPCODE.lib DLL import library. -->
+    <TargetName>OPCODE_static</TargetName>
+  </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
@@ -23,7 +29,12 @@
     <ClCompile>
       <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
       <PreprocessorDefinitions Condition="$(Configuration.Contains('Master Gold'))">OPCODE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <PreprocessorDefinitions>OPCODE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- <PreprocessorDefinitions>OPCODE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions> -->
+      <PreprocessorDefinitions Condition="'$(Platform)'!='x64' or ('$(Configuration)'!='Debug' and '$(Configuration)'!='Release')">OPCODE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">OPCODE_STATIC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- Keep the same CRT as the consuming DLL. -->
+      <RuntimeLibrary Condition="'$(Platform)'=='x64' and '$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Platform)'=='x64' and '$(Configuration)'=='Release'">MultiThreadedDLL</RuntimeLibrary>
       <FloatingPointModel Condition="'$(Platform)'=='x64'">Precise</FloatingPointModel>
     </ClCompile>
   </ItemDefinitionGroup>
@@ -104,6 +115,8 @@
     <!-- <ProjectReference Include="$(SolutionDir)xrCore\xrCore.vcxproj"> -->
     <ProjectReference Include="$(xrSourceDir)xrCore\xrCore.vcxproj">
       <Project>{a0f7d1fb-59a7-4717-a7e4-96f37e91998e}</Project>
+      <!-- xrCDB links xrCore directly; do not merge its import library into OPCODE_static. -->
+      <LinkLibraryDependencies Condition="'$(Platform)'=='x64' and ('$(Configuration)'=='Debug' or '$(Configuration)'=='Release')">false</LinkLibraryDependencies>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

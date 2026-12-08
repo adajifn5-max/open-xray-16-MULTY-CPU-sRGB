@@ -63,7 +63,8 @@ int CObjectSpace::GetNearest(xr_vector<ISpatial*>& q_spatial, xr_vector<IGameObj
             continue;
         if (O == ignore_object)
             continue;
-        Fsphere mS = {O->GetSpatialData().sphere.P, O->GetSpatialData().sphere.R};
+        // Fsphere mS = {O->GetSpatialData().sphere.P, O->GetSpatialData().sphere.R};
+        Fsphere mS = O->GetSpatialData().sphere;
         if (Q.intersect(mS))
             q_nearest.push_back(O);
     }
@@ -82,7 +83,9 @@ int CObjectSpace::GetNearest(
 int CObjectSpace::GetNearest(xr_vector<IGameObject*>& q_nearest, ICollisionForm* obj, float range)
 {
     IGameObject* O = obj->Owner();
-    return GetNearest(q_nearest, O->GetSpatialData().sphere.P, range + O->GetSpatialData().sphere.R, O);
+    // return GetNearest(q_nearest, O->GetSpatialData().sphere.P, range + O->GetSpatialData().sphere.R, O);
+    const auto& sphere = O->GetSpatialData().sphere;
+    return GetNearest(q_nearest, sphere.P, range + sphere.R, O);
 }
 
 //----------------------------------------------------------------------

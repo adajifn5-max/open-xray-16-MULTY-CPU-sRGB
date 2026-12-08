@@ -3,7 +3,8 @@
 #include "xrCore/_vector3d.h"
 #include "xrCommon/math_funcs_inline.h"
 
-#ifdef XRAY_STATIC_BUILD
+// #ifdef XRAY_STATIC_BUILD
+#if defined(XRAY_STATIC_BUILD) || defined(XR_PARTICLES_STATIC)
 #   define PARTICLES_API
 #else
 #   ifdef XR_PARTICLES_EXPORTS

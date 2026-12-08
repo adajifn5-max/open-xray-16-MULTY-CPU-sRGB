@@ -306,9 +306,13 @@ public:
         for (auto& it : N->items)
         {
             ISpatial* S = it;
-            if (mask != (S->GetSpatialData().type & mask))
+            // if (mask != (S->GetSpatialData().type & mask))
+            //     continue;
+            // Fsphere& sS = S->GetSpatialData().sphere;
+            auto& spatialData = S->GetSpatialData();
+            if (mask != (spatialData.type & mask))
                 continue;
-            Fsphere& sS = S->GetSpatialData().sphere;
+            Fsphere& sS = spatialData.sphere;
             int quantity;
             float afT[2];
             Fsphere::ERP_Result result = sS.intersect(ray.pos, ray.fwd_dir, range, quantity, afT);

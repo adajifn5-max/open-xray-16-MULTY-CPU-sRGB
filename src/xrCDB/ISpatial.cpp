@@ -52,18 +52,32 @@ bool SpatialBase::spatial_inside()
 
 bool verify_sp(ISpatial* sp, Fvector& node_center, float node_radius)
 {
-    float dr = -(-node_radius + sp->GetSpatialData().sphere.R);
-    if (sp->GetSpatialData().sphere.P.x < node_center.x - dr)
+    // float dr = -(-node_radius + sp->GetSpatialData().sphere.R);
+    // if (sp->GetSpatialData().sphere.P.x < node_center.x - dr)
+    //     return FALSE;
+    // if (sp->GetSpatialData().sphere.P.x > node_center.x + dr)
+    //     return FALSE;
+    // if (sp->GetSpatialData().sphere.P.y < node_center.y - dr)
+    //     return FALSE;
+    // if (sp->GetSpatialData().sphere.P.y > node_center.y + dr)
+    //     return FALSE;
+    // if (sp->GetSpatialData().sphere.P.z < node_center.z - dr)
+    //     return FALSE;
+    // if (sp->GetSpatialData().sphere.P.z > node_center.z + dr)
+    //     return FALSE;
+    const auto& sphere = sp->GetSpatialData().sphere;
+    float dr = -(-node_radius + sphere.R);
+    if (sphere.P.x < node_center.x - dr)
         return FALSE;
-    if (sp->GetSpatialData().sphere.P.x > node_center.x + dr)
+    if (sphere.P.x > node_center.x + dr)
         return FALSE;
-    if (sp->GetSpatialData().sphere.P.y < node_center.y - dr)
+    if (sphere.P.y < node_center.y - dr)
         return FALSE;
-    if (sp->GetSpatialData().sphere.P.y > node_center.y + dr)
+    if (sphere.P.y > node_center.y + dr)
         return FALSE;
-    if (sp->GetSpatialData().sphere.P.z < node_center.z - dr)
+    if (sphere.P.z < node_center.z - dr)
         return FALSE;
-    if (sp->GetSpatialData().sphere.P.z > node_center.z + dr)
+    if (sphere.P.z > node_center.z + dr)
         return FALSE;
     return TRUE;
 }
@@ -147,18 +161,24 @@ void ISpatial_NODE::_init(ISpatial_NODE* _parent)
 
 void ISpatial_NODE::_insert(ISpatial* S)
 {
-    S->GetSpatialData().node_ptr = this;
+    // S->GetSpatialData().node_ptr = this;
+    auto& spatialData = S->GetSpatialData();
+    spatialData.node_ptr = this;
     items.push_back(S);
-    S->GetSpatialData().space->Stats.ObjectCount++;
+    // S->GetSpatialData().space->Stats.ObjectCount++;
+    spatialData.space->Stats.ObjectCount++;
 }
 
 void ISpatial_NODE::_remove(ISpatial* S)
 {
-    S->GetSpatialData().node_ptr = NULL;
+    // S->GetSpatialData().node_ptr = NULL;
+    auto& spatialData = S->GetSpatialData();
+    spatialData.node_ptr = NULL;
     xr_vector<ISpatial*>::iterator it = std::find(items.begin(), items.end(), S);
     VERIFY(it != items.end());
     items.erase(it);
-    S->GetSpatialData().space->Stats.ObjectCount--;
+    // S->GetSpatialData().space->Stats.ObjectCount--;
+    spatialData.space->Stats.ObjectCount--;
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -234,18 +254,24 @@ void ISpatial_DB::_insert(ISpatial_NODE* N, Fvector& n_C, float n_R)
     {
         // this is leaf node
         N->_insert(rt_insert_object);
-        rt_insert_object->GetSpatialData().node_center.set(n_C);
-        rt_insert_object->GetSpatialData().node_radius = n_vR; // vR
+        // rt_insert_object->GetSpatialData().node_center.set(n_C);
+        // rt_insert_object->GetSpatialData().node_radius = n_vR; // vR
+        auto& spatialData = rt_insert_object->GetSpatialData();
+        spatialData.node_center.set(n_C);
+        spatialData.node_radius = n_vR; // vR
         return;
     }
 
     // we have to check if it can be putted further down
-    float s_R = rt_insert_object->GetSpatialData().sphere.R; // spatial bounds
+    // float s_R = rt_insert_object->GetSpatialData().sphere.R; // spatial bounds
+    auto& spatialData = rt_insert_object->GetSpatialData();
+    float s_R = spatialData.sphere.R; // spatial bounds
     float c_R = n_R / 2; // children bounds
     if (s_R < c_R)
     {
         // object can be pushed further down - select "octant", calc node position
-        Fvector& s_C = rt_insert_object->GetSpatialData().sphere.P;
+        // Fvector& s_C = rt_insert_object->GetSpatialData().sphere.P;
+        Fvector& s_C = spatialData.sphere.P;
         u32 octant = _octant(n_C, s_C);
         Fvector c_C;
         c_C.mad(n_C, c_spatial_offset[octant], c_R);
@@ -267,8 +293,10 @@ void ISpatial_DB::_insert(ISpatial_NODE* N, Fvector& n_C, float n_R)
     {
         // we have to "own" this object (potentially it can be putted down sometimes...)
         N->_insert(rt_insert_object);
-        rt_insert_object->GetSpatialData().node_center.set(n_C);
-        rt_insert_object->GetSpatialData().node_radius = n_vR;
+        // rt_insert_object->GetSpatialData().node_center.set(n_C);
+        // rt_insert_object->GetSpatialData().node_radius = n_vR;
+        spatialData.node_center.set(n_C);
+        spatialData.node_radius = n_vR;
     }
 }
 
@@ -318,8 +346,11 @@ void ISpatial_DB::insert(ISpatial* S)
         // Object outside our DB, put it into root node and hack bounds
         // Object will reinsert itself until fits into "real", "controlled" space
         m_root->_insert(S);
-        S->GetSpatialData().node_center.set(m_center);
-        S->GetSpatialData().node_radius = m_bounds;
+        // S->GetSpatialData().node_center.set(m_center);
+        // S->GetSpatialData().node_radius = m_bounds;
+        auto& spatialData = S->GetSpatialData();
+        spatialData.node_center.set(m_center);
+        spatialData.node_radius = m_bounds;
     }
 #ifdef DEBUG
     Stats.Insert.End();
