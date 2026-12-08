@@ -24,12 +24,12 @@ IC dBodyID body_for_joint(CPhysicsElement* ee)
     CPHElement* e = static_cast<CPHElement*>(ee);
     return e->isFixed() ? 0 : e->get_body(); // return e->get_body();//
 }
-IC void SwapLimits(float& lo, float& hi)
-{
-    float t = -lo;
-    lo = -hi;
-    hi = t;
-}
+// IC void SwapLimits(float& lo, float& hi)
+// {
+//     float t = -lo;
+//     lo = -hi;
+//     hi = t;
+// }
 CPHJoint::~CPHJoint()
 {
     xr_delete(m_destroy_info);

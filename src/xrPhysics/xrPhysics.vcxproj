@@ -202,31 +202,39 @@
     <ClInclude Include="xrPhysics.h" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="$(SolutionDir)Layers\xrAPI\xrAPI.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)Layers\xrAPI\xrAPI.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)Layers\xrAPI\xrAPI.vcxproj">
       <Project>{1daec516-e52c-4a3c-a4da-ae3553e6e0f8}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrCDB\xrCDB.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrCDB\xrCDB.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrCDB\xrCDB.vcxproj">
       <Project>{a19b1df2-82ec-4364-8bdf-85d13a1c89b5}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrSound\xrSound.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrSound\xrSound.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrSound\xrSound.vcxproj">
       <Project>{ccca7859-eb86-493e-9b53-c4235f45b3c5}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)utils\xrMiscMath\xrMiscMath.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)utils\xrMiscMath\xrMiscMath.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)utils\xrMiscMath\xrMiscMath.vcxproj">
       <Project>{7885cf3c-ee04-4c67-9467-1fbf9a36b037}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrCore\xrCore.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrCore\xrCore.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrCore\xrCore.vcxproj">
       <Project>{a0f7d1fb-59a7-4717-a7e4-96f37e91998e}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrScriptEngine\xrScriptEngine.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrScriptEngine\xrScriptEngine.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrScriptEngine\xrScriptEngine.vcxproj">
       <Project>{132c62de-de85-4978-9675-c78ed4da46f0}</Project>
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)ODE.vcxproj">
       <Project>{1bf75feb-87dd-486c-880b-227987d191c2}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrEngine\xrEngine.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrEngine\xrEngine.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrEngine\xrEngine.vcxproj">
       <Project>{2578c6d8-660d-48ae-9322-7422f8664f06}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrMaterialSystem\xrMaterialSystem.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrMaterialSystem\xrMaterialSystem.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrMaterialSystem\xrMaterialSystem.vcxproj">
       <Project>{2c419512-6eee-4707-bc51-2e834855552e}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\Externals\luabind.vcxproj">

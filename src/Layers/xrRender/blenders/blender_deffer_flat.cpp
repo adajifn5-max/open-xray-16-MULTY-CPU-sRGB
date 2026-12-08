@@ -47,55 +47,55 @@ void CBlender_deffer_flat::Compile(CBlender_Compile& C)
 {
     IBlender::Compile(C);
 
-#if RENDER == R_R2
-    // codepath is the same, only the shaders differ
-    switch (C.iElement)
-    {
-    case SE_R2_NORMAL_HQ: // deffer
-        uber_deffer(C, true, "base", "base", false);
-        break;
-    case SE_R2_NORMAL_LQ: // deffer
-        uber_deffer(C, false, "base", "base", false);
-        break;
-    case SE_R2_SHADOW: // smap-direct
-        if (RImplementation.o.HW_smap)
-            C.r_Pass("shadow_direct_base", "dumb", FALSE, TRUE, TRUE, FALSE);
-        else
-            C.r_Pass("shadow_direct_base", "shadow_direct_base", FALSE);
-        C.r_Sampler("s_base", C.L_textures[0]);
-        C.r_End();
-        break;
-    }
-#elif RENDER == R_GL
-    // codepath is the same, only the shaders differ
-    switch (C.iElement)
-    {
-    case SE_R2_NORMAL_HQ: // deffer
-        uber_deffer(C, true, "base", "base", false, nullptr, true);
+// #if RENDER == R_R2
+//     // codepath is the same, only the shaders differ
+//     switch (C.iElement)
+//     {
+//     case SE_R2_NORMAL_HQ: // deffer
+//         uber_deffer(C, true, "base", "base", false);
+//         break;
+//     case SE_R2_NORMAL_LQ: // deffer
+//         uber_deffer(C, false, "base", "base", false);
+//         break;
+//     case SE_R2_SHADOW: // smap-direct
+//         if (RImplementation.o.HW_smap)
+//             C.r_Pass("shadow_direct_base", "dumb", FALSE, TRUE, TRUE, FALSE);
+//         else
+//             C.r_Pass("shadow_direct_base", "shadow_direct_base", FALSE);
+//         C.r_Sampler("s_base", C.L_textures[0]);
+//         C.r_End();
+//         break;
+//     }
+// #elif RENDER == R_GL
+//     // codepath is the same, only the shaders differ
+//     switch (C.iElement)
+//     {
+//     case SE_R2_NORMAL_HQ: // deffer
+//         uber_deffer(C, true, "base", "base", false, nullptr, true);
 
-        C.r_Stencil(TRUE, D3DCMP_ALWAYS, 0xff, 0x7f, D3DSTENCILOP_KEEP, D3DSTENCILOP_REPLACE, D3DSTENCILOP_KEEP);
-        C.r_StencilRef(0x01);
-        C.r_End();
-        break;
-    case SE_R2_NORMAL_LQ: // deffer
-        uber_deffer(C, false, "base", "base", false, nullptr, true);
+//         C.r_Stencil(TRUE, D3DCMP_ALWAYS, 0xff, 0x7f, D3DSTENCILOP_KEEP, D3DSTENCILOP_REPLACE, D3DSTENCILOP_KEEP);
+//         C.r_StencilRef(0x01);
+//         C.r_End();
+//         break;
+//     case SE_R2_NORMAL_LQ: // deffer
+//         uber_deffer(C, false, "base", "base", false, nullptr, true);
 
-        C.r_Stencil(TRUE, D3DCMP_ALWAYS, 0xff, 0x7f, D3DSTENCILOP_KEEP, D3DSTENCILOP_REPLACE, D3DSTENCILOP_KEEP);
-        C.r_StencilRef(0x01);
-        C.r_End();
-        break;
-    case SE_R2_SHADOW: // smap-direct
-        //if (RImplementation.o.HW_smap)	C.r_Pass	("shadow_direct_base","dumb",	FALSE,TRUE,TRUE,FALSE);
-        //else							C.r_Pass	("shadow_direct_base","shadow_direct_base",FALSE);
-        C.r_Pass("shadow_direct_base", "dumb", FALSE, TRUE,TRUE,FALSE);
-        C.r_ColorWriteEnable(false, false, false, false);
-        C.r_End();
-        break;
-    }
-#else
-#if RENDER == R_R4
+//         C.r_Stencil(TRUE, D3DCMP_ALWAYS, 0xff, 0x7f, D3DSTENCILOP_KEEP, D3DSTENCILOP_REPLACE, D3DSTENCILOP_KEEP);
+//         C.r_StencilRef(0x01);
+//         C.r_End();
+//         break;
+//     case SE_R2_SHADOW: // smap-direct
+//         //if (RImplementation.o.HW_smap)	C.r_Pass	("shadow_direct_base","dumb",	FALSE,TRUE,TRUE,FALSE);
+//         //else							C.r_Pass	("shadow_direct_base","shadow_direct_base",FALSE);
+//         C.r_Pass("shadow_direct_base", "dumb", FALSE, TRUE,TRUE,FALSE);
+//         C.r_ColorWriteEnable(false, false, false, false);
+//         C.r_End();
+//         break;
+//     }
+// #else
+// #if RENDER == R_R4
     C.TessMethod = oTessellation.IDselected;
-#endif
+// #endif
 
     // codepath is the same, only the shaders differ
     switch (C.iElement)
@@ -117,11 +117,11 @@ void CBlender_deffer_flat::Compile(CBlender_Compile& C)
     case SE_R2_SHADOW: // smap-direct
         // if (RImplementation.o.HW_smap)	C.r_Pass	("shadow_direct_base","dumb",	FALSE,TRUE,TRUE,FALSE);
         // else							C.r_Pass	("shadow_direct_base","shadow_direct_base",FALSE);
-#if RENDER == R_R3
-        C.r_Pass("shadow_direct_base", "dumb", FALSE, TRUE, TRUE, FALSE);
-#elif RENDER == R_R4
+// #if RENDER == R_R3
+//         C.r_Pass("shadow_direct_base", "dumb", FALSE, TRUE, TRUE, FALSE);
+// #elif RENDER == R_R4
         uber_shadow(C, "base");
-#endif
+// #endif
         // C.r_Sampler		("s_base",C.L_textures[0]);
         C.r_dx11Texture("s_base", C.L_textures[0]);
         C.r_dx11Sampler("smp_base");
@@ -130,6 +130,6 @@ void CBlender_deffer_flat::Compile(CBlender_Compile& C)
         C.r_End();
         break;
     }
-#endif
+// #endif
 }
 } // namespace xray::render::RENDER_NAMESPACE

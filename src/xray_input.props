@@ -5,7 +5,8 @@
       <AdditionalIncludeDirectories>
         .;
         $(ProjectDir);
-        $(SolutionDir);
+        <!-- $(SolutionDir); -->
+        $(xrSourceDir);
         $(xrSdkDir)include;
         $(xrExternals);
         $(xrExternals)luajit\src;

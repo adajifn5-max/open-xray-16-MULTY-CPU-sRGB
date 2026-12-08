@@ -2,9 +2,9 @@
 
 #include "xrCore/xr_resource.h"
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "Layers/xrRenderDX11/dx11ConstantBuffer.h"
-#endif
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -76,26 +76,26 @@ struct ECORE_API R_constant_load
     u16 index; // linear index (pixel)
     u16 cls; // element class
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     R_constant_load() : index(u16(-1)), cls(u16(-1)) {};
-#elif defined(USE_OGL)
-    GLuint location;
-    GLuint program;
+// #elif defined(USE_OGL)
+//     GLuint location;
+//     GLuint program;
 
-    R_constant_load() : index(u16(-1)), cls(u16(-1)), location(0), program(0) {};
-#else
-#   error No graphics API selected or enabled!
-#endif
+//     R_constant_load() : index(u16(-1)), cls(u16(-1)), location(0), program(0) {};
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     BOOL equal(R_constant_load& C)
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         return (index == C.index) && (cls == C.cls);
-#elif defined(USE_OGL)
-        return (index == C.index) && (cls == C.cls) && (location == C.location) && (program == C.program);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         return (index == C.index) && (cls == C.cls) && (location == C.location) && (program == C.program);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
     }
 };
 
@@ -108,13 +108,13 @@ struct ECORE_API R_constant : public xr_resource
     R_constant_load ps;
     R_constant_load vs;
     R_constant_load gs;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     R_constant_load hs;
     R_constant_load ds;
     R_constant_load cs;
-#elif defined(USE_OGL)
-    R_constant_load pp;
-#endif
+// #elif defined(USE_OGL)
+//     R_constant_load pp;
+// #endif
 
     R_constant_load samp;
     R_constant_setup* handler;
@@ -130,13 +130,13 @@ struct ECORE_API R_constant : public xr_resource
         case RC_dest_pixel: return ps;
         case RC_dest_sampler: return samp;
         case RC_dest_geometry: return gs;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         case RC_dest_hull: return hs;
         case RC_dest_domain: return ds;
         case RC_dest_compute: return cs;
-#elif defined(USE_OGL)
-        case RC_dest_all: return pp;
-#endif
+// #elif defined(USE_OGL)
+//         case RC_dest_all: return pp;
+// #endif
         default: FATAL("invalid enumeration for shader");
         }
         return fake;
@@ -150,13 +150,13 @@ struct ECORE_API R_constant : public xr_resource
             && ps.equal(C.ps)
             && vs.equal(C.vs)
             && gs.equal(C.gs)
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
             && hs.equal(C.hs)
             && ds.equal(C.ds)
             && cs.equal(C.cs)
-#elif defined(USE_OGL)
-            && pp.equal(C.pp)
-#endif
+// #elif defined(USE_OGL)
+//             && pp.equal(C.pp)
+// #endif
             && samp.equal(C.samp)
             && handler == C.handler;
     }
@@ -180,19 +180,19 @@ public:
     typedef xr_vector<ref_constant> c_table;
     c_table table;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     typedef std::pair<u32, ref_cbuffer> cb_table_record;
     typedef xr_vector<cb_table_record> cb_table;
     cb_table m_CBTable[R__NUM_CONTEXTS];
-#endif
+// #endif
 
 private:
     void fatal(LPCSTR s);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     BOOL parseConstants(ID3DShaderReflectionConstantBuffer* pTable, u32 destination);
     BOOL parseResources(ID3DShaderReflection* pReflection, int ResNum, u32 destination);
-#endif
+// #endif
 
 public:
     R_constant_table() = default;
@@ -212,6 +212,6 @@ private:
 typedef resptr_core<R_constant_table, resptr_base<R_constant_table>> ref_ctable;
 } // namespace xray::render::RENDER_NAMESPACE
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "../xrRenderDX11/dx11ConstantBuffer_impl.h"
-#endif
+// #endif

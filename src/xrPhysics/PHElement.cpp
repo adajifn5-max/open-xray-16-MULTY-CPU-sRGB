@@ -1313,7 +1313,9 @@ void CPHElement::SetShell(CPHShell* p)
 void CPHElement::PassEndGeoms(u16 from, u16 to, CPHElement* dest)
 {
     GEOM_I i_from = m_geoms.begin() + from, e = m_geoms.begin() + to;
+    
     u16 shift = to - from;
+    u16 new_position = u16(dest->m_geoms.size());
     GEOM_I i = i_from;
     for (; i != e; ++i)
     {
@@ -1323,7 +1325,8 @@ void CPHElement::PassEndGeoms(u16 from, u16 to, CPHElement* dest)
         //(*i)->set_body(dest->m_body);
         (*i)->set_body(0);
         u16& element_pos = (*i)->element_position();
-        element_pos = element_pos - shift;
+        // element_pos = element_pos - shift;
+element_pos = new_position++;
     }
     GEOM_I last = m_geoms.end();
     for (; i != last; ++i)

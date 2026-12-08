@@ -28,16 +28,16 @@ void ColorMapManager::UpdateTexture(const shared_str& strTexName, int iTex)
         if (I != m_TexCache.end())
         {
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
             ID3DBaseTexture* e0 = I->second->surface_get();
             m_CMap[iTex]->surface_set(e0);
             _RELEASE(e0);
-#elif defined(USE_OGL)
-            GLuint e0 = I->second->surface_get();
-            m_CMap[iTex]->surface_set(GL_TEXTURE_2D, e0);
-#else
-#    error No graphics API selected or in use!
-#endif
+// #elif defined(USE_OGL)
+            // GLuint e0 = I->second->surface_get();
+            // m_CMap[iTex]->surface_set(GL_TEXTURE_2D, e0);
+// #else
+// #    error No graphics API selected or in use!
+// #endif
         }
         else
         {
@@ -46,27 +46,27 @@ void ColorMapManager::UpdateTexture(const shared_str& strTexName, int iTex)
 
             m_TexCache.emplace(strTexName, tmp);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
             ID3DBaseTexture* e0 = tmp->surface_get();
             m_CMap[iTex]->surface_set(e0);
             _RELEASE(e0);
-#elif defined(USE_OGL)
-            GLuint e0 = tmp->surface_get();
-            m_CMap[iTex]->surface_set(GL_TEXTURE_2D, e0);
-#else
-#    error No graphics API selected or in use!
-#endif
+// #elif defined(USE_OGL)
+            // GLuint e0 = tmp->surface_get();
+            // m_CMap[iTex]->surface_set(GL_TEXTURE_2D, e0);
+// #else
+// #    error No graphics API selected or in use!
+// #endif
         }
     }
     else
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         m_CMap[iTex]->surface_set(nullptr);
-#elif defined(USE_OGL)
-        m_CMap[iTex]->surface_set(GL_TEXTURE_2D, 0);
-#else
-#    error No graphics API selected or in use!
-#endif
+// #elif defined(USE_OGL)
+        // m_CMap[iTex]->surface_set(GL_TEXTURE_2D, 0);
+// #else
+// #    error No graphics API selected or in use!
+// #endif
     }
 }
 } // namespace xray::render::RENDER_NAMESPACE

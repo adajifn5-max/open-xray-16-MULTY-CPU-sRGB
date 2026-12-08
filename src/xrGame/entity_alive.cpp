@@ -735,13 +735,13 @@ void CEntityAlive::destroy_anim_mov_ctrl()
 
 #include "xrEngine/xr_collide_form.h"
 
-struct element_predicate
-{
-    inline bool operator()(CCF_Skeleton::SElement const& element, u16 element_id) const
-    {
-        return element.elem_id < element_id;
-    }
-}; // struct element_predicate
+// struct element_predicate
+// {
+//     inline bool operator()(CCF_Skeleton::SElement const& element, u16 element_id) const
+//     {
+//         return element.elem_id < element_id;
+//     }
+// }; // struct element_predicate
 
 struct sort_surface_area_predicate
 {

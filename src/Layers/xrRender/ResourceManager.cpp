@@ -358,12 +358,12 @@ Shader* CResourceManager::Create(LPCSTR s_shader, LPCSTR s_textures, LPCSTR s_co
 {
     if (!GEnv.isDedicatedServer)
     {
-#if defined(USE_DX9)
-        const bool useCppBlender = RImplementation.o.ffp && _GetBlender(s_shader);
-        if (!useCppBlender && _lua_HasShader(s_shader))
-            return _lua_Create(s_shader, s_textures);
-        return _cpp_Create(s_shader, s_textures, s_constants, s_matrices);
-#else // TODO: DX11: When all shaders are ready switch to common path
+// #if defined(USE_DX9)
+//         const bool useCppBlender = RImplementation.o.ffp && _GetBlender(s_shader);
+//         if (!useCppBlender && _lua_HasShader(s_shader))
+//             return _lua_Create(s_shader, s_textures);
+//         return _cpp_Create(s_shader, s_textures, s_constants, s_matrices);
+// #else // TODO: DX11: When all shaders are ready switch to common path
         if (_lua_HasShader(s_shader))
             return _lua_Create(s_shader, s_textures);
         else
@@ -382,7 +382,7 @@ Shader* CResourceManager::Create(LPCSTR s_shader, LPCSTR s_textures, LPCSTR s_co
                 }
             }
         }
-#endif
+// #endif
     }
     return nullptr;
 }
@@ -403,14 +403,14 @@ void CResourceManager::DeferredUpload()
 
     ZoneScoped;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     xr_parallel_for_each(m_textures, [&](auto m_tex) { m_tex.second->Load(); });
-#elif defined(USE_OGL) // XXX: OGL: Set additional contexts for all worker threads?
-    for (auto& texture : m_textures)
-        texture.second->Load();
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL) // XXX: OGL: Set additional contexts for all worker threads?
+//     for (auto& texture : m_textures)
+//         texture.second->Load();
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 }
 
 void CResourceManager::DeferredUnload()
@@ -420,14 +420,14 @@ void CResourceManager::DeferredUnload()
 
     ZoneScoped;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     xr_parallel_for_each(m_textures, [&](auto m_tex) { m_tex.second->Unload(); });
-#elif defined(USE_OGL) // XXX: OGL: Set additional contexts for all worker threads?
-    for (auto& texture : m_textures)
-        texture.second->Unload();
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL) // XXX: OGL: Set additional contexts for all worker threads?
+//     for (auto& texture : m_textures)
+//         texture.second->Unload();
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 }
 
 #ifdef _EDITOR

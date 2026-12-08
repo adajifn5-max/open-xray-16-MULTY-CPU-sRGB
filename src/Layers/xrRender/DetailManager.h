@@ -89,15 +89,15 @@ public:
         u32 vis_ID; // индекс в visibility списке он же тип [не качается, качается1, качается2]
         float c_hemi;
         float c_sun;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         // Validated against the per-model slot owner before reuse. poolSI.create()
         // constructs SlotItem again, so recycled item addresses start invalid.
         u32 wind_slot = u32(-1);
         u32 wind_model = u32(-1);
-#endif
-#if RENDER == R_R1
-        Fvector c_rgb;
-#endif
+// #endif
+// #if RENDER == R_R1
+//         Fvector c_rgb;
+// #endif
     };
 
     using SlotItemVec = xr_vector<SlotItem*>;
@@ -224,13 +224,13 @@ public:
     void soft_Unload();
     void soft_Render(const Fsphere* bounds);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     // Called once by CRender before main/shadow command lists are recorded.
     void hw_PrepareWind();
     void hw_UnloadWind();
     struct WindCache;
     WindCache* m_windCache{};
-#endif
+// #endif
 
     // Hardware processor
     ref_geom hw_Geom;

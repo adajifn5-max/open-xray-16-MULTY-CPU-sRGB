@@ -12,9 +12,9 @@
 #include "Layers/xrRender/dxWallMarkArray.h"
 #include "Layers/xrRender/dxUIShader.h"
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "Layers/xrRenderDX11/3DFluid/dx113DFluidManager.h"
-#endif
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -54,7 +54,7 @@ ShaderElement* CRender::rimp_select_sh_static(dxRender_Visual* pVisual, float cd
 {
     if (!pVisual->shader)
         return nullptr;
-#if defined(USE_DX11) && !defined(_EDITOR)
+#if !defined(_EDITOR) // #if defined(USE_DX11) && !defined(_EDITOR)
     // Only the explicitly marked alpha-tested TREE material participates.
     // Bark, terrain, buildings, actors and CDetailManager keep their paths.
     if (pVisual->Type == MT_TREE_ST || pVisual->Type == MT_TREE_PM)
@@ -92,26 +92,26 @@ static class cl_parallax : public R_constant_setup
     }
 } binder_parallax;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 static class cl_LOD : public R_constant_setup
 {
     void setup(CBackend& cmd_list, R_constant* C) override { cmd_list.LOD.set_LOD(C); }
 } binder_LOD;
-#endif
+// #endif
 
 static class cl_pos_decompress_params : public R_constant_setup
 {
     void setup(CBackend& cmd_list, R_constant* C) override
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         const float VertTan = -1.0f * tanf(deg2rad(Device.fFOV / 2.0f));
         const float HorzTan = -VertTan / Device.fASPECT;
-#elif defined(USE_OGL)
-        const float VertTan = tanf(deg2rad(Device.fFOV / 2.0f));
-        const float HorzTan = VertTan / Device.fASPECT;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         const float VertTan = tanf(deg2rad(Device.fFOV / 2.0f));
+//         const float HorzTan = VertTan / Device.fASPECT;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         cmd_list.set_c(
             C, HorzTan, VertTan, (2.0f * HorzTan) / (float)Device.dwWidth, (2.0f * VertTan) / (float)Device.dwHeight);
     }
@@ -151,9 +151,9 @@ static class cl_alpha_ref : public R_constant_setup
     void setup(CBackend& cmd_list, R_constant* C) override
     {
         // TODO: OGL: Implement AlphaRef.
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
         cmd_list.StateManager.BindAlphaRef(C);
-#   endif
+// #   endif
     }
 } binder_alpha_ref;
 
@@ -164,7 +164,7 @@ IReader* open_shader(pcstr shader);
 static bool must_enable_old_cascades()
 {
     bool oldCascades = false;
-#if RENDER != R_R1
+// #if RENDER != R_R1
     {
         IReader* accumSunNear = open_shader("accum_sun_near.ps");
         R_ASSERT3(accumSunNear, "Can't open shader", "accum_sun_near.ps");
@@ -198,7 +198,7 @@ static bool must_enable_old_cascades()
         } while (false);
         FS.r_close(accumSunNear);
     }
-#endif
+// #endif
     return oldCascades;
 }
 
@@ -224,11 +224,11 @@ void CRender::create()
 
     Device.seqFrame.Add(this, REG_PRIORITY_HIGH + 0x12345678);
 
-#if RENDER == R_R4
+// #if RENDER == R_R4
     o.linear_rendering = ps_r4_color_space == 1;
-#else
-    o.linear_rendering = false;
-#endif
+// #else
+//     o.linear_rendering = false;
+// #endif
     Msg("* Colour pipeline: %s", o.linear_rendering ? "sRGB / Linear (experimental)" : "legacy");
 
     m_skinning = -1;
@@ -310,12 +310,12 @@ void CRender::create()
 
     if (o.HW_smap)
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         //	For ATI it's much faster on DX11 to use D32F format
         if (HW.Caps.id_vendor == 0x1002)
             o.HW_smap_FORMAT = D3DFMT_D32F_LOCKABLE;
         else
-#endif
+// #endif
         {
             o.HW_smap_FORMAT = D3DFMT_D24X8;
         }
@@ -391,12 +391,12 @@ void CRender::create()
     //.	o.sunstatic			= (strstr(Core.Params,"-sunstatic"))?	TRUE	:FALSE	;
     o.sunstatic = ps_r2_sun_static;
     o.advancedpp = ps_r2_advanced_pp;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     o.volumetricfog = ps_r2_ls_flags.test(R3FLAG_VOLUMETRIC_SMOKE);
-#elif defined(USE_OGL)
-    // TODO: OGL: temporary disabled, need to fix it
-    o.volumetricfog = false;
-#endif
+// #elif defined(USE_OGL)
+//     // TODO: OGL: temporary disabled, need to fix it
+//     o.volumetricfog = false;
+// #endif
     o.sjitter = (strstr(Core.Params, "-sjitter")) ? TRUE : FALSE;
     o.depth16 = (strstr(Core.Params, "-depth16")) ? TRUE : FALSE;
     o.noshadows = (strstr(Core.Params, "-noshadows")) ? TRUE : FALSE;
@@ -409,24 +409,24 @@ void CRender::create()
     o.forceskinw = (strstr(Core.Params, "-skinw")) ? TRUE : FALSE;
 
     //o.ssao_blur_on = ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_BLUR) && (ps_r_ssao != 0);
-    #if RENDER == R_R4
+//     #if RENDER == R_R4
     o.ssao_blur_on = false;
-#else
-    o.ssao_blur_on = ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_BLUR) && (ps_r_ssao != 0);
-#endif
+// #else
+//     o.ssao_blur_on = ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_BLUR) && (ps_r_ssao != 0);
+// #endif
     o.ssao_opt_data = ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_OPT_DATA) && (ps_r_ssao != 0);
     o.ssao_half_data = ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_HALF_DATA) && o.ssao_opt_data && (ps_r_ssao != 0);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     o.ssao_hdao = ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_HDAO) && (ps_r_ssao != 0);
     o.ssao_ultra = HW.ComputeShadersSupported && ssao_hdao_cs_shaders_exist();
     o.ssao_hbao = !o.ssao_hdao && ps_r2_ls_flags_ext.test(R2FLAGEXT_SSAO_HBAO) && (ps_r_ssao != 0);
-#elif defined(USE_OGL)
-    // TODO: OGL: temporary disabled HBAO/HDAO, need to fix it
-    o.ssao_hbao = false;
-    o.ssao_hdao = false;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     // TODO: OGL: temporary disabled HBAO/HDAO, need to fix it
+//     o.ssao_hbao = false;
+//     o.ssao_hdao = false;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     //	TODO: fix hbao shader to allow to perform per-subsample effect!
     if (o.ssao_hbao && HW.Caps.id_vendor == 0x1002)
@@ -434,17 +434,17 @@ void CRender::create()
     else
         o.hbao_vectorized = false;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     o.dx11_sm4_1 = ps_r2_ls_flags.test((u32)R3FLAG_USE_DX10_1);
     o.dx11_sm4_1 = o.dx11_sm4_1 && (HW.FeatureLevel >= D3D_FEATURE_LEVEL_10_1);
-#elif defined(USE_OGL)
-    o.dx11_sm4_1 = true;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     o.dx11_sm4_1 = true;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     //	MSAA option dependencies
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     o.msaa = !!ps_r3_msaa;
     o.msaa_samples = (1 << ps_r3_msaa);
 
@@ -455,15 +455,15 @@ void CRender::create()
     // o.msaa_hybrid	= ps_r2_ls_flags.test(R3FLAG_MSAA_HYBRID);
     o.msaa_hybrid = ps_r2_ls_flags.test((u32)R3FLAG_USE_DX10_1);
     o.msaa_hybrid &= !o.msaa_opt && o.msaa && (HW.FeatureLevel >= D3D_FEATURE_LEVEL_10_1);
-#elif defined(USE_OGL)
-    // TODO: OGL: temporary disabled, need to fix it
-    o.msaa = false;
-    o.msaa_samples = 0;
-    o.msaa_opt = o.msaa;
-    o.msaa_hybrid = false;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     // TODO: OGL: temporary disabled, need to fix it
+//     o.msaa = false;
+//     o.msaa_samples = 0;
+//     o.msaa_opt = o.msaa;
+//     o.msaa_hybrid = false;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
     //	Allow alpha test MSAA for DX10.0
 
     // o.msaa_alphatest= ps_r2_ls_flags.test((u32)R3FLAG_MSAA_ALPHATEST);
@@ -489,7 +489,7 @@ void CRender::create()
     }
 
     o.gbuffer_opt = ps_r2_ls_flags.test(R3FLAG_GBUFFER_OPT);
-    #if defined(USE_DX11) && RENDER == R_R4
+//     #if defined(USE_DX11) && RENDER == R_R4
 
     o.material_map_gbuffer = false;
 
@@ -547,17 +547,17 @@ void CRender::create()
     Msg("* Material Map G-buffer: %s",
         o.material_map_gbuffer ? "enabled" : "disabled");
 
-#endif
+// #endif
     o.minmax_sm = ps_r3_minmax_sm;
     o.minmax_sm_screenarea_threshold = 1600 * 1200;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     o.tessellation =
         HW.FeatureLevel >= D3D_FEATURE_LEVEL_11_0 && ps_r2_ls_flags_ext.test(R2FLAGEXT_ENABLE_TESSELLATION);
     o.support_rt_arrays = true;
-#else
-    o.support_rt_arrays = false;
-#endif
+// #else
+//     o.support_rt_arrays = false;
+// #endif
 
     if (o.minmax_sm == MMSM_AUTODETECT)
     {
@@ -595,9 +595,9 @@ void CRender::create()
     Resources->RegisterConstantSetup("pos_decompression_params", &binder_pos_decompress_params);
     Resources->RegisterConstantSetup("pos_decompression_params2", &binder_pos_decompress_params2);
     Resources->RegisterConstantSetup("m_AlphaRef", &binder_alpha_ref);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     Resources->RegisterConstantSetup("triLOD", &binder_LOD);
-#endif
+// #endif
 
     Target = xr_new<CRenderTarget>(); // Main target
 
@@ -609,18 +609,18 @@ void CRender::create()
     q_sync_point.Create();
 
     //	TODO: OGL: Implement FluidManager.
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     FluidManager.Initialize(70, 70, 70);
     //	FluidManager.Initialize( 100, 100, 100 );
     FluidManager.SetScreenSize(Device.dwWidth, Device.dwHeight);
-#endif
+// #endif
 }
 
 void CRender::destroy()
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     FluidManager.Destroy();
-#endif
+// #endif
     q_sync_point.Destroy();
     HWOCC.occq_destroy();
     xr_delete(Models);
@@ -636,9 +636,9 @@ void CRender::reset_begin()
     r_main.sync();
     r_sun.sync();
     r_sun_old.sync();
-#if RENDER != R_R2
+// #if RENDER != R_R2
     r_rain.sync();
-#endif
+// #endif
 
     Resources->reset_begin();
 
@@ -696,9 +696,9 @@ void CRender::reset_end()
     }
     //-AVO
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     FluidManager.SetScreenSize(Device.dwWidth, Device.dwHeight);
-#endif
+// #endif
 
     cleanup_contexts();
 
@@ -732,18 +732,18 @@ void CRender::OnFrame()
         return;
 }
 
-#ifdef USE_OGL
-IRender::RenderContext CRender::GetCurrentContext() const
-{
-    return HW.GetCurrentContext();
-}
+// #ifdef USE_OGL
+// IRender::RenderContext CRender::GetCurrentContext() const
+// {
+//     return HW.GetCurrentContext();
+// }
 
-void CRender::MakeContextCurrent(RenderContext context)
-{
-    R_ASSERT3(HW.MakeContextCurrent(context) == 0,
-        "Failed to switch OpenGL context", SDL_GetError());
-}
-#endif
+// void CRender::MakeContextCurrent(RenderContext context)
+// {
+//     R_ASSERT3(HW.MakeContextCurrent(context) == 0,
+//         "Failed to switch OpenGL context", SDL_GetError());
+// }
+// #endif
 
 // Implementation
 IRender_ObjectSpecific* CRender::ros_create(IRenderable* parent) { return xr_new<CROS_impl>(); }

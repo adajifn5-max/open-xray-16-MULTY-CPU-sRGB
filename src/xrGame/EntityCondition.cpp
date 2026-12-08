@@ -443,7 +443,7 @@ CWound* CEntityCondition::ConditionHit(SHit* pHDS)
         m_fDeltaRadiation += hit_power;
         bAddWound = false;
         return NULL;
-        break;
+        // break;
     case ALife::eHitTypeExplosion:
         hit_power *= GetHitImmunity(pHDS->hit_type) - m_fBoostExplImmunity;
         m_fHealthLost = hit_power * m_fHealthHitPart;

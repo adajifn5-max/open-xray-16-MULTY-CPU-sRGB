@@ -20,7 +20,7 @@
 
 #ifndef MASTER_GOLD
 #define USE_DEBUGGER
-#define USE_LUA_STUDIO
+// #define USE_LUA_STUDIO
 #endif
 
 
@@ -187,9 +187,9 @@ public:
     static int lua_panic(lua_State* L);
     static void lua_error(lua_State* L);
     static int lua_pcall_failed(lua_State* L);
-#if !XRAY_EXCEPTIONS
-    static void lua_cast_failed(lua_State* L, const luabind::type_id& info);
-#endif
+// #if !XRAY_EXCEPTIONS
+//     static void lua_cast_failed(lua_State* L, const luabind::type_id& info);
+// #endif
     static void lua_hook_call(lua_State* L, lua_Debug* dbg);
     void setup_callbacks();
     bool load_file(const char* scriptName, const char* namespaceName);

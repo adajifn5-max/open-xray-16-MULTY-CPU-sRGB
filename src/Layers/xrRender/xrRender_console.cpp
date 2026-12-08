@@ -2,28 +2,28 @@
 #pragma hdrstop
 
 #include "xrRender_console.h"
-#if RENDER == R_R4
+// #if RENDER == R_R4
 #include "FoliageLod.h"
-#endif
+// #endif
 #include "xrCore/xr_token.h"
 #include "xrCore/Animation/SkeletonMotions.hpp"
 
 #include "xrEngine/XR_IOConsole.h"
 #include "xrEngine/xr_ioc_cmd.h"
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
 #include "r__pixel_calculator.h"
-#endif
+// #endif
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "Layers/xrRenderDX11/StateManager/dx11SamplerStateCache.h"
-#endif
+// #endif
 
-#if (RENDER == R_R3) || (RENDER == R_R4)
+// #if (RENDER == R_R3) || (RENDER == R_R4)
 #   ifndef MASTER_GOLD
 #   include "Layers/xrRenderDX11/3DFluid/dx113DFluidManager.h"
 #   endif // MASTER_GOLD
-#endif // (RENDER == R_R3) || (RENDER == R_R4)
+// #endif // (RENDER == R_R3) || (RENDER == R_R4)
 
 
 namespace xray::render::RENDER_NAMESPACE
@@ -42,7 +42,7 @@ const xr_token qpreset_token[] =
 u32 ps_r2_smapsize = 2048;
 const xr_token qsmapsize_token[] =
 {
-#if !defined(MASTER_GOLD) || RENDER == R_R1
+#if !defined(MASTER_GOLD) // #if !defined(MASTER_GOLD) || RENDER == R_R1
     { "256", 256 }, // Too bad for R2+
     { "512", 512 }, // But works
 #endif
@@ -89,9 +89,9 @@ const xr_token qssao_token[] = {{"st_opt_off", 0}, {"st_opt_low", 1}, {"st_opt_m
 
 u32 ps_r_sun_quality = 1; // = 0;
 const xr_token qsun_quality_token[] = {{"st_opt_low", 0}, {"st_opt_medium", 1}, {"st_opt_high", 2},
-#if defined(USE_DX11) // TODO: OGL: fix ultra and extreme settings
+// #if defined(USE_DX11) // TODO: OGL: fix ultra and extreme settings
     {"st_opt_ultra", 3}, {"st_opt_extreme", 4},
-#endif // USE_DX11
+// #endif // USE_DX11
     {nullptr, 0}};
 
 u32 ps_r_water_reflection = 3;
@@ -313,19 +313,19 @@ class CCC_tf_Aniso : public CCC_Integer
 public:
     void apply()
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         if (nullptr == HW.pDevice)
             return;
-#endif
+// #endif
         int val = *value;
         clamp(val, 1, 16);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         SSManager.SetMaxAnisotropy(val);
-#elif defined(USE_OGL)
-        // OGL: don't set aniso here because it will be updated after vid restart
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         // OGL: don't set aniso here because it will be updated after vid restart
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
     }
     CCC_tf_Aniso(LPCSTR N, int* v) : CCC_Integer(N, v, 1, 16){};
     virtual void Execute(LPCSTR args)
@@ -344,12 +344,12 @@ class CCC_tf_MipBias : public CCC_Float
 public:
     void apply()
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         if (nullptr == HW.pDevice)
             return;
 
         SSManager.SetMipLODBias(*value);
-#endif
+// #endif
     }
 
     CCC_tf_MipBias(LPCSTR N, float* v) : CCC_Float(N, v, -3.f, +3.f) {}
@@ -506,7 +506,7 @@ public:
     virtual void Execute(LPCSTR /*args*/)
     {
         // TODO: OGL: Implement memory usage statistics.
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         u32 m_base = 0;
         u32 c_base = 0;
         u32 m_lmaps = 0;
@@ -540,7 +540,7 @@ public:
 
         Msg("\nTotal             \t \t %f \t %f \t %f ", vb_video + ib_video + textures_video + rt_video,
             vb_managed + ib_managed + rt_managed, vb_system + ib_system + rt_system);
-#endif // !USE_OGL
+// #endif // !USE_OGL
     }
 };
 
@@ -578,7 +578,7 @@ public:
     }
 };
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
 class CCC_BuildSSA : public IConsole_Command
 {
 public:
@@ -589,7 +589,7 @@ public:
         c.run();
     }
 };
-#endif
+// #endif
 
 class CCC_DofFar : public CCC_Float
 {
@@ -713,7 +713,7 @@ public:
 };
 
 //  Allow real-time fog config reload
-#if (RENDER == R_R3) || (RENDER == R_R4)
+// #if (RENDER == R_R3) || (RENDER == R_R4)
 #   ifndef MASTER_GOLD
 class CCC_Fog_Reload : public IConsole_Command
 {
@@ -722,7 +722,7 @@ public:
     virtual void Execute(LPCSTR /*args*/) { FluidManager.UpdateProfiles(); }
 };
 #   endif // MASTER_GOLD
-#endif // (RENDER == R_R3) || (RENDER == R_R4)
+// #endif // (RENDER == R_R3) || (RENDER == R_R4)
 
 //-----------------------------------------------------------------------
 void xrRender_initconsole()
@@ -744,9 +744,9 @@ void xrRender_initconsole()
     CMD1(CCC_Screenshot, "screenshot");
 
 #ifdef DEBUG
-#if RENDER != R_R1
+// #if RENDER != R_R1
     CMD1(CCC_BuildSSA, "build_ssa");
-#endif
+// #endif
     CMD4(CCC_Integer, "r__lsleep_frames", &ps_r__LightSleepFrames, 4, 30);
     CMD4(CCC_Float, "r__ssa_glod_start", &ps_r__GLOD_ssa_start, 128, 512);
     CMD4(CCC_Float, "r__ssa_glod_end", &ps_r__GLOD_ssa_end, 16, 96);
@@ -759,10 +759,10 @@ void xrRender_initconsole()
     CMD4(CCC_Integer, "r__supersample", &ps_r__Supersample, 1, 8);
 
     CMD4(CCC_Float, "r__geometry_lod", &ps_r__LOD, 0.1f, 2.f);
-#if RENDER == R_R4
+// #if RENDER == R_R4
     // CCC_Float supplies range validation, status and normal user.ltx saving.
     CMD4(CCC_Float, "r4_foliage_far_distance", &foliage_lod::farDistance, 50.f, 150.f);
-#endif
+// #endif
     //CMD4(CCC_Float, "r__geometry_lod_pow", &ps_r__LOD_Power, 0, 2);
 
     CMD4(CCC_Float, "r__detail_density", &ps_current_detail_density/*&ps_r__Detail_density*/, 0.1f, 0.99f);
@@ -854,9 +854,9 @@ void xrRender_initconsole()
     CMD4(CCC_Float, "r2_sun_tsm_proj", &ps_r2_sun_tsm_projection, .001f, 0.8f);
     CMD4(CCC_Float, "r2_sun_tsm_bias", &ps_r2_sun_tsm_bias, -0.5, +0.5);
     CMD4(CCC_Float, "r2_sun_near", &ps_r2_sun_near, 1.f, 150.f); //AVO: extended from 50.f to 150.f
-#if RENDER != R_R1
+// #if RENDER != R_R1
     CMD4(CCC_Float, "r2_sun_far", &ps_r2_sun_far, 51.f, 180.f);
-#endif
+// #endif
     CMD4(CCC_Float, "r2_sun_near_border", &ps_r2_sun_near_border, .5f, 1.0f);
     CMD4(CCC_Float, "r2_sun_depth_far_scale", &ps_r2_sun_depth_far_scale, 0.5, 1.5);
     CMD4(CCC_Float, "r2_sun_depth_far_bias", &ps_r2_sun_depth_far_bias, -0.5, +0.5);
@@ -961,11 +961,11 @@ void xrRender_initconsole()
     CMD3(CCC_Token, "r3_minmax_sm", &ps_r3_minmax_sm, qminmax_sm_token);
 
 //  Allow real-time fog config reload
-#if (RENDER == R_R3) || (RENDER == R_R4)
+// #if (RENDER == R_R3) || (RENDER == R_R4)
 #   ifndef MASTER_GOLD
     CMD1(CCC_Fog_Reload, "r3_fog_reload");
 #   endif
-#endif // (RENDER == R_R3) || (RENDER == R_R4)
+// #endif // (RENDER == R_R3) || (RENDER == R_R4)
 
     CMD3(CCC_Mask, "r3_dynamic_wet_surfaces", &ps_r2_ls_flags, R3FLAG_DYN_WET_SURF);
     CMD4(CCC_Float, "r3_dynamic_wet_surfaces_near", &ps_r3_dyn_wet_surf_near, 5, 70);
@@ -978,8 +978,8 @@ void xrRender_initconsole()
     //CMD3(CCC_Mask, "r2_sun_ignore_portals", &ps_r2_ls_flags, R2FLAG_SUN_IGNORE_PORTALS);
 
     CMD4(CCC_Integer, "r2_mt_calculate",    &ps_r2_mt_calculate, 0, 1);
-#if RENDER == R_R4
+// #if RENDER == R_R4
     CMD4(CCC_Integer, "r2_mt_render",       &ps_r2_mt_render,    0, 1);
-#endif
+// #endif
 }
 } // namespace xray::render::RENDER_NAMESPACE

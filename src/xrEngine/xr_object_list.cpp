@@ -250,8 +250,15 @@ void CObjectList::Update(bool bForce)
             );
 #else
 #ifdef DEBUG
-            std::sort(m_primary_crows.begin(), m_primary_crows.end());
-            VERIFY(std::unique(m_primary_crows.begin(), m_primary_crows.end()) == m_primary_crows.end());
+           // std::sort(m_primary_crows.begin(), m_primary_crows.end());
+         //   VERIFY(std::unique(m_primary_crows.begin(),
+           //     m_primary_crows.end()) == m_primary_crows.end());
+            auto debug_crows = m_primary_crows;
+
+std::sort(debug_crows.begin(), debug_crows.end());
+
+VERIFY(std::adjacent_find(debug_crows.begin(),
+    debug_crows.end()) == debug_crows.end());
 #endif // ifdef DEBUG
 #endif
 
@@ -1000,7 +1007,8 @@ void CObjectList::Destroy(IGameObject* game_obj)
     {
         iter = std::find(objects_sleeping.begin(), objects_sleeping.end(), game_obj);
         if (iter == objects_sleeping.end())
-            FATAL("! Unregistered object being destroyed");
+          //  FATAL("! Unregistered object being destroyed");
+            xrDebug::DoExit("! Unregistered object being destroyed");
         objects_sleeping.erase(iter);
 
     }

@@ -83,7 +83,8 @@ void CPHShell::Activate(const Fmatrix& transform, const Fvector& lin_vel, const 
 
     mXFORM.set(transform);
     for (auto i = elements.begin(); elements.end() != i; ++i)
-        (*i)->Activate(transform, lin_vel, ang_vel);
+                // (*i)->Activate(transform, lin_vel, ang_vel);
+        (*i)->Activate(transform, lin_vel, ang_vel, disable);
 
     {
         auto i2 = joints.begin(), e = joints.end();

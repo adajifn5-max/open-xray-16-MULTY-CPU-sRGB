@@ -41,7 +41,7 @@ void CSimpleDetector::Scan()
 CUIArtefactDetectorSimple::CUIArtefactDetectorSimple(CSimpleDetector* parent)
     : m_parent(parent)
 {
-    Flash(false, 0.0f);
+  //  Flash(false, 0.0f);
 }
 
 CUIArtefactDetectorSimple::~CUIArtefactDetectorSimple()
@@ -52,8 +52,13 @@ CUIArtefactDetectorSimple::~CUIArtefactDetectorSimple()
 
 void CUIArtefactDetectorSimple::Flash(bool bOn, float fRelPower)
 {
-    if (!m_parent->HudItemData())
-        return;
+   //  if (!m_parent->HudItemData())
+   // return;
+
+if (!m_parent->HudItemData() ||
+    !m_flash_light ||
+    m_flash_bone == BI_NONE)
+    return;
 
     IKinematics* K = m_parent->HudItemData()->m_model;
     R_ASSERT(K);
@@ -128,4 +133,24 @@ void CUIArtefactDetectorSimple::update()
         const u32 clr = m_pOnOfLAnim->CalculateRGB(Device.fTimeGlobal, frame);
         m_on_off_light->set_color(Fcolor(clr));
     }
+}
+void CUIArtefactDetectorSimple::Deactivate()
+{
+   Flash(false, 0.0f);
+
+    m_turn_off_flash_time = 0;
+
+    if (m_flash_light)
+        m_flash_light->set_active(false);
+
+    if (m_on_off_light)
+        m_on_off_light->set_active(false);
+}
+
+void CSimpleDetector::on_b_hud_detach()
+{
+    if (m_ui)
+        ui().Deactivate();
+
+    inherited::on_b_hud_detach();
 }

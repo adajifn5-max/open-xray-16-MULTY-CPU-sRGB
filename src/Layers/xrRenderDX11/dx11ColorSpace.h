@@ -17,8 +17,15 @@ inline bool IsColorBinding(const char* resource, const char* shader)
         std::strstr(shader, "particle_s-") || std::strstr(shader, "alphaonly") ||
         std::strstr(shader, "yuv2rgb")))
         return false;
-    for (const auto* name : { "s_base", "s_base_hud", "s_env", "s_env0", "s_env1", "s_leaves", "s_dt_r", "s_dt_g", "s_dt_b", "s_dt_a",
-        "env_s0", "env_s1", "sky_s0", "sky_s1", "s_sky0", "s_sky1", "s_clouds0", "s_clouds1" })
+   // for (const auto* name : { "s_base", "s_base_hud", "s_env", "s_env0", "s_env1", "s_leaves", "s_dt_r", "s_dt_g", "s_dt_b", "s_dt_a",
+    //    "env_s0", "env_s1", "sky_s0", "sky_s1", "s_sky0", "s_sky1", "s_clouds0", "s_clouds1" })
+    for (const auto* name : {
+    "s_base", "s_base_hud",
+    "s_env", "s_env0", "s_env1", "s_leaves",
+    "env_s0", "env_s1",
+    "sky_s0", "sky_s1",
+    "s_sky0", "s_sky1",
+    "s_clouds0", "s_clouds1" })
         if (std::strcmp(resource, name) == 0)
             return true;
     return false;

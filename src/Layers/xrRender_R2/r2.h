@@ -357,9 +357,9 @@ private:
     void LoadLights(IReader* fs);
     void LoadSectors(IReader* fs);
     void LoadSWIs(CStreamReader* fs);
-#if RENDER != R_R2
+// #if RENDER != R_R2
     void Load3DFluid();
-#endif
+// #endif
 
 public:
     void render_forward();
@@ -367,9 +367,9 @@ public:
     void render_lights(light_Package& LP);
 
     render_main r_main;
-#if RENDER != R_R2
+// #if RENDER != R_R2
     render_rain r_rain;
-#endif
+// #endif
 
     render_sun r_sun;
     render_sun_old r_sun_old;
@@ -407,17 +407,17 @@ public:
     GenerationLevel GetGeneration() const override { return IRender::GENERATION_R2; }
     bool is_sun_static() override { return o.sunstatic; }
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     BackendAPI GetBackendAPI() const override { return IRender::BackendAPI::D3D11; }
     u32 get_dx_level() override { return HW.FeatureLevel >= D3D_FEATURE_LEVEL_10_1 ? 0x000A0001 : 0x000A0000; }
     pcstr getShaderPath() override { return "r3\\"; }
-#elif defined(USE_OGL)
-    BackendAPI GetBackendAPI() const override { return IRender::BackendAPI::OpenGL; }
-    u32 get_dx_level() override { return /*HW.pDevice1?0x000A0001:*/0x000A0000; }
-    pcstr getShaderPath() override { return "gl\\"; }
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     BackendAPI GetBackendAPI() const override { return IRender::BackendAPI::OpenGL; }
+//     u32 get_dx_level() override { return /*HW.pDevice1?0x000A0001:*/0x000A0000; }
+//     pcstr getShaderPath() override { return "gl\\"; }
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     [[nodiscard]]
     bool IsFastGeomSupported() const
@@ -434,7 +434,7 @@ public:
     void level_Load(IReader*) override;
     void level_Unload() override;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
    // ID3DBaseTexture* texture_load(pcstr fname, u32& msize);
 
     ID3DBaseTexture* texture_load(
@@ -442,11 +442,11 @@ public:
     u32& msize,
     bool materialMap = false);
 
-#elif defined(USE_OGL)
-    GLuint           texture_load(pcstr fname, u32& msize, GLenum& ret_desc, u32& ret_width, u32& ret_height);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     GLuint           texture_load(pcstr fname, u32& msize, GLenum& ret_desc, u32& ret_width, u32& ret_height);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     HRESULT shader_compile(pcstr name, IReader* fs,
         pcstr pFunctionName, pcstr pTarget, u32 Flags, void*& result) override;
@@ -513,10 +513,10 @@ public:
 
     void SetPostProcessParams(const SPPInfo& ppi) override;
 
-#ifdef USE_OGL
-    RenderContext GetCurrentContext() const override;
-    void MakeContextCurrent(RenderContext context) override;
-#endif
+// #ifdef USE_OGL
+//     RenderContext GetCurrentContext() const override;
+//     void MakeContextCurrent(RenderContext context) override;
+// #endif
 
     // Render mode
     void rmNear(CBackend& cmd_list);
@@ -531,13 +531,13 @@ public:
     void clearAllShaderOptions() { m_ShaderOptions.clear(); }
 
 private:
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     xr_vector<D3D_SHADER_MACRO> m_ShaderOptions;
-#elif defined(USE_OGL)
-    xr_string m_ShaderOptions;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     xr_string m_ShaderOptions;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     IRender_Sector::sector_id_t largest_sector_id{ IRender_Sector::INVALID_SECTOR_ID };
 };

@@ -86,12 +86,12 @@ void render_sun::calculate()
         view_dim / 2.f, view_dim / 2.f, 0.0f, 1.0f
     };
     Fmatrix m_viewport_inv;
-#if defined(USE_OGL)
-    XRMatrixInverse(&m_viewport_inv, nullptr, m_viewport);
-#else
+// #if defined(USE_OGL)
+//     XRMatrixInverse(&m_viewport_inv, nullptr, m_viewport);
+// #else
     XMStoreFloat4x4((XMFLOAT4X4*)&m_viewport_inv,
         XMMatrixInverse(nullptr, XMLoadFloat4x4((XMFLOAT4X4*)&m_viewport)));
-#endif
+// #endif
 
     // Compute volume(s) - something like a frustum for infinite directional light
     // Also compute virtual light position and sector it is inside
@@ -143,15 +143,15 @@ void render_sun::calculate()
         }
 
         float map_size = m_sun_cascades[cascade_ind].size;
-#if defined(USE_OGL)
-        XRMatrixOrthoOffCenterLH(&mdir_Project, -map_size * 0.5f, map_size * 0.5f, -map_size * 0.5f,
-                                   map_size * 0.5f, 0.1f, dist + /*sqrt(2)*/1.41421f * map_size);
-#else
+// #if defined(USE_OGL)
+//         XRMatrixOrthoOffCenterLH(&mdir_Project, -map_size * 0.5f, map_size * 0.5f, -map_size * 0.5f,
+//                                    map_size * 0.5f, 0.1f, dist + /*sqrt(2)*/1.41421f * map_size);
+// #else
         XMStoreFloat4x4((XMFLOAT4X4*)&mdir_Project, XMMatrixOrthographicOffCenterLH(
             -map_size * 0.5f, map_size * 0.5f, -map_size * 0.5f,
             map_size * 0.5f, 0.1f, dist + /*sqrt(2)*/ 1.41421f * map_size)
         );
-#endif
+// #endif
         //////////////////////////////////////////////////////////////////////////
         // snap view-position to pixel
         cull_xform[cascade_ind].mul(mdir_Project, mdir_View);
@@ -299,23 +299,23 @@ void render_sun::render()
     {
         for (u32 cascade_ind = range.begin(); cascade_ind != range.end(); ++cascade_ind)
         {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
             //TracyD3D11Zone(HW.profiler_ctx, "render_sun::render_cascade");
-#endif
+// #endif
 
             auto& dsgraph = RImplementation.get_context(contexts_ids[cascade_ind]);
 
             bool bNormal = !dsgraph.mapNormalPasses[0][0].empty() || !dsgraph.mapMatrixPasses[0][0].empty();
             bool bSpecial = !dsgraph.mapNormalPasses[1][0].empty() || !dsgraph.mapMatrixPasses[1][0].empty() ||
                 !dsgraph.mapSorted.empty();
-            #if defined(USE_DX11)
+//             #if defined(USE_DX11)
             // Foliage LOD can remove the final caster. Never reuse its old depth.
             if (!bNormal && !bSpecial)
             {
                 RImplementation.Target->phase_smap_direct(dsgraph.cmd_list, sun, cascade_ind);
                 sun->X.D[cascade_ind].transluent = FALSE;
             }
-            #endif
+//             #endif
             if (bNormal || bSpecial)
             {
                 RImplementation.Target->phase_smap_direct(dsgraph.cmd_list, sun, cascade_ind);
@@ -377,9 +377,9 @@ void render_sun::flush()
 
 void render_sun::accumulate_cascade(u32 cascade_ind)
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     //TracyD3D11Zone(HW.profiler_ctx, "render_sun::accumulate_cascade");
-#endif
+// #endif
 
     auto* target  = RImplementation.Target;
     auto& dsgraph = RImplementation.get_context(contexts_ids[cascade_ind]);

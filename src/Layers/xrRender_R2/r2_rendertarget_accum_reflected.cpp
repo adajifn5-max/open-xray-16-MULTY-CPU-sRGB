@@ -33,7 +33,7 @@ void CRenderTarget::accum_reflected(CBackend& cmd_list, light* L)
         float _h = float(Device.dwHeight);
         float o_w = (.5f / _w);
         float o_h = (.5f / _h);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         Fmatrix m_TexelAdjust =
         {
             0.5f, 0.0f, 0.0f, 0.0f,
@@ -41,17 +41,17 @@ void CRenderTarget::accum_reflected(CBackend& cmd_list, light* L)
             0.0f, 0.0f, 1.0f, 0.0f,
             0.5f + o_w, 0.5f + o_h, 0.0f, 1.0f
         };
-#elif defined(USE_OGL)
-        Fmatrix m_TexelAdjust =
-        {
-            0.5f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.5f, 0.0f, 0.0f,
-            0.0f, 0.0f, 1.0f, 0.0f,
-            0.5f + o_w, 0.5f + o_h, 0.0f, 1.0f
-        };
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         Fmatrix m_TexelAdjust =
+//         {
+//             0.5f, 0.0f, 0.0f, 0.0f,
+//             0.0f, 0.5f, 0.0f, 0.0f,
+//             0.0f, 0.0f, 1.0f, 0.0f,
+//             0.5f + o_w, 0.5f + o_h, 0.0f, 1.0f
+//         };
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         m_Texgen.mul(m_TexelAdjust, cmd_list.xforms.m_wvp);
     }
 
@@ -98,7 +98,7 @@ void CRenderTarget::accum_reflected(CBackend& cmd_list, light* L)
             }
             else // checked Holger
             {
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Shader(s_accum_reflected_msaa[i]);
@@ -111,9 +111,9 @@ void CRenderTarget::accum_reflected(CBackend& cmd_list, light* L)
                     draw_volume(cmd_list, L);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#   elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#   endif // USE_DX11
+// #   elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #   endif // USE_DX11
             }
         }
     }
@@ -144,7 +144,7 @@ void CRenderTarget::accum_reflected(CBackend& cmd_list, light* L)
             }
             else // checked holger
             {
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Element(s_accum_mask_msaa[i]->E[SE_MASK_ACCUM_VOL]);
@@ -153,13 +153,13 @@ void CRenderTarget::accum_reflected(CBackend& cmd_list, light* L)
                     draw_volume(cmd_list, L);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#   elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#   endif // USE_DX11
+// #   elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #   endif // USE_DX11
             }
-#   if defined(USE_DX11) // XXX: not sure why this is needed. Just preserving original behaviour
+// #   if defined(USE_DX11) // XXX: not sure why this is needed. Just preserving original behaviour
             cmd_list.set_Stencil(TRUE, D3DCMP_LESSEQUAL, 0x01, 0xff, 0x00);
-#   endif // !USE_OGL
+// #   endif // !USE_OGL
         }
     }
 

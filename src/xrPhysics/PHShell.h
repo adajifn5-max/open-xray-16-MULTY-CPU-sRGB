@@ -284,7 +284,7 @@ private:
     void ReanableObject();
     void ExplosionHit(const Fvector& pos, const Fvector& dir, float val, const u16 id);
     void ClearBreakInfo();
-    Fmatrix& get_animation_root_matrix(Fmatrix& m);
+    // Fmatrix& get_animation_root_matrix(Fmatrix& m);
     void update_root_transforms();
     IC CPHElement& root_element()
     {

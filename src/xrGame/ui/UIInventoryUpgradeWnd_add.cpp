@@ -106,15 +106,15 @@ void CUIInventoryUpgradeWnd::SetCellState(
     m_point_textures[state] = texture_name2;
 }
 
-bool CUIInventoryUpgradeWnd::VerirfyCells()
-{
-    for (int i = 0; i < UIUpgrade::STATE_COUNT; ++i)
-    {
-        if (!m_cell_textures[i]._get())
-            return false;
-    }
-    return true;
-}
+// bool CUIInventoryUpgradeWnd::VerirfyCells()
+// {
+//     for (int i = 0; i < UIUpgrade::STATE_COUNT; ++i)
+//     {
+//         if (!m_cell_textures[i]._get())
+//             return false;
+//     }
+//     return true;
+// }
 
 void CUIInventoryUpgradeWnd::LoadSchemes(CUIXml& uiXml)
 {

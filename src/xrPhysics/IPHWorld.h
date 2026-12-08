@@ -60,6 +60,8 @@ public:
     virtual u16 UpdateObjectsNumber() = 0;
     virtual void OnRender() = 0;
 #endif
+    // Auxiliary physics iterations: the world must already be frozen.
+    virtual void StepLocal() = 0;
 };
 
 XRPHYSICS_API IPHWorld* physics_world();

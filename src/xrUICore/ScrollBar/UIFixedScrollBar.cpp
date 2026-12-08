@@ -166,13 +166,13 @@ bool CUIFixedScrollBar::OnMouseAction(float x, float y, EUIMessages mouse_action
     {
         TryScrollInc(true);
         return true;
-        break;
+        // break;
     }
     case WINDOW_MOUSE_WHEEL_UP:
     {
         TryScrollDec(true);
         return true;
-        break;
+        // break;
     }
     case WINDOW_LBUTTON_UP:
     {

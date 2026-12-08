@@ -188,8 +188,20 @@ void CPHFracturesHolder::PhTune(dBodyID body)
         else
         {
             CPHJoint* ph_joint = (CPHJoint*)dJointGetData(joint);
-            if (!(ph_joint && ph_joint->JointDestroyInfo()))
-                dJointSetFeedback(joint, ContactFeedBacks.add());
+                       // if (!(ph_joint && ph_joint->JointDestroyInfo()))
+            //     dJointSetFeedback(joint, ContactFeedBacks.add());
+
+            if (ph_joint && !dJointGetFeedback(joint))
+            {
+                dJointFeedback* feedback =
+                    ph_joint->FractureFeedback(joint);
+
+                R_ASSERT2(feedback,
+                    "Invalid fracture feedback owner");
+
+                if (feedback)
+                    dJointSetFeedback(joint, feedback);
+            }
             // if(!dJointGetFeedback(joint))
             //{
             //	m_feedbacks.push_back(dJointFeedback());
@@ -315,6 +327,11 @@ bool CPHFracture::Update(CPHElement* element)
     {
         bool applied_to_second = false;
         dJointID joint = dBodyGetJoint(body, i);
+                if (dJointGetType(joint) != dJointTypeContact &&
+            !dJointGetData(joint))
+        {
+            continue;
+        }
         dJointFeedback* feedback = dJointGetFeedback(joint);
         VERIFY2(feedback, "Feedback was not set!!!");
         dxJoint* b_joint = (dxJoint*)joint;
@@ -454,7 +471,10 @@ bool CPHFracture::Update(CPHElement* element)
     Fvector gravity_force;
     gravity_force.set(0.f, -ph_world->Gravity() * m_firstM.mass, 0.f);
     first_part_force.add(gravity_force);
-    second_part_force.add(gravity_force);
+    // second_part_force.add(gravity_force);
+
+gravity_force.set(0.f, -ph_world->Gravity() * m_secondM.mass, 0.f);
+second_part_force.add(gravity_force);
     dMatrix3 glI1, glI2, glInvI, tmp;
 
     // compute inertia tensors in global frame

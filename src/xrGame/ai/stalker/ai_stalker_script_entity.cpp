@@ -165,7 +165,7 @@ bool CAI_Stalker::bfAssignObject(CScriptEntityAction* tpEntityAction)
         CObjectHandler::set_goal(eObjectActionIdle, l_tpInventoryItem);
         //			inventory().Action	(kWPN_FIRE,	CMD_STOP);
         return ((l_tObjectAction.m_bCompleted = (CObjectHandler::goal_reached())) == false);
-        break;
+        // break;
     }
     case eObjectActionFire1:
     {
@@ -274,7 +274,7 @@ bool CAI_Stalker::bfAssignObject(CScriptEntityAction* tpEntityAction)
         //				l_tObjectAction.m_bCompleted = true;
         return ((l_tObjectAction.m_bCompleted = (CObjectHandler::goal_reached())) == false);
 
-        break;
+        // break;
     }
     case eObjectActionDeactivate:
     {
@@ -287,13 +287,13 @@ bool CAI_Stalker::bfAssignObject(CScriptEntityAction* tpEntityAction)
         //				inventory().Activate(u32(-1));
         CObjectHandler::set_goal(eObjectActionIdle);
         return ((l_tObjectAction.m_bCompleted = (CObjectHandler::goal_reached())) == false);
-        break;
+        // break;
     }
     case eObjectActionUse:
     {
         CObjectHandler::set_goal(eObjectActionUse);
         return ((l_tObjectAction.m_bCompleted = (CObjectHandler::goal_reached())) == false);
-        break;
+        // break;
     }
     case eObjectActionTake:
     {

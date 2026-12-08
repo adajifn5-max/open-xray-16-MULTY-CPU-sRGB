@@ -35,7 +35,7 @@ static void ApplyTexgen(CBackend& cmd_list, const Fmatrix& mVP)
 {
     Fmatrix mTexgen;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     Fmatrix mTexelAdjust =
     {
         0.5f, 0.0f, 0.0f, 0.0f,
@@ -43,17 +43,17 @@ static void ApplyTexgen(CBackend& cmd_list, const Fmatrix& mVP)
         0.0f, 0.0f, 1.0f, 0.0f,
         0.5f, 0.5f, 0.0f, 1.0f
     };
-#elif defined(USE_OGL)
-    Fmatrix mTexelAdjust =
-    {
-        0.5f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.5f, 0.0f, 0.0f,
-        0.0f, 0.0f, 1.0f, 0.0f,
-        0.5f, 0.5f, 0.0f, 1.0f
-    };
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     Fmatrix mTexelAdjust =
+//     {
+//         0.5f, 0.0f, 0.0f, 0.0f,
+//         0.0f, 0.5f, 0.0f, 0.0f,
+//         0.0f, 0.0f, 1.0f, 0.0f,
+//         0.5f, 0.5f, 0.0f, 1.0f
+//     };
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     mTexgen.mul(mTexelAdjust, mVP);
     cmd_list.set_c("mVPTexgen", mTexgen);
@@ -645,12 +645,12 @@ void CParticleEffect::Render(CBackend& cmd_list, float, bool use_fast_geo)
     TAL_SCOPED_TASK_NAMED("CParticleEffect::Render()");
 #endif // _GPA_ENABLED
 
-#ifdef USE_OGL
-    // Due to the big impact on performance
-    const float distSQ = Device.vCameraPosition.distance_to_sqr(m_InitialPosition) + EPS;
-    if (distSQ > _sqr(100.f*psVisDistance))
-        return;
-#endif
+// #ifdef USE_OGL
+//     // Due to the big impact on performance
+//     const float distSQ = Device.vCameraPosition.distance_to_sqr(m_InitialPosition) + EPS;
+//     if (distSQ > _sqr(100.f*psVisDistance))
+//         return;
+// #endif
 
     u32 dwOffset, dwCount;
     // Get a pointer to the particles in gp memory

@@ -58,12 +58,12 @@ void character_hit_animation_controller::SetupHitMotions(IKinematicsAnimated& ca
         block_blends[i] = 0;
 }
 
-IC void set_blend_params(CBlend* B)
-{
-    if (!B)
-        return;
-    B->blendAmount = 1.0;
-}
+// IC void set_blend_params(CBlend* B)
+// {
+//     if (!B)
+//         return;
+//     B->blendAmount = 1.0;
+// }
 
 IC void play_cycle(IKinematicsAnimated* CA, const MotionID& m, u8 channel, CBlend*& blend_block, float base_power)
 {

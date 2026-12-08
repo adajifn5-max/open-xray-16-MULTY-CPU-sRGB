@@ -69,7 +69,7 @@ class cl_texgen : public R_constant_setup
     {
         Fmatrix mTexgen;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         Fmatrix mTexelAdjust =
         {
             0.5f, 0.0f, 0.0f, 0.0f,
@@ -77,17 +77,17 @@ class cl_texgen : public R_constant_setup
             0.0f, 0.0f, 1.0f, 0.0f,
             0.5f, 0.5f, 0.0f, 1.0f
         };
-#elif defined(USE_OGL)
-        Fmatrix mTexelAdjust =
-        {
-            0.5f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.5f, 0.0f, 0.0f,
-            0.0f, 0.0f, 1.0f, 0.0f,
-            0.5f, 0.5f, 0.0f, 1.0f
-        };
-#else
-#    error No graphics API selected or in use!
-#endif
+// #elif defined(USE_OGL)
+        // Fmatrix mTexelAdjust =
+        // {
+            // 0.5f, 0.0f, 0.0f, 0.0f,
+            // 0.0f, 0.5f, 0.0f, 0.0f,
+            // 0.0f, 0.0f, 1.0f, 0.0f,
+            // 0.5f, 0.5f, 0.0f, 1.0f
+        // };
+// #else
+// #    error No graphics API selected or in use!
+// #endif
 
         mTexgen.mul(mTexelAdjust, cmd_list.xforms.m_wvp);
         cmd_list.set_c(C, mTexgen);
@@ -101,7 +101,7 @@ class cl_VPtexgen : public R_constant_setup
     {
         Fmatrix mTexgen;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         Fmatrix mTexelAdjust =
         {
             0.5f, 0.0f, 0.0f, 0.0f,
@@ -109,17 +109,17 @@ class cl_VPtexgen : public R_constant_setup
             0.0f, 0.0f, 1.0f, 0.0f,
             0.5f, 0.5f, 0.0f, 1.0f
         };
-#elif defined(USE_OGL)
-        Fmatrix mTexelAdjust =
-        {
-            0.5f, 0.0f, 0.0f, 0.0f,
-            0.0f, 0.5f, 0.0f, 0.0f,
-            0.0f, 0.0f, 1.0f, 0.0f,
-            0.5f, 0.5f, 0.0f, 1.0f
-        };
-#else
-#    error No graphics API selected or in use!
-#endif
+// #elif defined(USE_OGL)
+        // Fmatrix mTexelAdjust =
+        // {
+            // 0.5f, 0.0f, 0.0f, 0.0f,
+            // 0.0f, 0.5f, 0.0f, 0.0f,
+            // 0.0f, 0.0f, 1.0f, 0.0f,
+            // 0.5f, 0.5f, 0.0f, 1.0f
+        // };
+// #else
+// #    error No graphics API selected or in use!
+// #endif
 
         mTexgen.mul(mTexelAdjust, cmd_list.xforms.m_vp);
         cmd_list.set_c(C, mTexgen);

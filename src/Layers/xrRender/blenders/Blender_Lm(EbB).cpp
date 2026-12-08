@@ -227,7 +227,7 @@ void CBlender_LmEbB::compile_L(CBlender_Compile& C) const
 void CBlender_LmEbB::CompileProgrammable(CBlender_Compile& C) const
 {
    // R_ASSERT3(C.L_textures.size() >= 2, "Not enought textures for shader, base tex: %s", C.L_textures[0].c_str());
-    #if RENDER == R_R4
+//     #if RENDER == R_R4
     if ((C.iElement == SE_R1_NORMAL_HQ ||
          C.iElement == SE_R1_NORMAL_LQ) &&
         C.L_textures.size() < 3)
@@ -237,11 +237,11 @@ void CBlender_LmEbB::CompileProgrammable(CBlender_Compile& C) const
             C.L_textures.empty() ? "<empty>" : C.L_textures[0].c_str());
         return;
     }
-#else
-    R_ASSERT3(C.L_textures.size() >= 2,
-        "Not enough textures for shader. Base texture:",
-        C.L_textures.empty() ? "<empty>" : C.L_textures[0].c_str());
-#endif
+// #else
+//     R_ASSERT3(C.L_textures.size() >= 2,
+//         "Not enough textures for shader. Base texture:",
+//         C.L_textures.empty() ? "<empty>" : C.L_textures[0].c_str());
+// #endif
     switch (C.iElement)
     {
     case SE_R1_NORMAL_HQ:
@@ -251,7 +251,7 @@ void CBlender_LmEbB::CompileProgrammable(CBlender_Compile& C) const
             C.r_Pass("lmapE", "lmapE", TRUE, TRUE, FALSE, TRUE, D3DBLEND_SRCALPHA, D3DBLEND_INVSRCALPHA, TRUE, 0);
         else
             C.r_Pass("lmapE", "lmapE", TRUE);
-#if RENDER == R_R3 || RENDER == R_R4
+// #if RENDER == R_R3 || RENDER == R_R4
         C.r_dx11Texture("s_base", C.L_textures[0]);
         C.r_dx11Sampler("smp_base");
         C.r_dx11Texture("s_lmap", C.L_textures[1]);
@@ -259,38 +259,38 @@ void CBlender_LmEbB::CompileProgrammable(CBlender_Compile& C) const
         C.r_dx11Texture("s_hemi", C.L_textures[2].c_str());
         C.r_dx11Sampler("smp_rtlinear");
         C.r_dx11Texture("s_env", oT2_Name);
-#else
-        C.r_Sampler("s_base", C.L_textures[0]);
-        C.r_Sampler("s_lmap", C.L_textures[1]);
-        C.r_Sampler_clf("s_hemi", C.L_textures[2].c_str());
-        C.r_Sampler("s_env", oT2_Name, false, D3DTADDRESS_CLAMP);
-#endif
+// #else
+//         C.r_Sampler("s_base", C.L_textures[0]);
+//         C.r_Sampler("s_lmap", C.L_textures[1]);
+//         C.r_Sampler_clf("s_hemi", C.L_textures[2].c_str());
+//         C.r_Sampler("s_env", oT2_Name, false, D3DTADDRESS_CLAMP);
+// #endif
         C.r_End();
         break;
-#if RENDER == R_R1
-    case SE_R1_LPOINT:
-        C.r_Pass("lmap_point", "add_point", FALSE, TRUE, FALSE, TRUE, D3DBLEND_ONE, D3DBLEND_ONE, TRUE);
-        C.r_Sampler("s_base", C.L_textures[0]);
-        C.r_Sampler_clf("s_lmap", TEX_POINT_ATT);
-        C.r_Sampler_clf("s_att", TEX_POINT_ATT);
-        C.r_End();
-        break;
-    case SE_R1_LSPOT:
-        C.r_Pass("lmap_spot", "add_spot", FALSE, TRUE, FALSE, TRUE, D3DBLEND_ONE, D3DBLEND_ONE, TRUE);
-        C.r_Sampler("s_base", C.L_textures[0]);
-        C.r_Sampler_clf("s_lmap", "internal" DELIMITER "internal_light_att", true);
-        C.r_Sampler_clf("s_att", TEX_SPOT_ATT);
-        C.r_End();
-        break;
-    case SE_R1_LMODELS:
-        // Lighting only, not use alpha-channel
-        C.r_Pass("lmap_l", "lmap_l", FALSE);
-        C.r_Sampler("s_base", C.L_textures[0]);
-        C.r_Sampler("s_lmap", C.L_textures[1]);
-        C.r_Sampler_clf("s_hemi", *C.L_textures[2]);
-        C.r_End();
-        break;
-#endif
+// #if RENDER == R_R1
+//     case SE_R1_LPOINT:
+//         C.r_Pass("lmap_point", "add_point", FALSE, TRUE, FALSE, TRUE, D3DBLEND_ONE, D3DBLEND_ONE, TRUE);
+//         C.r_Sampler("s_base", C.L_textures[0]);
+//         C.r_Sampler_clf("s_lmap", TEX_POINT_ATT);
+//         C.r_Sampler_clf("s_att", TEX_POINT_ATT);
+//         C.r_End();
+//         break;
+//     case SE_R1_LSPOT:
+//         C.r_Pass("lmap_spot", "add_spot", FALSE, TRUE, FALSE, TRUE, D3DBLEND_ONE, D3DBLEND_ONE, TRUE);
+//         C.r_Sampler("s_base", C.L_textures[0]);
+//         C.r_Sampler_clf("s_lmap", "internal" DELIMITER "internal_light_att", true);
+//         C.r_Sampler_clf("s_att", TEX_SPOT_ATT);
+//         C.r_End();
+//         break;
+//     case SE_R1_LMODELS:
+//         // Lighting only, not use alpha-channel
+//         C.r_Pass("lmap_l", "lmap_l", FALSE);
+//         C.r_Sampler("s_base", C.L_textures[0]);
+//         C.r_Sampler("s_lmap", C.L_textures[1]);
+//         C.r_Sampler_clf("s_hemi", *C.L_textures[2]);
+//         C.r_End();
+//         break;
+// #endif
     }
 }
 } // namespace xray::render::RENDER_NAMESPACE

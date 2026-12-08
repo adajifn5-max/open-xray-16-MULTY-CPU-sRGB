@@ -56,14 +56,14 @@ void D3DXRenderBase::OnDeviceDestroy(bool bKeepTextures)
     destroy();
 
     Resources->OnDeviceDestroy(bKeepTextures);
-#if RENDER == R_R4
+// #if RENDER == R_R4
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         contexts_pool[id].cmd_list.OnDeviceDestroy();
     }
-#else
-    RCache.OnDeviceDestroy();
-#endif
+// #else
+//     RCache.OnDeviceDestroy();
+// #endif
 
     // Quad
     QuadIB.Release();
@@ -82,7 +82,7 @@ void D3DXRenderBase::Destroy()
 void D3DXRenderBase::Reset(SDL_Window* hWnd, u32& dwWidth, u32& dwHeight, float& fWidth_2, float& fHeight_2)
 {
     ZoneScoped;
-#if defined(DEBUG) && defined(USE_DX11)
+#if defined(DEBUG) // #if defined(DEBUG) && defined(USE_DX11)
     _SHOW_REF("*ref -CRenderDevice::ResetTotal: DeviceREF:", HW.pDevice);
 #endif // DEBUG
 
@@ -104,7 +104,7 @@ void D3DXRenderBase::Reset(SDL_Window* hWnd, u32& dwWidth, u32& dwHeight, float&
     Resources->Dump(true);
 #endif
 
-#if defined(DEBUG) && defined(USE_DX11)
+#if defined(DEBUG) // #if defined(DEBUG) && defined(USE_DX11)
     _SHOW_REF("*ref +CRenderDevice::ResetTotal: DeviceREF:", HW.pDevice);
 #endif
 }
@@ -117,14 +117,14 @@ void D3DXRenderBase::ObtainRequiredWindowFlags(u32& windowFlags)
 void D3DXRenderBase::SetupStates()
 {
     HW.Caps.Update();
-#if RENDER == R_R4
+// #if RENDER == R_R4
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         contexts_pool[id].cmd_list.SetupStates();
     }
-#else
-    RCache.SetupStates();
-#endif
+// #else
+//     RCache.SetupStates();
+// #endif
 }
 
 void D3DXRenderBase::OnDeviceCreate(const char* shName)
@@ -139,15 +139,15 @@ void D3DXRenderBase::OnDeviceCreate(const char* shName)
 
     CreateQuadIB();
 
-#if RENDER == R_R4
+// #if RENDER == R_R4
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         contexts_pool[id].cmd_list.context_id = id;
         contexts_pool[id].cmd_list.OnDeviceCreate();
     }
-#else
-    RCache.OnDeviceCreate();
-#endif
+// #else
+//     RCache.OnDeviceCreate();
+// #endif
     m_Gamma.Update();
     Resources->OnDeviceCreate(shName);
     Resources->CompatibilityCheck();
@@ -167,7 +167,7 @@ void D3DXRenderBase::Create(SDL_Window* hWnd, u32& dwWidth, u32& dwHeight, float
 {
     ZoneScoped;
 
-#if defined(USE_RENDERDOC) && defined(USE_DX11)
+#if defined(USE_RENDERDOC) // #if defined(USE_RENDERDOC) && defined(USE_DX11)
     if (!g_renderdoc_api)
     {
         HMODULE hModule = GetModuleHandleA("renderdoc.dll");
@@ -274,18 +274,18 @@ u32 D3DXRenderBase::GetCacheStatPolys()
 void D3DXRenderBase::Begin()
 {
     HW.BeginScene();
-#if RENDER == R_R4
+// #if RENDER == R_R4
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         contexts_pool[id].cmd_list.OnFrameBegin();
         contexts_pool[id].cmd_list.set_CullMode(CULL_CW);
         contexts_pool[id].cmd_list.set_CullMode(CULL_CCW);
     }
-#else
-    RCache.OnFrameBegin();
-    RCache.set_CullMode(CULL_CW);
-    RCache.set_CullMode(CULL_CCW);
-#endif
+// #else
+//     RCache.OnFrameBegin();
+//     RCache.set_CullMode(CULL_CW);
+//     RCache.set_CullMode(CULL_CCW);
+// #endif
     Vertex.Flush();
     Index.Flush();
     if (HW.Caps.SceneMode)
@@ -305,14 +305,14 @@ void D3DXRenderBase::End()
 {
     if (HW.Caps.SceneMode)
         overdrawEnd();
- #if RENDER == R_R4
+//  #if RENDER == R_R4
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         contexts_pool[id].cmd_list.OnFrameEnd();
     }
-#else
-    RCache.OnFrameEnd();
-#endif
+// #else
+//     RCache.OnFrameEnd();
+// #endif
 
     // we're done with rendering
     cleanup_contexts();
@@ -332,16 +332,16 @@ void D3DXRenderBase::ClearTarget()
 
 void D3DXRenderBase::SetCacheXform(Fmatrix& mView, Fmatrix& mProject)
 {
-#if RENDER == R_R4
+// #if RENDER == R_R4
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         contexts_pool[id].cmd_list.set_xform_view(mView);
         contexts_pool[id].cmd_list.set_xform_project(mProject);
     }
-#else
-    RCache.set_xform_view(mView);
-    RCache.set_xform_project(mProject);
-#endif
+// #else
+//     RCache.set_xform_view(mView);
+//     RCache.set_xform_project(mProject);
+// #endif
 }
 
 bool D3DXRenderBase::HWSupportsShaderYUV2RGB()

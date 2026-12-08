@@ -14,11 +14,11 @@ public:
 struct R_dsgraph_structure
 {
     static constexpr auto INVALID_CONTEXT_ID = static_cast<u32>(-1);
-#if RENDER == R_R1
-    static constexpr auto IMM_CTX_ID = 0; // TODO: to remove this ugly #ifdef we need to introduce per-render configuration
-#else
+// #if RENDER == R_R1
+//     static constexpr auto IMM_CTX_ID = 0; // TODO: to remove this ugly #ifdef we need to introduce per-render configuration
+// #else
     static constexpr auto IMM_CTX_ID = R__NUM_PARALLEL_CONTEXTS; // the next after pooled
-#endif
+// #endif
 
     R_feedback* val_feedback{}; // feedback for geometry being rendered
     u32 val_feedback_breakp{}; // breakpoint
@@ -56,11 +56,11 @@ struct R_dsgraph_structure
     R_dsgraph::mapSorted_T mapDistort;
     R_dsgraph::mapHUD_T    mapHUDSorted;
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     R_dsgraph::mapSorted_T mapWmark; // sorted
     R_dsgraph::mapSorted_T mapEmissive;
     R_dsgraph::mapSorted_T mapHUDEmissive;
-#endif
+// #endif
 
     xr_vector<CSector*> Sectors;
     xr_vector<CPortal*> Portals;
@@ -142,11 +142,11 @@ struct R_dsgraph_structure
         mapDistort.destroy();
         mapHUDSorted.destroy();
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
         mapWmark.destroy();
         mapEmissive.destroy();
         mapHUDEmissive.destroy();
-#endif
+// #endif
         cmd_list.Invalidate();
     }
 

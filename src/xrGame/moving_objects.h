@@ -72,7 +72,7 @@ private:
     bool collided_static(moving_object* object, const Fvector& dest_position);
     void fill_static(obstacles_query& query, const Fvector& position, const float& radius);
     void fill_static(obstacles_query& query);
-    void fill_all_static(moving_object* object, const Fvector& dest_position);
+    // void fill_all_static(moving_object* object, const Fvector& dest_position);
     void fill_nearest_list(const Fvector& position, const float& radius, moving_object* object);
 
 private:

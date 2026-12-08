@@ -304,7 +304,11 @@ const CPhysicsElement* CPHShell::get_ElementByStoreOrder(u16 num) const
 CPHSynchronize* CPHShell::get_ElementSync(u16 element) { return smart_cast<CPHSynchronize*>(elements[element]); }
 CPhysicsElement* CPHShell::get_PhysicsParrentElement(u16 bone_id)
 {
-    VERIFY(PKinematics());
+        // VERIFY(PKinematics());
+
+    if (!PKinematics() ||
+        bone_id >= PKinematics()->LL_BoneCount())
+        return nullptr;
     CPhysicsElement* E = get_Element(bone_id);
     u16 bid = bone_id;
     while (!E && bid != PKinematics()->LL_GetBoneRoot())
@@ -318,6 +322,12 @@ CPhysicsElement* CPHShell::get_PhysicsParrentElement(u16 bone_id)
 
 CPhysicsElement* CPHShell::get_Element(u16 bone_id)
 {
+        if (bone_id == BI_NONE)
+        return nullptr;
+
+    if (m_pKinematics &&
+        bone_id >= m_pKinematics->LL_BoneCount())
+        return nullptr;
     if (m_pKinematics && isActive())
     {
         CBoneInstance& instance = m_pKinematics->LL_GetBoneInstance(bone_id);
@@ -418,8 +428,8 @@ void CPHShell::set_PhysicsRefObject(IPhysicsShellHolder* ref_object)
 {
     if (elements.empty())
         return;
-    if (elements.front()->PhysicsRefObject() == ref_object)
-        return;
+  //  if (elements.front()->PhysicsRefObject() == ref_object)
+    //    return;
 
     for (auto& it : elements)
         it->set_PhysicsRefObject(ref_object);
@@ -961,8 +971,30 @@ void CPHShell::SetCallbacksRecursive(u16 id, u16 element)
 
 void CPHShell::ZeroCallbacks()
 {
-    if (m_pKinematics)
-        ZeroCallbacksRecursive(m_pKinematics->LL_GetBoneRoot());
+    // if (m_pKinematics)
+    //     ZeroCallbacksRecursive(m_pKinematics->LL_GetBoneRoot());
+
+    if (!m_pKinematics)
+        return;
+
+    const u16 bone_count = m_pKinematics->LL_BoneCount();
+
+    for (u16 id = 0; id < bone_count; ++id)
+    {
+        CBoneInstance& B = m_pKinematics->LL_GetBoneInstance(id);
+
+        if (B.callback_type() != bctPhysics)
+            continue;
+
+        for (auto* element : elements)
+        {
+            if (B.callback_param() == cast_PhysicsElement(element))
+            {
+                B.reset_callback();
+                break;
+            }
+        }
+    }
 }
 void CPHShell::ZeroCallbacksRecursive(u16 id)
 {
@@ -1006,7 +1038,7 @@ void CPHShell::UpdateRoot()
     element->InterpolateGlobalTransform(&mXFORM);
 }
 
-Fmatrix& CPHShell::get_animation_root_matrix(Fmatrix& m) { return m; }
+// Fmatrix& CPHShell::get_animation_root_matrix(Fmatrix& m) { return m; }
 void CPHShell::InterpolateGlobalTransform(Fmatrix* m)
 {
     // if(!CPHObject::is_active()&&!CPHObject::NetInterpolation()) return;
@@ -1387,6 +1419,8 @@ void CPHShell::PureStep(float step)
 }
 void CPHShell::CollideAll()
 {
+    PhysicsTransactionScope transaction(true);
+    ContactEffectorSuppressionScope contactEffectorScope;
     CPHObject::Collide();
     CPHObject::reinit_single();
 }
@@ -1400,6 +1434,11 @@ void CPHShell::SetIgnoreRagDoll() { CPHCollideValidator::SetRagDollClassNotColli
 //Makes this physical object animated
 void CPHShell::CreateShellAnimator(CInifile const* ini, LPCSTR section)
 {
+        if (m_pPhysicsShellAnimatorC)
+    {
+        Msg("! Physics shell animator already exists");
+        return;
+    }
     //For the collision filter, we refer this object to the class of animated objects
     CPHCollideValidator::SetAnimatedClass(*this);
     m_pPhysicsShellAnimatorC = xr_new<CPhysicsShellAnimator>(this, ini, section);

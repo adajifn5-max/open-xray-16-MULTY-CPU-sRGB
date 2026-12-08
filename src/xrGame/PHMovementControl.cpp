@@ -91,10 +91,14 @@ CPHMovementControl::CPHMovementControl(IGameObject* parent)
 
 CPHMovementControl::~CPHMovementControl(void)
 {
+    phcapture_destroy(m_capture);
+
     if (m_character)
         m_character->Destroy();
+
     DeleteCharacterObject();
-    phcapture_destroy(m_capture);
+
+    // phcapture_destroy(m_capture);
 }
 
 static ALife::EHitType DefineCollisionHitType(u16 material_idx)
@@ -1117,16 +1121,21 @@ void CPHMovementControl::PHReleaseObject()
 void CPHMovementControl::DestroyCharacter()
 {
     VERIFY(m_character);
+  //  m_character->Destroy();
+  //  phcapture_destroy(m_capture);
+  phcapture_destroy(m_capture);
     m_character->Destroy();
-    phcapture_destroy(m_capture);
     // xr_delete(m_capture);
     // xr_delete<CPHSimpleCharacter>(m_character);
+     
 }
 
 void CPHMovementControl::DeleteCharacterObject()
 {
+    //xr_delete(m_character);
+   // phcapture_destroy(m_capture);
+     phcapture_destroy(m_capture);
     xr_delete(m_character);
-    phcapture_destroy(m_capture);
 }
 
 void CPHMovementControl::JumpV(const Fvector& jump_velocity)

@@ -72,7 +72,7 @@
         constexpr size_t xr_reserved_tail = 0;
     #endif
 
-    #define xr_internal_malloc(size) malloc(size + xr_reserved_tail)
+   /* #define xr_internal_malloc(size) malloc(size + xr_reserved_tail)
     #define xr_internal_malloc_aligned(size, alignment) malloc(size + xr_reserved_tail)
     #define xr_internal_malloc_nothrow(size) malloc(size + xr_reserved_tail)
     #define xr_internal_malloc_nothrow_aligned(size, alignment) malloc(size + xr_reserved_tail)
@@ -85,7 +85,58 @@
     #define xr_internal_free(ptr) free(ptr)
     #define xr_internal_free_size(ptr, size) free(ptr)
     #define xr_internal_free_aligned(ptr, alignment) free(ptr)
-    #define xr_internal_free_size_aligned(ptr, size, alignment) free(ptr)
+    #define xr_internal_free_size_aligned(ptr, size, alignment) free(ptr)*/
+#define xr_internal_malloc(size) \
+    malloc(size + xr_reserved_tail)
+
+#define xr_internal_malloc_nothrow(size) \
+    malloc(size + xr_reserved_tail)
+
+#define xr_internal_small_alloc(size) \
+    malloc(size + xr_reserved_tail)
+
+#define xr_internal_small_free(ptr) free(ptr)
+
+#define xr_internal_realloc(ptr, size) \
+    realloc(ptr, size + xr_reserved_tail)
+
+#define xr_internal_free(ptr) free(ptr)
+#define xr_internal_free_size(ptr, size) free(ptr)
+
+#if defined(XR_PLATFORM_WINDOWS)
+
+    #define xr_internal_malloc_aligned(size, alignment) \
+        _aligned_malloc(size + xr_reserved_tail, alignment)
+
+    #define xr_internal_malloc_nothrow_aligned(size, alignment) \
+        _aligned_malloc(size + xr_reserved_tail, alignment)
+
+    #define xr_internal_realloc_aligned(ptr, size, alignment) \
+        _aligned_realloc(ptr, size + xr_reserved_tail, alignment)
+
+    #define xr_internal_free_aligned(ptr, alignment) \
+        _aligned_free(ptr)
+
+    #define xr_internal_free_size_aligned(ptr, size, alignment) \
+        _aligned_free(ptr)
+
+#else
+
+    #define xr_internal_malloc_aligned(size, alignment) \
+        malloc(size + xr_reserved_tail)
+
+    #define xr_internal_malloc_nothrow_aligned(size, alignment) \
+        malloc(size + xr_reserved_tail)
+
+    #define xr_internal_realloc_aligned(ptr, size, alignment) \
+        realloc(ptr, size + xr_reserved_tail)
+
+    #define xr_internal_free_aligned(ptr, alignment) free(ptr)
+
+    #define xr_internal_free_size_aligned(ptr, size, alignment) \
+        free(ptr)
+
+#endif
 #else
     #error Please, define explicitly which allocator you want to use
 #endif

@@ -11,7 +11,8 @@ class CPHStaticGeomShell : public CPHGeometryOwner, public CPHObject, public CPH
 #endif
 
     void get_spatial_params();
-    virtual void EnableObject(CPHObject* obj) { CPHUpdateObject::Activate(); }
+    // virtual void EnableObject(CPHObject* obj) { CPHUpdateObject::Activate(); }
+    virtual void EnableObject(CPHObject* obj) override;
     virtual dGeomID dSpacedGeom() { return dSpacedGeometry(); }
     virtual void PhDataUpdate(dReal step);
     virtual void PhTune(dReal step) {}

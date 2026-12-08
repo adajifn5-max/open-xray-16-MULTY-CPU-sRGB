@@ -89,7 +89,11 @@ bool CBaseGraviZone::IdleState()
             {
                 CPhysicsShellHolder* GO = smart_cast<CPhysicsShellHolder*>((*it).object);
 
-                if (GO && GO->PPhysicsShell() && !Telekinesis().is_active_object(GO))
+                // if (GO && GO->PPhysicsShell() && !Telekinesis().is_active_object(GO))
+
+if (GO && !it->zone_ignore &&
+    GO->PPhysicsShell() &&
+    !Telekinesis().is_active_object(GO))
                 {
                     Telekinesis().activate(GO, 0.1f, m_fTeleHeight, m_dwTimeToTele);
                     PlayTeleParticles(GO);
@@ -111,8 +115,9 @@ bool CBaseGraviZone::CheckAffectField(CPhysicsShellHolder* GO, float dist_to_rad
 void CBaseGraviZone::Affect(SZoneObjectInfo* O)
 {
     CPhysicsShellHolder* GO = smart_cast<CPhysicsShellHolder*>(O->object);
-    if (!GO)
-        return;
+    // if (!GO)
+if (!GO || O->zone_ignore)
+    return;
 
     //////////////////////////////////////////////////////////////////////////
     //	затягиваем объет по направлению к центру зоны

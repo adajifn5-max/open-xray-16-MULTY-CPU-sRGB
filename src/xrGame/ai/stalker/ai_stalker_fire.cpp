@@ -1021,11 +1021,11 @@ void CAI_Stalker::throw_target(const Fvector& position, u32 const vertex_id, IGa
 }
 
 // delete this function!!!!
-bool CAI_Stalker::throw_check_error(
-    float low, float high, const Fvector& position, const Fvector& velocity, const Fvector& gravity)
-{
-    return true;
-}
+// bool CAI_Stalker::throw_check_error(
+    // float low, float high, const Fvector& position, const Fvector& velocity, const Fvector& gravity)
+// {
+    // return true;
+// }
 
 void CAI_Stalker::check_throw_trajectory(const float& throw_time)
 {

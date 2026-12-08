@@ -99,6 +99,13 @@ void CStateManagerPoltergeist::execute()
 }
 
 #define TIME_SEEN_FOR_FIRE 5000
+void CStateManagerPoltergeist::force_script_state(EMonsterState state)
+{
+    if (state == eStateAttack)
+        state = eStateAttack_AttackHidden;
+
+    inherited::force_script_state(state);
+}
 
 void CStateManagerPoltergeist::polter_attack()
 {

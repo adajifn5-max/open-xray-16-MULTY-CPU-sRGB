@@ -317,10 +317,25 @@ void add_call(const luabind::object& lua_object, LPCSTR condition, LPCSTR action
     Level().ph_commander_scripts().add_call_unique(c, c, a, a);
 }
 
-void remove_call(const luabind::object& lua_object, LPCSTR condition, LPCSTR action)
+void remove_call(
+    const luabind::object& lua_object,
+    LPCSTR condition,
+    LPCSTR action)
 {
-    CPHScriptObjectCondition c(lua_object, condition);
-    CPHScriptObjectAction a(lua_object, action);
+    // CPHScriptObjectCondition c(lua_object, condition);
+    // CPHScriptObjectAction a(lua_object, action);
+
+    luabind::functor<bool> _condition =
+        luabind::object_cast<luabind::functor<bool>>(
+            lua_object[condition]);
+
+    luabind::functor<void> _action =
+        luabind::object_cast<luabind::functor<void>>(
+            lua_object[action]);
+
+    CPHScriptObjectConditionN c(lua_object, _condition);
+    CPHScriptObjectActionN a(lua_object, _action);
+
     Level().ph_commander_scripts().remove_call(&c, &a);
 }
 

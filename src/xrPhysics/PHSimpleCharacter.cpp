@@ -461,7 +461,11 @@ void CPHSimpleCharacter::Destroy()
 const static u64 impulse_time_constant = 30;
 void CPHSimpleCharacter::ApplyImpulse(const Fvector& dir, dReal P)
 {
-    if (!b_exist || b_external_impulse)
+    // if (!b_exist || b_external_impulse)
+
+if (!b_exist ||
+    (b_external_impulse &&
+     ph_world->m_steps_num <= m_ext_impuls_stop_step))
         return;
     // if(!dBodyIsEnabled(m_body)) dBodyEnable(m_body);
     m_ext_imulse.set(dir);
@@ -1887,6 +1891,8 @@ void CPHSimpleCharacter::TestRestrictorContactCallbackFun(
 
 bool CPHSimpleCharacter::UpdateRestrictionType(CPHCharacter* ach)
 {
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
     VERIFY(ph_world);
     VERIFY(ph_world->Exist());
     if (m_restriction_type == m_new_restriction_type)
@@ -1919,7 +1925,8 @@ bool CPHSimpleCharacter::UpdateRestrictionType(CPHCharacter* ach)
         ach->Enable();
         Enable();
         // ach->ApplyForce(0,ph_world->Gravity()*ach->Mass(),0);
-        ph_world->Step();
+        // ph_world->Step();
+        ph_world->StepLocal();
 
         if (restrictor_depth < resolve_depth)
         {
@@ -1932,9 +1939,14 @@ bool CPHSimpleCharacter::UpdateRestrictionType(CPHCharacter* ach)
     }
     RemoveObjectContactCallback(TestRestrictorContactCallbackFun);
     ach->SwitchInInitContact();
+    // Restore restriction state before releasing the world.
+m_restriction_type = old;
+m_new_restriction_type = old;
+
     ph_world->UnFreeze();
+
     // if(!state)Disable();
-    m_new_restriction_type = old;
+   // m_new_restriction_type = old;
 #ifdef DEBUG
     if (debug_output().ph_dbg_draw_mask1().test(ph_m1_DbgActorRestriction))
         Msg("restriction can not change change small -> large");

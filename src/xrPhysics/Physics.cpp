@@ -2,6 +2,10 @@
 #include "StdAfx_p1.h"
 
 #include <limits>
+#include <mutex>
+#include <exception>
+#include <vector>
+#include "xrServerEntities/PHNetState.h"
 
 #include "PHDynamicData.h"
 #include "Physics.h"
@@ -13,6 +17,14 @@ dGeomID ExchangePlacementQueryGeom(dGeomID geom) noexcept
     return previous;
 }
 bool IsPlacementQueryActive() noexcept { return placementQueryGeom != nullptr; }
+static thread_local bool contactEffectorSuppressed = false;
+
+bool ExchangeContactEffectorSuppressed(bool value) noexcept
+{
+    const bool previous = contactEffectorSuppressed;
+    contactEffectorSuppressed = value;
+    return previous;
+}
 #include "tri-colliderknoopc/dTriList.h"
 #include "PHContactBodyEffector.h"
 
@@ -25,6 +37,101 @@ bool IsPlacementQueryActive() noexcept { return placementQueryGeom != nullptr; }
 #include "ode/ode/src/joint.h"
 // #include "ode/ode/src/objects.h"
 #include "ode/ode/src/objects_s.h"
+
+namespace
+{
+std::mutex physicsAccessMutex;
+thread_local unsigned physicsAccessDepth = 0;
+thread_local bool physicsTransactionActive = false;
+thread_local bool physicsFreezeOwner = false;
+thread_local bool trackCollisionIslands = false;
+thread_local std::vector<CPHObject*> touchedCollisionIslands;
+
+// Never wait inside a physics callback for another thread that may be waiting
+// for the current callback. A violated ownership contract is fatal, not ignored.
+void CheckPhysicsAccess(bool ok, const char* message)
+{
+    if (!ok)
+    {
+        R_ASSERT2(ok, message);
+        std::terminate();
+    }
+}
+
+void AcquirePhysicsAccess()
+{
+    if (physicsAccessDepth == 0)
+        CheckPhysicsAccess(physicsAccessMutex.try_lock(), "Concurrent physics access");
+    ++physicsAccessDepth;
+}
+void DropPhysicsAccess()
+{
+    CheckPhysicsAccess(physicsAccessDepth != 0, "Unbalanced physics access");
+    if (--physicsAccessDepth == 0)
+        physicsAccessMutex.unlock();
+}
+
+void TrackCollisionIsland(CPHObject* obj)
+{
+    if (!trackCollisionIslands)
+        return;
+    for (auto* existing : touchedCollisionIslands)
+        if (existing == obj)
+            return;
+    touchedCollisionIslands.push_back(obj);
+}
+}
+
+PhysicsAccessScope::PhysicsAccessScope()
+{
+    AcquirePhysicsAccess();
+}
+PhysicsAccessScope::~PhysicsAccessScope() { DropPhysicsAccess(); }
+
+void RequireIdlePhysicsTransaction()
+{
+    CheckPhysicsAccess(!physicsTransactionActive, "Recursive physics transaction");
+}
+void RequireActivePhysicsTransaction()
+{
+    CheckPhysicsAccess(physicsTransactionActive, "Contact access outside physics transaction");
+}
+PhysicsTransactionScope::PhysicsTransactionScope(bool trackMergedIslands)
+{
+    RequireIdlePhysicsTransaction();
+    physicsTransactionActive = true;
+    trackCollisionIslands = trackMergedIslands;
+    touchedCollisionIslands.clear();
+}
+PhysicsTransactionScope::~PhysicsTransactionScope()
+{
+    touchedCollisionIslands.clear();
+    trackCollisionIslands = false;
+    physicsTransactionActive = false;
+}
+void RetainPhysicsFreezeAccess()
+{
+    CheckPhysicsAccess(!physicsFreezeOwner, "Physics freeze already owned");
+    AcquirePhysicsAccess();
+    physicsFreezeOwner = true;
+}
+void RequirePhysicsFreezeOwner()
+{
+    CheckPhysicsAccess(physicsFreezeOwner, "Physics freeze belongs to another thread or is not held");
+}
+void ReleasePhysicsFreezeAccess()
+{
+    RequirePhysicsFreezeOwner();
+    physicsFreezeOwner = false;
+    DropPhysicsAccess();
+}
+void ReinitTouchedCollisionIslands()
+{
+    RequireActivePhysicsTransaction();
+    for (auto* obj : touchedCollisionIslands)
+        obj->IslandReinit();
+    touchedCollisionIslands.clear();
+}
 
 extern CPHWorld* ph_world;
 ///////////////////////////////////////////////////////////////////
@@ -71,15 +178,17 @@ CBlockAllocator<dJointFeedback, 128> ContactFeedBacks;
 CBlockAllocator<CPHContactBodyEffector, 128> ContactEffectors;
 
 ///////////////////////////////////////////////////////////
-class SApplyBodyEffectorPred
-{
-public:
-    SApplyBodyEffectorPred() {}
-    void operator()(CPHContactBodyEffector* pointer) const { pointer->Apply(); }
-};
+//class SApplyBodyEffectorPred
+//{
+//public:
+//    SApplyBodyEffectorPred() {}
+//    void operator()(CPHContactBodyEffector* pointer) const { pointer->Apply(); }
+//};
 /////////////////////////////////////////////////////////////////////////////
 IC void add_contact_body_effector(dBodyID body, const dContact& c, SGameMtl* material)
 {
+        if (contactEffectorSuppressed)
+        return;
     CPHContactBodyEffector* effector = (CPHContactBodyEffector*)dBodyGetData(body);
     if (effector)
         effector->Merge(c, material);
@@ -256,7 +365,11 @@ IC static int CollideIntoGroup(
                 !GMLib.GetMaterialByIdx(usr_data_1->b_neg_tri->material)->Flags.test(SGameMtl::flPassable);
             usr_data_1->pushing_neg = usr_data_1->pushing_neg &&
                 !GMLib.GetMaterialByIdx(usr_data_1->neg_tri->material)->Flags.test(SGameMtl::flPassable);
-            pushing_neg = usr_data_1->pushing_b_neg || usr_data_1->pushing_neg;
+            // pushing_neg = usr_data_1->pushing_b_neg || usr_data_1->pushing_neg;
+
+pushing_neg = pushing_neg ||
+    usr_data_1->pushing_b_neg ||
+    usr_data_1->pushing_neg;
             if (usr_data_1->ph_object)
             {
                 usr_data_1->ph_object->InitContact(&c, do_collide, material_idx_1, material_idx_2);
@@ -283,6 +396,7 @@ IC static int CollideIntoGroup(
 
 void NearCallback(CPHObject* obj1, CPHObject* obj2, dGeomID o1, dGeomID o2)
 {
+    RequireActivePhysicsTransaction();
     CPHIsland* island1 = obj1->DActiveIsland();
     CPHIsland* island2 = obj2->DActiveIsland();
     if (IsPlacementQueryActive())
@@ -290,12 +404,17 @@ void NearCallback(CPHObject* obj1, CPHObject* obj2, dGeomID o1, dGeomID o2)
         CollideIntoGroup(o1, o2, ContactGroup, island1, island1->MaxJoints());
         return;
     }
+    // Save the neighbour before callbacks and before waking/merging it.
+    V_PH_WORLD_STATE candidateState;
+    ph_world->CaptureVelocityCandidate(obj2, candidateState);
     obj2->near_callback(obj1);
     int MAX_CONTACTS = -1;
     if (!island1->CanMerge(island2, MAX_CONTACTS))
         return;
     if (CollideIntoGroup(o1, o2, ContactGroup, island1, MAX_CONTACTS) != 0)
     {
+        ph_world->CommitVelocityCandidate(candidateState);
+        TrackCollisionIsland(obj2);
         obj1->MergeIsland(obj2);
         if (!obj2->is_active())
             obj2->EnableObject(obj1);
@@ -304,6 +423,7 @@ void NearCallback(CPHObject* obj1, CPHObject* obj2, dGeomID o1, dGeomID o2)
 
 void CollideStatic(dGeomID o2, CPHObject* obj2)
 {
+    RequireActivePhysicsTransaction();
     CPHIsland* island2 = obj2->DActiveIsland();
     CollideIntoGroup(ph_world->GetMeshGeom(), o2, ContactGroup, island2, island2->MaxJoints());
 }

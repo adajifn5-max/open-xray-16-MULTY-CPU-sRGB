@@ -24,11 +24,11 @@ SPass* CResourceManager::_CreatePass(const SPass& proto)
     P->ps = proto.ps;
     P->vs = proto.vs;
     P->gs = proto.gs;
-#ifdef USE_DX11
+// #ifdef USE_DX11
     P->hs = proto.hs;
     P->ds = proto.ds;
     P->cs = proto.cs;
-#endif
+// #endif
     P->constants = proto.constants;
     P->T = proto.T;
 #ifdef _EDITOR
@@ -125,7 +125,7 @@ void CResourceManager::_DeletePS(const SPS* ps) { DestroyShader(ps); }
 SGS* CResourceManager::_CreateGS(LPCSTR Name) { return CreateShader<SGS>(Name); }
 void CResourceManager::_DeleteGS(const SGS* GS) { DestroyShader(GS); }
 
-#ifdef USE_DX11
+// #ifdef USE_DX11
 SHS* CResourceManager::_CreateHS(LPCSTR Name) { return CreateShader<SHS>(Name); }
 void CResourceManager::_DeleteHS(const SHS* HS) { DestroyShader(HS); }
 
@@ -134,7 +134,7 @@ void CResourceManager::_DeleteDS(const SDS* DS) { DestroyShader(DS); }
 
 SCS* CResourceManager::_CreateCS(LPCSTR Name) { return CreateShader<SCS>(Name); }
 void CResourceManager::_DeleteCS(const SCS* CS) { DestroyShader(CS); }
-#endif
+// #endif
 
 //--------------------------------------------------------------------------------------------------------------
 

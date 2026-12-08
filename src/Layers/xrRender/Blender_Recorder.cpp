@@ -3,9 +3,9 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "Layers/xrRenderDX11/dx11ColorSpace.h"
-#endif
+// #endif
 #pragma hdrstop
 
 #include "Layers/xrRender/ResourceManager.h"
@@ -102,10 +102,10 @@ void CBlender_Compile::_cpp_Compile(ShaderElement* _SH)
     bDetail_Bump = false;
 
 #ifndef _EDITOR
-#if RENDER == R_R1
-    if (RImplementation.o.no_detail_textures)
-        bDetail = false;
-#endif
+// #if RENDER == R_R1
+//     if (RImplementation.o.no_detail_textures)
+//         bDetail = false;
+// #endif
 #endif
 
     if (bDetail)
@@ -113,14 +113,14 @@ void CBlender_Compile::_cpp_Compile(ShaderElement* _SH)
         RImplementation.Resources->m_textures_description.GetTextureUsage(base, bDetail_Diffuse, bDetail_Bump);
 
 #ifndef _EDITOR
-#if RENDER != R_R1
+// #if RENDER != R_R1
         //	Detect the alowance of detail bump usage here.
         if (!(RImplementation.o.advancedpp && ps_r2_ls_flags.test(R2FLAG_DETAIL_BUMP)))
         {
             bDetail_Diffuse |= bDetail_Bump;
             bDetail_Bump = false;
         }
-#endif
+// #endif
 #endif
     }
 
@@ -134,9 +134,9 @@ void CBlender_Compile::_cpp_Compile(ShaderElement* _SH)
         bUseSteepParallax = true;
     }
 */
-#ifdef USE_DX11
+// #ifdef USE_DX11
     TessMethod = 0;
-#endif
+// #endif
 
     // Compile
     BT->Compile(*this);
@@ -208,37 +208,37 @@ void CBlender_Compile::PassEnd()
 
 void CBlender_Compile::PassSET_Shaders(pcstr _vs, pcstr _ps, pcstr _gs /*= nullptr*/, pcstr _hs /*= nullptr*/, pcstr _ds /*= nullptr*/)
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ShaderCompileTasks::Batch shaderBatch(_vs, _ps, _gs, _hs, _ds);
-#endif
-#if defined(USE_OGL)
-    dest.pp = RImplementation.Resources->_CreatePP(_vs, _ps, _gs, _hs, _ds);
-    if (GLAD_GL_ARB_separate_shader_objects || !dest.pp->pp)
-#endif
+// #endif
+// #if defined(USE_OGL)
+//     dest.pp = RImplementation.Resources->_CreatePP(_vs, _ps, _gs, _hs, _ds);
+//     if (GLAD_GL_ARB_separate_shader_objects || !dest.pp->pp)
+// #endif
     {
         dest.ps = RImplementation.Resources->_CreatePS(_ps);
         ctable.merge(&dest.ps->constants);
         u32 flags = 0;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         if (dest.ps->constants.dx9compatibility)
             flags |= D3DCOMPILE_ENABLE_BACKWARDS_COMPATIBILITY;
-#endif
+// #endif
         dest.vs = RImplementation.Resources->_CreateVS(_vs, flags);
         ctable.merge(&dest.vs->constants);
         dest.gs = RImplementation.Resources->_CreateGS(_gs);
         ctable.merge(&dest.gs->constants);
-#ifdef USE_DX11
+// #ifdef USE_DX11
         dest.hs = RImplementation.Resources->_CreateHS(_hs);
         dest.ds = RImplementation.Resources->_CreateDS(_ds);
         ctable.merge(&dest.hs->constants);
         ctable.merge(&dest.ds->constants);
         dest.cs = RImplementation.Resources->_CreateCS("null");
-#endif
+// #endif
     }
-#if defined(USE_OGL)
-    RImplementation.Resources->_LinkPP(dest);
-    ctable.merge(&dest.pp->constants);
-#endif
+// #if defined(USE_OGL)
+//     RImplementation.Resources->_LinkPP(dest);
+//     ctable.merge(&dest.pp->constants);
+// #endif
 }
 
 void CBlender_Compile::PassSET_ZB(BOOL bZTest, BOOL bZWrite, BOOL bInvertZTest)
@@ -451,10 +451,10 @@ u32 CBlender_Compile::SampledImage(pcstr sampler, pcstr image, shared_str textur
 
         ref_texture textureResource = RImplementation.Resources->_CreateTexture(name);
         u32 bindingStage = textureStage;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         if (RImplementation.o.linear_rendering && texture_color::IsColorBinding(image, dest.ps ? dest.ps->cName.c_str() : nullptr))
             bindingStage |= texture_color::StageSRGB;
-#endif
+// #endif
         passTextures.emplace_back(bindingStage, textureResource);
     }
 

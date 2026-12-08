@@ -13,6 +13,7 @@ public:
 
     virtual void reinit();
     virtual void execute();
+    void force_script_state(EMonsterState state) override;
     virtual void remove_links(IGameObject* object) { inherited::remove_links(object); }
 private:
     u32 time_next_flame_attack;

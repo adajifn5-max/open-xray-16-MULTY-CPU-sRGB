@@ -7,10 +7,10 @@
 #include "xrEngine/IGame_Persistent.h"
 #include "xrCore/stream_reader.h"
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "Layers/xrRender/FHierrarhyVisual.h"
 #include "Layers/xrRenderDX11/3DFluid/dx113DFluidVolume.h"
-#endif
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -89,10 +89,10 @@ void CRender::level_Load(IReader* fs)
     g_pGamePersistent->LoadTitle("st_loading_sectors_portals");
     LoadSectors(fs);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     // 3D Fluid
     Load3DFluid();
-#endif
+// #endif
 
     // HOM
     HOM.Load();
@@ -511,7 +511,7 @@ void CRender::LoadSWIs(CStreamReader* base_fs)
     }
 }
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 void CRender::Load3DFluid()
 {
     ZoneScoped;
@@ -554,5 +554,5 @@ void CRender::Load3DFluid()
         FS.r_close(F);
     }
 }
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

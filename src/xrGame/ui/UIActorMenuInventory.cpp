@@ -1109,7 +1109,7 @@ CUIDragDropListEx* CUIActorMenu::GetSlotList(u16 slot_idx)
             return m_pLists[eTradeActorBagList];
         }
         return m_pLists[eInventoryBagList];
-        break;
+        // break;
     };
     return NULL;
 }
@@ -1796,7 +1796,7 @@ void CUIActorMenu::ProcessPropertiesBoxClicked(CUIWindow* w, void* d)
     {
         TryRepairItem(this, 0);
         return;
-        break;
+        // break;
     }
     case INVENTORY_PLAY_ACTION:
     {

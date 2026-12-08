@@ -1,16 +1,16 @@
 #pragma once
 
 #include "Include/xrRender/EnvironmentRender.h"
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
 #include <memory>
 #include <d3d11.h>
-#endif
+// #endif
 namespace xray::render::RENDER_NAMESPACE
 {
 class dxEnvironmentRender;
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
 struct IBLWeatherTextures;
-#endif
+// #endif
 class dxEnvDescriptorRender : public IEnvDescriptorRender
 {
     friend class dxEnvironmentRender;
@@ -25,9 +25,9 @@ private:
     ref_texture sky_texture;
     ref_texture sky_texture_env;
     ref_texture clouds_texture;
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
     std::shared_ptr<IBLWeatherTextures> ibl_textures;
-#endif
+// #endif
 };
 
 class dxEnvironmentRender : public IEnvironmentRender
@@ -43,7 +43,7 @@ public:
     virtual void Clear();
     virtual void lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRender* inA, IEnvDescriptorRender* inB);
     virtual particles_systems::library_interface const& particles_systems_library();
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
     ID3D11ShaderResourceView* GetIBLBRDFLUT()
         const noexcept
     {
@@ -55,7 +55,7 @@ public:
         ID3D11ShaderResourceView*& prefilter0,
         ID3D11ShaderResourceView*& prefilter1)
         const noexcept;
-#endif
+// #endif
 private:
     STextureList sky_r_textures;
     STextureList clouds_r_textures;
@@ -77,7 +77,7 @@ private:
     ref_texture tonemap;
     u32 tonemap_tstage_2sky{ u32(-1) };
     u32 tonemap_tstage_clouds{ u32(-1) };
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
      ref_texture t_ibl_irradiance0;
     ref_texture t_ibl_irradiance1;
     ref_texture t_ibl_prefilter0;
@@ -90,6 +90,6 @@ private:
 
      std::shared_ptr<IBLWeatherTextures> ibl_active0;
     std::shared_ptr<IBLWeatherTextures> ibl_active1;
-#endif
+// #endif
 };
 } // namespace xray::render::RENDER_NAMESPACE

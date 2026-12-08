@@ -55,11 +55,11 @@ void Fvisual::Load(const char* N, IReader* data, u32 dwFlags)
         p_rm_Indices->AddRef();
 #endif
         // check for fast-vertices
-#if RENDER == R_R1
-        if (RImplementation.IsFastGeomSupported() && data->find_chunk(OGF_FASTPATH) && ps_r1_force_geomx)
-#else
+// #if RENDER == R_R1
+//         if (RImplementation.IsFastGeomSupported() && data->find_chunk(OGF_FASTPATH) && ps_r1_force_geomx)
+// #else
         if (RImplementation.IsFastGeomSupported() && data->find_chunk(OGF_FASTPATH))
-#endif
+// #endif
         {
             destructor<IReader> geomdef(data->open_chunk(OGF_FASTPATH));
             destructor<IReader> def(geomdef().open_chunk(OGF_GCONTAINER));
@@ -235,12 +235,12 @@ CopyMemory(bytes, data->pointer(), vertexBytes);
 
 void Fvisual::Render(CBackend& cmd_list, float, bool use_fast_geo)
 {
-#if RENDER == R_R1
-    if (m_fast && ps_r1_force_geomx)
-#else
+// #if RENDER == R_R1
+//     if (m_fast && ps_r1_force_geomx)
+// #else
     if (m_fast &&
         (ps_r1_force_geomx || use_fast_geo && !cmd_list.is_TessEnabled()))
-#endif
+// #endif
     {
         cmd_list.set_Geometry(m_fast->rm_geom);
         cmd_list.Render(D3DPT_TRIANGLELIST, m_fast->vBase, 0, m_fast->vCount, m_fast->iBase, m_fast->dwPrimitives);

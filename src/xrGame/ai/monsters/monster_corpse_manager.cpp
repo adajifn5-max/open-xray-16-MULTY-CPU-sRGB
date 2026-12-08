@@ -17,7 +17,8 @@ void CMonsterCorpseManager::update()
 {
     if (forced)
     {
-        if (corpse->m_fFood < 1)
+       // if (corpse->m_fFood < 1)
+        if (!corpse || corpse->m_fFood < 1)
         {
             corpse = 0;
             return;

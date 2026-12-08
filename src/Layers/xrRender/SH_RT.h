@@ -31,20 +31,20 @@ public:
 #endif
 
 public:
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ID3DTexture2D* pSurface{};
     ID3DRenderTargetView* pRT{};
     ID3DDepthStencilView* pZRT[R__NUM_CONTEXTS]{};
     ID3DDepthStencilView* dsv_all{};
     xr_vector<ID3DDepthStencilView*> dsv_per_slice;
     ID3D11UnorderedAccessView* pUAView{};
-#elif defined(USE_OGL)
-    GLuint pRT{};
-    GLuint pZRT{};
-    GLenum target{};
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     GLuint pRT{};
+//     GLuint pZRT{};
+//     GLenum target{};
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     ref_texture pTexture;
 

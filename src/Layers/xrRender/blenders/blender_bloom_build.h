@@ -14,7 +14,7 @@ public:
     virtual ~CBlender_bloom_build();
 };
 
-#if RENDER != R_R2
+// #if RENDER != R_R2
 class CBlender_bloom_build_msaa : public IBlender
 {
 public:
@@ -38,5 +38,5 @@ public:
     CBlender_postprocess_msaa();
     virtual ~CBlender_postprocess_msaa();
 };
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

@@ -474,7 +474,7 @@ void CSheduler::Update()
 #endif
             item.dwTimeOfLastExecute = dwTime;
             continue;
-            stats.Update.End();
+            // stats.Update.End();
 
            
 

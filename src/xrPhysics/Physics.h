@@ -38,6 +38,52 @@ void NearCallback(CPHObject* obj1, CPHObject* obj2, dGeomID o1, dGeomID o2);
 // Internal scope for a placement probe: collide only the probe against fixed obstacles.
 dGeomID ExchangePlacementQueryGeom(dGeomID geom) noexcept;
 bool IsPlacementQueryActive() noexcept;
+bool ExchangeContactEffectorSuppressed(bool value) noexcept;
+class ContactEffectorSuppressionScope
+{
+    const bool previous;
+
+public:
+    ContactEffectorSuppressionScope()
+        : previous(ExchangeContactEffectorSuppressed(true))
+    {}
+
+    ~ContactEffectorSuppressionScope()
+    {
+        ExchangeContactEffectorSuppressed(previous);
+    }
+
+    ContactEffectorSuppressionScope(
+        const ContactEffectorSuppressionScope&) = delete;
+
+    ContactEffectorSuppressionScope& operator=(
+        const ContactEffectorSuppressionScope&) = delete;
+};
+// Shared contact group, feedback pools and spatial query buffers have one owner.
+class PhysicsAccessScope
+{
+public:
+    PhysicsAccessScope();
+    ~PhysicsAccessScope();
+    PhysicsAccessScope(const PhysicsAccessScope&) = delete;
+    PhysicsAccessScope& operator=(const PhysicsAccessScope&) = delete;
+};
+
+class PhysicsTransactionScope
+{
+    PhysicsAccessScope access;
+public:
+    explicit PhysicsTransactionScope(bool trackMergedIslands = false);
+    ~PhysicsTransactionScope();
+    PhysicsTransactionScope(const PhysicsTransactionScope&) = delete;
+    PhysicsTransactionScope& operator=(const PhysicsTransactionScope&) = delete;
+};
+void RequireIdlePhysicsTransaction();
+void RequireActivePhysicsTransaction();
+void RetainPhysicsFreezeAccess();
+void ReleasePhysicsFreezeAccess();
+void RequirePhysicsFreezeOwner();
+void ReinitTouchedCollisionIslands();
 void CollideStatic(dGeomID o2, CPHObject* obj2);
 
 class CPHElement;

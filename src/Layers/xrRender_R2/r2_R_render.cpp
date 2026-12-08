@@ -13,9 +13,9 @@ namespace xray::render::RENDER_NAMESPACE
 {
 void CRender::RenderMenu()
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     TracyD3D11Zone(HW.profiler_ctx, "render_menu");
-#endif
+// #endif
     PIX_EVENT(render_menu);
     //	Globals
     RCache.set_CullMode(CULL_CCW);
@@ -50,7 +50,7 @@ void CRender::RenderMenu()
     p1.set((_w + .5f) / _w, (_h + .5f) / _h);
 
     FVF::TL* pv = (FVF::TL*)RImplementation.Vertex.Lock(4, Target->g_menu->vb_stride, Offset);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);
     pv++;
     pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y);
@@ -59,18 +59,18 @@ void CRender::RenderMenu()
     pv++;
     pv->set(float(_w + EPS), EPS, d_Z, d_W, C, p1.x, p0.y);
     pv++;
-#elif defined(USE_OGL)
-    pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y);
-    pv++;
-    pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);
-    pv++;
-    pv->set(float(_w + EPS), EPS, d_Z, d_W, C, p1.x, p0.y);
-    pv++;
-    pv->set(float(_w + EPS), float(_h + EPS), d_Z, d_W, C, p1.x, p1.y);
-    pv++;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y);
+//     pv++;
+//     pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);
+//     pv++;
+//     pv->set(float(_w + EPS), EPS, d_Z, d_W, C, p1.x, p0.y);
+//     pv++;
+//     pv->set(float(_w + EPS), float(_h + EPS), d_Z, d_W, C, p1.x, p1.y);
+//     pv++;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
     RImplementation.Vertex.Unlock(4, Target->g_menu->vb_stride);
     RCache.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);
 }
@@ -80,9 +80,9 @@ void CRender::Render()
 {
     XR_STUTTER_DISABLED_SCOPE(Phase, "CRender::Render");
     ZoneScoped;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     TracyD3D11Zone(HW.profiler_ctx, "Render");
-#endif
+// #endif
     PIX_EVENT(CRender_Render);
 
     g_r = 1;
@@ -109,12 +109,12 @@ void CRender::Render()
     //.	VERIFY					(g_pGameLevel && g_pGameLevel->pHUD);
     auto& dsgraph = get_imm_context();
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     // Submit shared detail deformation before any main/shadow draw, including
     // parallel deferred contexts. No pass may mutate this frame's cache.
     if (Details)
         Details->hw_PrepareWind();
-#endif
+// #endif
 
     //******* Z-prefill calc - DEFERRER RENDERER
     if (ps_r2_ls_flags.test(R2FLAG_ZFILL))
@@ -178,10 +178,10 @@ void CRender::Render()
         split_the_scene_to_minimize_wait = TRUE;
 
     //******* Main render :: PART-0	-- first
-#ifdef USE_OGL
-    if (psDeviceFlags.test(rsWireframe))
-        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-#endif
+// #ifdef USE_OGL
+//     if (psDeviceFlags.test(rsWireframe))
+//         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+// #endif
     if (!split_the_scene_to_minimize_wait)
     {
         PIX_EVENT(DEFER_PART0_NO_SPLIT);
@@ -202,10 +202,10 @@ void CRender::Render()
         dsgraph.render_graph(0);
         Target->disable_aniso();
     }
-#ifdef USE_OGL
-    if (psDeviceFlags.test(rsWireframe))
-        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-#endif
+// #ifdef USE_OGL
+//     if (psDeviceFlags.test(rsWireframe))
+//         glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+// #endif
 
     //******* Occlusion testing of volume-limited light-sources
     Target->phase_occq();
@@ -213,11 +213,11 @@ void CRender::Render()
     LP_pending.clear();
     if (o.msaa)
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         dsgraph.cmd_list.set_ZB(Target->rt_MSAADepth->pZRT[dsgraph.cmd_list.context_id]);
-#elif defined(USE_OGL)
-        dsgraph.cmd_list.set_ZB(Target->rt_MSAADepth->pZRT);
-#endif
+// #elif defined(USE_OGL)
+//         dsgraph.cmd_list.set_ZB(Target->rt_MSAADepth->pZRT);
+// #endif
     }
     {
         PIX_EVENT(DEFER_TEST_LIGHT_VIS);

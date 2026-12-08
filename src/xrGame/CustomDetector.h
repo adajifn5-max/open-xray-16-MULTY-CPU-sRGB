@@ -103,7 +103,9 @@ public:
 #ifndef MASTER_GOLD
                 Msg("! [CDetectList] Base section[%s], line[%s]: item section[%s] cannot be loaded", sect, temp, item_sect);
 #endif
-                continue;
+                // continue;
+++i;
+continue;
             }
 
             m_TypesMap.insert(std::make_pair(item_sect, ITEM_TYPE()));

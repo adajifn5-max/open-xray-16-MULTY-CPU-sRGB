@@ -13,9 +13,9 @@ void CRenderTarget::phase_smap_spot_clear(CBackend& cmd_list)
     );
     cmd_list.ClearZB(rt_smap_depth, 1.0f);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     HW.get_context(CHW::IMM_CTX_ID)->ClearState();
-#endif
+// #endif
 }
 
 void CRenderTarget::phase_smap_spot(CBackend& cmd_list, light* L)
@@ -71,7 +71,7 @@ void CRenderTarget::phase_smap_spot_tsh(CBackend& cmd_list, light* L)
         p1.set((_w + .5f) / _w, (_h + .5f) / _h);
 
         FVF::TL* pv = (FVF::TL*)RImplementation.Vertex.Lock(4, g_combine->vb_stride, Offset);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);
         pv++;
         pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y);
@@ -80,18 +80,18 @@ void CRenderTarget::phase_smap_spot_tsh(CBackend& cmd_list, light* L)
         pv++;
         pv->set(float(_w + EPS), EPS, d_Z, d_W, C, p1.x, p0.y);
         pv++;
-#elif defined(USE_OGL)
-        pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y);
-        pv++;
-        pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);
-        pv++;
-        pv->set(float(_w + EPS), EPS, d_Z, d_W, C, p1.x, p0.y);
-        pv++;
-        pv->set(float(_w + EPS), float(_h + EPS), d_Z, d_W, C, p1.x, p1.y);
-        pv++;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         pv->set(EPS, EPS, d_Z, d_W, C, p0.x, p0.y);
+//         pv++;
+//         pv->set(EPS, float(_h + EPS), d_Z, d_W, C, p0.x, p1.y);
+//         pv++;
+//         pv->set(float(_w + EPS), EPS, d_Z, d_W, C, p1.x, p0.y);
+//         pv++;
+//         pv->set(float(_w + EPS), float(_h + EPS), d_Z, d_W, C, p1.x, p1.y);
+//         pv++;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         RImplementation.Vertex.Unlock(4, g_combine->vb_stride);
         cmd_list.set_Geometry(g_combine);
 

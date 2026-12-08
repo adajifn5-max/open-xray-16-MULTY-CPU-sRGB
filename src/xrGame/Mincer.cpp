@@ -20,15 +20,23 @@ void CMincer::OnStateSwitch(EZoneState new_state)
         for (auto it = m_ObjectInfoMap.begin(); m_ObjectInfoMap.end() != it; ++it)
         {
             CPhysicsShellHolder* GO = smart_cast<CPhysicsShellHolder*>((*it).object);
-            if (GO)
+            // if (GO)
+if (GO && !it->zone_ignore)
                 Telekinesis().activate(GO, m_fThrowInImpulse, m_fTeleHeight, 100000);
         }
     }
 
-    if (m_eZoneState == eZoneStateBlowout && new_state != eZoneStateBlowout)
-    {
-        Telekinesis().clear_deactivate();
-    }
+    // if (m_eZoneState == eZoneStateBlowout && new_state != eZoneStateBlowout)
+// {
+//     Telekinesis().clear_deactivate();
+// }
+
+if (new_state == eZoneStateDisabled ||
+    (m_eZoneState == eZoneStateBlowout &&
+     new_state != eZoneStateBlowout))
+{
+    m_telekinetics.cancel();
+}
     inherited::OnStateSwitch(new_state);
 }
 
@@ -63,7 +71,12 @@ void CMincer::net_Destroy()
 void CMincer::feel_touch_new(IGameObject* O)
 {
     inherited::feel_touch_new(O);
-    if (m_eZoneState == eZoneStateBlowout && (m_dwBlowoutExplosionTime > (u32)m_iStateTime))
+    // if (m_eZoneState == eZoneStateBlowout &&
+//     (m_dwBlowoutExplosionTime > (u32)m_iStateTime))
+
+if (!m_ObjectInfoMap.back().zone_ignore &&
+    m_eZoneState == eZoneStateBlowout &&
+    (m_dwBlowoutExplosionTime > (u32)m_iStateTime))
     {
         CPhysicsShellHolder* GO = smart_cast<CPhysicsShellHolder*>(O);
         Telekinesis().activate(GO, m_fThrowInImpulse, m_fTeleHeight, 100000);

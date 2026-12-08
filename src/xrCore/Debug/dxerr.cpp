@@ -116,13 +116,13 @@ const CHAR* WINAPI DXGetErrorStringA(_In_ HRESULT hr)
 #undef CHK_ERR_A
 
 #define CHK_ERRA_W(hrchk)\
-    case hrchk: wcscpy_s(desc, count, L#hrchk);
+    case hrchk: wcscpy_s(desc, count, L#hrchk); break; // add break;
 #define CHK_ERR_W(hrchk, strOut)\
-    case hrchk: wcscpy_s(desc, count, L##strOut);
+    case hrchk: wcscpy_s(desc, count, L##strOut); break; // add break;
 #define CHK_ERRA_A(hrchk)\
-    case hrchk: strcpy_s(desc, count, #hrchk);
+    case hrchk: strcpy_s(desc, count, #hrchk); break; // add break;
 #define CHK_ERR_A(hrchk, strOut)\
-    case hrchk: strcpy_s(desc, count, strOut);
+    case hrchk: strcpy_s(desc, count, strOut); break; // add break;
 
 //--------------------------------------------------------------------------------------
 void WINAPI DXGetErrorDescriptionW(_In_ HRESULT hr, _Out_cap_(count) WCHAR* desc, _In_ size_t count)

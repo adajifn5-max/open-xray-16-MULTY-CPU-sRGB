@@ -614,13 +614,13 @@ CScriptEngine::CScriptEngine(bool is_editor, bool is_with_profiler)
     m_reload_modules = false;
     m_last_no_file_length = 0;
     *m_last_no_file = 0;
-#ifdef USE_DEBUGGER
-#ifndef USE_LUA_STUDIO
-    static_assert(false, "Do not define USE_LUA_STUDIO macro without USE_DEBUGGER macro");
-    m_scriptDebugger = nullptr;
-    restartDebugger();
-#endif
-#endif
+// #ifdef USE_DEBUGGER
+// #ifndef USE_LUA_STUDIO
+    // static_assert(false, "Do not define USE_LUA_STUDIO macro without USE_DEBUGGER macro");
+    // m_scriptDebugger = nullptr;
+    // restartDebugger();
+// #endif
+// #endif
     m_is_editor = is_editor;
 }
 
@@ -706,17 +706,17 @@ int CScriptEngine::lua_pcall_failed(lua_State* L)
     return LUA_ERRRUN;
 }
 
-#if !XRAY_EXCEPTIONS
-void CScriptEngine::lua_cast_failed(lua_State* L, const luabind::type_id& info)
-{
-    string1024 buf;
-    xr_sprintf(buf, "cannot cast lua value to %s", info.name());
-    print_output(L, "", LUA_ERRRUN, buf);
+// #if !XRAY_EXCEPTIONS
+// void CScriptEngine::lua_cast_failed(lua_State* L, const luabind::type_id& info)
+// {
+//     string1024 buf;
+//     xr_sprintf(buf, "cannot cast lua value to %s", info.name());
+//     print_output(L, "", LUA_ERRRUN, buf);
 
-    static bool ignoreAlways;
-    xrDebug::Fail(ignoreAlways, DEBUG_INFO, "LUA error", "cannot cast lua value", info.name());
-}
-#endif
+//     static bool ignoreAlways;
+//     xrDebug::Fail(ignoreAlways, DEBUG_INFO, "LUA error", "cannot cast lua value", info.name());
+// }
+// #endif
 
 void CScriptEngine::setup_callbacks()
 {
@@ -727,15 +727,15 @@ void CScriptEngine::setup_callbacks()
     if (!debugger() || !debugger()->Active())
 #endif
     {
-#if !XRAY_EXCEPTIONS
-        luabind::set_error_callback(CScriptEngine::lua_error);
-#endif
+// #if !XRAY_EXCEPTIONS
+//         luabind::set_error_callback(CScriptEngine::lua_error);
+// #endif
 
         luabind::set_pcall_callback([](lua_State* L) { lua_pushcfunction(L, CScriptEngine::lua_pcall_failed); });
     }
-#if !XRAY_EXCEPTIONS
-    luabind::set_cast_failed_callback(CScriptEngine::lua_cast_failed);
-#endif
+// #if !XRAY_EXCEPTIONS
+//     luabind::set_cast_failed_callback(CScriptEngine::lua_cast_failed);
+// #endif
     lua_atpanic(lua(), CScriptEngine::lua_panic);
 }
 
@@ -793,12 +793,12 @@ struct luajit
 
     static void allow_escape_sequences(bool allowed)
     {
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
         lj_allow_escape_sequences(allowed ? 1 : 0);
-#else
+//#else
         // Vanilla Lua 5.1 has no runtime switch for this LuaJIT extension.
-        (void)allowed;
-#endif
+      //  (void)allowed;
+//#endif
     }
 };
 
@@ -923,10 +923,10 @@ void CScriptEngine::init(export_func exporter, bool loadGlobalNamespace)
     luajit::open_lib(lua(), LUA_OSLIBNAME, luaopen_os);
     luajit::open_lib(lua(), LUA_MATHLIBNAME, luaopen_math);
     luajit::open_lib(lua(), LUA_STRLIBNAME, luaopen_string);
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
     luajit::open_lib(lua(), LUA_BITLIBNAME, luaopen_bit);
     luajit::open_lib(lua(), LUA_FFILIBNAME, luaopen_ffi);
-#endif
+//#endif
 #ifndef MASTER_GOLD
     luajit::open_lib(lua(), LUA_DBLIBNAME, luaopen_debug);
 #endif
@@ -957,22 +957,22 @@ void CScriptEngine::init(export_func exporter, bool loadGlobalNamespace)
     // end
     //
     // Update: '-nojit' option adds garbage to stack and luabind calls fail
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
     if (!strstr(Core.Params, ARGUMENT_ENGINE_NOJIT))
     {
         luajit::open_lib(lua(), LUA_JITLIBNAME, luaopen_jit);
         // Xottab_DUTY: commented this. Let's use default opt level, which is 3
         //RunJITCommand(lua(), "opt.start(2)");
     }
-#endif
+//#endif
     setup_auto_load();
 
-#if defined(DEBUG) && !defined(USE_LUA_STUDIO)
-#if defined(USE_DEBUGGER)
-    if (!debugger() || !debugger()->Active())
-#endif
-        lua_sethook(lua(), CScriptEngine::lua_hook_call, LUA_MASKLINE | LUA_MASKCALL | LUA_MASKRET, 0);
-#endif
+// #if defined(DEBUG) && !defined(USE_LUA_STUDIO)
+// #if defined(USE_DEBUGGER)
+    // if (!debugger() || !debugger()->Active())
+// #endif
+        // lua_sethook(lua(), CScriptEngine::lua_hook_call, LUA_MASKLINE | LUA_MASKCALL | LUA_MASKRET, 0);
+// #endif
     if (loadGlobalNamespace)
     {
         bool save = m_reload_modules;

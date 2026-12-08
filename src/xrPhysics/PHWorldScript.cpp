@@ -31,8 +31,18 @@ void CPHWorld::script_register(lua_State* luaState)
             return phTimefactor;
         }),
         def("set_ph_time_factor", +[](float time_factor)
-        {
-            return phTimefactor = time_factor;
-        })
+{
+    // return phTimefactor = time_factor;
+
+    if (!_valid(time_factor) ||
+        time_factor < 0.f ||
+        time_factor > 1000.f)
+    {
+        Msg("! [physics] Invalid time factor rejected");
+        return phTimefactor;
+    }
+
+    return phTimefactor = time_factor;
+})
     ];
 }

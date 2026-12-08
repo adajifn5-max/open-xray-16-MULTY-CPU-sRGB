@@ -66,7 +66,8 @@ class body_state_predicate
     MonsterSpace::EBodyState m_body_state;
 
 public:
-    IC body_state_predicate(MonsterSpace::EBodyState const& body_state) : m_body_state(body_state) {}
+    IC body_state_predicate(MonsterSpace::EBodyState const& body_state) :
+        m_body_state(body_state) {}
     IC bool operator()(animation_action* animation_action) const
     {
         VERIFY(animation_action);
@@ -81,12 +82,14 @@ public:
 animation_action const& action::animation(MonsterSpace::EBodyState const& target_body_state) const
 {
     Animations::const_iterator found =
-        std::find_if(m_animations.begin(), m_animations.end(), body_state_predicate(target_body_state));
+        std::find_if(m_animations.begin(), m_animations.end(),
+            body_state_predicate(target_body_state));
 
     if (found == m_animations.end())
     {
 #ifndef MASTER_GOLD
-        Msg("! There is no animation which can transfer bot to body_state [%i], selecting random transition",
+        Msg
+ ("! There is no animation which can transfer bot to body_state [%i], selecting random transition",
             target_body_state);
 #endif // #ifndef MASTER_GOLD
         return (animation());
@@ -95,12 +98,21 @@ animation_action const& action::animation(MonsterSpace::EBodyState const& target
 #if 0 // for testing
 	VERIFY2						(
 		found != m_animations.end(),
-		make_string("There is no animation which can transfer bot to body_state [%i]", target_body_state)
+		make_string("There is no animation which can transfer bot to body_state [%i]",
+            target_body_state)
 	);
 #endif
 
     return (**found);
 }
 
-animation_action const& action::animation() const { return (*m_animations[Random.randI(m_animations.size())]); }
+// animation_action const& action::animation() const
+// { return (*m_animations[Random.randI(m_animations.size())]); }
+animation_action const& action::animation() const
+{
+    if (m_animations.empty())
+        xrDebug::DoExit("Smart Cover: empty transition animation list");
+
+    return (*m_animations[Random.randI(m_animations.size())]);
+}
 } // namespace smart_cover::transitions

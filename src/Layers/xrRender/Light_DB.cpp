@@ -27,11 +27,11 @@ void CLight_DB::Load(IReader* fs)
             light* L = Create();
             L->flags.bStatic = true;
 
-#if RENDER == R_R1
-            Flight& Ldata = L->ldata;
-#else
+// #if RENDER == R_R1
+//             Flight& Ldata = L->ldata;
+// #else
             Flight Ldata;
-#endif
+// #endif
             F->advance(sizeof(u32)); // u32 controller = F->r_u32();
             F->r(&Ldata, sizeof(Flight));
 
@@ -61,11 +61,11 @@ void CLight_DB::Load(IReader* fs)
                 L->set_rotation(tmp_D, tmp_R);
                 L->set_range(Ldata.range);
                 L->set_color(Ldata.diffuse);
-#if RENDER == R_R1
-                L->set_shadow(false);
-#else
+// #if RENDER == R_R1
+//                 L->set_shadow(false);
+// #else
                 L->set_shadow(true);
-#endif
+// #endif
                 L->set_active(true);
 
                 v_static.push_back(L);
@@ -77,7 +77,7 @@ void CLight_DB::Load(IReader* fs)
     R_ASSERT2(sun, "Where is sun?");
 }
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
 void CLight_DB::LoadHemi()
 {
     string_path fn_game;
@@ -127,7 +127,7 @@ void CLight_DB::LoadHemi()
         FS.r_close(F);
     }
 }
-#endif
+// #endif
 
 void CLight_DB::Unload()
 {
@@ -150,21 +150,21 @@ void CLight_DB::add_light(light* L)
     if (Device.dwFrame == L->frame_render)
         return;
     L->frame_render = Device.dwFrame;
-#if RENDER == R_R1
-    if (L->flags.bStatic)
-    {
-        if (!RImplementation.o.ffp || ps_r1_flags.test(R1FLAG_FFP_LIGHTMAPS))
-            return; // skip static lighting, 'cause they are in lmaps
-    }
-    if (ps_r1_flags.test(R1FLAG_DLIGHTS))
-        RImplementation.L_Dynamic->add(L);
-#else
+// #if RENDER == R_R1
+//     if (L->flags.bStatic)
+//     {
+//         if (!RImplementation.o.ffp || ps_r1_flags.test(R1FLAG_FFP_LIGHTMAPS))
+//             return; // skip static lighting, 'cause they are in lmaps
+//     }
+//     if (ps_r1_flags.test(R1FLAG_DLIGHTS))
+//         RImplementation.L_Dynamic->add(L);
+// #else
     if (RImplementation.o.noshadows)
         L->flags.bShadow = FALSE;
     if (L->flags.bStatic && !ps_r2_ls_flags.test(R2FLAG_R1LIGHTS))
         return;
     L->Export(package);
-#endif
+// #endif
 }
 
 void CLight_DB::Update()

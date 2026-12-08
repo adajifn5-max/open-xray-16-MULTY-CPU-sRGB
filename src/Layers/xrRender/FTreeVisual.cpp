@@ -140,26 +140,26 @@ void FTreeVisual::Render(CBackend& cmd_list, float /*LOD*/, bool use_fast_geo)
     if (tvs.dwFrame != Device.dwFrame)
         tvs.calculate();
 // setup constants
-#if RENDER != R_R1
+// #if RENDER != R_R1
     Fmatrix xform_v;
     xform_v.mul_43(cmd_list.get_xform_view(), xform);
     cmd_list.tree.set_m_xform_v(xform_v); // matrix
-#endif
+// #endif
     float s = ps_r__Tree_SBC;
     cmd_list.tree.set_m_xform(xform); // matrix
     cmd_list.tree.set_consts(tvs.scale, tvs.scale, 0, 0); // consts/scale
     cmd_list.tree.set_wave(tvs.wave); // wave
     cmd_list.tree.set_wind(tvs.wind); // wind
-#if RENDER != R_R1
+// #if RENDER != R_R1
     s *= 1.3333f;
     cmd_list.tree.set_c_scale(s * c_scale.rgb.x, s * c_scale.rgb.y, s * c_scale.rgb.z, s * c_scale.hemi); // scale
     cmd_list.tree.set_c_bias(s * c_bias.rgb.x, s * c_bias.rgb.y, s * c_bias.rgb.z, s * c_bias.hemi); // bias
-#else
-    const auto& desc = g_pGamePersistent->Environment().CurrentEnv;
-    cmd_list.tree.set_c_scale(s * c_scale.rgb.x, s * c_scale.rgb.y, s * c_scale.rgb.z, s * c_scale.hemi); // scale
-    cmd_list.tree.set_c_bias(s * c_bias.rgb.x + desc.ambient.x, s * c_bias.rgb.y + desc.ambient.y,
-        s * c_bias.rgb.z + desc.ambient.z, s * c_bias.hemi); // bias
-#endif
+// #else
+//     const auto& desc = g_pGamePersistent->Environment().CurrentEnv;
+//     cmd_list.tree.set_c_scale(s * c_scale.rgb.x, s * c_scale.rgb.y, s * c_scale.rgb.z, s * c_scale.hemi); // scale
+//     cmd_list.tree.set_c_bias(s * c_bias.rgb.x + desc.ambient.x, s * c_bias.rgb.y + desc.ambient.y,
+//         s * c_bias.rgb.z + desc.ambient.z, s * c_bias.hemi); // bias
+// #endif
     cmd_list.tree.set_c_sun(s * c_scale.sun, s * c_bias.sun, 0, 0); // sun
 }
 

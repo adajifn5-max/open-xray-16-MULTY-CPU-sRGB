@@ -2,11 +2,11 @@
 
 #include "xrCDB/ISpatial.h"
 
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER==R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER==R_GL)
 #include "Light_Package.h"
 #include "light_smapvis.h"
 #include "light_gi.h"
-#endif //(RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif //(RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -38,9 +38,9 @@ public:
     float m_volumetric_intensity;
     float m_volumetric_distance;
 
-#if RENDER == R_R1
-    Flight ldata;
-#else
+// #if RENDER == R_R1
+//     Flight ldata;
+// #else
     float falloff; // precalc to make light equal to zero at light range
     float attenuation0; // Constant attenuation
     float attenuation1; // Linear attenuation
@@ -56,11 +56,11 @@ public:
     ref_shader s_point;
     ref_shader s_volumetric;
 
-#if (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
     ref_shader s_spot_msaa[8];
     ref_shader s_point_msaa[8];
     ref_shader s_volumetric_msaa[8];
-#endif //	(RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif //	(RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 
     u32 m_xform_frame;
     Fmatrix m_xform;
@@ -102,7 +102,7 @@ public:
             BOOL transluent;
         } S;
     } X;
-#endif //	(RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif //	(RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 
 public:
     void set_type(LT type) override
@@ -157,14 +157,14 @@ public:
     IRender_Light* dcast_Light() override { return this; }
     vis_data& get_homdata();
 
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
     void gi_generate();
     void xform_calc();
     void vis_prepare(CBackend& cmd_list);
     void vis_update();
     void Export(light_Package& dest);
     void set_attenuation_params(float a0, float a1, float a2, float fo);
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 
     [[nodiscard]]
     float get_LOD() const;

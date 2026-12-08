@@ -209,16 +209,18 @@ void CActorCondition::UpdateCondition()
 
     if (IsGameTypeSingle())
     {
-        float k_max_power = 1.0f;
-        if (true)
-        {
-            k_max_power =
-                1.0f + std::min(cur_weight, base_weight) / base_weight + std::max(0.0f, (cur_weight - base_weight) / 10.0f);
-        }
-        else
-        {
-            k_max_power = 1.0f;
-        }
+        // float k_max_power = 1.0f;
+        // if (true)
+        // {
+            // k_max_power =
+                // 1.0f + std::min(cur_weight, base_weight) / base_weight + std::max(0.0f, (cur_weight - base_weight) / 10.0f);
+        // }
+        // else
+        // {
+            // k_max_power = 1.0f;
+        // }
+        const float k_max_power =
+            1.0f + std::min(cur_weight, base_weight) / base_weight + std::max(0.0f, (cur_weight - base_weight) / 10.0f);
         SetMaxPower(GetMaxPower() - m_fPowerLeakSpeed * m_fDeltaTime * k_max_power);
     }
 
@@ -797,14 +799,14 @@ bool CActorCondition::PlayHitSound(SHit* pHDS)
     case ALife::eHitTypeWound_2:
     case ALife::eHitTypePhysicStrike:
         return true;
-        break;
+        // break;
 
     case ALife::eHitTypeRadiation:
     case ALife::eHitTypeBurn:
     case ALife::eHitTypeLightBurn:
     case ALife::eHitTypeChemicalBurn:
         return (pHDS->damage() > 0.017f); // field zone threshold
-        break;
+        // break;
     default: return true;
     }
 }

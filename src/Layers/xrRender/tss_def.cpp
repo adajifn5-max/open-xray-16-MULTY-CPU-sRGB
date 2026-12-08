@@ -3,57 +3,57 @@
 
 #include "tss_def.h"
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "Layers/xrRenderDX11/dx11StateUtils.h"
-#elif defined(USE_OGL)
-#include "../xrRenderGL/glState.h"
-#endif
+// #elif defined(USE_OGL)
+// #include "../xrRenderGL/glState.h"
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
 // TODO: DX11: Implement equivalent for SimulatorStates::record for DX11
 void SimulatorStates::record(ID3DState*& state)
 {
-#if defined(USE_DX9)
-    CHK_DX(HW.pDevice->BeginStateBlock());
-    for (u32 it = 0; it < States.size(); it++)
-    {
-        State& S = States[it];
-        switch (S.type)
-        {
-        case 0: CHK_DX(HW.pDevice->SetRenderState((D3DRENDERSTATETYPE)S.v1, S.v2)); break;
-        case 1: CHK_DX(HW.pDevice->SetTextureStageState(S.v1, (D3DTEXTURESTAGESTATETYPE)S.v2, S.v3)); break;
-        case 2:
-        {
-            CHK_DX(HW.pDevice->SetSamplerState(S.v1, (D3DSAMPLERSTATETYPE)S.v2,
-                ((D3DSAMPLERSTATETYPE)S.v2==D3DSAMP_MAGFILTER && S.v3==D3DTEXF_ANISOTROPIC) ? D3DTEXF_LINEAR : S.v3));
-        }
-        break;
-        }
-    }
-    CHK_DX(HW.pDevice->EndStateBlock(&state));
-#elif defined(USE_DX11)
+// #if defined(USE_DX9)
+//     CHK_DX(HW.pDevice->BeginStateBlock());
+//     for (u32 it = 0; it < States.size(); it++)
+//     {
+//         State& S = States[it];
+//         switch (S.type)
+//         {
+//         case 0: CHK_DX(HW.pDevice->SetRenderState((D3DRENDERSTATETYPE)S.v1, S.v2)); break;
+//         case 1: CHK_DX(HW.pDevice->SetTextureStageState(S.v1, (D3DTEXTURESTAGESTATETYPE)S.v2, S.v3)); break;
+//         case 2:
+//         {
+//             CHK_DX(HW.pDevice->SetSamplerState(S.v1, (D3DSAMPLERSTATETYPE)S.v2,
+//                 ((D3DSAMPLERSTATETYPE)S.v2==D3DSAMP_MAGFILTER && S.v3==D3DTEXF_ANISOTROPIC) ? D3DTEXF_LINEAR : S.v3));
+//         }
+//         break;
+//         }
+//     }
+//     CHK_DX(HW.pDevice->EndStateBlock(&state));
+// #elif defined(USE_DX11)
     // VERIFY(!"SimulatorStates::record not implemented!");
     state = ID3DState::Create(*this);
-#elif defined(USE_OGL)
-    state = ID3DState::Create();
-    for (SimulatorStates::State& S : States)
-    {
-        // Update aniso value
-        if (S.type == 2 && S.v2 == D3DSAMP_MAXANISOTROPY)
-            S.v3 = ps_r__tf_Anisotropic;
+// #elif defined(USE_OGL)
+//     state = ID3DState::Create();
+//     for (SimulatorStates::State& S : States)
+//     {
+//         // Update aniso value
+//         if (S.type == 2 && S.v2 == D3DSAMP_MAXANISOTROPY)
+//             S.v3 = ps_r__tf_Anisotropic;
 
-        // Update states
-        switch (S.type)
-        {
-        case 0:	state->UpdateRenderState(S.v1, S.v2); break;
-        //case 1: VERIFY(!"Texture environment not supported"); break;
-        case 2: state->UpdateSamplerState(S.v1, S.v2, S.v3); break;
-        }
-    }
-#else
-#   error No graphics API selected or enabled!
-#endif
+//         // Update states
+//         switch (S.type)
+//         {
+//         case 0:	state->UpdateRenderState(S.v1, S.v2); break;
+//         //case 1: VERIFY(!"Texture environment not supported"); break;
+//         case 2: state->UpdateSamplerState(S.v1, S.v2, S.v3); break;
+//         }
+//     }
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 }
 
 void SimulatorStates::set_RS(u32 a, u32 b)
@@ -124,7 +124,7 @@ BOOL SimulatorStates::equal(SimulatorStates& S)
 
 void SimulatorStates::clear() { States.clear(); }
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 void SimulatorStates::UpdateState(dx11State& state) const
 {
     for (u32 it = 0; it < States.size(); it++)
@@ -507,5 +507,5 @@ void SimulatorStates::UpdateDesc(D3D_SAMPLER_DESC descArray[D3D_COMMONSHADER_SAM
     }
 }
 
-#endif // !USE_DX9 && !USE_OGL
+// #endif // !USE_DX9 && !USE_OGL
 } // namespace xray::render::RENDER_NAMESPACE

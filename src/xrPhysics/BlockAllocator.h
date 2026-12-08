@@ -23,6 +23,7 @@ public:
         {
             block_position = 0;
             current_block = blocks[0];
+            block_count = 1;
         }
         else
         {
@@ -64,7 +65,8 @@ public:
         if (!current_block)
             return;
         auto i = blocks.begin();
-        auto e = blocks.begin() + block_count;
+        // auto e = blocks.begin() + block_count;
+auto e = blocks.begin() + (block_count - 1);
         u32 j;
         for (; i != e; ++i)
         {

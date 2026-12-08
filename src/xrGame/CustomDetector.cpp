@@ -154,7 +154,8 @@ void CCustomDetector::OnAnimationEnd(u32 state)
     {
         SwitchState(eIdle);
         if (IsUsingCondition() && m_fDecayRate > 0.f)
-            this->SetCondition(-m_fDecayRate);
+          //  this->SetCondition(-m_fDecayRate);
+        this->ChangeCondition(-m_fDecayRate);
     }
     break;
     case eHiding:
@@ -449,7 +450,8 @@ std::pair<CArtefact*, float> CAfList::scan(const Fvector detector_position, cons
 
     auto it_b = m_ItemInfos.begin();
     auto it_e = m_ItemInfos.end();
-    auto it = it_b;
+    // auto it = it_b;
+auto it = it_e; //check artifact
     float min_dist = flt_max;
 
     for (; it_b != it_e; ++it_b) // only nearest
@@ -468,7 +470,8 @@ std::pair<CArtefact*, float> CAfList::scan(const Fvector detector_position, cons
         if (pAf->CanBeInvisible() && d < visibility_radius)
             pAf->SwitchVisibility(true);
     }
-
+    if (it == it_e)
+    return {};
     ITEM_INFO& af_info = it->second;
     ITEM_TYPE* item_type = af_info.curr_ref;
 

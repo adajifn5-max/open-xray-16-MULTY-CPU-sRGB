@@ -96,7 +96,7 @@ void CBlender_Particle::Compile(CBlender_Compile& C)
             C.r_Pass("particle", "particle", FALSE, TRUE, FALSE, TRUE, D3DBLEND_SRCALPHA, D3DBLEND_ONE, TRUE, 0);
             break; // ALPHA-ADD
         };
-#if RENDER == R_R3 || RENDER == R_R4
+// #if RENDER == R_R3 || RENDER == R_R4
         {
             C.r_dx11Texture("s_base", C.L_textures[0]);
             u32 hSampler = C.r_dx11Sampler("smp_base");
@@ -106,11 +106,11 @@ void CBlender_Particle::Compile(CBlender_Compile& C)
             C.r_dx11Texture("s_position", "$user$position");
             C.r_dx11Sampler("smp_nofilter");
         }
-#else
-        C.r_Sampler("s_base", C.L_textures[0], false, oClamp.value ? D3DTADDRESS_CLAMP : D3DTADDRESS_WRAP);
-        //	Igor: soft particles
-        C.r_Sampler("s_position", "$user$position");
-#endif
+// #else
+//         C.r_Sampler("s_base", C.L_textures[0], false, oClamp.value ? D3DTADDRESS_CLAMP : D3DTADDRESS_WRAP);
+//         //	Igor: soft particles
+//         C.r_Sampler("s_position", "$user$position");
+// #endif
         C.r_End();
         break;
     case SE_R2_SHADOW: // smap
@@ -141,7 +141,7 @@ void CBlender_Particle::Compile(CBlender_Compile& C)
                 TRUE, 0);
             break; // ALPHA-ADD
         };
-#if RENDER == R_R3 || RENDER == R_R4
+// #if RENDER == R_R3 || RENDER == R_R4
         {
             C.r_dx11Texture("s_base", C.L_textures[0]);
             u32 hSampler = C.r_dx11Sampler("smp_base");
@@ -151,11 +151,11 @@ void CBlender_Particle::Compile(CBlender_Compile& C)
             C.r_dx11Texture("s_position", "$user$position");
             C.r_dx11Sampler("smp_nofilter");
         }
-#else
-        C.r_Sampler("s_base", C.L_textures[0], false, oClamp.value ? D3DTADDRESS_CLAMP : D3DTADDRESS_WRAP);
-        //	Igor: soft particles
-        C.r_Sampler("s_position", "$user$position");
-#endif
+// #else
+//         C.r_Sampler("s_base", C.L_textures[0], false, oClamp.value ? D3DTADDRESS_CLAMP : D3DTADDRESS_WRAP);
+//         //	Igor: soft particles
+//         C.r_Sampler("s_position", "$user$position");
+// #endif
         C.r_End();
         break;
     case 4: // deffer-EMAP

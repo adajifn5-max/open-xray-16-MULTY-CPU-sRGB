@@ -20,35 +20,35 @@
 static const float down_leader_extension_tolerance = 0.2f;
 static const float up_leader_extension_tolerance = 0.0f;
 
-IC void OrientToNorm(const Fvector& normal, Fmatrix& form, Fobb& box)
-{
-    Fvector* ax_pointer = (Fvector*)&form;
-    float* s_pointer = (float*)&(box.m_halfsize);
-    float max_dot = abs(ax_pointer[0].dotproduct(normal));
-    float min_size = box.m_halfsize.x;
-    int max_ax_i = 0;
-    [[maybe_unused]] int min_size_i = 0;
-    for (int i = 1; 3 > i; ++i)
-    {
-        float dot_pr = abs(ax_pointer[i].dotproduct(normal));
-        if (max_dot < dot_pr)
-        {
-            max_ax_i = i;
-            max_dot = dot_pr;
-        }
-        if (min_size > s_pointer[i])
-        {
-            min_size_i = i;
-            min_size = s_pointer[i];
-        }
-    }
-    VERIFY(min_size_i == max_ax_i);
-    if (ax_pointer[max_ax_i].dotproduct(normal) < 0.f)
-    {
-        ax_pointer[max_ax_i].invert();
-        ax_pointer[(max_ax_i + 1) % 3].invert();
-    }
-}
+// IC void OrientToNorm(const Fvector& normal, Fmatrix& form, Fobb& box)
+// {
+//     Fvector* ax_pointer = (Fvector*)&form;
+//     float* s_pointer = (float*)&(box.m_halfsize);
+//     float max_dot = abs(ax_pointer[0].dotproduct(normal));
+//     float min_size = box.m_halfsize.x;
+//     int max_ax_i = 0;
+//     [[maybe_unused]] int min_size_i = 0;
+//     for (int i = 1; 3 > i; ++i)
+//     {
+//         float dot_pr = abs(ax_pointer[i].dotproduct(normal));
+//         if (max_dot < dot_pr)
+//         {
+//             max_ax_i = i;
+//             max_dot = dot_pr;
+//         }
+//         if (min_size > s_pointer[i])
+//         {
+//             min_size_i = i;
+//             min_size = s_pointer[i];
+//         }
+//     }
+//     VERIFY(min_size_i == max_ax_i);
+//     if (ax_pointer[max_ax_i].dotproduct(normal) < 0.f)
+//     {
+//         ax_pointer[max_ax_i].invert();
+//         ax_pointer[(max_ax_i + 1) % 3].invert();
+//     }
+// }
 
 CClimableObject::CClimableObject() : m_pStaticShell(nullptr), m_radius(0), m_material(u16(-1)) {}
 CClimableObject::~CClimableObject() {}

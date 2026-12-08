@@ -21,31 +21,31 @@ public:
 //        mtMaxDomainShaderTextures = 16,
 //        mtMaxComputeShaderTextures = 16,
 //#endif
-        #if defined(USE_DX11)
+//         #if defined(USE_DX11)
         mtMaxPixelShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
         mtMaxVertexShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
         mtMaxGeometryShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
         mtMaxHullShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
         mtMaxDomainShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
         mtMaxComputeShaderTextures = D3D11_COMMONSHADER_INPUT_RESOURCE_SLOT_COUNT,
-#else
-        mtMaxPixelShaderTextures = 16,
-        mtMaxVertexShaderTextures = 4,
-        mtMaxGeometryShaderTextures = 16,
+// #else
+//         mtMaxPixelShaderTextures = 16,
+//         mtMaxVertexShaderTextures = 4,
+//         mtMaxGeometryShaderTextures = 16,
 
-#endif
+// #endif
         mtMaxCombinedShaderTextures =
         mtMaxPixelShaderTextures
         + mtMaxVertexShaderTextures
         + mtMaxGeometryShaderTextures
-#ifdef USE_DX11
+// #ifdef USE_DX11
         + mtMaxHullShaderTextures
         + mtMaxDomainShaderTextures
         + mtMaxComputeShaderTextures
-#endif
+// #endif
     };
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     //	Since DX11 allows up to 128 unique textures,
     //	distance between enum values should be at leas 128
     enum ResourceShaderType //	Don't change this since it's hardware-dependent
@@ -59,18 +59,18 @@ public:
         rstCompute = rstDomain + 256,
         rstInvalid = rstCompute + 256
     };
-#elif defined(USE_OGL)
-    //	Since OGL doesn't differentiate between stages,
-    //	distance between enum values should be the max for that stage.
-    enum ResourceShaderType
-    {
-        rstPixel = 0,	//	Default texture offset
-        rstVertex = rstPixel + mtMaxPixelShaderTextures,
-        rstGeometry = rstVertex + mtMaxVertexShaderTextures,
-    };
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     //	Since OGL doesn't differentiate between stages,
+//     //	distance between enum values should be the max for that stage.
+//     enum ResourceShaderType
+//     {
+//         rstPixel = 0,	//	Default texture offset
+//         rstVertex = rstPixel + mtMaxPixelShaderTextures,
+//         rstGeometry = rstVertex + mtMaxVertexShaderTextures,
+//     };
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
 public:
     void apply_load(CBackend& cmd_list, u32 stage);
@@ -87,21 +87,21 @@ public:
     void Unload();
     // void Apply(u32 dwStage);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     void surface_set(ID3DBaseTexture* surf);
     void set_ibl_srv(ID3D11ShaderResourceView* srv);
     [[nodiscard]] ID3DBaseTexture* surface_get() const;
-#elif defined(USE_OGL)
-    void surface_set(GLenum target, GLuint surf);
-    [[nodiscard]] GLuint surface_get() const;
-    void size_set(u32 width, u32 height)
-    {
-        m_loaded_width = width;
-        m_loaded_height = height;
-    }
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     void surface_set(GLenum target, GLuint surf);
+//     [[nodiscard]] GLuint surface_get() const;
+//     void size_set(u32 width, u32 height)
+//     {
+//         m_loaded_width = width;
+//         m_loaded_height = height;
+//     }
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     [[nodiscard]] BOOL isUser() const
     {
@@ -129,29 +129,29 @@ public:
     CTexture();
     virtual ~CTexture();
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ID3DShaderResourceView* get_SRView() const { return m_pSRView; }
      bool m_isMaterialMap = false;
     u32 TryLoadMaterialMap();
-#endif
+// #endif
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ImTextureID GetImTextureID()
     {
         if (!flags.bLoaded)
             Load();
         return reinterpret_cast<ImTextureID>(UIShaderView());
     }
-#elif defined(USE_OGL)
-    ImTextureID GetImTextureID()
-    {
-        if (!flags.bLoaded)
-            Load();
-        return static_cast<ImTextureID>(pSurface);
-    }
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     ImTextureID GetImTextureID()
+//     {
+//         if (!flags.bLoaded)
+//             Load();
+//         return static_cast<ImTextureID>(pSurface);
+//     }
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
 private:
     [[nodiscard]] BOOL desc_valid() const
@@ -166,15 +166,15 @@ private:
     }
 
     void desc_update();
-#if defined(USE_OGL)
-    u32 m_loaded_width{}, m_loaded_height{}; // recorded at creation, WebGL cannot query texture levels
-#endif
-#if defined(USE_DX11)
+// #if defined(USE_OGL)
+//     u32 m_loaded_width{}, m_loaded_height{}; // recorded at creation, WebGL cannot query texture levels
+// #endif
+// #if defined(USE_DX11)
     void Apply(CBackend& cmd_list, u32 dwStage) const;
     ID3DShaderResourceView* ColorView() const;
     ID3DShaderResourceView* UIShaderView() const;
     D3D_USAGE GetUsage();
-#endif
+// #endif
 
     //	Class data
 public: //	Public class members (must be encapsulated further)
@@ -203,7 +203,7 @@ public: //	Public class members (must be encapsulated further)
     int last_slice{ -1 };
 
 private:
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ID3DBaseTexture* pSurface{};
     ID3DBaseTexture* pTempSurface{};
     // Sequence data
@@ -214,21 +214,21 @@ private:
     u32 m_height;
     ID3DBaseTexture* desc_cache;
     D3D_TEXTURE2D_DESC desc;
-#elif defined(USE_OGL)
-    GLuint pSurface;
-    GLuint pBuffer;
-    // Sequence data
-    xr_vector<GLuint> seqDATA;
-    // Description
-    GLint m_width;
-    GLint m_height;
-    GLuint desc_cache;
-    GLenum desc;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     GLuint pSurface;
+//     GLuint pBuffer;
+//     // Sequence data
+//     xr_vector<GLuint> seqDATA;
+//     // Description
+//     GLint m_width;
+//     GLint m_height;
+//     GLuint desc_cache;
+//     GLenum desc;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ID3DShaderResourceView* m_pSRView{ nullptr };
     mutable ID3DShaderResourceView* m_srgbSource{ nullptr };
     mutable ID3DShaderResourceView* m_srgbView{ nullptr };
@@ -236,7 +236,7 @@ private:
     xr_vector<ID3DShaderResourceView*> srv_per_slice;
     // Sequence view data
     xr_vector<ID3DShaderResourceView*> m_seqSRView;
-#endif
+// #endif
 };
 
 struct resptrcode_texture : public resptr_base<CTexture>

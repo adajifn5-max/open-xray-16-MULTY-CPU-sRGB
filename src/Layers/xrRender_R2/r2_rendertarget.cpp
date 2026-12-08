@@ -15,9 +15,9 @@
 #include "Layers/xrRender/blenders/dx11RainBlender.h"
 
 #include "Layers/xrRender/blenders/dx11MinMaxSMBlender.h"
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #    include "Layers/xrRender/blenders/dx11HDAOCSBlender.h"
-#endif
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -25,7 +25,7 @@ void CRenderTarget::u_stencil_optimize(CBackend& cmd_list, eStencilOptimizeMode 
 {
     PIX_EVENT(stencil_optimize);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     // TODO: DX11: remove half pixel offset?
     VERIFY(RImplementation.o.nvstencil);
     u32 Offset;
@@ -57,20 +57,20 @@ void CRenderTarget::u_stencil_optimize(CBackend& cmd_list, eStencilOptimizeMode 
 
     cmd_list.set_Geometry(g_combine);
     cmd_list.Render(D3DPT_TRIANGLELIST, Offset, 0, 4, 0, 2);
-#elif defined(USE_OGL)
-    //	TODO: OGL: should we implement stencil optimization?
-    VERIFY(RImplementation.o.nvstencil);
-    VERIFY(!"CRenderTarget::u_stencil_optimize no implemented");
-    UNUSED(eSOM);
-#else
-#   error No graphics API selected or enabled!
-#endif // USE_DX11
+// #elif defined(USE_OGL)
+//     //	TODO: OGL: should we implement stencil optimization?
+//     VERIFY(RImplementation.o.nvstencil);
+//     VERIFY(!"CRenderTarget::u_stencil_optimize no implemented");
+//     UNUSED(eSOM);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif // USE_DX11
 }
 
 // 2D texgen (texture adjustment matrix)
 void CRenderTarget::u_compute_texgen_screen(CBackend& cmd_list, Fmatrix& m_Texgen)
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     Fmatrix m_TexelAdjust =
     {
         0.5f, 0.0f, 0.0f, 0.0f,
@@ -78,17 +78,17 @@ void CRenderTarget::u_compute_texgen_screen(CBackend& cmd_list, Fmatrix& m_Texge
         0.0f, 0.0f, 1.0f, 0.0f,
         0.5f, 0.5f, 0.0f, 1.0f
 };
-#elif defined(USE_OGL)
-    Fmatrix m_TexelAdjust =
-    {
-        0.5f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.5f, 0.0f, 0.0f,
-        0.0f, 0.0f, 1.0f, 0.0f,
-        0.5f, 0.5f, 0.0f, 1.0f
-    };
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     Fmatrix m_TexelAdjust =
+//     {
+//         0.5f, 0.0f, 0.0f, 0.0f,
+//         0.0f, 0.5f, 0.0f, 0.0f,
+//         0.0f, 0.0f, 1.0f, 0.0f,
+//         0.5f, 0.5f, 0.0f, 1.0f
+//     };
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     m_Texgen.mul(m_TexelAdjust, cmd_list.xforms.m_wvp);
 }
@@ -100,13 +100,13 @@ void CRenderTarget::u_compute_texgen_jitter(CBackend& cmd_list, Fmatrix& m_Texge
     Fmatrix m_TexelAdjust =
     {
         0.5f, 0.0f, 0.0f, 0.0f,
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         0.0f, -0.5f, 0.0f, 0.0f,
-#elif defined(USE_OGL)
-        0.0f, 0.5f, 0.0f, 0.0f,
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         0.0f, 0.5f, 0.0f, 0.0f,
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         0.0f, 0.0f, 1.0f, 0.0f,
         0.5f, 0.5f, 0.0f, 1.0f
     };
@@ -281,7 +281,7 @@ CRenderTarget::CRenderTarget()
         //        5bit>16bit
         rt_Position.create(r2_RT_P, w, h,
     D3DFMT_A32B32G32R32F, SampleCount);
-        #if defined(USE_DX11) && RENDER == R_R4
+//         #if defined(USE_DX11) && RENDER == R_R4
 
         if (options.material_map_gbuffer)
         {
@@ -292,7 +292,7 @@ CRenderTarget::CRenderTarget()
                 SampleCount);
         }
 
-#endif
+// #endif
         if (!options.gbuffer_opt)
             rt_Normal.create(r2_RT_N, w, h, D3DFMT_A16B16G16R16F, SampleCount);
 
@@ -331,13 +331,13 @@ CRenderTarget::CRenderTarget()
             }
         }
 
- #if defined(USE_DX11) && RENDER == R_R4
+//  #if defined(USE_DX11) && RENDER == R_R4
         rt_AccumulatorSpecular.create(
             r2_RT_accum_specular,
             w, h,
             D3DFMT_A16B16G16R16F,
             SampleCount);
- #endif
+//  #endif
         // generic(LDR) RTs
         rt_Generic_0.create(r2_RT_generic0, w, h, sceneColorFormat, 1);
         rt_Generic_1.create(r2_RT_generic1, w, h, sceneColorFormat, 1);
@@ -394,9 +394,9 @@ CRenderTarget::CRenderTarget()
 
         // We only need to create rt_smap_surf on DX9, on DX10+ it's always a NULL render target
         // TODO: OGL: Don't create a color buffer for the shadow map.
-#if defined(USE_OGL)
-        rt_smap_surf.create(r2_RT_smap_surf, smapsize, smapsize, surf_format);
-#endif
+// #if defined(USE_OGL)
+//         rt_smap_surf.create(r2_RT_smap_surf, smapsize, smapsize, surf_format);
+// #endif
 
         // Create D3DFMT_D24X8 depth-stencil surface if HW smap is not supported,
         // otherwise - create texture with specified HW_smap_FORMAT
@@ -418,21 +418,21 @@ CRenderTarget::CRenderTarget()
 
         // Accum direct
         {
-#if RENDER == R_R2
-            if (options.oldshadowcascades)
-            {
-                CBlender_accum_direct b_accum_direct;
-                s_accum_direct.create(&b_accum_direct, "r2" DELIMITER "accum_direct");
-            }
-            else
-            {
-                CBlender_accum_direct_cascade b_accum_direct;
-                s_accum_direct.create(&b_accum_direct, "r2" DELIMITER "accum_direct_cascade");
-            }
-#else
+// #if RENDER == R_R2
+//             if (options.oldshadowcascades)
+//             {
+//                 CBlender_accum_direct b_accum_direct;
+//                 s_accum_direct.create(&b_accum_direct, "r2" DELIMITER "accum_direct");
+//             }
+//             else
+//             {
+//                 CBlender_accum_direct_cascade b_accum_direct;
+//                 s_accum_direct.create(&b_accum_direct, "r2" DELIMITER "accum_direct_cascade");
+//             }
+// #else
             CBlender_accum_direct b_accum_direct;
             s_accum_direct.create(&b_accum_direct, "r2" DELIMITER "accum_direct");
-#endif // RENDER == R_R2
+// #endif // RENDER == R_R2
         }
 
         // Accum direct/mask MSAA
@@ -621,7 +621,7 @@ CRenderTarget::CRenderTarget()
 
         if (ssao_hdao_ultra)
         {
-#if defined(USE_DX11) // XXX: support compute shaders for OpenGL
+// #if defined(USE_DX11) // XXX: support compute shaders for OpenGL
             if (options.msaa)
             {
                 CBlender_CS_HDAO_MSAA b_hdao_msaa_cs;
@@ -633,7 +633,7 @@ CRenderTarget::CRenderTarget()
                 s_hdao_cs.create(&b_hdao_cs, "r2" DELIMITER "ssao");
             }
             rt_ssao_temp.create(r2_RT_ssao_temp, w, h, D3DFMT_R16F, 1, { CRT::CreateUAV });
-#endif
+// #endif
         }
         else if (ssao_blur_on)
         {
@@ -739,31 +739,31 @@ CRenderTarget::CRenderTarget()
 
 CRenderTarget::~CRenderTarget()
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     _RELEASE(t_ss_async);
-#elif defined(USE_OGL)
-    // Textures
-    t_material->surface_set(GL_TEXTURE_3D, 0);
-    glDeleteTextures(1, &t_material_surf);
-    t_material.destroy();
+// #elif defined(USE_OGL)
+//     // Textures
+//     t_material->surface_set(GL_TEXTURE_3D, 0);
+//     glDeleteTextures(1, &t_material_surf);
+//     t_material.destroy();
 
-    t_LUM_src->surface_set(GL_TEXTURE_2D, 0);
-    t_LUM_dest->surface_set(GL_TEXTURE_2D, 0);
-    t_LUM_src.destroy();
-    t_LUM_dest.destroy();
+//     t_LUM_src->surface_set(GL_TEXTURE_2D, 0);
+//     t_LUM_dest->surface_set(GL_TEXTURE_2D, 0);
+//     t_LUM_src.destroy();
+//     t_LUM_dest.destroy();
 
-    // Jitter
-    for (u32 it = 0; it < TEX_jitter_count; it++)
-    {
-        t_noise[it]->surface_set(GL_TEXTURE_2D, 0);
-    }
-    glDeleteTextures(TEX_jitter_count, t_noise_surf);
+//     // Jitter
+//     for (u32 it = 0; it < TEX_jitter_count; it++)
+//     {
+//         t_noise[it]->surface_set(GL_TEXTURE_2D, 0);
+//     }
+//     glDeleteTextures(TEX_jitter_count, t_noise_surf);
 
-    t_noise_mipped->surface_set(GL_TEXTURE_2D, 0);
-    glDeleteTextures(1, &t_noise_surf_mipped);
-#else
-#   error No graphics API selected or enabled!
-#endif
+//     t_noise_mipped->surface_set(GL_TEXTURE_2D, 0);
+//     glDeleteTextures(1, &t_noise_surf_mipped);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
     //
     accum_spot_geom_destroy();
     accum_omnip_geom_destroy();

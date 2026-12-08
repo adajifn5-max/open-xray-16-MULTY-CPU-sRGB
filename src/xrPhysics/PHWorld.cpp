@@ -21,6 +21,8 @@
 #include "console_vars.h"
 #include "PHCommander.h"
 #include "PHSimpleCalls.h"
+#include "PHElement.h"
+#include "PHCharacter.h"
 
 #include "xrCore/FS_internal.h"
 
@@ -52,6 +54,12 @@ void create_physics_world(
     bool mt, CObjectSpace* os, CObjectList* lo)
 {
     ZoneScoped;
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
+    R_ASSERT2(!ph_world, "Physics world already exists");
+    R_ASSERT2(os, "Physics world requires object space");
+    if (ph_world || !os)
+        return;
     ph_world = xr_new<CPHWorld>();
     VERIFY(os);
     //		VERIFY( lo );
@@ -61,6 +69,14 @@ void create_physics_world(
 void destroy_physics_world()
 {
     ZoneScoped;
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
+    if (!ph_world)
+        return;
+    R_ASSERT2(ph_world->Exist() && !ph_world->IsFreezed() && !ph_world->Processing(),
+        "Destroy requires an initialized, idle, unfrozen physics world");
+    if (!ph_world->Exist() || ph_world->IsFreezed() || ph_world->Processing())
+        return;
     ph_world->Destroy();
     xr_delete(ph_world);
 }
@@ -78,6 +94,7 @@ void CPHMesh::Create(dSpaceID space, dWorldID world)
 void CPHMesh::Destroy()
 {
     dGeomDestroy(Geom);
+    Geom = nullptr;
     dTriListClass = -1;
 }
 
@@ -133,12 +150,17 @@ void CPHWorld::SetStep(float s)
 void CPHWorld::Create(bool mt, CObjectSpace* os, CObjectList* lo)
 {
     ZoneScoped;
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
+    R_ASSERT2(!b_exist, "Physics world already initialized");
+    if (b_exist)
+        return;
 
     LoadParams();
     dWorldID phWorld = 0;
     m_object_space = os;
     m_level_objects = lo;
-    Device.AddSeqFrame(this, mt);
+    // Device.AddSeqFrame(this, mt); // register only after initialization
     m_commander = xr_new<CPHCommander>();
 
 // dVector3 extensions={2048,256,2048};
@@ -181,6 +203,8 @@ dVector3 center			=	{level_center.x,0.f,level_center.z};
 
     StepNumIterations(phIterations);
     SetStep(ph_console::ph_step_time);
+    m_step_start_time = Device.dwTimeGlobal;
+    Device.AddSeqFrame(this, mt);
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -188,6 +212,11 @@ dVector3 center			=	{level_center.x,0.f,level_center.z};
 void CPHWorld::Destroy()
 {
     ZoneScoped;
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
+    R_ASSERT2(b_exist && !b_world_freezed && !b_processing,
+        "Destroy requires an initialized, idle, unfrozen physics world");
+    Device.RemoveSeqFrame(this);
 
     r_spatial.clear();
     xr_delete(m_commander);
@@ -199,18 +228,25 @@ void CPHWorld::Destroy()
     debug_output().PH_DBG_Clear();
 #endif
     dGeomDestroy(m_motion_ray);
+    m_motion_ray = nullptr;
     dJointGroupEmpty(ContactGroup);
     dJointGroupDestroy(ContactGroup);
+    ContactGroup = nullptr;
     ContactFeedBacks.clear();
     ContactEffectors.clear();
     dCloseODE();
     dCylinderClassUser = -1;
     dRayMotionsClassUser = -1;
-    Device.RemoveSeqFrame(this);
+    // Device.RemoveSeqFrame(this); // removed before destroying resources
     b_exist = false;
 }
 void CPHWorld::SetGravity(float g)
 {
+        if (!_valid(g))
+    {
+        Msg("! [physics] Invalid gravity value rejected");
+        return;
+    }
     m_gravity = g;
     dWorldID phWorld = 0;
     dWorldSetGravity(phWorld, 0, -m_gravity, 0); //-2.f*9.81f
@@ -219,6 +255,10 @@ void CPHWorld::SetGravity(float g)
 void CPHWorld::OnFrame()
 {
     ZoneScoped;
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
+    if (!b_exist)
+        return;
     stats.FrameStart();
 // Msg									("------------- physics: %d / %d",u32(Device.dwFrame),u32(m_steps_num));
 //calculate the flight of bullets
@@ -255,9 +295,26 @@ void CPHWorld::DumpStatistics(IGameFont& font, IPerformanceAlert* alert)
 
 //////////////////////////////////////////////////////////////////////////////
 // static dReal frame_time=0.f;
-static u32 start_time = 0;
+// static u32 start_time = 0; // now owned by each CPHWorld
 void CPHWorld::Step()
 {
+    StepInternal(false);
+}
+
+void CPHWorld::StepLocal()
+{
+    // R_ASSERT2(IsFreezed(), "StepLocal requires a frozen physics world");
+    StepInternal(true); // validate under the shared ownership guard
+}
+
+// void CPHWorld::Step()
+void CPHWorld::StepInternal(bool localStep)
+{
+    PhysicsTransactionScope transaction;
+    R_ASSERT2(b_exist, "Physics world is not initialized");
+    R_ASSERT2(!localStep || IsFreezed(), "StepLocal requires a frozen physics world");
+    if (!b_exist || (localStep && !IsFreezed()))
+        return;
 #ifdef DEBUG
     debug_output().dbg_reused_queries_per_step() = 0;
     debug_output().dbg_new_queries_per_step() = 0;
@@ -269,7 +326,10 @@ void CPHWorld::Step()
     PH_UPDATE_OBJECT_I i_update_object;
 
     const bool placementQuery = IsPlacementQueryActive();
-    if (!placementQuery && disable_count == 0)
+    // Keep the existing placement-query isolation in both entry points.
+    const bool globalStep = !localStep && !placementQuery;
+    // if (!placementQuery && disable_count == 0)
+    if (globalStep && disable_count == 0)
     {
         disable_count = worldDisablingParams.objects_params.L2frames;
         for (i_object = m_recently_disabled_objects.begin(); m_recently_disabled_objects.end() != i_object;)
@@ -279,10 +339,12 @@ void CPHWorld::Step()
             ++i_object;
         }
     }
-    if (!IsFreezed())
+    // if (!IsFreezed())
+    if (globalStep && !IsFreezed())
         --disable_count;
 
-    if (!placementQuery)
+    // if (!placementQuery)
+    if (globalStep)
     {
         ++m_steps_num;
         ++m_steps_short_num;
@@ -345,7 +407,8 @@ void CPHWorld::Step()
     debug_output().dbg_islands_num() = 0;
 #endif
     //////////////////////////////////////////////////////////////////////
-    if (!placementQuery)
+    // if (!placementQuery)
+    if (globalStep)
         m_commander->update_threadsafety();
     //////////////////////////////////////////////////////////////////////
     for (i_object = m_objects.begin(); m_objects.end() != i_object;)
@@ -409,15 +472,37 @@ void CPHWorld::Step()
     ContactFeedBacks.empty();
     ContactEffectors.empty();
 
-    if (physics_step_time_callback)
+    // if (physics_step_time_callback)
+    if (globalStep && physics_step_time_callback)
     {
-        physics_step_time_callback(start_time, start_time + u32(fixed_step * 1000));
-        start_time += u32(fixed_step * 1000);
+        // physics_step_time_callback(start_time, start_time + u32(fixed_step * 1000));
+        // start_time += u32(fixed_step * 1000);
+        physics_step_time_callback(m_step_start_time, m_step_start_time + u32(fixed_step * 1000));
+        m_step_start_time += u32(fixed_step * 1000);
     };
 }
 
 void CPHWorld::StepTouch()
 {
+    PhysicsTransactionScope transaction(true);
+    R_ASSERT2(b_exist, "Physics world is not initialized");
+    if (!b_exist)
+        return;
+        struct ContactEffectorScope
+    {
+        const bool previous;
+
+        ContactEffectorScope()
+            : previous(ExchangeContactEffectorSuppressed(true))
+        {}
+
+        ~ContactEffectorScope()
+        {
+            ExchangeContactEffectorSuppressed(previous);
+        }
+    };
+
+    ContactEffectorScope contactEffectorScope;
     PH_OBJECT_I i_object;
     for (i_object = m_objects.begin(); m_objects.end() != i_object;)
     {
@@ -440,6 +525,8 @@ void CPHWorld::StepTouch()
         obj->IslandReinit();
         obj->spatial_move();
     }
+    // Also unmerge static/update-only participants, absent from m_objects.
+    ReinitTouchedCollisionIslands();
     dJointGroupEmpty(ContactGroup);
     ContactFeedBacks.empty();
     ContactEffectors.empty();
@@ -457,6 +544,8 @@ u32 CPHWorld::CalcNumSteps(u32 dTime)
 
 void CPHWorld::FrameStep(dReal step)
 {
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
     if (IsFreezed())
         return;
 
@@ -502,7 +591,8 @@ void CPHWorld::FrameStep(dReal step)
 #endif
     b_processing = true;
 
-    start_time = Device.dwTimeGlobal; // - u32(m_frame_time*1000);
+    // start_time = Device.dwTimeGlobal; // - u32(m_frame_time*1000);
+    m_step_start_time = Device.dwTimeGlobal;
     if (ph_console::g_bDebugDumpPhysicsStep && it_number > 20)
         Msg("!!! TOO MANY PHYSICS STEPS PER FRAME = %d !!!", it_number);
     for (u32 i = 0; i < it_number; ++i)
@@ -527,13 +617,96 @@ void CPHWorld::AddUpdateObject(CPHUpdateObject* object)
     m_update_objects.push_back(object);
 }
 
-void CPHWorld::RemoveUpdateObject(PH_UPDATE_OBJECT_I i) { m_update_objects.erase(i); }
+// void CPHWorld::RemoveUpdateObject(PH_UPDATE_OBJECT_I i)
+// {
+//     m_update_objects.erase(i);
+// }
+
+void CPHWorld::RemoveUpdateObject(PH_UPDATE_OBJECT_I i)
+{
+    for (auto it = m_freezed_update_objects.begin();
+         it != m_freezed_update_objects.end(); ++it)
+    {
+        if (*it == *i)
+        {
+            m_freezed_update_objects.erase(i);
+            return;
+        }
+    }
+
+    // m_update_objects.erase(i);
+    if (!m_freezed_update_objects.count())
+    {
+        m_update_objects.erase(i);
+        return;
+    }
+    for (auto it = m_update_objects.begin(); it != m_update_objects.end(); ++it)
+    {
+        if (*it == *i)
+        {
+            m_update_objects.erase(it);
+            return;
+        }
+    }
+    R_ASSERT2(false, "Physics update object not registered");
+}
 void CPHWorld::RemoveObject(PH_OBJECT_I i) { m_objects.erase((i)); };
-void CPHWorld::AddFreezedObject(CPHObject* obj) { m_freezed_objects.push_back(obj); }
-void CPHWorld::RemoveFreezedObject(PH_OBJECT_I i) { m_freezed_objects.erase(i); }
+// void CPHWorld::AddFreezedObject(CPHObject* obj) { m_freezed_objects.push_back(obj); }
+// void CPHWorld::RemoveFreezedObject(PH_OBJECT_I i) { m_freezed_objects.erase(i); }
+void CPHWorld::AddFreezedObject(CPHObject* obj) { m_individually_freezed_objects.push_back(obj); }
+void CPHWorld::RemoveFreezedObject(PH_OBJECT_I i)
+{
+    for (auto it = m_individually_freezed_objects.begin();
+         it != m_individually_freezed_objects.end(); ++it)
+    {
+        if (*it == *i)
+        {
+            m_individually_freezed_objects.erase(it);
+            return;
+        }
+    }
+    for (auto it = m_freezed_objects.begin(); it != m_freezed_objects.end(); ++it)
+    {
+        if (*it == *i)
+        {
+            m_freezed_objects.erase(it);
+            return;
+        }
+    }
+    R_ASSERT2(false, "Frozen physics object not registered");
+}
+void CPHWorld::MarkIndividuallyFrozen(CPHObject* object)
+{
+    for (auto it = m_freezed_objects.begin(); it != m_freezed_objects.end(); ++it)
+    {
+        if (*it == object)
+        {
+            m_freezed_objects.erase(it);
+            m_individually_freezed_objects.push_back(object);
+            return;
+        }
+    }
+}
+void CPHWorld::WakeUpdateObject(CPHUpdateObject* object)
+{
+    for (auto it = m_freezed_update_objects.begin(); it != m_freezed_update_objects.end(); ++it)
+    {
+        if (*it == object)
+        {
+            m_freezed_update_objects.erase(it);
+            m_update_objects.push_back(object);
+            return;
+        }
+    }
+}
 void CPHWorld::Freeze()
 {
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
     R_ASSERT2(!b_world_freezed, "already freezed!!!");
+    if (b_world_freezed)
+        return;
+    R_ASSERT2(!m_freezed_objects.count(), "World frozen registry is not empty");
     m_freezed_objects.move_items(m_objects);
 
     PH_OBJECT_I iter = m_freezed_objects.begin(), e = m_freezed_objects.end();
@@ -544,9 +717,13 @@ void CPHWorld::Freeze()
     m_freezed_update_objects.move_items(m_update_objects);
 
     b_world_freezed = true;
+    RetainPhysicsFreezeAccess();
 }
 void CPHWorld::UnFreeze()
 {
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
+    RequirePhysicsFreezeOwner();
     R_ASSERT2(b_world_freezed, "is not freezed!!!");
     PH_OBJECT_I iter = m_freezed_objects.begin(), e = m_freezed_objects.end();
     for (; e != iter; ++iter)
@@ -556,6 +733,7 @@ void CPHWorld::UnFreeze()
 
     m_update_objects.move_items(m_freezed_update_objects);
     b_world_freezed = false;
+    ReleasePhysicsFreezeAccess();
 }
 bool CPHWorld::IsFreezed() { return b_world_freezed; }
 void CPHWorld::CutVelocity(float l_limit, float a_limit)
@@ -568,6 +746,20 @@ void CPHWorld::CutVelocity(float l_limit, float a_limit)
         ++i_object;
     }
 }
+//void CPHWorld::NetRelcase(CPhysicsShell* s)
+//{
+//    CPHReqComparerHasShell c(s);
+//    m_commander->remove_calls_threadsafety(&c);
+//
+//    PH_UPDATE_OBJECT_I i_update_object;
+//    for (i_update_object = m_update_objects.begin(); m_update_objects.end() != i_update_object;)
+//    {
+//        CPHUpdateObject* obj = (*i_update_object);
+//        ++i_update_object;
+//        obj->NetRelcase(s);
+//        // obj->PhTune(fixed_step);
+//    }
+//}
 void CPHWorld::NetRelcase(CPhysicsShell* s)
 {
     CPHReqComparerHasShell c(s);
@@ -581,8 +773,17 @@ void CPHWorld::NetRelcase(CPhysicsShell* s)
         obj->NetRelcase(s);
         // obj->PhTune(fixed_step);
     }
-}
 
+    // BEGIN: Added frozen objects notification
+    for (i_update_object = m_freezed_update_objects.begin();
+         m_freezed_update_objects.end() != i_update_object;)
+    {
+        CPHUpdateObject* obj = (*i_update_object);
+        ++i_update_object;
+        obj->NetRelcase(s);
+    }
+    // END: Added frozen objects notification
+}
 void CPHWorld::AddCall(CPHCondition* c,CPHAction* a)
 {
     m_commander->add_call_threadsafety(c, a);
@@ -590,6 +791,8 @@ void CPHWorld::AddCall(CPHCondition* c,CPHAction* a)
 
 u16 CPHWorld::ObjectsNumber() { return m_objects.count(); }
 u16 CPHWorld::UpdateObjectsNumber() { return m_update_objects.count(); }
+// Previous GetState() only captured the active list, after StepTouch().
+/*
 void CPHWorld::GetState(V_PH_WORLD_STATE& state)
 {
     state.clear();
@@ -607,6 +810,90 @@ void CPHWorld::GetState(V_PH_WORLD_STATE& state)
         }
         ++i_object;
     }
+}
+*/
+namespace
+{
+bool ContainsSync(const V_PH_WORLD_STATE& state, CPHSynchronize* sync)
+{
+    for (const auto& entry : state)
+        if (entry.first == sync)
+            return true;
+    return false;
+}
+void CaptureObjectState(CPHObject* obj, const V_PH_WORLD_STATE& existing, V_PH_WORLD_STATE& output)
+{
+    const u16 els = obj->get_elements_number();
+    for (u16 i = 0; i < els; ++i)
+    {
+        CPHSynchronize* sync = obj->get_element_sync(i);
+        if (!sync || ContainsSync(existing, sync) || ContainsSync(output, sync))
+            continue;
+        auto* element = dynamic_cast<CPHElement*>(sync);
+        auto* character = dynamic_cast<CPHCharacter*>(sync);
+        if (element && (!element->isActive() || !element->get_body()))
+            continue;
+        if (character && (!character->b_exist || !character->get_body()))
+            continue;
+        SPHNetState saved{};
+        sync->get_State(saved);
+        if (obj->IsFreezed())
+        {
+            // FreezeContent disabled the bodies. Recover the pre-freeze flags.
+            if (element)
+{
+    // saved.enabled = element->WasEnabledBeforeFreeze();
+
+    saved.enabled = element->WasEnabledBeforeFreeze();
+
+    if (saved.enabled)
+    {
+        const dBodyID body = element->get_body();
+
+        const dReal* lv = dBodyGetLinearVel(body);
+        const dReal* av = dBodyGetAngularVel(body);
+
+        saved.linear_vel.set(lv[0], lv[1], lv[2]);
+        saved.angular_vel.set(av[0], av[1], av[2]);
+    }
+}
+            else if (character)
+                saved.enabled = true; // frozen characters were in the active list
+        }
+        output.emplace_back(sync, saved);
+    }
+}
+}
+void CPHWorld::GetState(V_PH_WORLD_STATE& state)
+{
+    state.clear();
+    AppendState(state);
+}
+void CPHWorld::AppendState(V_PH_WORLD_STATE& state)
+{
+    PhysicsAccessScope access;
+    for (auto it = m_objects.begin(); it != m_objects.end(); ++it)
+        CaptureObjectState(*it, state, state);
+}
+V_PH_WORLD_STATE* CPHWorld::ExchangeVelocityStateCapture(V_PH_WORLD_STATE* state)
+{
+    PhysicsAccessScope access;
+    auto* previous = m_velocity_state_capture;
+    m_velocity_state_capture = state;
+    return previous;
+}
+void CPHWorld::CaptureVelocityCandidate(CPHObject* object, V_PH_WORLD_STATE& candidate)
+{
+    if (m_velocity_state_capture)
+        CaptureObjectState(object, *m_velocity_state_capture, candidate);
+}
+void CPHWorld::CommitVelocityCandidate(const V_PH_WORLD_STATE& candidate)
+{
+    if (!m_velocity_state_capture)
+        return;
+    for (const auto& entry : candidate)
+        if (!ContainsSync(*m_velocity_state_capture, entry.first))
+            m_velocity_state_capture->push_back(entry);
 }
 
 void CPHWorld::StepNumIterations(int num_it) { dWorldSetQuickStepNumIterations(NULL, num_it); }

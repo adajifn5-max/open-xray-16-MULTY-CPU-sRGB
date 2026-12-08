@@ -41,39 +41,39 @@ BOOL CBlender_Tree::canBeDetailed()
     return TRUE;
 }
 
-#if RENDER == R_R2
-void CBlender_Tree::Compile(CBlender_Compile& C)
-{
-    IBlender::Compile(C);
+// #if RENDER == R_R2
+// void CBlender_Tree::Compile(CBlender_Compile& C)
+// {
+//     IBlender::Compile(C);
 
-    //*************** codepath is the same, only shaders differ
-    LPCSTR tvs = "tree";
-    LPCSTR tvs_s = "shadow_direct_tree";
-    if (oNotAnTree.value)
-    {
-        tvs = "tree_s";
-        tvs_s = "shadow_direct_tree_s";
-    }
-    switch (C.iElement)
-    {
-    case SE_R2_NORMAL_HQ: // deffer
-        uber_deffer(C, true, tvs, "base", oBlend.value);
-        break;
-    case SE_R2_NORMAL_LQ: // deffer
-        uber_deffer(C, false, tvs, "base", oBlend.value);
-        break;
-    case SE_R2_SHADOW: // smap-spot
-        //	TODO: DX11: Use dumb shader for shadowmap since shadows are drawn using hardware PCF
-        if (oBlend.value)
-            C.r_Pass(tvs_s, "shadow_direct_base_aref", FALSE, TRUE, TRUE, TRUE, D3DBLEND_ZERO, D3DBLEND_ONE, TRUE, 200);
-        else
-            C.r_Pass(tvs_s, "shadow_direct_base", FALSE);
-        C.r_Sampler("s_base", C.L_textures[0]);
-        C.r_End();
-        break;
-    }
-}
-#else
+//     //*************** codepath is the same, only shaders differ
+//     LPCSTR tvs = "tree";
+//     LPCSTR tvs_s = "shadow_direct_tree";
+//     if (oNotAnTree.value)
+//     {
+//         tvs = "tree_s";
+//         tvs_s = "shadow_direct_tree_s";
+//     }
+//     switch (C.iElement)
+//     {
+//     case SE_R2_NORMAL_HQ: // deffer
+//         uber_deffer(C, true, tvs, "base", oBlend.value);
+//         break;
+//     case SE_R2_NORMAL_LQ: // deffer
+//         uber_deffer(C, false, tvs, "base", oBlend.value);
+//         break;
+//     case SE_R2_SHADOW: // smap-spot
+//         //	TODO: DX11: Use dumb shader for shadowmap since shadows are drawn using hardware PCF
+//         if (oBlend.value)
+//             C.r_Pass(tvs_s, "shadow_direct_base_aref", FALSE, TRUE, TRUE, TRUE, D3DBLEND_ZERO, D3DBLEND_ONE, TRUE, 200);
+//         else
+//             C.r_Pass(tvs_s, "shadow_direct_base", FALSE);
+//         C.r_Sampler("s_base", C.L_textures[0]);
+//         C.r_End();
+//         break;
+//     }
+// }
+// #else
 void CBlender_Tree::Compile(CBlender_Compile& C)
 {
     IBlender::Compile(C);
@@ -144,7 +144,7 @@ void CBlender_Tree::Compile(CBlender_Compile& C)
         C.r_End();
         break;
 
-#if defined(USE_DX11) && !defined(_EDITOR)
+#if !defined(_EDITOR) // #if defined(USE_DX11) && !defined(_EDITOR)
     case SE_R1_LMODELS: // E[4]: private far-foliage forward element for B_TREE
         if (!HW.DX10Only && HW.FeatureLevel >= D3D_FEATURE_LEVEL_11_0 && oBlend.value)
         {
@@ -167,19 +167,19 @@ void CBlender_Tree::Compile(CBlender_Compile& C)
         if (oBlend.value)
             C.r_Pass(tvs_s, "shadow_direct_base_aref", FALSE, TRUE, TRUE, TRUE, D3DBLEND_ZERO, D3DBLEND_ONE, TRUE, 200);
         else
-#if RENDER == R_GL
-            // GL only: in a core profile a draw without a valid fragment shader is not
-            // executed, so the opaque caster (trunk) never got written into the shadow map.
-            // DX10/11 keep the previous behaviour ('null').
-            C.r_Pass(tvs_s, "dumb", FALSE);
-#else
+// #if RENDER == R_GL
+//             // GL only: in a core profile a draw without a valid fragment shader is not
+//             // executed, so the opaque caster (trunk) never got written into the shadow map.
+//             // DX10/11 keep the previous behaviour ('null').
+//             C.r_Pass(tvs_s, "dumb", FALSE);
+// #else
             C.r_Pass(tvs_s, "null", FALSE);
-#endif
+// #endif
         C.SampledImage("smp_linear", "s_base", C.L_textures[0]);
         C.r_ColorWriteEnable(false, false, false, false);
         C.r_End();
         break;
     }
 }
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

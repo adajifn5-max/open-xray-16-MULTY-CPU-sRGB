@@ -768,7 +768,8 @@ void CAI_Stalker::update_object_handler()
         {
             CObjectHandler::update();
         }
-#if defined(DEBUG) && !defined(LUABIND_NO_EXCEPTIONS)
+// #if defined(DEBUG) && !defined(LUABIND_NO_EXCEPTIONS)
+#if defined(DEBUG)
         catch (const luabind::cast_failed& message)
         {
             Msg("! Expression \"%s\" from luabind::object to %s", message.what(), message.info().name());

@@ -84,11 +84,11 @@ void CRender::Calculate()
     // Configure
     o.distortion    = o.distortion_enabled;
     o.mt_calculate  = ps_r2_mt_calculate > 0;
-#ifdef USE_DX11
+// #ifdef USE_DX11
     o.mt_render     = ps_r2_mt_render > 0;
-#else
-    o.mt_render     = 0; // OpenGL does not support parallel draw calls
-#endif
+// #else
+//     o.mt_render     = 0; // OpenGL does not support parallel draw calls
+// #endif
 
     if (m_bFirstFrameAfterReset)
         return;
@@ -140,9 +140,9 @@ void CRender::Calculate()
         r_sun_old.init();
     else
         r_sun.init();
-#if RENDER != R_R2
+// #if RENDER != R_R2
     r_rain.init();
-#endif
+// #endif
 
     // Main calc
     BasicStats.Culling.Begin();
@@ -152,9 +152,9 @@ void CRender::Calculate()
     BasicStats.Culling.End();
 
     // Rain calc
-#if RENDER != R_R2
+// #if RENDER != R_R2
     r_rain.run();
-#endif
+// #endif
 
     // Sun calc
     if (o.oldshadowcascades)

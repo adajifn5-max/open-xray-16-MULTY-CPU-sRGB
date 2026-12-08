@@ -57,7 +57,8 @@ private:
 
     static constexpr size_t USER_DATA_SIZE = TASK_SIZE - sizeof(Data);
 
-    std::byte m_user_data[USER_DATA_SIZE];
+   // std::byte m_user_data[USER_DATA_SIZE];
+    alignas(Data) std::byte m_user_data[USER_DATA_SIZE];
     Data      m_data;
 
     template <typename Invokable,
@@ -107,6 +108,11 @@ private:
         {
             auto& obj = *reinterpret_cast<Invokable*>(task.m_user_data);
             auto result = std::move(obj(task));
+            static_assert(alignof(decltype(result)) <= alignof(Data),
+    "Task result requires unsupported alignment.");
+            static_assert(
+    std::is_trivially_destructible_v<decltype(result)>,
+    "Task result requires unsupported destruction.");
             if constexpr (!std::is_trivially_copyable_v<Invokable>)
                 obj.~Invokable();
             ::new (task.m_user_data) decltype(result)(std::move(result));
@@ -124,6 +130,11 @@ private:
         {
             auto& obj = *reinterpret_cast<Invokable*>(task.m_user_data);
             auto result = std::move(obj());
+            static_assert(alignof(decltype(result)) <= alignof(Data),
+    "Task result requires unsupported alignment.");
+            static_assert(
+    std::is_trivially_destructible_v<decltype(result)>,
+    "Task result requires unsupported destruction.");
             if constexpr (!std::is_trivially_copyable_v<Invokable>)
                 obj.~Invokable();
             ::new (task.m_user_data) decltype(result)(std::move(result));
@@ -140,18 +151,49 @@ private:
     {
         static_assert(sizeof(Invokable) <= USER_DATA_SIZE,
             "Not enough storage to save your functor/lambda. Try to reduce its size.");
-
-        if constexpr (!std::is_empty_v<Invokable> || !std::is_trivially_copyable_v<Invokable>)
+        static_assert(alignof(Invokable) <= alignof(Data),
+    "Task callable requires unsupported alignment.");
+        /*if constexpr (!std::is_empty_v<Invokable> || !std::is_trivially_copyable_v<Invokable>)
         {
             ::new (m_user_data) Invokable(std::move(func));
-        }
-
-        if (parent)
+        }*/
+        ::new (m_user_data) Invokable(std::move(func));
+       /* if (parent)
         {
             VERIFY2(parent->m_data.jobs.load(std::memory_order_relaxed) > 0, "Adding child task to a parent that has already finished.");
             [[maybe_unused]] const auto prev = parent->m_data.jobs.fetch_add(1, std::memory_order_acq_rel);
             VERIFY2(prev != std::numeric_limits<decltype(prev)>::max(), "Max jobs overflow. (too much children)");
+        }*/
+        if (parent)
+{
+    auto jobs =
+        parent->m_data.jobs.load(
+            std::memory_order_acquire);
+
+    for (;;)
+    {
+        if (jobs <= 0)
+        {
+            xrDebug::DoExit(
+                "TaskManager: adding child to a completed parent.");
         }
+
+        if (jobs == std::numeric_limits<decltype(jobs)>::max())
+        {
+            xrDebug::DoExit(
+                "TaskManager: parent jobs counter overflow.");
+        }
+
+        if (parent->m_data.jobs.compare_exchange_weak(
+                jobs,
+                static_cast<decltype(jobs)>(jobs + 1),
+                std::memory_order_acq_rel,
+                std::memory_order_acquire))
+        {
+            break;
+        }
+    }
+}
     }
 
 public:
@@ -176,7 +218,8 @@ public:
     [[nodiscard]]
     const T* GetData() const noexcept
     {
-        if (!m_data.has_result.load(std::memory_order_consume))
+      //  if (!m_data.has_result.load(std::memory_order_consume))
+        if (!m_data.has_result.load(std::memory_order_acquire))
             return nullptr;
         return reinterpret_cast<const T*>(m_user_data);
     }
@@ -200,13 +243,34 @@ private:
     {
         m_data.call(*this);
 
-        for (Task* it = this; ; it = it->m_data.parent)
-        {
-            const auto unfinishedJobs = it->m_data.jobs.fetch_sub(1, std::memory_order_acq_rel) - 1; // fetch_sub returns previous value
-            VERIFY2(unfinishedJobs >= 0, "The same task was executed two times.");
-            if (unfinishedJobs || !it->m_data.parent)
-                break;
-        }
+        //for (Task* it = this; ; it = it->m_data.parent)
+        //{
+        //    const auto unfinishedJobs = it->m_data.jobs.fetch_sub(1, std::memory_order_acq_rel) - 1; // fetch_sub returns previous value
+        //    VERIFY2(unfinishedJobs >= 0, "The same task was executed two times.");
+        //    if (unfinishedJobs || !it->m_data.parent)
+        //        break;
+        //}
+        for (Task* it = this; it;)
+{
+    // Read parent before publishing task completion.
+    Task* const parent = it->m_data.parent;
+
+    const auto previousJobs =
+        it->m_data.jobs.fetch_sub(
+            1, std::memory_order_acq_rel);
+
+    if (previousJobs <= 0)
+    {
+        xrDebug::DoExit(
+            "TaskManager: invalid task completion counter.");
+    }
+
+    if (previousJobs != 1)
+        break;
+
+    // Do not access the completed task after jobs == 0.
+    it = parent;
+}
     }
 };
 

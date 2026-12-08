@@ -107,7 +107,9 @@ static HRESULT create_shader(LPCSTR const pTarget, DWORD const* buffer, size_t c
     }
     else
     {
-        NODEFAULT;
+      //  NODEFAULT;
+        Msg("! Unsupported shader target: %s", pTarget);
+return E_FAIL;
     }
 
     if (disasm)
@@ -806,8 +808,51 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
     }
 
     // finish
+   // options.finish();
+   // sh_name.finish();
     options.finish();
-    sh_name.finish();
+
+// Full shader variant identity.
+const auto variantKey = ShaderCompileTasks::Key(
+  //  "",
+    name,
+    0,
+    Flags,
+    pFunctionName,
+    pTarget,
+    options.data());
+
+// Shader cache V3 header layout.
+constexpr size_t maxVariantKeySize = 64u * 1024u;
+
+const bool variantCacheable =
+    variantKey.size() <= maxVariantKeySize;
+
+const size_t cacheHeaderSize = variantCacheable
+    ? 4 * sizeof(u32) +
+        ((variantKey.size() + 3u) & ~size_t(3u))
+    : 0u;
+
+// FNV-1a 64-bit.
+u64 variantHash = 14695981039346656037ULL;
+
+for (const unsigned char byte : variantKey)
+{
+    variantHash ^= byte;
+    variantHash *= 1099511628211ULL;
+}
+
+string32 variantSuffix;
+
+xr_sprintf(
+    variantSuffix,
+ //   "_v2_%016llX",
+    "_v3_%016llX",
+    static_cast<unsigned long long>(variantHash));
+
+sh_name.append(variantSuffix);
+
+sh_name.finish();
 
     /*#ifdef XR_SHADER_CACHE_DIAG
     Msg("[SHADER_OPTIONS] shader=%s",
@@ -876,7 +921,10 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
 
 //     if (FS.exist(file_name))
 // 2.11.3-4
-    if (cacheValid && FS.exist(file_name))
+   // if (cacheValid && FS.exist(file_name))
+    if (cacheValid &&
+    variantCacheable &&
+    FS.exist(file_name))
     {
         XR_STUTTER_SCOPE(Phase, "render.shader_cache", name);
         IReader* file = FS.r_open(file_name);
@@ -884,7 +932,7 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
 
 //         if (file && file->length() > 3 * sizeof(u32))
 // 2.11.3-4
-        if (file && file->length() > 3 * sizeof(u32) &&
+       /* if (file && file->length() > 3 * sizeof(u32) &&
             file->length() - 3 * sizeof(u32) <= UINT_MAX)
 
         {
@@ -905,7 +953,50 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
                             filename, result, o.disasm, dx9compatibility);
                 }
             }
+        }*/
+// Shader cache V3.
+if (file &&
+    variantCacheable &&
+    file->length() > cacheHeaderSize &&
+    file->length() - cacheHeaderSize <= UINT_MAX)
+{
+    const u32 savedCompatibility = file->r_u32();
+    const u32 savedFileCrc = file->r_u32();
+    const u32 savedBytecodeCrc = file->r_u32();
+    const u32 savedVariantSize = file->r_u32();
+
+    if (savedCompatibility <= 1u &&
+        savedFileCrc == fileCrc &&
+        savedVariantSize == variantKey.size() &&
+        std::memcmp(
+            file->pointer(),
+            variantKey.data(),
+            variantKey.size()) == 0)
+    {
+        file->seek(cacheHeaderSize);
+
+        const u32 bytecodeCrc = crc32(
+            file->pointer(),
+            file->elapsed());
+
+        if (bytecodeCrc == savedBytecodeCrc)
+        {
+#ifdef DEBUG
+            Log("* Loading shader:", file_name);
+#endif
+
+            _result = ShaderCompileTasks::Preparing() ? S_OK :
+                create_shader(
+                    pTarget,
+                    (DWORD*)file->pointer(),
+                    file->elapsed(),
+                    filename,
+                    result,
+                    o.disasm,
+                    savedCompatibility != 0u);
         }
+    }
+}
         if (file)
         file->close();
     }
@@ -982,24 +1073,53 @@ else if (strstr(name, "(XR_MATERIAL_MAP_16)") != nullptr)
     pShaderBuf->GetBufferPointer(),
     pShaderBuf->GetBufferSize());
 
-const u32 cacheHeader[3] =
-{
-    u32(dx9compatibility),
-    fileCrc,
-    bytecodeCrc
-};
+//const u32 cacheHeader[3] =
+//{
+//    u32(dx9compatibility),
+//    fileCrc,
+//    bytecodeCrc
+//};
+//
+//// if (!FS.try_write_file(
+////         file_name,
+//// 2.11.3-4
+//if (cacheValid && pShaderBuf->GetBufferSize() <= UINT_MAX && !FS.try_write_file(
+//        file_name,
+//        cacheHeader,
+//        sizeof(cacheHeader),
+//        pShaderBuf->GetBufferPointer(),
+//        pShaderBuf->GetBufferSize()))
+//{
+//    Msg("! Shader cache: cannot write '%s'", file_name);
+//}
 
-// if (!FS.try_write_file(
-//         file_name,
-// 2.11.3-4
-if (cacheValid && pShaderBuf->GetBufferSize() <= UINT_MAX && !FS.try_write_file(
-        file_name,
-        cacheHeader,
-        sizeof(cacheHeader),
-        pShaderBuf->GetBufferPointer(),
-        pShaderBuf->GetBufferSize()))
+// Shader cache V3.
+if (cacheValid &&
+    variantCacheable &&
+    pShaderBuf->GetBufferSize() <= UINT_MAX)
 {
-    Msg("! Shader cache: cannot write '%s'", file_name);
+    xr_vector<u32> cacheHeader(
+        cacheHeaderSize / sizeof(u32), 0u);
+
+    cacheHeader[0] = u32(dx9compatibility);
+    cacheHeader[1] = fileCrc;
+    cacheHeader[2] = bytecodeCrc;
+    cacheHeader[3] = static_cast<u32>(variantKey.size());
+
+    std::memcpy(
+        cacheHeader.data() + 4,
+        variantKey.data(),
+        variantKey.size());
+
+    if (!FS.try_write_file(
+            file_name,
+            cacheHeader.data(),
+            cacheHeaderSize,
+            pShaderBuf->GetBufferPointer(),
+            pShaderBuf->GetBufferSize()))
+    {
+        Msg("! Shader cache: cannot write '%s'", file_name);
+    }
 }
 
 #ifdef DEBUG

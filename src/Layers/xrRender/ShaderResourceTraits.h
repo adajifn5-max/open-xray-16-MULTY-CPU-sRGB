@@ -5,196 +5,196 @@
 
 namespace xray::render::RENDER_NAMESPACE
 {
-#ifdef USE_OGL
-static void show_compile_errors(cpcstr filename, GLuint program, GLuint shader)
-{
-    GLint length;
-    GLchar *errors = nullptr, *sources = nullptr;
+// #ifdef USE_OGL
+// static void show_compile_errors(cpcstr filename, GLuint program, GLuint shader)
+// {
+//     GLint length;
+//     GLchar *errors = nullptr, *sources = nullptr;
 
-    if (program)
-    {
-        CHK_GL(glGetProgramiv(program, GL_INFO_LOG_LENGTH, &length));
-        errors = xr_alloc<GLchar>(length);
-        CHK_GL(glGetProgramInfoLog(program, length, nullptr, errors));
-    }
-    else if (shader)
-    {
-        CHK_GL(glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &length));
-        errors = xr_alloc<GLchar>(length);
-        CHK_GL(glGetShaderInfoLog(shader, length, nullptr, errors));
+//     if (program)
+//     {
+//         CHK_GL(glGetProgramiv(program, GL_INFO_LOG_LENGTH, &length));
+//         errors = xr_alloc<GLchar>(length);
+//         CHK_GL(glGetProgramInfoLog(program, length, nullptr, errors));
+//     }
+//     else if (shader)
+//     {
+//         CHK_GL(glGetShaderiv(shader, GL_INFO_LOG_LENGTH, &length));
+//         errors = xr_alloc<GLchar>(length);
+//         CHK_GL(glGetShaderInfoLog(shader, length, nullptr, errors));
 
-        CHK_GL(glGetShaderiv(shader, GL_SHADER_SOURCE_LENGTH, &length));
-        sources = xr_alloc<GLchar>(length);
-        CHK_GL(glGetShaderSource(shader, length, nullptr, sources));
-    }
+//         CHK_GL(glGetShaderiv(shader, GL_SHADER_SOURCE_LENGTH, &length));
+//         sources = xr_alloc<GLchar>(length);
+//         CHK_GL(glGetShaderSource(shader, length, nullptr, sources));
+//     }
 
-    Log("! shader compilation failed:", filename);
-    if (errors)
-        Log("! error: ", errors);
+//     Log("! shader compilation failed:", filename);
+//     if (errors)
+//         Log("! error: ", errors);
 
-    if (sources)
-    {
-        Log("Shader source:");
-        Log(sources);
-        Log("Shader source end.");
-    }
-    xr_free(errors);
-    xr_free(sources);
-}
+//     if (sources)
+//     {
+//         Log("Shader source:");
+//         Log(sources);
+//         Log("Shader source end.");
+//     }
+//     xr_free(errors);
+//     xr_free(sources);
+// }
 
-template<GLenum type>
-inline std::pair<char, GLuint> GLCompileShader(pcstr* buffer, size_t size, pcstr name)
-{
-    const GLuint shader = glCreateShader(type);
-    R_ASSERT(shader);
-    CHK_GL(glShaderSource(shader, size, buffer, nullptr));
-    CHK_GL(glCompileShader(shader));
+// template<GLenum type>
+// inline std::pair<char, GLuint> GLCompileShader(pcstr* buffer, size_t size, pcstr name)
+// {
+//     const GLuint shader = glCreateShader(type);
+//     R_ASSERT(shader);
+//     CHK_GL(glShaderSource(shader, size, buffer, nullptr));
+//     CHK_GL(glCompileShader(shader));
 
-    GLint status{};
-    CHK_GL(glGetShaderiv(shader, GL_COMPILE_STATUS, &status));
-    if (GLboolean(status) == GL_FALSE)
-    {
-        show_compile_errors(name, 0, shader);
-        CHK_GL(glDeleteShader(shader));
-        return { 's', 0 }; // 's' means "shader", 0 means error
-    }
+//     GLint status{};
+//     CHK_GL(glGetShaderiv(shader, GL_COMPILE_STATUS, &status));
+//     if (GLboolean(status) == GL_FALSE)
+//     {
+//         show_compile_errors(name, 0, shader);
+//         CHK_GL(glDeleteShader(shader));
+//         return { 's', 0 }; // 's' means "shader", 0 means error
+//     }
 
-    if (!GLAD_GL_ARB_separate_shader_objects)
-        return { 's', shader };
+//     if (!GLAD_GL_ARB_separate_shader_objects)
+//         return { 's', shader };
 
-    const GLuint program = glCreateProgram();
-    R_ASSERT(program);
-    if (glObjectLabel)
-        CHK_GL(glObjectLabel(GL_PROGRAM, program, -1, name));
-    CHK_GL(glProgramParameteri(program, GL_PROGRAM_SEPARABLE, (GLint)GL_TRUE));
-    if (GLAD_GL_ARB_get_program_binary)
-        CHK_GL(glProgramParameteri(program, GL_PROGRAM_BINARY_RETRIEVABLE_HINT, (GLint)GL_TRUE));
+//     const GLuint program = glCreateProgram();
+//     R_ASSERT(program);
+//     if (glObjectLabel)
+//         CHK_GL(glObjectLabel(GL_PROGRAM, program, -1, name));
+//     CHK_GL(glProgramParameteri(program, GL_PROGRAM_SEPARABLE, (GLint)GL_TRUE));
+//     if (GLAD_GL_ARB_get_program_binary)
+//         CHK_GL(glProgramParameteri(program, GL_PROGRAM_BINARY_RETRIEVABLE_HINT, (GLint)GL_TRUE));
 
-    CHK_GL(glAttachShader(program, shader));
-#ifndef XR_PLATFORM_WEB // GLSL ES declares output locations in the shader itself
-    CHK_GL(glBindFragDataLocation(program, 0, "SV_Target"));
-    CHK_GL(glBindFragDataLocation(program, 0, "SV_Target0"));
-    CHK_GL(glBindFragDataLocation(program, 1, "SV_Target1"));
-    CHK_GL(glBindFragDataLocation(program, 2, "SV_Target2"));
-#endif
-    CHK_GL(glLinkProgram(program));
-    CHK_GL(glDetachShader(program, shader));
-    CHK_GL(glDeleteShader(shader));
+//     CHK_GL(glAttachShader(program, shader));
+// #ifndef XR_PLATFORM_WEB // GLSL ES declares output locations in the shader itself
+//     CHK_GL(glBindFragDataLocation(program, 0, "SV_Target"));
+//     CHK_GL(glBindFragDataLocation(program, 0, "SV_Target0"));
+//     CHK_GL(glBindFragDataLocation(program, 1, "SV_Target1"));
+//     CHK_GL(glBindFragDataLocation(program, 2, "SV_Target2"));
+// #endif
+//     CHK_GL(glLinkProgram(program));
+//     CHK_GL(glDetachShader(program, shader));
+//     CHK_GL(glDeleteShader(shader));
 
-    CHK_GL(glGetProgramiv(program, GL_LINK_STATUS, &status));
-    if (GLboolean(status) == GL_FALSE)
-    {
-        show_compile_errors(name, program, 0);
-        CHK_GL(glDeleteProgram(program));
-        return { 'p', 0 }; // 'p' means "program", 0 means error
-    }
+//     CHK_GL(glGetProgramiv(program, GL_LINK_STATUS, &status));
+//     if (GLboolean(status) == GL_FALSE)
+//     {
+//         show_compile_errors(name, program, 0);
+//         CHK_GL(glDeleteProgram(program));
+//         return { 'p', 0 }; // 'p' means "program", 0 means error
+//     }
 
-    return { 'p', program };
-}
+//     return { 'p', program };
+// }
 
-inline std::pair<char, GLuint> GLUseBinary(pcstr* buffer, size_t size, const GLenum* format, pcstr name)
-{
-    GLint status{};
+// inline std::pair<char, GLuint> GLUseBinary(pcstr* buffer, size_t size, const GLenum* format, pcstr name)
+// {
+//     GLint status{};
 
-    const GLuint program = glCreateProgram();
-    R_ASSERT(program);
-    if (glObjectLabel)
-        CHK_GL(glObjectLabel(GL_PROGRAM, program, -1, name));
-    CHK_GL(glProgramParameteri(program, GL_PROGRAM_SEPARABLE, (GLint)GL_TRUE));
+//     const GLuint program = glCreateProgram();
+//     R_ASSERT(program);
+//     if (glObjectLabel)
+//         CHK_GL(glObjectLabel(GL_PROGRAM, program, -1, name));
+//     CHK_GL(glProgramParameteri(program, GL_PROGRAM_SEPARABLE, (GLint)GL_TRUE));
 
-#ifndef XR_PLATFORM_WEB // GLSL ES declares output locations in the shader itself
-    CHK_GL(glBindFragDataLocation(program, 0, "SV_Target"));
-    CHK_GL(glBindFragDataLocation(program, 0, "SV_Target0"));
-    CHK_GL(glBindFragDataLocation(program, 1, "SV_Target1"));
-    CHK_GL(glBindFragDataLocation(program, 2, "SV_Target2"));
-#endif
+// #ifndef XR_PLATFORM_WEB // GLSL ES declares output locations in the shader itself
+//     CHK_GL(glBindFragDataLocation(program, 0, "SV_Target"));
+//     CHK_GL(glBindFragDataLocation(program, 0, "SV_Target0"));
+//     CHK_GL(glBindFragDataLocation(program, 1, "SV_Target1"));
+//     CHK_GL(glBindFragDataLocation(program, 2, "SV_Target2"));
+// #endif
 
-    CHK_GL(glProgramBinary(program, *format, buffer, size));
-    CHK_GL(glGetProgramiv(program, GL_LINK_STATUS, &status));
-    if (GLboolean(status) == GL_FALSE)
-    {
-        show_compile_errors(name, program, 0);
-        CHK_GL(glDeleteProgram(program));
-        return { 'p', 0 }; // 'p' means "program", 0 means error
-    }
+//     CHK_GL(glProgramBinary(program, *format, buffer, size));
+//     CHK_GL(glGetProgramiv(program, GL_LINK_STATUS, &status));
+//     if (GLboolean(status) == GL_FALSE)
+//     {
+//         show_compile_errors(name, program, 0);
+//         CHK_GL(glDeleteProgram(program));
+//         return { 'p', 0 }; // 'p' means "program", 0 means error
+//     }
 
-    return { 'p', program };
-}
+//     return { 'p', program };
+// }
 
-#ifdef XR_PLATFORM_WEB
-static GLuint GLDepthOnlyFragmentShader()
-{
-    static GLuint shader = 0;
-    if (shader)
-        return shader;
+// #ifdef XR_PLATFORM_WEB
+// static GLuint GLDepthOnlyFragmentShader()
+// {
+//     static GLuint shader = 0;
+//     if (shader)
+//         return shader;
 
-    constexpr pcstr source = "#version 300 es\nvoid main() {}\n";
-    shader = glCreateShader(GL_FRAGMENT_SHADER);
-    CHK_GL(glShaderSource(shader, 1, &source, nullptr));
-    CHK_GL(glCompileShader(shader));
-    return shader;
-}
-#endif
+//     constexpr pcstr source = "#version 300 es\nvoid main() {}\n";
+//     shader = glCreateShader(GL_FRAGMENT_SHADER);
+//     CHK_GL(glShaderSource(shader, 1, &source, nullptr));
+//     CHK_GL(glCompileShader(shader));
+//     return shader;
+// }
+// #endif
 
-static GLuint GLLinkMonolithicProgram(pcstr name, GLuint ps, GLuint vs, GLuint gs)
-{
-#ifdef XR_PLATFORM_WEB
-    if (!vs)
-    {
-        Log("! shader program not linked, the vertex stage failed to compile:", name);
-        return 0;
-    }
-    if (!ps)
-        ps = GLDepthOnlyFragmentShader();
-#endif
+// static GLuint GLLinkMonolithicProgram(pcstr name, GLuint ps, GLuint vs, GLuint gs)
+// {
+// #ifdef XR_PLATFORM_WEB
+//     if (!vs)
+//     {
+//         Log("! shader program not linked, the vertex stage failed to compile:", name);
+//         return 0;
+//     }
+//     if (!ps)
+//         ps = GLDepthOnlyFragmentShader();
+// #endif
 
-    const GLuint program = glCreateProgram();
-    R_ASSERT(program);
-    if (glObjectLabel)
-        CHK_GL(glObjectLabel(GL_PROGRAM, program, -1, name));
-    // XXX: support caching for monolithic programs
-    //if (HW.ShaderBinarySupported)
-    //    CHK_GL(glProgramParameteri(program, GL_PROGRAM_BINARY_RETRIEVABLE_HINT, (GLint)GL_TRUE));
+//     const GLuint program = glCreateProgram();
+//     R_ASSERT(program);
+//     if (glObjectLabel)
+//         CHK_GL(glObjectLabel(GL_PROGRAM, program, -1, name));
+//     // XXX: support caching for monolithic programs
+//     //if (HW.ShaderBinarySupported)
+//     //    CHK_GL(glProgramParameteri(program, GL_PROGRAM_BINARY_RETRIEVABLE_HINT, (GLint)GL_TRUE));
 
-    CHK_GL(glAttachShader(program, ps));
-    CHK_GL(glAttachShader(program, vs));
-    if (gs)
-        CHK_GL(glAttachShader(program, gs));
-#ifndef XR_PLATFORM_WEB // GLSL ES declares output locations in the shader itself
-    CHK_GL(glBindFragDataLocation(program, 0, "SV_Target"));
-    CHK_GL(glBindFragDataLocation(program, 0, "SV_Target0"));
-    CHK_GL(glBindFragDataLocation(program, 1, "SV_Target1"));
-    CHK_GL(glBindFragDataLocation(program, 2, "SV_Target2"));
-#endif
-    CHK_GL(glLinkProgram(program));
-    CHK_GL(glDetachShader(program, ps));
-    CHK_GL(glDetachShader(program, vs));
-    if (gs)
-        CHK_GL(glDetachShader(program, gs));
+//     CHK_GL(glAttachShader(program, ps));
+//     CHK_GL(glAttachShader(program, vs));
+//     if (gs)
+//         CHK_GL(glAttachShader(program, gs));
+// #ifndef XR_PLATFORM_WEB // GLSL ES declares output locations in the shader itself
+//     CHK_GL(glBindFragDataLocation(program, 0, "SV_Target"));
+//     CHK_GL(glBindFragDataLocation(program, 0, "SV_Target0"));
+//     CHK_GL(glBindFragDataLocation(program, 1, "SV_Target1"));
+//     CHK_GL(glBindFragDataLocation(program, 2, "SV_Target2"));
+// #endif
+//     CHK_GL(glLinkProgram(program));
+//     CHK_GL(glDetachShader(program, ps));
+//     CHK_GL(glDetachShader(program, vs));
+//     if (gs)
+//         CHK_GL(glDetachShader(program, gs));
 
-    GLint status{};
-    CHK_GL(glGetProgramiv(program, GL_LINK_STATUS, &status));
-    if (GLboolean(status) == GL_FALSE)
-    {
-        show_compile_errors(name, program, 0);
-        CHK_GL(glDeleteProgram(program));
-        return 0; // 0 means error
-    }
-    return program;
-}
+//     GLint status{};
+//     CHK_GL(glGetProgramiv(program, GL_LINK_STATUS, &status));
+//     if (GLboolean(status) == GL_FALSE)
+//     {
+//         show_compile_errors(name, program, 0);
+//         CHK_GL(glDeleteProgram(program));
+//         return 0; // 0 means error
+//     }
+//     return program;
+// }
 
-static GLuint GLGeneratePipeline(pcstr name, GLuint ps, GLuint vs, GLuint gs)
-{
-    GLuint pp;
-    CHK_GL(glGenProgramPipelines(1, &pp));
-    R_ASSERT(pp);
-    CHK_GL(glUseProgramStages(pp, GL_FRAGMENT_SHADER_BIT, ps));
-    CHK_GL(glUseProgramStages(pp, GL_VERTEX_SHADER_BIT,   vs));
-    CHK_GL(glUseProgramStages(pp, GL_GEOMETRY_SHADER_BIT, gs));
-    CHK_GL(glValidateProgramPipeline(pp));
-    return pp;
-}
-#endif
+// static GLuint GLGeneratePipeline(pcstr name, GLuint ps, GLuint vs, GLuint gs)
+// {
+//     GLuint pp;
+//     CHK_GL(glGenProgramPipelines(1, &pp));
+//     R_ASSERT(pp);
+//     CHK_GL(glUseProgramStages(pp, GL_FRAGMENT_SHADER_BIT, ps));
+//     CHK_GL(glUseProgramStages(pp, GL_VERTEX_SHADER_BIT,   vs));
+//     CHK_GL(glUseProgramStages(pp, GL_GEOMETRY_SHADER_BIT, gs));
+//     CHK_GL(glValidateProgramPipeline(pp));
+//     return pp;
+// }
+// #endif
 
 template <typename T>
 struct ShaderTypeTraits;
@@ -204,19 +204,19 @@ struct ShaderTypeTraits<SVS>
 {
     using MapType = CResourceManager::map_VS;
 
-#ifdef USE_OGL
-    using LinkageType = const GLenum*;
-    using HWShaderType = GLuint;
-    using BufferType = pcstr*;
-    using ResultType = std::pair<char, GLuint>;
-#elif defined(USE_DX11)
+// #ifdef USE_OGL
+//     using LinkageType = const GLenum*;
+//     using HWShaderType = GLuint;
+//     using BufferType = pcstr*;
+//     using ResultType = std::pair<char, GLuint>;
+// #elif defined(USE_DX11)
     using LinkageType = ID3D11ClassLinkage*;
     using HWShaderType = ID3DVertexShader*;
     using BufferType = DWORD const*;
     using ResultType = HRESULT;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     static inline const char* GetShaderExt() { return ".vs"; }
 
@@ -239,9 +239,9 @@ struct ShaderTypeTraits<SVS>
             target = "vs_2_0";
             entry = "main_vs_2_0";
         }
-#ifdef USE_DX9 // For DX10+ we always should use SM4.0 or higher
-        else
-#endif
+// #ifdef USE_DX9 // For DX10+ we always should use SM4.0 or higher
+//         else
+// #endif
         {
             target = GetCompilationTarget();
         }
@@ -252,17 +252,17 @@ struct ShaderTypeTraits<SVS>
     {
         ResultType res{};
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         res = HW.pDevice->CreateVertexShader(buffer, size, linkage, &sh);
         UNUSED(name);
-#elif defined(USE_OGL)
-        if (linkage)
-            res = GLUseBinary(buffer, size, linkage, name);
-        else
-            res = GLCompileShader<GL_VERTEX_SHADER>(buffer, size, name);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         if (linkage)
+//             res = GLUseBinary(buffer, size, linkage, name);
+//         else
+//             res = GLCompileShader<GL_VERTEX_SHADER>(buffer, size, name);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         return res;
     }
@@ -275,19 +275,19 @@ struct ShaderTypeTraits<SPS>
 {
     using MapType = CResourceManager::map_PS;
 
-#if defined(USE_OGL)
-    using LinkageType = const GLenum*;
-    using HWShaderType = GLuint;
-    using BufferType = pcstr*;
-    using ResultType = std::pair<char, GLuint>;
-#elif defined(USE_DX11)
+// #if defined(USE_OGL)
+//     using LinkageType = const GLenum*;
+//     using HWShaderType = GLuint;
+//     using BufferType = pcstr*;
+//     using ResultType = std::pair<char, GLuint>;
+// #elif defined(USE_DX11)
     using LinkageType = ID3D11ClassLinkage*;
     using HWShaderType = ID3DPixelShader*;
     using BufferType = DWORD const*;
     using ResultType = HRESULT;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     static inline const char* GetShaderExt() { return ".ps"; }
 
@@ -324,9 +324,9 @@ struct ShaderTypeTraits<SPS>
             target = "ps_2_0";
             entry = "main_ps_2_0";
         }
-#ifdef USE_DX9 // For DX10+ we always should use SM4.0 or higher
-        else
-#endif
+// #ifdef USE_DX9 // For DX10+ we always should use SM4.0 or higher
+//         else
+// #endif
         {
             target = GetCompilationTarget();
         }
@@ -337,17 +337,17 @@ struct ShaderTypeTraits<SPS>
     {
         ResultType res{};
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         res = HW.pDevice->CreatePixelShader(buffer, size, linkage, &sh);
         UNUSED(name);
-#elif defined(USE_OGL)
-        if (linkage)
-            res = GLUseBinary(buffer, size, linkage, name);
-        else
-            res = GLCompileShader<GL_FRAGMENT_SHADER>(buffer, size, name);
-#else
-#       error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         if (linkage)
+//             res = GLUseBinary(buffer, size, linkage, name);
+//         else
+//             res = GLCompileShader<GL_FRAGMENT_SHADER>(buffer, size, name);
+// #else
+// #       error No graphics API selected or enabled!
+// #endif
 
         return res;
     }
@@ -360,25 +360,25 @@ struct ShaderTypeTraits<SGS>
 {
     using MapType = CResourceManager::map_GS;
 
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
     using LinkageType = ID3D11ClassLinkage*;
     using HWShaderType = ID3DGeometryShader*;
     using BufferType = DWORD const*;
     using ResultType = HRESULT;
-#   elif defined(USE_OGL)
-    using LinkageType = const GLenum*;
-    using HWShaderType = GLuint;
-    using BufferType = pcstr*;
-    using ResultType = std::pair<char, GLuint>;
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+//     using LinkageType = const GLenum*;
+//     using HWShaderType = GLuint;
+//     using BufferType = pcstr*;
+//     using ResultType = std::pair<char, GLuint>;
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
     static inline const char* GetShaderExt() { return ".gs"; }
 
     static inline const char* GetCompilationTarget()
     {
-#   ifdef USE_DX11
+// #   ifdef USE_DX11
         switch (HW.FeatureLevel)
         {
         case D3D_FEATURE_LEVEL_10_0:
@@ -393,7 +393,7 @@ struct ShaderTypeTraits<SGS>
 #       endif
             return "gs_5_0";
         }
-#   endif // USE_DX11
+// #   endif // USE_DX11
         NODEFAULT;
         return "gs_4_0";
     }
@@ -409,17 +409,17 @@ struct ShaderTypeTraits<SGS>
     {
         ResultType res{};
 
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
         res = HW.pDevice->CreateGeometryShader(buffer, size, linkage, &sh);
         UNUSED(name);
-#   elif defined(USE_OGL)
-        if (linkage)
-            res = GLUseBinary(buffer, size, linkage, name);
-        else
-            res = GLCompileShader<GL_GEOMETRY_SHADER>(buffer, size, name);
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+//         if (linkage)
+//             res = GLUseBinary(buffer, size, linkage, name);
+//         else
+//             res = GLCompileShader<GL_GEOMETRY_SHADER>(buffer, size, name);
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
         return res;
     }
@@ -432,19 +432,19 @@ struct ShaderTypeTraits<SHS>
 {
     using MapType = CResourceManager::map_HS;
 
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
     using LinkageType = ID3D11ClassLinkage*;
     using HWShaderType = ID3D11HullShader*;
     using BufferType = DWORD const*;
     using ResultType = HRESULT;
-#   elif defined(USE_OGL)
-    using LinkageType = const GLenum*;
-    using HWShaderType = GLuint;
-    using BufferType = pcstr*;
-    using ResultType = std::pair<char, GLuint>;
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+//     using LinkageType = const GLenum*;
+//     using HWShaderType = GLuint;
+//     using BufferType = pcstr*;
+//     using ResultType = std::pair<char, GLuint>;
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
     static inline const char* GetShaderExt() { return ".hs"; }
 
@@ -464,17 +464,17 @@ struct ShaderTypeTraits<SHS>
     {
         ResultType res{};
 
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
         res = HW.pDevice->CreateHullShader(buffer, size, linkage, &sh);
         UNUSED(name);
-#   elif defined(USE_OGL)
-        if (linkage)
-            res = GLUseBinary(buffer, size, linkage, name);
-        else
-            res = GLCompileShader<GL_TESS_CONTROL_SHADER>(buffer, size, name);
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+//         if (linkage)
+//             res = GLUseBinary(buffer, size, linkage, name);
+//         else
+//             res = GLCompileShader<GL_TESS_CONTROL_SHADER>(buffer, size, name);
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
         return res;
     }
@@ -487,19 +487,19 @@ struct ShaderTypeTraits<SDS>
 {
     using MapType = CResourceManager::map_DS;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     using LinkageType = ID3D11ClassLinkage*;
     using HWShaderType = ID3D11DomainShader*;
     using BufferType = DWORD const*;
     using ResultType = HRESULT;
-#elif defined(USE_OGL)
-    using LinkageType = const GLenum*;
-    using HWShaderType = GLuint;
-    using BufferType = pcstr*;
-    using ResultType = std::pair<char, GLuint>;
-#   else
-#       error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     using LinkageType = const GLenum*;
+//     using HWShaderType = GLuint;
+//     using BufferType = pcstr*;
+//     using ResultType = std::pair<char, GLuint>;
+// #   else
+// #       error No graphics API selected or enabled!
+// #endif
 
     static inline const char* GetShaderExt() { return ".ds"; }
 
@@ -519,17 +519,17 @@ struct ShaderTypeTraits<SDS>
     {
         ResultType res{};
 
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
         res = HW.pDevice->CreateDomainShader(buffer, size, linkage, &sh);
         UNUSED(name);
-#   elif defined(USE_OGL)
-        if (linkage)
-            res = GLUseBinary(buffer, size, linkage, name);
-        else
-            res = GLCompileShader<GL_TESS_EVALUATION_SHADER>(buffer, size, name);
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+//         if (linkage)
+//             res = GLUseBinary(buffer, size, linkage, name);
+//         else
+//             res = GLCompileShader<GL_TESS_EVALUATION_SHADER>(buffer, size, name);
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
         return res;
     }
@@ -542,25 +542,25 @@ struct ShaderTypeTraits<SCS>
 {
     using MapType = CResourceManager::map_CS;
 
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
     using LinkageType = ID3D11ClassLinkage*;
     using HWShaderType = ID3D11ComputeShader*;
     using BufferType = DWORD const*;
     using ResultType = HRESULT;
-#   elif defined(USE_OGL)
-    using LinkageType = const GLenum*;
-    using HWShaderType = GLuint;
-    using BufferType = pcstr*;
-    using ResultType = std::pair<char, GLuint>;
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+//     using LinkageType = const GLenum*;
+//     using HWShaderType = GLuint;
+//     using BufferType = pcstr*;
+//     using ResultType = std::pair<char, GLuint>;
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
     static inline const char* GetShaderExt() { return ".cs"; }
 
     static inline const char* GetCompilationTarget()
     {
-#   ifdef USE_DX11
+// #   ifdef USE_DX11
         switch (HW.FeatureLevel)
         {
         case D3D_FEATURE_LEVEL_10_0:
@@ -575,7 +575,7 @@ struct ShaderTypeTraits<SCS>
 #       endif
             return "cs_5_0";
         }
-#   endif // USE_DX11
+// #   endif // USE_DX11
 
         return "cs_5_0";
     }
@@ -591,17 +591,17 @@ struct ShaderTypeTraits<SCS>
     {
         ResultType res{};
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         res = HW.pDevice->CreateComputeShader(buffer, size, linkage, &sh);
         UNUSED(name);
-#elif defined(USE_OGL)
-        if (linkage)
-            res = GLUseBinary(buffer, size, linkage, name);
-        else
-            res = GLCompileShader<GL_COMPUTE_SHADER>(buffer, size, name);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         if (linkage)
+//             res = GLUseBinary(buffer, size, linkage, name);
+//         else
+//             res = GLCompileShader<GL_COMPUTE_SHADER>(buffer, size, name);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         return res;
     }
@@ -657,9 +657,9 @@ T* CResourceManager::CreateShader(cpcstr name, pcstr filename /*= nullptr*/, u32
     else
     {
         bool preparing = false;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         preparing = ShaderCompileTasks::Preparing();
-#endif
+// #endif
         T* sh = preparing ? nullptr : xr_new<T>();
 
         if (!preparing)
@@ -728,7 +728,7 @@ T* CResourceManager::CreateShader(cpcstr name, pcstr filename /*= nullptr*/, u32
 #   else
         flags |= D3DXSHADER_PACKMATRIX_ROWMAJOR | (xrDebug::DebuggerIsPresent() ? D3DXSHADER_DEBUG : 0);
 #   endif
-#elif !defined(USE_OGL)
+#else // #elif !defined(USE_OGL)
 #   ifdef NDEBUG
         flags |= D3DCOMPILE_PACK_MATRIX_ROW_MAJOR | D3DCOMPILE_OPTIMIZATION_LEVEL3;
 #   else

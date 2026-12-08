@@ -20,6 +20,8 @@ class CPHJoint : public CPhysicsJoint
     dJointID m_joint1;
     CPhysicsJoint** m_back_ref;
     CPHJointDestroyInfo* m_destroy_info;
+        dJointFeedback m_fracture_feedback{};
+    dJointFeedback m_fracture_feedback1{};
     float m_erp; // joint erp
     float m_cfm; // joint cfm
     ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -132,6 +134,18 @@ public:
     virtual bool isBreakable() { return !!m_destroy_info; }
     virtual dJointID GetDJoint() { return m_joint; }
     virtual dJointID GetDJoint1() { return m_joint1; }
+
+        dJointFeedback* FractureFeedback(dJointID joint)
+    {
+        if (joint && joint == m_joint)
+            return &m_fracture_feedback;
+
+        if (joint && joint == m_joint1)
+            return &m_fracture_feedback1;
+
+        return nullptr;
+    }
+
     virtual void GetLimits(float& lo_limit, float& hi_limit, int axis_num);
     virtual void GetAxisDir(int num, Fvector& axis, eVs& vs);
     virtual void GetAxisDirDynamic(int num, Fvector& axis);

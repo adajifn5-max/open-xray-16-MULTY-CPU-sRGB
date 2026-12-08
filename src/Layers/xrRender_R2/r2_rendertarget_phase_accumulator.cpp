@@ -10,13 +10,13 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
         // normal operation - setup
         if (RImplementation.o.fp16_blend)
          //   u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
-            #if defined(USE_DX11) && RENDER == R_R4
+//             #if defined(USE_DX11) && RENDER == R_R4
             u_setrt(cmd_list, rt_Accumulator,
                 rt_AccumulatorSpecular, nullptr, rt_MSAADepth);
-#else
-            u_setrt(cmd_list, rt_Accumulator,
-                nullptr, nullptr, rt_MSAADepth);
-#endif
+// #else
+//             u_setrt(cmd_list, rt_Accumulator,
+//                 nullptr, nullptr, rt_MSAADepth);
+// #endif
         else
             u_setrt(cmd_list, rt_Accumulator_temp, nullptr, nullptr, rt_MSAADepth);
     }
@@ -27,12 +27,12 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
 
         // clear
        // u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
-       #if defined(USE_DX11) && RENDER == R_R4
+//        #if defined(USE_DX11) && RENDER == R_R4
         if (RImplementation.o.fp16_blend)
             u_setrt(cmd_list, rt_Accumulator,
                 rt_AccumulatorSpecular, nullptr, rt_MSAADepth);
         else
-#endif
+// #endif
             u_setrt(cmd_list, rt_Accumulator,
                 nullptr, nullptr, rt_MSAADepth);
         // dwLightMarkerID						= 5;					// start from 5, increment in 2 units
@@ -49,7 +49,7 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
 #endif // USE_DX11
         */
 
-        #if defined(USE_DX11) && RENDER == R_R4
+//         #if defined(USE_DX11) && RENDER == R_R4
         if (RImplementation.o.msaa)
         {
             cmd_list.set_ZB(nullptr);
@@ -71,16 +71,16 @@ void CRenderTarget::phase_accumulator(CBackend& cmd_list)
 
         cmd_list.set_ZB(
             rt_MSAADepth->pZRT[cmd_list.context_id]);
-#else
-#ifdef USE_DX11
-        if (RImplementation.o.msaa)
-        {
-            HW.get_context(CHW::IMM_CTX_ID)->OMSetRenderTargets(
-                1, &(rt_Accumulator->pRT), 0);
-        }
-#endif
-        cmd_list.ClearRT(rt_Accumulator, {});
-#endif
+// #else
+// #ifdef USE_DX11
+//         if (RImplementation.o.msaa)
+//         {
+//             HW.get_context(CHW::IMM_CTX_ID)->OMSetRenderTargets(
+//                 1, &(rt_Accumulator->pRT), 0);
+//         }
+// #endif
+//         cmd_list.ClearRT(rt_Accumulator, {});
+// #endif
 
         cmd_list.ClearRT(rt_Accumulator, {}); // black
 

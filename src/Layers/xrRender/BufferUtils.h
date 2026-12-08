@@ -21,15 +21,15 @@ struct SDeclaration;
 void ConvertVertexDeclaration(const VertexElement* dxdecl, SDeclaration* decl);
 void ConvertVertexDeclaration(const xr_vector<VertexElement>& declIn, xr_vector<InputElementDesc>& declOut);
 
-#ifdef USE_OGL
-void SetGLVertexPointer(SDeclaration* decl, u32 baseOffset = 0);
-#   ifdef XR_PLATFORM_WEB
-GLuint GetVertexArray(SDeclaration* decl, u32 baseVertex);
-bool IsStreamVertexBuffer(GLuint buffer);
-void ForgetVertexArrays(GLuint buffer);
-void ForgetVertexArrays(const SDeclaration* decl);
-#   endif
-#endif
+// #ifdef USE_OGL
+// void SetGLVertexPointer(SDeclaration* decl, u32 baseOffset = 0);
+// #   ifdef XR_PLATFORM_WEB
+// GLuint GetVertexArray(SDeclaration* decl, u32 baseVertex);
+// bool IsStreamVertexBuffer(GLuint buffer);
+// void ForgetVertexArrays(GLuint buffer);
+// void ForgetVertexArrays(const SDeclaration* decl);
+// #   endif
+// #endif
 
 namespace BufferUtils
 {

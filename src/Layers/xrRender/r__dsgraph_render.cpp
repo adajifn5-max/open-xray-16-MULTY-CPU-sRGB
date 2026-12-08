@@ -69,9 +69,9 @@ void R_dsgraph_structure::render_graph(u32 _priority)
                 for (const auto& item : items)
                 {
                     const float LOD = calcLOD(item.ssa, item.pVisual->vis.sphere.R);
-#ifdef USE_DX11
+// #ifdef USE_DX11
                     cmd_list.LOD.set_LOD(LOD);
-#endif
+// #endif
                     // --#SM+#-- Обновляем шейдерные данные модели [update shader values for this model]
                     // RCache.hemi.c_update(item.pVisual);
 
@@ -114,9 +114,9 @@ void R_dsgraph_structure::render_graph(u32 _priority)
                     cmd_list.apply_lmaterial();
 
                     const float LOD = calcLOD(item.ssa, item.pVisual->vis.sphere.R);
-#ifdef USE_DX11
+// #ifdef USE_DX11
                     cmd_list.LOD.set_LOD(LOD);
-#endif
+// #endif
                     // --#SM+#-- Обновляем шейдерные данные модели [update shader values for this model]
                     // RCache.hemi.c_update(item.pVisual);
 
@@ -256,10 +256,10 @@ void R_dsgraph_structure::render_hud()
         sort_front_to_back_render_and_clean(context_id, mapHUD);
     }
 
-#if RENDER == R_R1
-    if (g_pGameLevel->pHUD && g_pGameLevel->pHUD->RenderActiveItemUIQuery())
-        render_hud_ui(); // hud ui
-#endif
+// #if RENDER == R_R1
+//     if (g_pGameLevel->pHUD && g_pGameLevel->pHUD->RenderActiveItemUIQuery())
+//         render_hud_ui(); // hud ui
+// #endif
 }
 
 void R_dsgraph_structure::render_hud_ui()
@@ -272,22 +272,22 @@ void R_dsgraph_structure::render_hud_ui()
 
     hud_transform_helper helper{ cmd_list };
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     // Targets, use accumulator for temporary storage
     const ref_rt rt_null;
     cmd_list.set_RT(0, 1);
     cmd_list.set_RT(0, 2);
     auto zb = RImplementation.Target->rt_Base_Depth;
 
-#if (RENDER == R_R3) || (RENDER == R_R4) || (RENDER==R_GL)
+// #if (RENDER == R_R3) || (RENDER == R_R4) || (RENDER==R_GL)
     if (RImplementation.o.msaa)
         zb = RImplementation.Target->rt_MSAADepth;
-#endif
+// #endif
 
     RImplementation.Target->u_setrt(cmd_list,
         RImplementation.o.albedo_wo ? RImplementation.Target->rt_Accumulator : RImplementation.Target->rt_Color,
         rt_null, rt_null, zb);
-#endif // RENDER!=R_R1
+// #endif // RENDER!=R_R1
 
     levelHud->RenderActiveItemUI();
 }
@@ -312,7 +312,7 @@ void R_dsgraph_structure::render_sorted()
 // strict-sorted render
 void R_dsgraph_structure::render_emissive()
 {
-#if RENDER != R_R1
+// #if RENDER != R_R1
     ZoneScoped;
     PIX_EVENT_CTX(cmd_list, dsgraph_render_emissive);
 
@@ -323,19 +323,19 @@ void R_dsgraph_structure::render_emissive()
         hud_transform_helper helper{ cmd_list };
         sort_front_to_back_render_and_clean(context_id, mapHUDEmissive);
     }
-#endif
+// #endif
 }
 
 //////////////////////////////////////////////////////////////////////////
 // strict-sorted render
 void R_dsgraph_structure::render_wmarks()
 {
-#if RENDER != R_R1
+// #if RENDER != R_R1
     ZoneScoped;
     PIX_EVENT(dsgraph_render_wmarks);
 
     sort_front_to_back_render_and_clean(context_id, mapWmark);
-#endif
+// #endif
 }
 
 //////////////////////////////////////////////////////////////////////////

@@ -252,21 +252,37 @@ void CPHCapture::Release()
 #include "PHElement.h"
 void CPHCapture::Deactivate()
 {
+    /*
     Release();
+
     if (m_taget_element)
     {
         VERIFY(dynamic_cast<CPHElement*>(m_taget_element));
-
         m_taget_element->Enable();
     }
-    // if(m_taget_object&&m_taget_element&&!m_taget_object->getDestroy()&&m_taget_object->m_pPhysicsShell&&m_taget_object->m_pPhysicsShell->isActive())
-    //{
-    //	m_taget_element->set_ObjectContactCallback(0);
 
-    //}
     if (m_character)
         m_character->SetObjectContactCallback(0);
+    */
+
+    // Clean up physical dependencies only if
+    // capture initialization was completed.
+    if (CPHUpdateObject::IsActive())
+    {
+        Release();
+
+        if (m_taget_element)
+        {
+            VERIFY(dynamic_cast<CPHElement*>(m_taget_element));
+            m_taget_element->Enable();
+        }
+
+        if (m_character)
+            m_character->SetObjectContactCallback(0);
+    }
+
     CPHUpdateObject::Deactivate();
+
     e_state = cstFree;
     m_character = NULL;
     m_taget_object = NULL;

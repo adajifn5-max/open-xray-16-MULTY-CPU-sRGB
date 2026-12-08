@@ -25,7 +25,7 @@ void CGammaControl::GenLUT(u16* r, u16* g, u16* b, u16 count) const
     }
 }
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 void CGammaControl::GenLUT(const DXGI_GAMMA_CONTROL_CAPABILITIES& GC, DXGI_GAMMA_CONTROL& G) const
 {
     constexpr DXGI_RGB Offset = { 0, 0, 0 };
@@ -54,11 +54,11 @@ void CGammaControl::GenLUT(const DXGI_GAMMA_CONTROL_CAPABILITIES& GC, DXGI_GAMMA
         clamp(G.GammaCurve[i].Blue, GC.MinConvertedValue, GC.MaxConvertedValue);
     }
 }
-#endif
+// #endif
 
 void CGammaControl::Update() const
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     if (HW.pDevice)
     {
         DXGI_GAMMA_CONTROL_CAPABILITIES GC;
@@ -81,7 +81,7 @@ void CGammaControl::Update() const
         if (SUCCEEDED(hr))
             return;
     }
-#endif
+// #endif
     u16 red[256], green[256], blue[256];
     GenLUT(red, green, blue, 256);
     SDL_SetWindowGammaRamp(Device.m_sdlWnd, red, green, blue);

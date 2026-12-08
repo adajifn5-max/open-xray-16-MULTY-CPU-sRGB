@@ -125,11 +125,11 @@ void CScriptProfiler::StartHookMode()
  */
 void CScriptProfiler::StartSamplingMode(u32 sampling_interval)
 {
-#if !XRAY_USE_LUAJIT
-    (void)sampling_interval;
-    Msg("[P] Cannot start scripts sampling profiler without LuaJIT");
-    return;
-#else
+//#if !XRAY_USE_LUAJIT
+//    (void)sampling_interval;
+//    Msg("[P] Cannot start scripts sampling profiler without LuaJIT");
+//    return;
+//#else
     if (m_active)
     {
         Msg("[P] Tried to start already active profiler, operation ignored");
@@ -156,7 +156,7 @@ void CScriptProfiler::StartSamplingMode(u32 sampling_interval)
     m_sampling_profile_interval = sampling_interval;
     m_profiler_type = CScriptProfilerType::Sampling;
     m_active = true;
-#endif
+//#endif
 }
 
 /*
@@ -183,10 +183,10 @@ void CScriptProfiler::Stop()
     case CScriptProfilerType::Sampling:
     {
         Msg("[P] Stopping scripts sampling profiler");
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
         // Detach profiler from luajit, stop operation will be ignore anyway if it is stopped/captured by another VM.
         LuaJitProfilerStop(lua());
-#endif
+//#endif
         break;
     }
     default:
@@ -512,11 +512,11 @@ void CScriptProfiler::OnDispose(lua_State* L)
     if (m_active && m_profiler_type == CScriptProfilerType::Sampling)
     {
         Msg("[P] Disposing sampling profiler dependencies");
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
         LuaJitProfilerStop(L);
-#else
-        (void)L;
-#endif
+//#else
+//        (void)L;
+//#endif
     }
 }
 
@@ -547,7 +547,7 @@ void CScriptProfiler::OnReinit(lua_State* L)
         return;
     case CScriptProfilerType::Sampling:
     {
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
         if (!LuaIsJitProfilerDefined())
         {
             Msg("[P] Cannot start scripts sampling profiler on reinit, jit.profiler module is not defined");
@@ -556,10 +556,10 @@ void CScriptProfiler::OnReinit(lua_State* L)
 
         Msg("[P] Re-init scripts sampling profiler - attach handler, interval: %d", m_sampling_profile_interval);
         LuaJitSamplingProfilerAttach(this, m_sampling_profile_interval);
-#else
-        (void)L;
-        Msg("[P] Cannot re-init scripts sampling profiler without LuaJIT");
-#endif
+//#else
+//        (void)L;
+//        Msg("[P] Cannot re-init scripts sampling profiler without LuaJIT");
+//#endif
 
         return;
     }
@@ -661,17 +661,17 @@ int CScriptProfiler::LuaMemoryUsed(lua_State* L)
  */
 bool CScriptProfiler::LuaIsJitProfilerDefined()
 {
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
     // Safest and least invasive way to check it.
     // Other methods affect lua stack and may add interfere with VS extensions / other hooks / error callbacks.
     // We assume that we do not load JIT libs only if nojit parameter is provided.
     return !strstr(Core.Params, CScriptEngine::ARGUMENT_ENGINE_NOJIT);
-#else
-    return false;
-#endif
+//#else
+   // return false;
+//#endif
 }
 
-#if XRAY_USE_LUAJIT
+//#if XRAY_USE_LUAJIT
 /*
  * Attach sampling profiling hooks.
  * With provided period report samples and store information in profiler for further reporting.
@@ -773,7 +773,7 @@ std::pair<cpcstr, size_t> CScriptProfiler::LuaJitProfilerDump(lua_State* L, cpcs
 
     return { dump, length };
 }
-#endif
+//#endif
 
 /*
  * @returns pair with debug information and status of debug information (whether was able to get info from stack)

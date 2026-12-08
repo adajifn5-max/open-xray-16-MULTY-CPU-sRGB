@@ -446,14 +446,14 @@ void render_sun_old::render_sun()
         bool bNormal = !dsgraph.mapNormalPasses[0][0].empty() || !dsgraph.mapMatrixPasses[0][0].empty();
         bool bSpecial = !dsgraph.mapNormalPasses[1][0].empty() || !dsgraph.mapMatrixPasses[1][0].empty() ||
             !dsgraph.mapSorted.empty();
-        #if defined(USE_DX11)
+//         #if defined(USE_DX11)
         // Foliage LOD can remove the final caster. Never reuse its old depth.
         if (!bNormal && !bSpecial)
         {
             RImplementation.Target->phase_smap_direct(dsgraph.cmd_list, sun, SE_SUN_FAR);
             sun->X.D[SE_SUN_FAR].transluent = FALSE;
         }
-        #endif
+//         #endif
         if (bNormal || bSpecial)
         {
             RImplementation.Target->phase_smap_direct(dsgraph.cmd_list, sun, SE_SUN_FAR);
@@ -678,14 +678,14 @@ void render_sun_old::render_sun_near()
         bool bNormal = !dsgraph.mapNormalPasses[0][0].empty() || !dsgraph.mapMatrixPasses[0][0].empty();
         bool bSpecial = !dsgraph.mapNormalPasses[1][0].empty() || !dsgraph.mapMatrixPasses[1][0].empty() ||
             !dsgraph.mapSorted.empty();
-        #if defined(USE_DX11)
+//         #if defined(USE_DX11)
         // Foliage LOD can remove the final caster. Never reuse its old depth.
         if (!bNormal && !bSpecial)
         {
             RImplementation.Target->phase_smap_direct(dsgraph.cmd_list, sun, SE_SUN_NEAR);
             sun->X.D[SE_SUN_NEAR].transluent = FALSE;
         }
-        #endif
+//         #endif
         if (bNormal || bSpecial)
         {
             RImplementation.Target->phase_smap_direct(dsgraph.cmd_list, sun, SE_SUN_NEAR);

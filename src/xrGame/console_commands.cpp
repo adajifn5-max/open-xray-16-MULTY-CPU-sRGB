@@ -1233,24 +1233,24 @@ public:
     }
 };
 
-class CCC_Net_CL_InputUpdateRate : public CCC_Integer
-{
-protected:
-    int* value_blin;
+// class CCC_Net_CL_InputUpdateRate : public CCC_Integer
+// {
+// protected:
+//     int* value_blin;
 
-public:
-    CCC_Net_CL_InputUpdateRate(LPCSTR N, int* V, int _min = 0, int _max = 999)
-        : CCC_Integer(N, V, _min, _max), value_blin(V){};
+// public:
+//     CCC_Net_CL_InputUpdateRate(LPCSTR N, int* V, int _min = 0, int _max = 999)
+//         : CCC_Integer(N, V, _min, _max), value_blin(V){};
 
-    virtual void Execute(LPCSTR args)
-    {
-        CCC_Integer::Execute(args);
-        if ((*value_blin > 0) && g_pGameLevel)
-        {
-            g_dwInputUpdateDelta = 1000 / (*value_blin);
-        };
-    }
-};
+//     virtual void Execute(LPCSTR args)
+//     {
+//         CCC_Integer::Execute(args);
+//         if ((*value_blin > 0) && g_pGameLevel)
+//         {
+//             g_dwInputUpdateDelta = 1000 / (*value_blin);
+//         };
+//     }
+// };
 
 #ifdef DEBUG
 
@@ -2221,17 +2221,17 @@ public:
     }
 };
 
-class CCC_Net_SV_GuaranteedPacketMode : public CCC_Integer
-{
-protected:
-    int* value_blin;
+// class CCC_Net_SV_GuaranteedPacketMode : public CCC_Integer
+// {
+// protected:
+//     int* value_blin;
 
-public:
-    CCC_Net_SV_GuaranteedPacketMode(LPCSTR N, int* V, int _min = 0, int _max = 2)
-        : CCC_Integer(N, V, _min, _max), value_blin(V){};
+// public:
+//     CCC_Net_SV_GuaranteedPacketMode(LPCSTR N, int* V, int _min = 0, int _max = 2)
+//         : CCC_Integer(N, V, _min, _max), value_blin(V){};
 
-    virtual void Execute(LPCSTR args) { CCC_Integer::Execute(args); }
-};
+//     virtual void Execute(LPCSTR args) { CCC_Integer::Execute(args); }
+// };
 #ifdef DEBUG
 void DBG_CashedClear();
 class CCC_DBGDrawCashedClear : public IConsole_Command

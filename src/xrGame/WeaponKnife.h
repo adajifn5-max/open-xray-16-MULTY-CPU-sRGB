@@ -110,7 +110,7 @@ private:
     u32 m_perv_hits_count;
 
     void MakeShot(Fvector const& pos, Fvector const& dir, float const k_hit = 1.0f);
-    void GetVictimPos(CEntityAlive* victim, Fvector& pos_dest);
+    // void GetVictimPos(CEntityAlive* victim, Fvector& pos_dest);
     u32 SelectHitsToShot(shot_targets_t& dst_dirs, Fvector const& f_pos);
     bool SelectBestHitVictim(
         Fvector const& f_pos, Fmatrix& parent_xform_dest, Fvector& fendpos_dest, Fsphere& query_sphere);

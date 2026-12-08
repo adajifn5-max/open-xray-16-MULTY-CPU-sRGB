@@ -144,7 +144,7 @@ void CRenderTarget::accum_point(CBackend& cmd_list, light* L)
             }
             else // checked Holger
             {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Element(shader_msaa[i]->E[_id]);
@@ -154,11 +154,11 @@ void CRenderTarget::accum_point(CBackend& cmd_list, light* L)
                     draw_volume(cmd_list, L);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
             }
             cmd_list.set_Stencil(TRUE, D3DCMP_EQUAL, dwLightMarkerID, 0xff, 0x00);
         }
@@ -198,7 +198,7 @@ void CRenderTarget::accum_point(CBackend& cmd_list, light* L)
             }
             else // checked Holger
             {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Element(s_accum_mask_msaa[i]->E[SE_MASK_ACCUM_VOL]);
@@ -208,11 +208,11 @@ void CRenderTarget::accum_point(CBackend& cmd_list, light* L)
                     draw_volume(cmd_list, L);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
             }
             cmd_list.set_Stencil(TRUE, D3DCMP_LESSEQUAL, dwLightMarkerID, 0xff, 0x00);
         }

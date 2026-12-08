@@ -29,7 +29,8 @@ bool CScriptPropertyEvaluatorWrapper::evaluate()
     {
         return (luabind::call_member<bool>(this, "evaluate"));
     }
-#if defined(DEBUG) && !defined(LUABIND_NO_EXCEPTIONS)
+// #if defined(DEBUG) && !defined(LUABIND_NO_EXCEPTIONS)
+#if defined(DEBUG)
     catch (const luabind::cast_failed& exception)
     {
 #ifdef LOG_ACTION

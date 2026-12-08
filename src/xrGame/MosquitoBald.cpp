@@ -84,12 +84,19 @@ void CMosquitoBald::UpdateSecondaryHit()
     {
         if (!(*it).object->getDestroy())
         {
-            CPhysicsShellHolder* pGameObject = smart_cast<CPhysicsShellHolder*>((&(*it))->object);
-            if (!pGameObject)
-                return;
+            CPhysicsShellHolder* pGameObject =
+    smart_cast<CPhysicsShellHolder*>(it->object);
+            // if (!pGameObject)
+//     return;
 
-            if ((&(*it))->zone_ignore)
-                return;
+if (!pGameObject)
+    continue;
+
+            // if ((&(*it))->zone_ignore)
+//     return;
+
+if (it->zone_ignore)
+    continue;
             Fvector P;
             XFORM().transform_tiny(P, GetCForm()->getSphere().P);
 

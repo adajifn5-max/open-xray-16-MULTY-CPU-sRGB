@@ -9,7 +9,7 @@ class CSimpleDetector : public CCustomDetector
 
 public:
     CSimpleDetector();
-
+    void on_b_hud_detach() override;
 protected:
     void Scan() override;
     void CreateUI() override;

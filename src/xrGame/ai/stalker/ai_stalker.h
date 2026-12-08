@@ -691,8 +691,8 @@ public:
     IC void can_throw_grenades(const bool& value);
 
 private:
-    bool throw_check_error(
-        float low, float high, const Fvector& start, const Fvector& velocity, const Fvector& gravity);
+    // bool throw_check_error(
+        // float low, float high, const Fvector& start, const Fvector& velocity, const Fvector& gravity);
     void check_throw_trajectory(const float& throw_time);
     void throw_target_impl(const Fvector& position, IGameObject* throw_ignore_object);
     void compute_throw_miss(u32 const vertex_id);

@@ -42,7 +42,7 @@ constexpr cpcstr short_direction(FocusDirection direction)
     case FocusDirection::LowerLeft:  return "LL";
     case FocusDirection::LowerRight: return "LR";
     }
-    XR_ASSUME(false);
+   // XR_ASSUME(false);
     return "";
 }
 

@@ -59,6 +59,7 @@ public:
         CPhysicsShellHolder* obj, float strength, float height, u32 max_time_keep, bool rot = true);
     virtual void clear();
     virtual void clear_notrelevant();
+    void cancel();
     virtual CTelekineticObject* alloc_tele_object()
     {
         return static_cast<CTelekineticObject*>(xr_new<CTeleWhirlwindObject>());

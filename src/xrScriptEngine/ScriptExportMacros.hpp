@@ -44,9 +44,9 @@
     .def(#c, (d(a::*)(e))(&a::c), (d(*)(b*, f))(&b::c##_static))
 
 #ifdef DEBUG
-#ifdef LUABIND_NO_EXCEPTIONS
-#define CAST_FAILED(v_func_name, ret_type)
-#else
+// #ifdef LUABIND_NO_EXCEPTIONS
+// #define CAST_FAILED(v_func_name, ret_type)
+// #else
 #define CAST_FAILED(v_func_name, ret_type)                                                                \
     catch (const luabind::cast_failed& exception)                                                                \
     {                                                                                                     \
@@ -54,7 +54,7 @@
             "SCRIPT RUNTIME ERROR : luabind::cast_failed in function %s (%s)!", #v_func_name, #ret_type); \
         return ((ret_type)(0));                                                                           \
     }
-#endif
+// #endif
 #else
 #define CAST_FAILED(v_func_name, ret_type)
 #endif

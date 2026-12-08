@@ -52,7 +52,7 @@ class XRPHYSICS_API CPHCall
 {
     CPHAction* m_action;
     CPHCondition* m_condition;
-
+        bool m_cancelled = false;
 public:
     CPHCall(CPHCondition* condition, CPHAction* action);
     ~CPHCall();
@@ -60,6 +60,8 @@ public:
     bool obsolete();
     bool equal(CPHReqComparerV* cmp_condition, CPHReqComparerV* cmp_action);
     bool is_any(CPHReqComparerV* v);
+        void cancel() { m_cancelled = true; }
+    bool cancelled() const { return m_cancelled; }
 #ifdef DEBUG
     const CPHAction* action() const { return m_action; }
     const CPHCondition* condition() const { return m_condition; }
@@ -74,7 +76,7 @@ class XRPHYSICS_API CPHCommander
     Lock                             lock;
     PHCALL_STORAGE                   m_calls;
     xr_unordered_map<CPHCall*, bool> m_callsUpdateDeferred;
-
+        bool m_updating = false;
 public:
     ~CPHCommander();
 
@@ -100,4 +102,5 @@ public:
 
 private:
     void UpdateDeferred();
+    void PurgeCancelled();
 };

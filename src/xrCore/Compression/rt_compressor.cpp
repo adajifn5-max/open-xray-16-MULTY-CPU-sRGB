@@ -8,7 +8,12 @@
 
 thread_local HEAP_ALLOC(rtc_wrkmem, LZO1X_1_MEM_COMPRESS);
 
-void rtc_initialize() { VERIFY(lzo_init() == LZO_E_OK); }
+//void rtc_initialize() { VERIFY(lzo_init() == LZO_E_OK); }
+void rtc_initialize()
+{
+    if (lzo_init() != LZO_E_OK)
+        xrDebug::DoExit("LZO initialization failed");
+}
 u32 rtc_csize(u32 in)
 {
     VERIFY(in);

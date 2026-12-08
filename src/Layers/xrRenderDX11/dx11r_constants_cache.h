@@ -38,7 +38,7 @@ public:
         {
             set<BT_GeometryBuffer>(C, C->gs, std::forward<Args>(args)...);
         } //  a_vertex.b_dirty=TRUE;		}
-#ifdef USE_DX11
+// #ifdef USE_DX11
         if (C->destination & RC_dest_hull)
         {
             set<BT_HullBuffer>(C, C->hs, std::forward<Args>(args)...);
@@ -51,7 +51,7 @@ public:
         {
             set<BT_ComputeBuffer>(C, C->cs, std::forward<Args>(args)...);
         } //  a_vertex.b_dirty=TRUE;		}
-#endif
+// #endif
     }
 
     // scalars, non-array versions
@@ -78,7 +78,7 @@ public:
         {
             seta<BT_GeometryBuffer>(C, C->gs, e, std::forward<Args>(args)...);
         } //  a_vertex.b_dirty=TRUE;	}
-#ifdef USE_DX11
+// #ifdef USE_DX11
         if (C->destination & RC_dest_hull)
         {
             seta<BT_HullBuffer>(C, C->hs, e, std::forward<Args>(args)...);
@@ -91,7 +91,7 @@ public:
         {
             seta<BT_ComputeBuffer>(C, C->cs, e, std::forward<Args>(args)...);
         } //  a_vertex.b_dirty=TRUE;		}
-#endif
+// #endif
     }
 
     // scalars, array versions

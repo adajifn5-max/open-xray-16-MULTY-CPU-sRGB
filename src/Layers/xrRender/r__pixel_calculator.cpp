@@ -3,9 +3,9 @@
 #include "r__pixel_calculator.h"
 #include "Layers/xrRender/FBasicVisual.h"
 
-#if defined(USE_DX11)// XXX: support pixel calculator on OpenGL
+// #if defined(USE_DX11)// XXX: support pixel calculator on OpenGL
 #   include <DirectXMath.h>
-#endif
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -17,11 +17,11 @@ void r_pixel_calculator::begin()
     zb.create("$user$pixel_calculator_zb", rt_dimensions, rt_dimensions, HW.Caps.fDepth, 1, { CRT::CreateSurface });
 
     RCache.set_RT(rt->pRT);
-#ifdef USE_DX11
+// #ifdef USE_DX11
     RCache.set_ZB(zb->pZRT[RCache.context_id]);
-#elif defined(USE_OGL)
-    RCache.set_ZB(zb->pRT);
-#endif
+// #elif defined(USE_OGL)
+//     RCache.set_ZB(zb->pRT);
+// #endif
 
     R_ASSERT(Device.RenderBegin());
 }
@@ -37,15 +37,15 @@ void r_pixel_calculator::end()
     rt = nullptr;
 }
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 // +X, -X, +Y, -Y, +Z, -Z
 extern Fvector cmNorm[6];
 extern Fvector cmDir [6];
-#endif
+// #endif
 
 r_aabb_ssa r_pixel_calculator::calculate(dxRender_Visual* V)
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     using namespace DirectX;
 
     r_aabb_ssa result = {0};
@@ -94,12 +94,12 @@ r_aabb_ssa r_pixel_calculator::calculate(dxRender_Visual* V)
     }
 
     return result;
-#elif defined(USE_OGL)
-    VERIFY(!"Not implemented!");
-    return {};
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     VERIFY(!"Not implemented!");
+//     return {};
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 }
 
 void r_pixel_calculator::run()

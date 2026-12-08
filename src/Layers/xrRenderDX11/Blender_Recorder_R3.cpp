@@ -154,7 +154,7 @@ u32 CBlender_Compile::r_dx11Sampler(LPCSTR ResourceName)
     }
 
     //	Use	D3DTADDRESS_WRAP,	D3DTEXF_LINEAR,			D3DTEXF_LINEAR,	D3DTEXF_LINEAR
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
     else if (0 == xr_strcmp(ResourceName, "smp_ibl"))
     {
         i_Address(stage, D3DTADDRESS_CLAMP);
@@ -168,7 +168,7 @@ u32 CBlender_Compile::r_dx11Sampler(LPCSTR ResourceName)
 
         i_dx11FilterAnizo(stage, FALSE);
     }
-#endif
+// #endif
     else if (0 == xr_strcmp(ResourceName, "smp_linear"))
     {
         i_Address(stage, D3DTADDRESS_WRAP);
@@ -245,11 +245,11 @@ void CBlender_Compile::r_Pass(LPCSTR _vs, LPCSTR _gs, LPCSTR _ps, bool bFog, BOO
     dest.ps = ps;
     dest.vs = vs;
     dest.gs = gs;
-#ifdef USE_DX11
+// #ifdef USE_DX11
     dest.hs = RImplementation.Resources->_CreateHS("null");
     dest.ds = RImplementation.Resources->_CreateDS("null");
     dest.cs = RImplementation.Resources->_CreateCS("null");
-#endif
+// #endif
     ctable.merge(&ps->constants);
     ctable.merge(&vs->constants);
     ctable.merge(&gs->constants);
@@ -262,7 +262,7 @@ void CBlender_Compile::r_Pass(LPCSTR _vs, LPCSTR _gs, LPCSTR _ps, bool bFog, BOO
     }
 }
 
-#ifdef USE_DX11
+// #ifdef USE_DX11
 void CBlender_Compile::r_TessPass(LPCSTR vs, LPCSTR hs, LPCSTR ds, LPCSTR gs, LPCSTR ps, bool bFog, BOOL bZtest,
     BOOL bZwrite, BOOL bABlend, D3DBLEND abSRC, D3DBLEND abDST, BOOL aTest, u32 aRef)
 {
@@ -281,5 +281,5 @@ void CBlender_Compile::r_ComputePass(LPCSTR cs)
 
     ctable.merge(&dest.cs->constants);
 }
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

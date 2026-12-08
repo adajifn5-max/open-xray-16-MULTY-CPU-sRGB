@@ -58,7 +58,11 @@ private:
 
     CPHMesh Mesh;
     PH_OBJECT_STORAGE m_objects;
-    PH_OBJECT_STORAGE m_freezed_objects;
+    // PH_OBJECT_STORAGE m_freezed_objects;
+    PH_OBJECT_STORAGE m_freezed_objects; // frozen by the world
+    PH_OBJECT_STORAGE m_individually_freezed_objects;
+    V_PH_WORLD_STATE* m_velocity_state_capture = nullptr;
+    u32 m_step_start_time = 0;
     PH_OBJECT_STORAGE m_recently_disabled_objects;
     PH_UPDATE_OBJECT_STORAGE m_update_objects;
     PH_UPDATE_OBJECT_STORAGE m_freezed_update_objects;
@@ -111,13 +115,20 @@ public:
     IC float FrameTime(bool frame_mark) { return b_frame_mark == frame_mark ? m_frame_time : m_previous_frame_time; }
     void FrameStep(dReal step = 0.025f);
     void Step();
+    void StepLocal() override;
     void StepTouch();
     void CutVelocity(float l_limit, float a_limit);
     void GetState(V_PH_WORLD_STATE& state);
+    void AppendState(V_PH_WORLD_STATE& state);
+    V_PH_WORLD_STATE* ExchangeVelocityStateCapture(V_PH_WORLD_STATE* state);
+    void CaptureVelocityCandidate(CPHObject* object, V_PH_WORLD_STATE& candidate);
+    void CommitVelocityCandidate(const V_PH_WORLD_STATE& candidate);
     void Freeze();
     void UnFreeze();
     void AddFreezedObject(CPHObject* obj);
     void RemoveFreezedObject(PH_OBJECT_I i);
+    void MarkIndividuallyFrozen(CPHObject* object);
+    void WakeUpdateObject(CPHUpdateObject* object);
     bool IsFreezed();
     IC bool Processing() { return b_processing; }
     u32 CalcNumSteps(u32 dTime);
@@ -152,6 +163,7 @@ public:
     virtual void DumpStatistics(class IGameFont& font, class IPerformanceAlert* alert) override;
 
 private:
+    void StepInternal(bool localStep);
     void StepNumIterations(int num_it);
     void set_step_time_callback(PhysicsStepTimeCallback* cb) { physics_step_time_callback = cb; }
 

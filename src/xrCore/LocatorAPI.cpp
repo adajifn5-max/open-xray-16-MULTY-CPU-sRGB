@@ -31,11 +31,11 @@ const u32 BIG_FILE_READER_WINDOW_SIZE = 1024 * 1024;
 
 xr_unique_ptr<CLocatorAPI> xr_FS;
 
-#ifdef _EDITOR
-static constexpr pcstr FSLTX = "fs.ltx"
-#else
+//#ifdef _EDITOR
+//static constexpr pcstr FSLTX = "fs.ltx"
+//#else
 static constexpr pcstr FSLTX = "fsgame.ltx";
-#endif
+//#endif
 
 struct _open_file
 {
@@ -636,7 +636,7 @@ void CLocatorAPI::ProcessOne(pcstr path, const _finddata_t& entry)
             return;
         if (0 == xr_strcmp(entry.name, ".."))
             return;
-        if (path[xr_strlen(path) - 1] != _DELIMITER || path[xr_strlen(path) - 1] != '/')
+      //  if (path[xr_strlen(path) - 1] != _DELIMITER || path[xr_strlen(path) - 1] != '/')
             xr_strcat(N, DELIMITER);
         Register(N, VFS_STANDARD_FILE, 0, 0, entry.size, entry.size, (u32)entry.time_write);
         Recurse(N);
@@ -1796,10 +1796,10 @@ IWriter* CLocatorAPI::w_open(pcstr path, pcstr _fname)
     if (path && path[0])
         update_path(fname, path, fname);
     CFileWriter* W = xr_new<CFileWriter>(fname, false);
-#ifdef _EDITOR
-    if (!W->valid())
-        xr_delete(W);
-#endif
+//#ifdef _EDITOR
+//    if (!W->valid())
+//        xr_delete(W);
+//#endif
     return W;
 }
 
@@ -1812,10 +1812,10 @@ IWriter* CLocatorAPI::w_open_ex(pcstr path, pcstr _fname)
     if (path && path[0])
         update_path(fname, path, fname);
     CFileWriter* W = xr_new<CFileWriter>(fname, true);
-#ifdef _EDITOR
-    if (!W->valid())
-        xr_delete(W);
-#endif
+//#ifdef _EDITOR
+//    if (!W->valid())
+//        xr_delete(W);
+//#endif
     return W;
 }
 

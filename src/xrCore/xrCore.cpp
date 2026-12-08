@@ -232,15 +232,15 @@ void xrCore::Initialize(pcstr _ApplicationName, pcstr commandLine, bool init_fs,
 #   error Select or add implementation for your platform
 #endif
 
-#ifdef _EDITOR
-        // working path
-        if (strstr(Params, "-wf"))
-        {
-            string_path c_name;
-            sscanf(strstr(Core.Params, "-wf ") + 4, "%[^ ] ", c_name);
-            SetCurrentDirectory(c_name);
-        }
-#endif
+//#ifdef _EDITOR
+//        // working path
+//        if (strstr(Params, "-wf"))
+//        {
+//            string_path c_name;
+//            sscanf(strstr(Core.Params, "-wf ") + 4, "%[^ ] ", c_name);
+//            SetCurrentDirectory(c_name);
+//        }
+//#endif
 
 #if defined(XR_PLATFORM_WINDOWS)
         GetCurrentDirectory(sizeof(WorkingPath), WorkingPath);
@@ -331,9 +331,9 @@ void xrCore::Initialize(pcstr _ApplicationName, pcstr commandLine, bool init_fs,
         else
             flags &= ~CLocatorAPI::flCacheFiles;
 #endif // DEBUG
-#ifdef _EDITOR // for EDITORS - no cache
-        flags &= ~CLocatorAPI::flCacheFiles;
-#endif // _EDITOR
+//#ifdef _EDITOR // for EDITORS - no cache
+//        flags &= ~CLocatorAPI::flCacheFiles;
+//#endif // _EDITOR
 
 // TODO Add proper check for CMake Windows build
 #if !defined(XR_PLATFORM_WINDOWS)
@@ -341,12 +341,12 @@ void xrCore::Initialize(pcstr _ApplicationName, pcstr commandLine, bool init_fs,
             flags |= CLocatorAPI::flScanAppRoot;
 #endif
 
-#ifndef _EDITOR
-#ifndef ELocatorAPIH
-        if (strstr(Params, "-file_activity") != nullptr)
-            flags |= CLocatorAPI::flDumpFileActivity;
-#endif
-#endif
+//#ifndef _EDITOR
+//#ifndef ELocatorAPIH
+       if (strstr(Params, "-file_activity") != nullptr)
+           flags |= CLocatorAPI::flDumpFileActivity;
+//#endif
+//#endif
         FS._initialize(flags, nullptr, fs_fname);
         EFS._initialize();
     }

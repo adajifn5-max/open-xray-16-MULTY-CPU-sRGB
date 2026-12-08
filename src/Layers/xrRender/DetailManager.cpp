@@ -34,8 +34,8 @@
 
 namespace xray::render::RENDER_NAMESPACE
 {
-const float dbgOffset = 0.f;
-const int dbgItems = 128;
+// const float dbgOffset = 0.f;
+// const int dbgItems = 128;
 
 //--------------------------------------------------- Decompression
 static int magic4x4[4][4] = {{0, 14, 3, 13}, {11, 5, 8, 6}, {12, 2, 15, 1}, {7, 9, 4, 10}};

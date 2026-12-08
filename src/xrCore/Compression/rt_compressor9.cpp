@@ -22,7 +22,9 @@ void rtc9_initialize()
     if (initialized)
         return;
 
-    VERIFY(lzo_init() == LZO_E_OK);
+ //   VERIFY(lzo_init() == LZO_E_OK);
+    if (lzo_init() != LZO_E_OK)
+    xrDebug::DoExit("LZO9 initialization failed");
 
     string_path file_name;
 

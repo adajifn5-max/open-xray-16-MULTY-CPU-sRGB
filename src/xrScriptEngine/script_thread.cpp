@@ -67,14 +67,14 @@ CScriptThread::CScriptThread(CScriptEngine* scriptEngine, LPCSTR caNamespaceName
         }
         m_virtual_machine = lua_newthread(engineLua);
         VERIFY2(lua(), "Cannot create new Lua thread");
-#if !defined(USE_LUA_STUDIO) && defined(DEBUG)
-#ifdef USE_DEBUGGER
-        if (scriptEngine.debugger() && scriptEngine.debugger()->Active())
-            lua_sethook(lua(), CDbgLuaHelper::hookLua, LUA_MASKLINE | LUA_MASKCALL | LUA_MASKRET, 0);
-        else
-#endif
-            lua_sethook(lua(), CScriptEngine::lua_hook_call, LUA_MASKLINE | LUA_MASKCALL | LUA_MASKRET, 0);
-#endif
+// #if !defined(USE_LUA_STUDIO) && defined(DEBUG)
+// #ifdef USE_DEBUGGER
+        // if (scriptEngine.debugger() && scriptEngine.debugger()->Active())
+            // lua_sethook(lua(), CDbgLuaHelper::hookLua, LUA_MASKLINE | LUA_MASKCALL | LUA_MASKRET, 0);
+        // else
+// #endif
+            // lua_sethook(lua(), CScriptEngine::lua_hook_call, LUA_MASKLINE | LUA_MASKCALL | LUA_MASKRET, 0);
+// #endif
         if (!do_string)
             xr_sprintf(S, "%s.main()", caNamespaceName);
         else

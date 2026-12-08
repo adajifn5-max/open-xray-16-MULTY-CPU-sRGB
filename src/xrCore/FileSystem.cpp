@@ -226,11 +226,11 @@ bool EFS_Utils::GetSaveName(pcstr initial, string_path& buffer, pcstr offset, in
     string1024 flt;
 
     pcstr def_ext = P.m_DefExt;
-    if (false) //&& dwWindowsMajorVersion == 6 )
-    {
-        if (strstr(P.m_DefExt, "*."))
-            def_ext = strstr(P.m_DefExt, "*.") + 2;
-    }
+    // if (false) //&& dwWindowsMajorVersion == 6 )
+    // {
+        // if (strstr(P.m_DefExt, "*."))
+            // def_ext = strstr(P.m_DefExt, "*.") + 2;
+    // }
 
     MakeFilter(flt, P.m_FilterCaption ? P.m_FilterCaption : "", def_ext);
     OPENFILENAME ofn;

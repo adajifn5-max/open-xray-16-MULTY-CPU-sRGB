@@ -397,7 +397,16 @@ bool CCustomZone::net_Spawn(CSE_Abstract* DC)
 
     setEnabled(TRUE);
 
+    // PlayIdleParticles();
+
+if (IsEnabled())
+{
     PlayIdleParticles();
+}
+else
+{
+    o_switch_2_slow();
+}
 
     m_iPreviousStateTime = m_iStateTime = 0;
 
@@ -1253,8 +1262,11 @@ bool CCustomZone::Disable()
         if (!pObject)
             continue;
 
-        StopObjectIdleParticles(pObject);
+        // StopObjectIdleParticles(pObject);
+exit_Zone(*it);
     }
+    m_ObjectInfoMap.clear();
+feel_touch.clear();
     StopIdleParticles();
     if (m_actor_effector)
         m_actor_effector->Stop();

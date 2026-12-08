@@ -43,31 +43,31 @@ void CRenderTarget::enable_dbt_bounds(light* L)
 }
 
 // nv-DBT
-#ifdef USE_DX9
-bool CRenderTarget::u_DBT_enable(float zMin, float zMax)
-{
-    if (!RImplementation.o.nvdbt)
-        return FALSE;
-    if (!ps_r2_ls_flags.test(R2FLAG_USE_NVDBT))
-        return FALSE;
+// #ifdef USE_DX9
+// bool CRenderTarget::u_DBT_enable(float zMin, float zMax)
+// {
+//     if (!RImplementation.o.nvdbt)
+//         return FALSE;
+//     if (!ps_r2_ls_flags.test(R2FLAG_USE_NVDBT))
+//         return FALSE;
 
-    // enable cheat
-    HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_X, MAKEFOURCC('N', 'V', 'D', 'B'));
-    HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_Z, *(u32*)&zMin);
-    HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_W, *(u32*)&zMax);
+//     // enable cheat
+//     HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_X, MAKEFOURCC('N', 'V', 'D', 'B'));
+//     HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_Z, *(u32*)&zMin);
+//     HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_W, *(u32*)&zMax);
 
-    return TRUE;
-}
+//     return TRUE;
+// }
 
-void CRenderTarget::u_DBT_disable()
-{
-    if (RImplementation.o.nvdbt && ps_r2_ls_flags.test(R2FLAG_USE_NVDBT))
-        HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_X, 0);
-}
-#else // TODO: DX11: Check if DX11 supports this feature
+// void CRenderTarget::u_DBT_disable()
+// {
+//     if (RImplementation.o.nvdbt && ps_r2_ls_flags.test(R2FLAG_USE_NVDBT))
+//         HW.pDevice->SetRenderState(D3DRS_ADAPTIVETESS_X, 0);
+// }
+// #else // TODO: DX11: Check if DX11 supports this feature
 bool CRenderTarget::u_DBT_enable(float /*zMin*/, float /*zMax*/) { return false; }
 void CRenderTarget::u_DBT_disable() { }
-#endif // USE_DX9
+// #endif // USE_DX9
 
 bool CRenderTarget::enable_scissor(light* L) // true if intersects near plane
 {

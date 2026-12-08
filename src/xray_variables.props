@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="UserMacros">
+    <xrSourceDir>$(MSBuildThisFileDirectory)</xrSourceDir>
     <xrPlatform Condition="'$(Platform)'=='Win32'">x86</xrPlatform>
     <xrPlatform Condition="'$(Platform)'=='x86'">x86</xrPlatform>
     <xrPlatform Condition="'$(Platform)'=='x64'">x64</xrPlatform>
     <xrPlatform Condition="'$(xrPlatform)'==''">$(Platform)</xrPlatform>
 
-    <xrBinRootDir>$(SolutionDir)..\bin\</xrBinRootDir>
-    <xrLibRootDir>$(SolutionDir)..\build\lib\</xrLibRootDir>
+    <!-- <xrBinRootDir>$(SolutionDir)..\bin\</xrBinRootDir> -->
+    <xrBinRootDir>$(xrSourceDir)..\bin\</xrBinRootDir>
+    <!-- <xrLibRootDir>$(SolutionDir)..\build\lib\</xrLibRootDir> -->
+    <xrLibRootDir>$(xrSourceDir)..\build\lib\</xrLibRootDir>
     <xrBinDir>$(xrBinRootDir)$(xrPlatform)\$(Configuration)\</xrBinDir>
     <xrLibDir>$(xrLibRootDir)$(xrPlatform)\$(Configuration)\</xrLibDir>
-    <xrIntDir>$(SolutionDir)..\build\intermediate\$(xrPlatform)\$(Configuration)\</xrIntDir>
-    <xrSdkDir>$(SolutionDir)..\sdk\</xrSdkDir>
-    <xrExternals>$(SolutionDir)..\Externals\</xrExternals>
+    <!-- <xrIntDir>$(SolutionDir)..\build\intermediate\$(xrPlatform)\$(Configuration)\</xrIntDir> -->
+    <xrIntDir>$(xrSourceDir)..\build\intermediate\$(xrPlatform)\$(Configuration)\</xrIntDir>
+    <!-- <xrSdkDir>$(SolutionDir)..\sdk\</xrSdkDir> -->
+    <xrSdkDir>$(xrSourceDir)..\sdk\</xrSdkDir>
+    <!-- <xrExternals>$(SolutionDir)..\Externals\</xrExternals> -->
+    <xrExternals>$(xrSourceDir)..\Externals\</xrExternals>
   </PropertyGroup>
 </Project>

@@ -29,7 +29,7 @@ light::light() : SpatialBase(g_pGamePersistent->SpatialSpace)
 
     frame_render = 0;
 
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
     ZeroMemory(omnipart, sizeof(omnipart));
     s_spot = nullptr;
     s_point = nullptr;
@@ -40,26 +40,26 @@ light::light() : SpatialBase(g_pGamePersistent->SpatialSpace)
     vis.pending = false;
     for (u32 id = 0; id < R__NUM_CONTEXTS; ++id)
         svis[id].id = id;
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 }
 
 light::~light()
 {
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
     for (auto& f : omnipart)
         xr_delete(f);
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
     set_active(false);
 
 // remove from Lights_LastFrame
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
     for (auto& p_light : RImplementation.Lights_LastFrame)
         if (this == p_light)
             p_light = nullptr;
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 }
 
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
 void light::set_texture(LPCSTR name)
 {
     if ((nullptr == name) || (0 == name[0]))
@@ -78,9 +78,9 @@ void light::set_texture(LPCSTR name)
     // strconcat(sizeof(temp),temp,"_nomsaa",name);
     s_spot.create(RImplementation.Target->b_accum_spot, temp, name);
 
-#if (RENDER != R_R3) && (RENDER != R_R4) && (RENDER != R_GL)
-    s_volumetric.create("accum_volumetric", name);
-#else //    (RENDER!=R_R3) && (RENDER!=R_R4) && (RENDER!=R_GL)
+// #if (RENDER != R_R3) && (RENDER != R_R4) && (RENDER != R_GL)
+//     s_volumetric.create("accum_volumetric", name);
+// #else //    (RENDER!=R_R3) && (RENDER!=R_R4) && (RENDER!=R_GL)
     s_volumetric.create("accum_volumetric_nomsaa", name);
     if (RImplementation.o.msaa)
     {
@@ -96,13 +96,13 @@ void light::set_texture(LPCSTR name)
                 strconcat(sizeof(temp), temp, "r2" DELIMITER "accum_volumetric_", name), name);
         }
     }
-#endif // (RENDER!=R_R3) || (RENDER!=R_R4) || (RENDER!=R_GL)
+// #endif // (RENDER!=R_R3) || (RENDER!=R_R4) || (RENDER!=R_GL)
 }
-#endif
+// #endif
 
-#if RENDER == R_R1
-void light::set_texture(LPCSTR name) {}
-#endif
+// #if RENDER == R_R1
+// void light::set_texture(LPCSTR name) {}
+// #endif
 
 void light::set_active(bool a)
 {
@@ -211,12 +211,12 @@ void light::spatial_move()
     // update spatial DB
     SpatialBase::spatial_move();
 
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
     if (flags.bActive)
         gi_generate();
     for (u32 id = 0; id < R__NUM_CONTEXTS; ++id)
         svis[id].invalidate();
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER == R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER == R_GL)
 }
 
 vis_data& light::get_homdata()
@@ -230,7 +230,7 @@ vis_data& light::get_homdata()
 
 Fvector light::spatial_sector_point() { return position; }
 //////////////////////////////////////////////////////////////////////////
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
 // Xforms
 void light::xform_calc()
 {
@@ -352,7 +352,7 @@ void light::Export(light_Package& package)
                 L->s_point = s_point;
 
 // Holger - do we need to export msaa stuff as well ?
-#if (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
+// #if (RENDER == R_R3) || (RENDER == R_R4) || (RENDER == R_GL)
                 if (RImplementation.o.msaa)
                 {
                     int bound = 1;
@@ -367,7 +367,7 @@ void light::Export(light_Package& package)
                         // L->s_volumetric_msaa[i] = s_volumetric_msaa[i];
                     }
                 }
-#endif // (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 
                 //  Igor: add volumetric support
                 L->set_volumetric(flags.bVolumetric);
@@ -400,7 +400,7 @@ void light::set_attenuation_params(float a0, float a1, float a2, float fo)
     falloff = fo;
 }
 
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 
 extern float r_ssaGLOD_start, r_ssaGLOD_end;
 extern float ps_r2_slight_fade;

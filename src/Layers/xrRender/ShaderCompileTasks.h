@@ -1,6 +1,6 @@
 #pragma once
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 namespace xray::render::RENDER_NAMESPACE::ShaderCompileTasks
 {
 // A bounded CPU-only wave. All tasks are joined before the pass leaves its owner
@@ -17,4 +17,4 @@ public:
 };
 bool Preparing();
 }
-#endif
+// #endif

@@ -16,14 +16,14 @@ void CBlender_msaa::Compile(CBlender_Compile& C)
         C.r_dx11Texture("s_position", r2_RT_P);
         C.r_dx11Texture("s_normal", r2_RT_N);
         C.r_dx11Texture("s_diffuse", r2_RT_albedo);
-        #if defined(USE_DX11) && RENDER == R_R4
+//         #if defined(USE_DX11) && RENDER == R_R4
         if (RImplementation.o.material_map_gbuffer)
         {
             C.r_dx11Texture(
                 "s_material_params",
                 r2_RT_material_params);
         }
-#endif
+// #endif
         C.r_dx11Sampler("smp_nofilter");
 
         C.r_End();

@@ -291,6 +291,8 @@ bool CPHActivationShape::Activate(
     u16 max_attempts /*=10*/)
 {
     using namespace ::detail::activation_shape;
+    PhysicsAccessScope access;
+    RequireIdlePhysicsTransaction();
 
     if (!steps || !max_attempts || !_valid(need_size) ||
         need_size.x <= 0.f || need_size.y <= 0.f || need_size.z <= 0.f)
@@ -338,6 +340,26 @@ bool CPHActivationShape::Activate(
     VERIFY(m_geom && m_body);
     const bool isolatedPlacement = m_flags.test(flStaticEnvironment);
     PlacementQueryScope placementScope(isolatedPlacement ? m_geom : nullptr);
+    V_PH_WORLD_STATE temp_state;
+    // Start before StepTouch, and retain the first state of each participating
+    // neighbour. Isolated spawn never wakes neighbours and needs no snapshot.
+    struct VelocityCaptureScope
+    {
+        CPHWorld* world;
+        V_PH_WORLD_STATE* previous;
+        bool active = true;
+        VelocityCaptureScope(CPHWorld* w, V_PH_WORLD_STATE* state)
+            : world(w), previous(w->ExchangeVelocityStateCapture(state)) {}
+        void Finish()
+        {
+            if (active)
+            {
+                world->ExchangeVelocityStateCapture(previous);
+                active = false;
+            }
+        }
+        ~VelocityCaptureScope() { Finish(); }
+    } velocityCapture(ph_world, isolatedPlacement ? nullptr : &temp_state);
     CPHObject::activate();
     ph_world->Freeze();
     UnFreeze();
@@ -394,8 +416,10 @@ bool CPHActivationShape::Activate(
         from_size.x == need_size.x && from_size.y == need_size.y && from_size.z == need_size.z;
     bool ret = withinTolerance;
     if (withinTolerance) max_depth = initial_max_depth;
-    V_PH_WORLD_STATE temp_state;
-    if (!withinTolerance) ph_world->GetState(temp_state);
+    // V_PH_WORLD_STATE temp_state;
+    // if (!withinTolerance) ph_world->GetState(temp_state);
+    if (!isolatedPlacement)
+        ph_world->AppendState(temp_state);
     const Fvector placementOrigin = Position();
     // Spawn is a local placement check, not a search through furniture or walls.
     // Keep the legacy recovery/ragdoll solver unchanged.
@@ -421,7 +445,10 @@ bool CPHActivationShape::Activate(
                 if (traceSpawn) ++traceSteps;
                 if (traceContacts) diagnostics.lastContact = ContactSample{};
 #endif
-                ph_world->Step();
+                // ph_world->Step();
+                if (!isolatedPlacement)
+                    ph_world->AppendState(temp_state);
+                ph_world->StepLocal();
 #if XRAY_ENABLE_STUTTER_TIMERS
                 if (traceContacts) peakObjects = _max(peakObjects, ph_world->ObjectsNumber());
 #endif
@@ -447,6 +474,7 @@ bool CPHActivationShape::Activate(
 //		Msg("correction attempts %d",10-attempts);
 #endif
     }
+    velocityCapture.Finish();
     RestoreVelocityState(temp_state);
     CHECK_POS(Position(), "pos after RestoreVelocityState(temp_state);", true);
     if (!un_freeze_later)
@@ -508,7 +536,13 @@ bool CPHActivationShape::Activate(
 const Fvector& CPHActivationShape::Position() { return cast_fv(dBodyGetPosition(m_body)); }
 void CPHActivationShape::Size(Fvector& size) { dGeomBoxGetLengths(m_geom, cast_fp(size)); }
 void CPHActivationShape::PhDataUpdate(dReal step) { m_safe_state.new_state(m_body); }
-void CPHActivationShape::PhTune(dReal step) {}
+// void CPHActivationShape::PhTune(dReal step) {}
+
+void CPHActivationShape::PhTune(dReal step)
+{
+    if (m_body)
+        dBodySetData(m_body, nullptr);
+}
 dGeomID CPHActivationShape::dSpacedGeom() { return m_geom; }
 void CPHActivationShape::get_spatial_params()
 {

@@ -90,7 +90,7 @@ BOOL shared(occTri* T1, occTri* T2)
     return FALSE;
 }
 
-const float one_div_3 = 1.f / 3.f;
+// const float one_div_3 = 1.f / 3.f;
 
 // Rasterize a scan line between given X point values, corresponding Z values and current color
 void i_scan(int curY, float leftX, float lhx, float rightX, float rhx, float startZ, float endZ)

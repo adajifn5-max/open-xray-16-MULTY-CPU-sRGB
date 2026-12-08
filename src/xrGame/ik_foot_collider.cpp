@@ -64,13 +64,13 @@ IC bool ignore_object(IGameObject* O)
     return false;
 }
 
-IC bool ignore_result(collide::rq_result& R)
-{
-    if (R.O)
-        return ignore_object(R.O);
-    else
-        return ignore_static_tri(R.element);
-}
+// IC bool ignore_result(collide::rq_result& R)
+// {
+//     if (R.O)
+//         return ignore_object(R.O);
+//     else
+//         return ignore_static_tri(R.element);
+// }
 
 IC void tri_plane(const Fvector& v0, const Fvector& v1, const Fvector& v2, Fplane& p)
 {

@@ -94,7 +94,8 @@ const xr_vector<MemorySpace::CVisibleObject>& CScriptGameObject::memory_visible_
     {
         GEnv.ScriptEngine->script_log(
             LuaMessageType::Error, "CGameObject : cannot access class member memory_visible_objects!");
-        NODEFAULT;
+     //   NODEFAULT;
+        xrDebug::DoExit("Invalid object type: memory_visible_objects");
     }
     return (monster->memory().visual().objects());
 }
@@ -106,7 +107,8 @@ const xr_vector<MemorySpace::CSoundObject>& CScriptGameObject::memory_sound_obje
     {
         GEnv.ScriptEngine->script_log(
             LuaMessageType::Error, "CGameObject : cannot access class member memory_sound_objects!");
-        NODEFAULT;
+      //  NODEFAULT;
+        xrDebug::DoExit("Invalid object type: memory_sound_objects");
     }
     return (monster->memory().sound().objects());
 }
@@ -118,7 +120,8 @@ const xr_vector<MemorySpace::CHitObject>& CScriptGameObject::memory_hit_objects(
     {
         GEnv.ScriptEngine->script_log(
             LuaMessageType::Error, "CGameObject : cannot access class member memory_hit_objects!");
-        NODEFAULT;
+      //  NODEFAULT;
+        xrDebug::DoExit("Invalid object type: memory_hit_objects");
     }
     return (monster->memory().hit().objects());
 }

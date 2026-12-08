@@ -1865,20 +1865,30 @@ void CActor::UpdateArtefactPanel()
 
 void CActor::UpdateArtefactsOnBeltAndOutfit()
 {
-    static float update_time = 0;
+    // static float update_time = 0;
+//
+// float f_update_time = 0;
+//
+// if (update_time < ARTEFACTS_UPDATE_TIME)
+// {
+//     update_time += conditions().fdelta_time();
+//     return;
+// }
+// else
+// {
+//     f_update_time = update_time;
+//     update_time = 0.0f;
+// }
 
-    float f_update_time = 0;
+static float update_time = 0.0f;
 
-    if (update_time < ARTEFACTS_UPDATE_TIME)
-    {
-        update_time += conditions().fdelta_time();
-        return;
-    }
-    else
-    {
-        f_update_time = update_time;
-        update_time = 0.0f;
-    }
+update_time += conditions().fdelta_time();
+
+if (update_time < ARTEFACTS_UPDATE_TIME)
+    return;
+
+const float f_update_time = update_time;
+update_time = 0.0f;
 
     for (auto& it : inventory().m_belt)
     {

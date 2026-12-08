@@ -121,7 +121,12 @@ private:
 public: //
     virtual const Fvector& mass_Center() const; // aux
     virtual void setDensity(float M); // aux
-    virtual float getDensity() { return m_mass.mass / m_volume; } // aux
+    // virtual float getDensity() { return m_mass.mass / m_volume; }
+
+virtual float getDensity()
+{
+    return m_volume > 0.f ? m_mass.mass / m_volume : 0.f;
+}
     virtual void setMassMC(float M, const Fvector& mass_center); // aux
     virtual void setDensityMC(float M, const Fvector& mass_center); // aux
     virtual void set_local_mass_center(const Fvector& mc);
@@ -147,6 +152,7 @@ public: //
     virtual void ReEnable(); //
     void Enable(); // aux
     virtual bool isEnabled() const { return isActive() && dBodyIsEnabled(m_body); }
+    bool WasEnabledBeforeFreeze() const { return !!m_flags.test(flWasEnabledBeforeFreeze); }
     virtual bool isFullActive() const { return isActive() && !m_flags.test(flActivating); }
     virtual bool isActive() const { return !!m_flags.test(flActive); }
     virtual void Freeze(); //

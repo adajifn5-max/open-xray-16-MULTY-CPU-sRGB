@@ -31,47 +31,47 @@ namespace xray::render::RENDER_NAMESPACE
 ///////////////////////////////////////////////////////////////////////
 //  SVS
 SVS::SVS() : sh(0)
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 //  ,signature(0)
-#endif
+// #endif
 {}
 
 SVS::~SVS()
 {
     RImplementation.Resources->_DeleteVS(this);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     // XXX: check just in case
     //_RELEASE(signature);
     //	Now it is release automatically
-#endif
+// #endif
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     _RELEASE(sh);
-#elif defined(USE_OGL)
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgram(sh));
-    else
-        CHK_GL(glDeleteShader(sh));
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgram(sh));
+    // else
+        // CHK_GL(glDeleteShader(sh));
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 }
 
 ///////////////////////////////////////////////////////////////////////
 // SPS
 SPS::~SPS()
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     _RELEASE(sh);
-#elif defined(USE_OGL)
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgram(sh));
-    else
-        CHK_GL(glDeleteShader(sh));
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgram(sh));
+    // else
+        // CHK_GL(glDeleteShader(sh));
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
     RImplementation.Resources->_DeletePS(this);
 }
@@ -80,80 +80,80 @@ SPS::~SPS()
 // SGS
 SGS::~SGS()
 {
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
     _RELEASE(sh);
-#   elif defined(USE_OGL)
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgram(sh));
-    else
-        CHK_GL(glDeleteShader(sh));
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgram(sh));
+    // else
+        // CHK_GL(glDeleteShader(sh));
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
     RImplementation.Resources->_DeleteGS(this);
 }
 
 SHS::~SHS()
 {
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
     _RELEASE(sh);
-#   elif defined(USE_OGL)
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgram(sh));
-    else
-        CHK_GL(glDeleteShader(sh));
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #   elif defined(USE_OGL)
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgram(sh));
+    // else
+        // CHK_GL(glDeleteShader(sh));
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
     RImplementation.Resources->_DeleteHS(this);
 }
 
 SDS::~SDS()
 {
-#   if defined(USE_DX11)
+// #   if defined(USE_DX11)
     _RELEASE(sh);
-#   elif defined(USE_OGL)
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgram(sh));
-    else
-        CHK_GL(glDeleteShader(sh));
-#   endif
+// #   elif defined(USE_OGL)
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgram(sh));
+    // else
+        // CHK_GL(glDeleteShader(sh));
+// #   endif
 
     RImplementation.Resources->_DeleteDS(this);
 }
 
 SCS::~SCS()
 {
-#    if defined(USE_DX11)
+// #    if defined(USE_DX11)
     _RELEASE(sh);
-#    elif defined(USE_OGL)
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgram(sh));
-    else
-        CHK_GL(glDeleteShader(sh));
-#   else
-#       error No graphics API selected or enabled!
-#   endif
+// #    elif defined(USE_OGL)
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgram(sh));
+    // else
+        // CHK_GL(glDeleteShader(sh));
+// #   else
+// #       error No graphics API selected or enabled!
+// #   endif
 
     RImplementation.Resources->_DeleteCS(this);
 }
 
-#if defined(USE_OGL)
-SPP::~SPP()
-{
-    if (GLAD_GL_ARB_separate_shader_objects)
-        CHK_GL(glDeleteProgramPipelines(1, &pp));
-    else
-        CHK_GL(glDeleteProgram(pp));
+// #if defined(USE_OGL)
+// SPP::~SPP()
+// {
+    // if (GLAD_GL_ARB_separate_shader_objects)
+        // CHK_GL(glDeleteProgramPipelines(1, &pp));
+    // else
+        // CHK_GL(glDeleteProgram(pp));
 
-    RImplementation.Resources->_DeletePP(this);
-}
-#endif // USE_OGL
+    // RImplementation.Resources->_DeletePP(this);
+// }
+// #endif // USE_OGL
 
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 ///////////////////////////////////////////////////////////////////////
 //	SInputSignature
 SInputSignature::SInputSignature(ID3DBlob* pBlob)
@@ -168,7 +168,7 @@ SInputSignature::~SInputSignature()
     _RELEASE(signature);
     RImplementation.Resources->_DeleteInputSignature(this);
 }
-#endif // USE_DX11
+// #endif // USE_DX11
 
 ///////////////////////////////////////////////////////////////////////
 //	SState
@@ -184,7 +184,7 @@ SDeclaration::~SDeclaration()
 {
     RImplementation.Resources->_DeleteDecl(this);
     //	Release vertex layout
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     xr_map<ID3DBlob*, ID3DInputLayout*>::iterator iLayout;
     iLayout = vs_to_layout.begin();
     for (; iLayout != vs_to_layout.end(); ++iLayout)
@@ -192,13 +192,13 @@ SDeclaration::~SDeclaration()
         //	Release vertex layout
         _RELEASE(iLayout->second);
     }
-#elif defined(USE_OGL)
-#   ifdef XR_PLATFORM_WEB
-    ForgetVertexArrays(this);
-#   endif
-    glDeleteVertexArrays(1, &dcl);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+// #   ifdef XR_PLATFORM_WEB
+    // ForgetVertexArrays(this);
+// #   endif
+    // glDeleteVertexArrays(1, &dcl);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 }
 } // namespace xray::render::RENDER_NAMESPACE

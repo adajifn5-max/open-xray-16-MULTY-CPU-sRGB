@@ -33,7 +33,7 @@ public:
     CSimulator RS;
     IBlender* BT;
     ShaderElement* SH;
-#ifdef USE_DX11
+// #ifdef USE_DX11
     enum
     {
         NO_TESS = 0,
@@ -42,7 +42,7 @@ public:
         TESS_PN_HM = 3
     };
     u32 TessMethod;
-#endif
+// #endif
 
 private:
     SPass dest;
@@ -119,9 +119,9 @@ public:
     void i_Filter_Mip(u32 s, u32 f);
     void i_Filter_Mag(u32 s, u32 f);
     void i_Filter_Aniso(u32 s, u32 f);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     void i_dx11FilterAnizo(u32 s, BOOL value);
-#endif
+// #endif
     void i_Filter(u32 s, u32 _min, u32 _mip, u32 _mag);
     void i_BorderColor(u32 s, u32 color);
 
@@ -133,18 +133,18 @@ public:
     void r_Pass(LPCSTR vs, LPCSTR gs, LPCSTR ps, bool bFog, BOOL bZtest = TRUE, BOOL bZwrite = TRUE,
         BOOL bABlend = FALSE, D3DBLEND abSRC = D3DBLEND_ONE, D3DBLEND abDST = D3DBLEND_ZERO, BOOL aTest = FALSE,
         u32 aRef = 0);
-#ifdef USE_DX11
+// #ifdef USE_DX11
     void r_TessPass(LPCSTR vs, LPCSTR hs, LPCSTR ds, LPCSTR gs, LPCSTR ps, bool bFog, BOOL bZtest = TRUE,
         BOOL bZwrite = TRUE, BOOL bABlend = FALSE, D3DBLEND abSRC = D3DBLEND_ONE, D3DBLEND abDST = D3DBLEND_ZERO,
         BOOL aTest = FALSE, u32 aRef = 0);
     void r_ComputePass(LPCSTR cs);
-#endif
+// #endif
     void r_Stencil(BOOL Enable, u32 Func = D3DCMP_ALWAYS, u32 Mask = 0x00, u32 WriteMask = 0x00,
         u32 Fail = D3DSTENCILOP_KEEP, u32 Pass = D3DSTENCILOP_KEEP, u32 ZFail = D3DSTENCILOP_KEEP);
     void r_StencilRef(u32 Ref);
     void r_CullMode(D3DCULL Mode);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     void r_dx11Texture(LPCSTR ResourceName, LPCSTR texture, bool recursive = false);
     void r_dx11Texture(LPCSTR ResourceName, shared_str texture, bool recursive = false)
     {
@@ -152,7 +152,7 @@ public:
     };
     void r_dx11MaterialMap(const ref_texture& texture);
     u32 r_dx11Sampler(LPCSTR ResourceName);
-#endif // USE_DX11
+// #endif // USE_DX11
 
     u32 r_Sampler(LPCSTR name, LPCSTR texture, bool b_ps1x_ProjectiveDivide = false, u32 address = D3DTADDRESS_WRAP,
         u32 fmin = D3DTEXF_LINEAR, u32 fmip = D3DTEXF_LINEAR, u32 fmag = D3DTEXF_LINEAR);
@@ -165,10 +165,10 @@ public:
     void r_Sampler_clf(LPCSTR name, LPCSTR texture, bool b_ps1x_ProjectiveDivide = false);
     void r_Sampler_clw(LPCSTR name, LPCSTR texture, bool b_ps1x_ProjectiveDivide = false);
 
-#ifdef USE_OGL
-    void i_Comparison(u32 s, u32 func);
-    void r_Sampler_cmp(pcstr name, pcstr texture, bool b_ps1x_ProjectiveDivide = false);
-#endif // USE_OGL
+// #ifdef USE_OGL
+//     void i_Comparison(u32 s, u32 func);
+//     void r_Sampler_cmp(pcstr name, pcstr texture, bool b_ps1x_ProjectiveDivide = false);
+// #endif // USE_OGL
 
     void r_ColorWriteEnable(bool cR = true, bool cG = true, bool cB = true, bool cA = true);
     void r_End();

@@ -26,34 +26,34 @@ void CBlender_Compile::r_Pass(LPCSTR _vs, LPCSTR _ps, bool bFog, BOOL bZtest, BO
     PassSET_LightFog(FALSE, bFog);
 
     // Create shaders
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     ShaderCompileTasks::Batch shaderBatch(_vs, _ps);
-#endif
-#if defined(USE_OGL)
-    dest.pp = RImplementation.Resources->_CreatePP(_vs, _ps, "null", "null", "null");
-    if (GLAD_GL_ARB_separate_shader_objects || !dest.pp->pp)
-#endif
+// #endif
+// #if defined(USE_OGL)
+//     dest.pp = RImplementation.Resources->_CreatePP(_vs, _ps, "null", "null", "null");
+//     if (GLAD_GL_ARB_separate_shader_objects || !dest.pp->pp)
+// #endif
     {
         dest.ps = RImplementation.Resources->_CreatePS(_ps);
         ctable.merge(&dest.ps->constants);
         u32 flags = 0;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         if (dest.ps->constants.dx9compatibility)
             flags |= D3DCOMPILE_ENABLE_BACKWARDS_COMPATIBILITY;
-#endif
+// #endif
         dest.vs = RImplementation.Resources->_CreateVS(_vs, flags);
         ctable.merge(&dest.vs->constants);
         dest.gs = RImplementation.Resources->_CreateGS("null");
-#ifdef USE_DX11
+// #ifdef USE_DX11
         dest.hs = RImplementation.Resources->_CreateHS("null");
         dest.ds = RImplementation.Resources->_CreateDS("null");
         dest.cs = RImplementation.Resources->_CreateCS("null");
-#endif
+// #endif
     }
-#if defined(USE_OGL)
-    RImplementation.Resources->_LinkPP(dest);
-    ctable.merge(&dest.pp->constants);
-#endif
+// #if defined(USE_OGL)
+//     RImplementation.Resources->_LinkPP(dest);
+//     ctable.merge(&dest.pp->constants);
+// #endif
 
     // Last Stage - disable
     if (0 == xr_stricmp(_ps, "null"))
@@ -134,10 +134,10 @@ void CBlender_Compile::i_Filter(u32 s, u32 _min, u32 _mip, u32 _mag)
     i_Filter_Min(s, _min);
     i_Filter_Mip(s, _mip);
     i_Filter_Mag(s, _mag);
-#if defined(USE_OGL)
-    if (_min == D3DTEXF_ANISOTROPIC && _mag == D3DTEXF_ANISOTROPIC)
-        i_Filter_Aniso(s, ps_r__tf_Anisotropic);
-#endif
+// #if defined(USE_OGL)
+//     if (_min == D3DTEXF_ANISOTROPIC && _mag == D3DTEXF_ANISOTROPIC)
+//         i_Filter_Aniso(s, ps_r__tf_Anisotropic);
+// #endif
 }
 
 u32 CBlender_Compile::r_Sampler(
@@ -146,13 +146,13 @@ u32 CBlender_Compile::r_Sampler(
     dwStage = i_Sampler(_name);
     if (u32(-1) != dwStage)
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         r_dx11Texture(_name, texture, true);
-#elif defined(USE_OGL)
-        i_Texture(dwStage, texture);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         i_Texture(dwStage, texture);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         // force ANISO-TF for "s_base"
         if ((0 == xr_strcmp(_name, "s_base")) && (fmin == D3DTEXF_LINEAR))
@@ -175,21 +175,21 @@ u32 CBlender_Compile::r_Sampler(
             fmag = D3DTEXF_ANISOTROPIC;
         }
 
-#if defined(USE_OGL)
-        if (0 == xr_strcmp(_name, "s_position"))
-        {
-            address = D3DTADDRESS_CLAMP;
-            fmin = D3DTEXF_POINT;
-            fmip = D3DTEXF_NONE;
-            fmag = D3DTEXF_POINT;
-        }
+// #if defined(USE_OGL)
+//         if (0 == xr_strcmp(_name, "s_position"))
+//         {
+//             address = D3DTADDRESS_CLAMP;
+//             fmin = D3DTEXF_POINT;
+//             fmip = D3DTEXF_NONE;
+//             fmag = D3DTEXF_POINT;
+//         }
 
-        if (0 == xr_strcmp(_name, "s_smap"))
-        {
-            address = D3DTADDRESS_CLAMP;
-            fmip = D3DTEXF_NONE;
-        }
-#endif
+//         if (0 == xr_strcmp(_name, "s_smap"))
+//         {
+//             address = D3DTADDRESS_CLAMP;
+//             fmip = D3DTEXF_NONE;
+//         }
+// #endif
 
         // Sampler states
         i_Address(dwStage, address);

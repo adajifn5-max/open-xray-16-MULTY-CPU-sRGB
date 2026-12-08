@@ -61,7 +61,15 @@ public:
     virtual void spatial_move();
     IC bool actual() const;
     virtual CSpaceRestrictor* cast_restrictor() { return this; }
-    virtual bool register_schedule() const { return false; }
+    // virtual bool register_schedule() const { return false; }
+
+virtual bool register_schedule() const override
+{
+    const shared_str section = cNameSect();
+
+    return section.c_str() &&
+        xr_stricmp(section.c_str(), "anomal_zone") == 0;
+}
     IC RestrictionSpace::ERestrictorTypes restrictor_type() const;
 
 public:

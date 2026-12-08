@@ -20,13 +20,13 @@ class R_occlusion
 private:
     struct Query
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         ID3DQuery* Q;
-#elif defined(USE_OGL)
-        GLuint Q;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         GLuint Q;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         u32 order;
     };
 
@@ -39,13 +39,13 @@ private:
 
     Lock render_lock{};
 public:
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     typedef u64 occq_result;
-#elif defined(USE_OGL)
-    typedef u32 occq_result;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     typedef u32 occq_result;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 public:
     ~R_occlusion();
 

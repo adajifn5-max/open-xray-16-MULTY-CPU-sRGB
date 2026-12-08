@@ -72,14 +72,14 @@ void CBlender_rain::Compile(CBlender_Compile& C)
         // C.r_dx11Texture		("s_waterFall",	"water\\water_normal");
         C.r_dx11Texture("s_waterFall", "water\\water_flowing_nmap");
 
-#if RENDER == R_R4
+// #if RENDER == R_R4
         if (RImplementation.o.material_map_gbuffer)
         {
             // Target 0 keeps the existing patched normal + legacy gloss mask.
             // Target 1 updates only wetness, preserving authored metallic/roughness/AO.
             C.RS.SetRS(D3DRS_COLORWRITEENABLE1, D3DCOLORWRITEENABLE_ALPHA);
         }
-#endif
+// #endif
 
         C.r_End();
 
@@ -204,14 +204,14 @@ void CBlender_rain_msaa::Compile(CBlender_Compile& C)
         // C.r_dx11Texture		("s_waterFall",	"water\\water_normal");
         C.r_dx11Texture("s_waterFall", "water\\water_flowing_nmap");
 
-#if RENDER == R_R4
+// #if RENDER == R_R4
         if (RImplementation.o.material_map_gbuffer)
         {
             // Target 0 keeps the existing patched normal + legacy gloss mask.
             // Target 1 updates only wetness, preserving authored metallic/roughness/AO.
             C.RS.SetRS(D3DRS_COLORWRITEENABLE1, D3DCOLORWRITEENABLE_ALPHA);
         }
-#endif
+// #endif
 
         C.r_End();
 

@@ -157,26 +157,26 @@ Fmatrix& CIKLimb::transform(Fmatrix& m, u16 bone0, u16 bone1) const
     return m;
 }
 
-float CIKLimb::SwivelAngle(const Fmatrix& ihip, const SCalculateData& cd)
-{
-    Fvector foot;
-    foot.set(Kinematics()->LL_GetTransform(m_bones[2]).c); // use "0" channal only?
-    ihip.transform_tiny(foot);
-    xm2im.transform_tiny(foot);
+// float CIKLimb::SwivelAngle(const Fmatrix& ihip, const SCalculateData& cd)
+// {
+//     Fvector foot;
+//     foot.set(Kinematics()->LL_GetTransform(m_bones[2]).c); // use "0" channal only?
+//     ihip.transform_tiny(foot);
+//     xm2im.transform_tiny(foot);
 
-    Fvector knee;
-    knee.set(Kinematics()->LL_GetTransform(m_bones[1]).c);
+//     Fvector knee;
+//     knee.set(Kinematics()->LL_GetTransform(m_bones[1]).c);
 
-    Fmatrix ih;
-    CBoneData& BD = Kinematics()->LL_GetData(m_bones[0]);
-    ih.mul_43(Kinematics()->LL_GetTransform(BD.GetParentID()), BD.bind_transform);
-    ih.invert();
+//     Fmatrix ih;
+//     CBoneData& BD = Kinematics()->LL_GetData(m_bones[0]);
+//     ih.mul_43(Kinematics()->LL_GetTransform(BD.GetParentID()), BD.bind_transform);
+//     ih.invert();
 
-    ih.transform_tiny(knee);
-    xm2im.transform_tiny(knee);
+//     ih.transform_tiny(knee);
+//     xm2im.transform_tiny(knee);
 
-    return m_limb.KneeAngle(cast_fp(foot), cast_fp(knee));
-}
+//     return m_limb.KneeAngle(cast_fp(foot), cast_fp(knee));
+// }
 
 void CIKLimb::GetKnee(Fvector& knee, const SCalculateData& cd) const
 {
@@ -824,27 +824,27 @@ void CIKLimb::DBGDrawSetNewGoal(SCalculateData& cd, const SIKCollideData& cld)
 }
 #endif
 
-void CIKLimb::ToeTimeDiff(Fvector& v, const SCalculateData& cd) const
-{
-    if (null_frame())
-    {
-        v.set(0, 0, 0);
-        return;
-    }
-    VERIFY(Device.fTimeDelta > 0.f);
-    VERIFY(state_valide(sv_state));
-    Fvector p0, p1, l_toe;
-    m_foot.ToePosition(l_toe);
-    Fmatrix mtr;
-    sv_state.anim_pos(mtr).transform_tiny(p0, l_toe);
-    cd.state.anim_pos.transform_tiny(p1, l_toe);
-    Fvector dir;
-    dir.sub(p1, p0);
-    dir.mul(dir, 1.f / Device.fTimeDelta);
-    v = dir;
-}
+// void CIKLimb::ToeTimeDiff(Fvector& v, const SCalculateData& cd) const
+// {
+//     if (null_frame())
+//     {
+//         v.set(0, 0, 0);
+//         return;
+//     }
+//     VERIFY(Device.fTimeDelta > 0.f);
+//     VERIFY(state_valide(sv_state));
+//     Fvector p0, p1, l_toe;
+//     m_foot.ToePosition(l_toe);
+//     Fmatrix mtr;
+//     sv_state.anim_pos(mtr).transform_tiny(p0, l_toe);
+//     cd.state.anim_pos.transform_tiny(p1, l_toe);
+//     Fvector dir;
+//     dir.sub(p1, p0);
+//     dir.mul(dir, 1.f / Device.fTimeDelta);
+//     v = dir;
+// }
 
-void CIKLimb::ToeTimeDiffPredict(Fvector& v) const { v.set(0, -1, 0); }
+// void CIKLimb::ToeTimeDiffPredict(Fvector& v) const { v.set(0, -1, 0); }
 static const float pick_dir_mix_in_factor = 0.01f;
 //static const float pick_dir_mix_in_doun_factor = 0.01f;
 void pick_dir_update(Fvector& v, const Fvector& previous_dir, const Fvector& new_dir)

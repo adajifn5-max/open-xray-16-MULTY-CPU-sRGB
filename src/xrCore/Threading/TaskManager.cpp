@@ -92,12 +92,21 @@ class TaskAllocator
     Task   m_storage[TASK_STORAGE_SIZE];
 
 public:
-    Task* allocate() noexcept
+    /*Task* allocate() noexcept
     {
         Task* task = &m_storage[m_allocated++ & TASK_STORAGE_MASK];
         VERIFY(task->IsFinished());
         return task;
-    }
+    }*/
+    Task* allocate() noexcept
+{
+    Task* task =
+        &m_storage[m_allocated++ & TASK_STORAGE_MASK];
+
+    VERIFY(task->IsFinished());
+
+    return task;
+}
 } static thread_local s_tl_allocator;
 
 // Multi producer

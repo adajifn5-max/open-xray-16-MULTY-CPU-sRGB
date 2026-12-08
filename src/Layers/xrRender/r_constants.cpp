@@ -92,13 +92,13 @@ void R_constant_table::merge(R_constant_table* T)
             C->ps = src->ps;
             C->vs = src->vs;
             C->gs = src->gs;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
             C->hs = src->hs;
             C->ds = src->ds;
             C->cs = src->cs;
-#elif defined(USE_OGL)
-            C->pp = src->pp;
-#endif
+// #elif defined(USE_OGL)
+            // C->pp = src->pp;
+// #endif
             C->samp = src->samp;
             C->handler = src->handler;
             table_tmp.push_back(C);
@@ -111,10 +111,10 @@ void R_constant_table::merge(R_constant_table* T)
             R_constant_load& dL = C->get_load(src->destination);
             dL.index = sL.index;
             dL.cls = sL.cls;
-#ifdef USE_OGL
-            dL.location = sL.location;
-            dL.program = sL.program;
-#endif // USE_OGL
+// #ifdef USE_OGL
+            // dL.location = sL.location;
+            // dL.program = sL.program;
+// #endif // USE_OGL
         }
     }
 
@@ -130,7 +130,7 @@ void R_constant_table::merge(R_constant_table* T)
         });
     }
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     //	TODO:	DX11:	Implement merge with validity check
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
@@ -138,7 +138,7 @@ void R_constant_table::merge(R_constant_table* T)
         for (u32 i = 0; i < T->m_CBTable[id].size(); ++i)
             m_CBTable[id].push_back((T->m_CBTable[id])[i]);
     }
-#endif
+// #endif
 }
 
 void R_constant_table::clear()
@@ -147,12 +147,12 @@ void R_constant_table::clear()
     for (u32 it = 0; it < table.size(); it++)
         table[it] = 0; //.g_constant_allocator.destroy(table[it]);
     table.clear();
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     for (int id = 0; id < R__NUM_CONTEXTS; ++id)
     {
         m_CBTable[id].clear();
     }
-#endif
+// #endif
 }
 
 BOOL R_constant_table::equal(R_constant_table& C)

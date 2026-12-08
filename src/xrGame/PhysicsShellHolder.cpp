@@ -433,11 +433,22 @@ void CPhysicsShellHolder::PHLoadState(IReader& P)
     //	Flags8 lflags;
     IKinematics* K = smart_cast<IKinematics*>(Visual());
     //	P.r_u8 (lflags.flags);
+    /*
     if (K)
     {
         K->LL_SetBonesVisible(P.r_u64());
         K->LL_SetBoneRoot(P.r_u16());
     }
+*/
+
+const u64 bones_visible = P.r_u64();
+const u16 bone_root = P.r_u16();
+
+if (K)
+{
+    K->LL_SetBonesVisible(bones_visible);
+    K->LL_SetBoneRoot(bone_root);
+}
 
     Fvector min = P.r_vec3();
     Fvector max = P.r_vec3();

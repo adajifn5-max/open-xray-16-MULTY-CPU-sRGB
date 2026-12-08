@@ -40,9 +40,9 @@ public:
     using map_HS = xr_map<const char*, SHS*, str_pred>;
     using map_DS = xr_map<const char*, SDS*, str_pred>;
     using map_CS = xr_map<const char*, SCS*, str_pred>;
-#if defined(USE_OGL)
-    using map_PP = xr_map<const char*, SPP*, str_pred>;
-#endif
+// #if defined(USE_OGL)
+//     using map_PP = xr_map<const char*, SPP*, str_pred>;
+// #endif
     using map_PS = xr_map<const char*, SPS*, str_pred>;
     using map_TD = xr_map<const char*, texture_detail, str_pred>;
 
@@ -60,9 +60,9 @@ private:
     map_DS m_ds;
     map_HS m_hs;
     map_CS m_cs;
-#if defined(USE_OGL)
-    map_PP m_pp;
-#endif
+// #if defined(USE_OGL)
+//     map_PP m_pp;
+// #endif
 
     map_TD m_td;
 
@@ -71,10 +71,10 @@ private:
     xr_vector<SGeometry*> v_geoms;
     xr_vector<R_constant_table*> v_constant_tables;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     xr_vector<dx11ConstantBuffer*> v_constant_buffer[R__NUM_CONTEXTS];
     xr_vector<SInputSignature*> v_input_signature;
-#endif
+// #endif
 
     // lists
     xr_vector<STextureList*> lst_textures;
@@ -140,13 +140,13 @@ public:
     R_constant_table* _CreateConstantTable(R_constant_table& C);
     void _DeleteConstantTable(const R_constant_table* C);
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     dx11ConstantBuffer* _CreateConstantBuffer(u32 context_id, ID3DShaderReflectionConstantBuffer* pTable);
     void _DeleteConstantBuffer(u32 context_id, const dx11ConstantBuffer* pBuffer);
 
     SInputSignature* _CreateInputSignature(ID3DBlob* pBlob);
     void _DeleteInputSignature(const SInputSignature* pSignature);
-#endif
+// #endif
 
     CRT* _CreateRT(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount = 1, u32 slices_num = 1, Flags32 flags = {});
     void _DeleteRT(const CRT* RT);
@@ -154,11 +154,11 @@ public:
 //	DX10 cut CRTC*							_CreateRTC			(LPCSTR Name, u32 size,	D3DFORMAT f);
 //	DX10 cut void							_DeleteRTC			(const CRTC*	RT	);
 
-#if defined(USE_OGL)
-    SPP* _CreatePP(pcstr vs, pcstr ps, pcstr gs, pcstr hs, pcstr ds);
-    bool _LinkPP(SPass& pass);
-    void _DeletePP(const SPP* p);
-#endif
+// #if defined(USE_OGL)
+//     SPP* _CreatePP(pcstr vs, pcstr ps, pcstr gs, pcstr hs, pcstr ds);
+//     bool _LinkPP(SPass& pass);
+//     void _DeletePP(const SPP* p);
+// #endif
 
     SGS* _CreateGS(LPCSTR Name);
     void _DeleteGS(const SGS* GS);
@@ -208,11 +208,11 @@ public:
 
     CResourceManager() : bDeferredLoad(TRUE)
     {
-#if RENDER == R_R1 || RENDER == R_R2
-        m_shader_fallback_allowed = !!strstr(Core.Params, "-lack_of_shaders");
-#else // For another renderers we should always allow fallback
+// #if RENDER == R_R1 || RENDER == R_R2
+//         m_shader_fallback_allowed = !!strstr(Core.Params, "-lack_of_shaders");
+// #else // For another renderers we should always allow fallback
         m_shader_fallback_allowed = true;
-#endif
+// #endif
     }
 
     ~CResourceManager();

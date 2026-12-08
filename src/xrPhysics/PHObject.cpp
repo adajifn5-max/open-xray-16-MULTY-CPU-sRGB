@@ -27,6 +27,7 @@ CPHObject::CPHObject() : SpatialBase(g_pGamePersistent->SpatialSpacePhysic)
 
 void CPHObject::activate()
 {
+    PhysicsAccessScope access;
     R_ASSERT2(dSpacedGeom(), "trying to activate destroyed or not created object!");
     if (m_flags.test(st_activated))
         return;
@@ -45,6 +46,7 @@ void CPHObject::activate()
 void CPHObject::EnableObject(CPHObject* obj) { activate(); }
 void CPHObject::deactivate()
 {
+    PhysicsAccessScope access;
     if (!m_flags.test(st_activated))
         return;
     VERIFY2(m_island.IsActive(), "can not do it during processing");
@@ -55,6 +57,7 @@ void CPHObject::deactivate()
 
 void CPHObject::put_in_recently_deactivated()
 {
+    PhysicsAccessScope access;
     VERIFY(!m_flags.test(st_activated) && !m_flags.test(st_freezed));
     if (m_flags.test(st_recently_deactivated))
         return;
@@ -64,6 +67,7 @@ void CPHObject::put_in_recently_deactivated()
 }
 void CPHObject::remove_from_recently_deactivated()
 {
+    PhysicsAccessScope access;
     if (!m_flags.test(st_recently_deactivated))
         return;
     m_check_count = 0;
@@ -155,6 +159,8 @@ void CPHObject::CollideDynamics()
 }
 void CPHObject::reinit_single()
 {
+    RequireActivePhysicsTransaction();
+    ReinitTouchedCollisionIslands();
     IslandReinit();
     qResultVec& result = ph_world->r_spatial;
     auto i = result.begin(), e = result.end();
@@ -178,6 +184,8 @@ void CPHObject::step_prediction(float time)
 }
 bool CPHObject::step_single(dReal step)
 {
+    PhysicsTransactionScope transaction(true);
+    ContactEffectorSuppressionScope contactEffectorScope;
     CollideDynamics();
     bool ret = !m_island.IsObjGroun();
     if (ret)
@@ -197,6 +205,8 @@ bool CPHObject::step_single(dReal step)
 void CPHObject::step(float time) // it is still not a true step for object because it collide the object only not
                                  // subsequent collision is doing
 {
+    PhysicsTransactionScope transaction(true);
+    ContactEffectorSuppressionScope contactEffectorScope;
     ph_world->r_spatial.clear();
     reinit_single();
     Collide();
@@ -206,6 +216,8 @@ void CPHObject::step(float time) // it is still not a true step for object becau
 
 bool CPHObject::DoCollideObj()
 {
+    PhysicsTransactionScope transaction(true);
+    ContactEffectorSuppressionScope contactEffectorScope;
     CollideDynamics();
     bool ret = m_island.IsObjGroun();
     reinit_single();
@@ -238,6 +250,12 @@ void CPHObject::collision_disable() { SpatialBase::spatial_unregister(); }
 void CPHObject::collision_enable() { SpatialBase::spatial_register(); }
 void CPHObject::Freeze()
 {
+    PhysicsAccessScope access;
+    if (m_flags.test(st_freezed))
+    {
+        ph_world->MarkIndividuallyFrozen(this);
+        return;
+    }
     if (!m_flags.test(st_activated))
         return;
     ph_world->RemoveObject(this);
@@ -247,6 +265,7 @@ void CPHObject::Freeze()
 
 void CPHObject::UnFreeze()
 {
+    PhysicsAccessScope access;
     if (!m_flags.test(st_freezed))
         return;
     UnFreezeContent();
@@ -257,6 +276,7 @@ void CPHObject::UnFreeze()
 CPHUpdateObject::CPHUpdateObject() { b_activated = false; }
 void CPHUpdateObject::Activate()
 {
+    PhysicsAccessScope access;
     if (b_activated)
         return;
     ph_world->AddUpdateObject(this);
@@ -265,6 +285,7 @@ void CPHUpdateObject::Activate()
 
 void CPHUpdateObject::Deactivate()
 {
+    PhysicsAccessScope access;
     if (!b_activated)
         return;
     ph_world->RemoveUpdateObject(this);

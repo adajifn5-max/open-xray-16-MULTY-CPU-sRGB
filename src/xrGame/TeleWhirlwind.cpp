@@ -33,6 +33,23 @@ CTelekineticObject* CTeleWhirlwind::activate(
 }
 void CTeleWhirlwind::clear_impacts() { m_saved_impacts.clear(); }
 void CTeleWhirlwind::clear() { inherited::clear(); }
+void CTeleWhirlwind::cancel()
+{
+    for (auto* tele_object : objects)
+    {
+        auto* obj = tele_object->get_object();
+
+        if (!obj || obj->getDestroy())
+            continue;
+
+        auto* shell = obj->PPhysicsShell();
+
+        if (shell && shell->isActive())
+            shell->set_ApplyByGravity(TRUE);
+    }
+
+    clear_deactivate();
+}
 void CTeleWhirlwind::add_impact(const Fvector& dir, float val)
 {
     Fvector force, point;
@@ -62,11 +79,25 @@ void CTeleWhirlwind::draw_out_impact(Fvector& dir, float& val)
 void CTeleWhirlwind::clear_notrelevant()
 {
     //убрать все объеты со старыми параметрами
-    const auto it = std::remove_if(objects.begin(), objects.end(), [](CTelekineticObject* tele_object)
+    // const auto it = std::remove_if(objects.begin(), objects.end(), [](CTelekineticObject* tele_object)
+// {
+//     return (!tele_object->get_object() || tele_object->get_object()->getDestroy());
+// });
+// objects.erase(it, objects.end());
+
+for (auto it = objects.begin(); it != objects.end();)
+{
+    auto* tele_object = *it;
+
+    if (!tele_object->get_object() ||
+        tele_object->get_object()->getDestroy())
     {
-        return (!tele_object->get_object() || tele_object->get_object()->getDestroy());
-    });
-    objects.erase(it, objects.end());
+        xr_delete(tele_object);
+        it = objects.erase(it);
+    }
+    else
+        ++it;
+}
 }
 
 void CTeleWhirlwind::play_destroy(CTeleWhirlwindObject* obj) {}

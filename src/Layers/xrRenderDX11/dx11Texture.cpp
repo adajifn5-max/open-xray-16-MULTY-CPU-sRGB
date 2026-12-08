@@ -5,9 +5,9 @@
 #include <DirectXTex.h>
 #include "dx11TextureMipSelection.h"
 #include "dx11ColorSpace.h"
-#if RENDER == R_R4
+// #if RENDER == R_R4
 #include "Layers/xrRender/dx11IBLTexture.h"
-#endif
+// #endif
 namespace xray::render::RENDER_NAMESPACE
 {
 void fix_texture_name(pstr fn)
@@ -83,21 +83,21 @@ u32 calc_texture_size(int lod, u32 mip_cnt, size_t orig_size)
 // Utility pack
 //////////////////////////////////////////////////////////////////////
 
-IC void Reduce(size_t& w, size_t& h, size_t& l, int skip)
-{
-    while ((l > 1) && skip)
-    {
-        w /= 2;
-        h /= 2;
-        l -= 1;
+// IC void Reduce(size_t& w, size_t& h, size_t& l, int skip)
+// {
+//     while ((l > 1) && skip)
+//     {
+//         w /= 2;
+//         h /= 2;
+//         l -= 1;
 
-        skip--;
-    }
-    if (w < 1)
-        w = 1;
-    if (h < 1)
-        h = 1;
-}
+//         skip--;
+//     }
+//     if (w < 1)
+//         w = 1;
+//     if (h < 1)
+//         h = 1;
+// }
 
 //ID3DBaseTexture* CRender::texture_load(LPCSTR fRName, u32& ret_msize)
 ID3DBaseTexture* CRender::texture_load(
@@ -390,7 +390,7 @@ if (materialMap && selectedImages.empty())
     FS.r_close(S);
     return pTexture2D;
 }
-#if RENDER == R_R4
+// #if RENDER == R_R4
 
 ID3D11ShaderResourceView* LoadIBLTexture(
     const char* name,
@@ -595,5 +595,5 @@ ID3D11ShaderResourceView* LoadIBLTexture(
     return srv;
 }
 
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

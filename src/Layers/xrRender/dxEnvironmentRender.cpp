@@ -7,14 +7,14 @@
 
 #include "xrEngine/Environment.h"
 #include "xrEngine/xr_efflensflare.h"
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
 #include "dx11IBLTexture.h"
 
 #include <memory>
 #include <mutex>
 #include <string>
 #include <unordered_map>
-#endif
+// #endif
 namespace xray::render::RENDER_NAMESPACE
 {
 //////////////////////////////////////////////////////////////////////////
@@ -100,7 +100,7 @@ public:
     void Compile(CBlender_Compile& C) override
     {
         C.r_Pass("sky2", "sky2", FALSE, TRUE, FALSE);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         // C.r_Sampler_clf		("s_sky0",		"$null"			);
         // C.r_Sampler_clf		("s_sky1",		"$null"			);
         C.r_dx11Texture("s_sky0", "$null");
@@ -109,18 +109,18 @@ public:
         // C.r_Sampler_rtf		("s_tonemap",	"$user$tonemap"	);	//. hack
         C.r_dx11Texture("s_tonemap", "$user$tonemap"); //. hack
         C.PassSET_ZB(FALSE, FALSE);
-#elif defined(USE_OGL)
-        C.r_Sampler_clf("s_sky0", "$null");
-        C.r_Sampler_clf("s_sky1", "$null");
-        C.r_Sampler_rtf("s_tonemap", "$user$tonemap"); //. hack
-        C.PassSET_ZB(FALSE, FALSE);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         C.r_Sampler_clf("s_sky0", "$null");
+//         C.r_Sampler_clf("s_sky1", "$null");
+//         C.r_Sampler_rtf("s_tonemap", "$user$tonemap"); //. hack
+//         C.PassSET_ZB(FALSE, FALSE);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         C.r_End();
     }
 };
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
 
 struct IBLWeatherTextures
 {
@@ -230,7 +230,7 @@ void ClearIBLWeatherCache()
 
 } // anonymous namespace
 
-#endif
+// #endif
 void dxEnvDescriptorRender::Copy(IEnvDescriptorRender& _in) { *this = *(dxEnvDescriptorRender*)&_in; }
 void dxEnvironmentRender::Copy(IEnvironmentRender& _in) { *this = *(dxEnvironmentRender*)&_in; }
 
@@ -249,7 +249,7 @@ void dxEnvDescriptorRender::OnDeviceCreate(CEnvDescriptor& owner)
 
     if (owner.clouds_texture_name.size())
         clouds_texture.create(owner.clouds_texture_name.c_str());
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
     ibl_textures.reset();
 
     if (owner.sky_texture_name.size() &&
@@ -259,14 +259,14 @@ void dxEnvDescriptorRender::OnDeviceCreate(CEnvDescriptor& owner)
         ibl_textures = AcquireIBLWeatherTextures(
             owner.sky_texture_name.c_str());
     }
-#endif
+// #endif
 }
 
 void dxEnvDescriptorRender::OnDeviceDestroy()
 {
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
     ibl_textures.reset();
-#endif
+// #endif
     sky_texture.destroy();
     sky_texture_env.destroy();
     clouds_texture.destroy();
@@ -279,7 +279,7 @@ dxEnvironmentRender::dxEnvironmentRender()
     t_envmap_0.create(r2_T_envs0);
     t_envmap_1.create(r2_T_envs1);
     tonemap.create(r2_RT_luminance_cur);
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
     t_ibl_irradiance0.create(r2_T_irradiance0);
     t_ibl_irradiance1.create(r2_T_irradiance1);
 
@@ -289,16 +289,16 @@ dxEnvironmentRender::dxEnvironmentRender()
     t_ibl_brdf_lut.create(r2_T_brdf_lut);
 
     UpdateIBLAliases(false);
-#endif
+// #endif
 }
 
 void dxEnvironmentRender::Clear()
 {
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
     UpdateIBLAliases(false);
     ibl_active0.reset();
     ibl_active1.reset();
-#endif
+// #endif
     std::pair<u32, ref_texture> zero = std::make_pair(u32(0), ref_texture(nullptr));
     sky_r_textures.clear();
     sky_r_textures.push_back(zero);
@@ -310,7 +310,7 @@ void dxEnvironmentRender::Clear()
     clouds_r_textures.push_back(zero);
     clouds_r_textures.push_back(zero);
 }
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
 
 bool dxEnvironmentRender::GetIBLWeatherSRVs(
     ID3D11ShaderResourceView*& irradiance0,
@@ -388,7 +388,7 @@ if (!brdfLUT ||
 
     t_ibl_brdf_lut->set_ibl_srv(brdfLUT);
 }
-#endif
+// #endif
 void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRender* inA, IEnvDescriptorRender* inB)
 {
     dxEnvDescriptorRender* pA = static_cast<dxEnvDescriptorRender*>(inA);
@@ -396,10 +396,10 @@ void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRe
 
     // Dynamic lists must retain the colour-view semantics of compiled passes.
     u32 colourStageFlag = 0;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     if (RImplementation.o.linear_rendering)
         colourStageFlag = 0x80000000u;
-#endif
+// #endif
     sky_r_textures.clear();
     sky_r_textures.emplace_back(tsky0_tstage | colourStageFlag, pA->sky_texture);
     sky_r_textures.emplace_back(tsky1_tstage | colourStageFlag, pB->sky_texture);
@@ -415,18 +415,18 @@ void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRe
     //. Setup skybox textures, somewhat ugly
     auto e0 = sky_r_textures[0].second->surface_get();
     auto e1 = sky_r_textures[1].second->surface_get();
-#ifdef USE_OGL
-    tsky0->surface_set(GL_TEXTURE_CUBE_MAP, e0);
-    tsky1->surface_set(GL_TEXTURE_CUBE_MAP, e1);
-#else // USE_OGL
+// #ifdef USE_OGL
+//     tsky0->surface_set(GL_TEXTURE_CUBE_MAP, e0);
+//     tsky1->surface_set(GL_TEXTURE_CUBE_MAP, e1);
+// #else // USE_OGL
     tsky0->surface_set(e0);
     _RELEASE(e0);
     tsky1->surface_set(e1);
     _RELEASE(e1);
-#endif // USE_OGL
+// #endif // USE_OGL
 
     const bool menu_pp = g_pGamePersistent->OnRenderPPUI_query();
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
 
     const bool iblWeatherReady =
         !menu_pp &&
@@ -451,33 +451,33 @@ void dxEnvironmentRender::lerp(CEnvDescriptorMixer& currentEnv, IEnvDescriptorRe
     UpdateIBLAliases(
         RImplementation.o.material_map_gbuffer &&
         !menu_pp);
-#endif
+// #endif
     e0 = menu_pp ? 0 : pA->sky_texture_env->surface_get();
     e1 = menu_pp ? 0 : pB->sky_texture_env->surface_get();
-#   ifdef USE_OGL
-    t_envmap_0->surface_set(GL_TEXTURE_CUBE_MAP, e0);
-    t_envmap_1->surface_set(GL_TEXTURE_CUBE_MAP, e1);
-#   else // USE_OGL
+// #   ifdef USE_OGL
+//     t_envmap_0->surface_set(GL_TEXTURE_CUBE_MAP, e0);
+//     t_envmap_1->surface_set(GL_TEXTURE_CUBE_MAP, e1);
+// #   else // USE_OGL
     t_envmap_0->surface_set(e0);
     _RELEASE(e0);
     t_envmap_1->surface_set(e1);
     _RELEASE(e1);
-#   endif // USE_OGL
+// #   endif // USE_OGL
 
     // ******************** Environment params (setting)
-#if defined(USE_DX9)
-#   if RENDER == R_R1
-    Fvector3 fog_color = currentEnv.fog_color;
-    fog_color.mul(ps_r1_fog_luminance);
-#   else
-    Fvector3& fog_color = currentEnv.fog_color;
-#   endif
-    CHK_DX(HW.pDevice->SetRenderState(D3DRS_FOGCOLOR, color_rgba_f(fog_color.x, fog_color.y, fog_color.z, 0)));
-    CHK_DX(HW.pDevice->SetRenderState(D3DRS_FOGSTART, *(u32*)(&currentEnv.fog_near)));
-    CHK_DX(HW.pDevice->SetRenderState(D3DRS_FOGEND, *(u32*)(&currentEnv.fog_far)));
-#else
+// #if defined(USE_DX9)
+// #   if RENDER == R_R1
+//     Fvector3 fog_color = currentEnv.fog_color;
+//     fog_color.mul(ps_r1_fog_luminance);
+// #   else
+//     Fvector3& fog_color = currentEnv.fog_color;
+// #   endif
+//     CHK_DX(HW.pDevice->SetRenderState(D3DRS_FOGCOLOR, color_rgba_f(fog_color.x, fog_color.y, fog_color.z, 0)));
+//     CHK_DX(HW.pDevice->SetRenderState(D3DRS_FOGSTART, *(u32*)(&currentEnv.fog_near)));
+//     CHK_DX(HW.pDevice->SetRenderState(D3DRS_FOGEND, *(u32*)(&currentEnv.fog_far)));
+// #else
     //	TODO: DX11: Implement environment parameters setting for DX11 (if necessary)
-#endif
+// #endif
 }
 
 void dxEnvironmentRender::RenderSky(CEnvironment& env)
@@ -508,27 +508,27 @@ void dxEnvironmentRender::RenderSky(CEnvironment& env)
     RCache.set_xform_world(mSky);
     RCache.set_Geometry(sh_2geom);
     RCache.set_Shader(sh_2sky);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     RCache.set_Textures(&sky_r_textures);
-#elif defined(USE_OGL)
-    if (HW.Caps.geometry.bVTF)
-        RCache.set_Textures(&sky_r_textures);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//     if (HW.Caps.geometry.bVTF)
+//         RCache.set_Textures(&sky_r_textures);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
     RCache.Render(D3DPT_TRIANGLELIST, v_offset, 0, 12, i_offset, 20);
 
-#ifdef USE_OGL
-    // Sun must be rendered to generic0 only as it is done in DX
-    if (!RImplementation.o.msaa)
-        RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0, nullptr, nullptr, RImplementation.Target->rt_Base_Depth);
-    else
-        RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0_r, nullptr, nullptr, RImplementation.Target->rt_MSAADepth);
-#endif // USE_OGL
+// #ifdef USE_OGL
+//     // Sun must be rendered to generic0 only as it is done in DX
+//     if (!RImplementation.o.msaa)
+//         RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0, nullptr, nullptr, RImplementation.Target->rt_Base_Depth);
+//     else
+//         RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0_r, nullptr, nullptr, RImplementation.Target->rt_MSAADepth);
+// #endif // USE_OGL
 
     // Sun
     RImplementation.rmNormal(RCache);
-#if RENDER != R_R1
+// #if RENDER != R_R1
     //
     // This hack is done to make sure that the state is set for sure:
     // The state may be not set by RCache if the state is changed using API SetRenderState() function before
@@ -538,17 +538,17 @@ void dxEnvironmentRender::RenderSky(CEnvironment& env)
     RCache.set_Z(TRUE);
     env.eff_LensFlare->Render(TRUE, FALSE, FALSE);
     RCache.set_Z(FALSE);
-#else // RENDER != R_R1
-    env.eff_LensFlare->Render(TRUE, FALSE, FALSE);
-#endif // RENDER != R_R1
+// #else // RENDER != R_R1
+//     env.eff_LensFlare->Render(TRUE, FALSE, FALSE);
+// #endif // RENDER != R_R1
 
-#ifdef USE_OGL
-    // set low/hi RTs for clouds
-    if (!RImplementation.o.msaa)
-        RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0, RImplementation.Target->rt_Generic_1, nullptr, RImplementation.Target->rt_Base_Depth);
-    else
-        RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0_r, RImplementation.Target->rt_Generic_1_r, nullptr, RImplementation.Target->rt_MSAADepth);
-#endif // USE_OGL
+// #ifdef USE_OGL
+//     // set low/hi RTs for clouds
+//     if (!RImplementation.o.msaa)
+//         RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0, RImplementation.Target->rt_Generic_1, nullptr, RImplementation.Target->rt_Base_Depth);
+//     else
+//         RImplementation.Target->u_setrt(RCache, RImplementation.Target->rt_Generic_0_r, RImplementation.Target->rt_Generic_1_r, nullptr, RImplementation.Target->rt_MSAADepth);
+// #endif // USE_OGL
 }
 
 void dxEnvironmentRender::RenderClouds(CEnvironment& env)
@@ -599,7 +599,7 @@ void dxEnvironmentRender::OnDeviceCreate()
 {
     if (GEnv.isDedicatedServer)
         return;
-    #if defined(USE_DX11) && (RENDER == R_R4)
+//     #if defined(USE_DX11) && (RENDER == R_R4)
 
     if (HW.pDevice && !ibl_brdf_lut)
     {
@@ -619,7 +619,7 @@ void dxEnvironmentRender::OnDeviceCreate()
         }
     }
 
-#endif
+// #endif
     if (RImplementation.o.ffp)
     {
         // XXX: We need better blender with multitexturing
@@ -658,10 +658,10 @@ void dxEnvironmentRender::OnDeviceCreate()
     }
 
     bool requiresToneMap = RImplementation.GenerationIsR2OrHigher();
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     // Linear sky/cloud VS do not pre-expose colour; final PP owns exposure.
     requiresToneMap &= !RImplementation.o.linear_rendering;
-#endif
+// #endif
     tonemap_tstage_2sky = sh_2sky->E[0]->passes[0]->T->find_texture_stage(r2_RT_luminance_cur, requiresToneMap);
     tonemap_tstage_clouds = clouds_sh->E[0]->passes[0]->T->find_texture_stage(r2_RT_luminance_cur, requiresToneMap);
 }
@@ -670,29 +670,29 @@ void dxEnvironmentRender::OnDeviceDestroy()
 {
     sky_r_textures.clear();
     clouds_r_textures.clear();
-#if defined(USE_DX11) && (RENDER == R_R4)
+// #if defined(USE_DX11) && (RENDER == R_R4)
     UpdateIBLAliases(false);
     ibl_active0.reset();
 ibl_active1.reset();
     ibl_brdf_lut.reset();
     ClearIBLWeatherCache();
-#endif
+// #endif
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     tsky0->surface_set(nullptr);
     tsky1->surface_set(nullptr);
     t_envmap_0->surface_set(nullptr);
     t_envmap_1->surface_set(nullptr);
     tonemap->surface_set(nullptr);
-#elif defined(USE_OGL)
-    tsky0->surface_set(GL_TEXTURE_CUBE_MAP, 0);
-    tsky1->surface_set(GL_TEXTURE_CUBE_MAP, 0);
-    t_envmap_0->surface_set(GL_TEXTURE_CUBE_MAP, 0);
-    t_envmap_1->surface_set(GL_TEXTURE_CUBE_MAP, 0);
-    tonemap->surface_set(GL_TEXTURE_CUBE_MAP, 0);
-#else
-#   error No graphics API slected or defined!
-#endif
+// #elif defined(USE_OGL)
+//     tsky0->surface_set(GL_TEXTURE_CUBE_MAP, 0);
+//     tsky1->surface_set(GL_TEXTURE_CUBE_MAP, 0);
+//     t_envmap_0->surface_set(GL_TEXTURE_CUBE_MAP, 0);
+//     t_envmap_1->surface_set(GL_TEXTURE_CUBE_MAP, 0);
+//     tonemap->surface_set(GL_TEXTURE_CUBE_MAP, 0);
+// #else
+// #   error No graphics API slected or defined!
+// #endif
 
     sh_2sky.destroy();
     sh_2geom.destroy();

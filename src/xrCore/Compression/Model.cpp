@@ -28,11 +28,11 @@ enum
 
 compression::ppmd::stream* trained_model = 0;
 
-template <class TMP_TYPE>
-inline TMP_TYPE CLAMP(const TMP_TYPE& X, const TMP_TYPE& LoX, const TMP_TYPE& HiX)
-{
-    return (X < LoX) ? (LoX) : ((HiX < X) ? (HiX) : (X));
-}
+// template <class TMP_TYPE>
+// inline TMP_TYPE CLAMP(const TMP_TYPE& X, const TMP_TYPE& LoX, const TMP_TYPE& HiX)
+// {
+//     return (X < LoX) ? (LoX) : ((HiX < X) ? (HiX) : (X));
+// }
 
 //==============================================================================
 // SEE-contexts for PPM-contexts with masked symbols

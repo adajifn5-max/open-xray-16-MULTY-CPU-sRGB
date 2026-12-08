@@ -29,32 +29,32 @@ LPCSTR CBlender_Detail_Still::getComment()
     return "LEVEL: detail objects";
 }
 
-#if RENDER == R_R2
-void CBlender_Detail_Still::Compile(CBlender_Compile& C)
-{
-    IBlender::Compile(C);
+// #if RENDER == R_R2
+// void CBlender_Detail_Still::Compile(CBlender_Compile& C)
+// {
+//     IBlender::Compile(C);
 
-    switch (C.iElement)
-    {
-    case SE_R2_NORMAL_HQ: // deffer wave
-        uber_deffer(C, false, "detail_w", "base", true);
-        break;
-    case SE_R2_NORMAL_LQ: // deffer still
-        uber_deffer(C, false, "detail_s", "base", true);
-        break;
-    }
-}
-#else
+//     switch (C.iElement)
+//     {
+//     case SE_R2_NORMAL_HQ: // deffer wave
+//         uber_deffer(C, false, "detail_w", "base", true);
+//         break;
+//     case SE_R2_NORMAL_LQ: // deffer still
+//         uber_deffer(C, false, "detail_s", "base", true);
+//         break;
+//     }
+// }
+// #else
 void CBlender_Detail_Still::Compile(CBlender_Compile& C)
 {
     IBlender::Compile(C);
 
     // Keep the legacy shader for DX10 feature levels and alternative APIs.
     LPCSTR waveVS = "detail_w";
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     if (!HW.DX10Only && HW.FeatureLevel >= D3D_FEATURE_LEVEL_11_0)
         waveVS = "detail_c";
-#endif
+// #endif
     bool bUseATOC = (RImplementation.o.msaa_alphatest == CRender::MSAA_ATEST_DX10_0_ATOC);
 
     switch (C.iElement)
@@ -104,5 +104,5 @@ void CBlender_Detail_Still::Compile(CBlender_Compile& C)
         break;
     }
 }
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

@@ -14,7 +14,7 @@ public:
     virtual ~CBlender_accum_spot();
 };
 
-#if RENDER != R_R2
+// #if RENDER != R_R2
 class CBlender_accum_spot_msaa final : public IBlender
 {
     pcstr Name{};
@@ -46,5 +46,5 @@ public:
     virtual BOOL canBeLMAPped() { return FALSE; }
     virtual void Compile(CBlender_Compile& C);
 };
-#endif
+// #endif
 } // namespace xray::render::RENDER_NAMESPACE

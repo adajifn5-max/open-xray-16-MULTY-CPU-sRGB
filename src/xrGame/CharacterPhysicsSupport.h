@@ -161,7 +161,8 @@ private:
     void CreateSkeleton(CPhysicsShell*& pShell);
 
     void ActivateShell(IGameObject* who);
-    void CreateShell(IGameObject* who, Fvector& dp, Fvector& velocity);
+    // void CreateShell(IGameObject* who, Fvector& dp, Fvector& velocity);
+bool CreateShell(IGameObject* who, Fvector& dp, Fvector& velocity);
     void AddActiveWeaponCollision();
     void RemoveActiveWeaponCollision();
     void bone_chain_disable(u16 bone, u16 r_bone, IKinematics& K);

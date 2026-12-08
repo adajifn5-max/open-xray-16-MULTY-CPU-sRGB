@@ -41,15 +41,30 @@ void CPHElement::set_State(const SPHNetState& state)
     if (!isActive())
         return;
 #if 1
-    if (state.enabled && !dBodyIsEnabled(m_body))
+    // if (state.enabled && !dBodyIsEnabled(m_body))
+    if (state.enabled)
     {
-        dBodyEnable(m_body);
-        m_shell->EnableObject(0);
+        if (!dBodyIsEnabled(m_body))
+            dBodyEnable(m_body);
+        if (!m_shell->is_active())
+            m_shell->EnableObject(0);
     }
-    if (!state.enabled && dBodyIsEnabled(m_body))
+    // if (!state.enabled && dBodyIsEnabled(m_body))
+    else
     {
-        m_shell->DisableObject();
+        // m_shell->DisableObject();
         Disable();
+        bool anyEnabled = false;
+        for (auto* element : m_shell->Elements())
+        {
+            if (element->isEnabled())
+            {
+                anyEnabled = true;
+                break;
+            }
+        }
+        if (!anyEnabled && m_shell->is_active())
+            m_shell->DisableObject();
     }
 #endif
     CPHDisablingFull::Reinit();

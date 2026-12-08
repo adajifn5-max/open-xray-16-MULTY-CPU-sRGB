@@ -51,16 +51,16 @@ struct SRemoveOfflinePredicate
     }
 };
 
-struct CVisibleObjectPredicate
-{
-    u32 m_id;
-    CVisibleObjectPredicate(u32 id) : m_id(id) {}
-    bool operator()(const IGameObject* object) const
-    {
-        VERIFY(object);
-        return (object->ID() == m_id);
-    }
-};
+// struct CVisibleObjectPredicate
+// {
+//     u32 m_id;
+//     CVisibleObjectPredicate(u32 id) : m_id(id) {}
+//     bool operator()(const IGameObject* object) const
+//     {
+//         VERIFY(object);
+//         return (object->ID() == m_id);
+//     }
+// };
 
 struct CNotYetVisibleObjectPredicate
 {

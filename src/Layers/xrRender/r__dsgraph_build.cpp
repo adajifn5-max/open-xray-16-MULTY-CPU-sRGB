@@ -47,11 +47,11 @@ void R_dsgraph_structure::insert_dynamic(IRenderable* root, dxRender_Visual* pVi
         return;
     pVisual->vis.marker[context_id] = marker;
 
-#if RENDER == R_R1
-    if (RI.o.vis_intersect && (pVisual->vis.accept_frame != Device.dwFrame))
-        return;
-    pVisual->vis.accept_frame = Device.dwFrame;
-#endif
+// #if RENDER == R_R1
+//     if (RI.o.vis_intersect && (pVisual->vis.accept_frame != Device.dwFrame))
+//         return;
+//     pVisual->vis.accept_frame = Device.dwFrame;
+// #endif
 
     float distSQ;
     float SSA = CalcSSA(distSQ, Center, pVisual);
@@ -89,17 +89,17 @@ void R_dsgraph_structure::insert_dynamic(IRenderable* root, dxRender_Visual* pVi
         }
         mapHUD.insert_anyway(distSQ, _MatrixItemS({ SSA, root, pVisual, xform, sh }));
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
         if (sh->flags.bEmissive && sh_d)
             mapHUDEmissive.insert_anyway(distSQ, _MatrixItemS({ SSA, root, pVisual, xform, sh_d })); // sh_d -> L_special
-#endif
+// #endif
         return;
     }
 
 // Shadows registering
-#if RENDER == R_R1
-    RI.L_Shadows->add_element(_MatrixItem{ SSA, root, pVisual, xform });
-#endif
+// #if RENDER == R_R1
+//     RI.L_Shadows->add_element(_MatrixItem{ SSA, root, pVisual, xform });
+// #endif
     if (root && root->renderable_Invisible())
         return;
 
@@ -110,7 +110,7 @@ void R_dsgraph_structure::insert_dynamic(IRenderable* root, dxRender_Visual* pVi
         return;
     }
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     // Emissive geometry should be marked and R2 special-cases it
     // a) Allow to skeep already lit pixels
     // b) Allow to make them 100% lit and really bright
@@ -125,7 +125,7 @@ void R_dsgraph_structure::insert_dynamic(IRenderable* root, dxRender_Visual* pVi
         mapWmark.insert_anyway(distSQ, _MatrixItemS({ SSA, root, pVisual, xform, sh }));
         return;
     }
-#endif
+// #endif
 
     for (u32 iPass = 0; iPass < sh->passes.size(); ++iPass)
     {
@@ -144,14 +144,14 @@ void R_dsgraph_structure::insert_dynamic(IRenderable* root, dxRender_Visual* pVi
         }
     }
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     if (val_recorder)
     {
         Fbox3 temp;
         temp.xform(pVisual->vis.box, xform);
         val_recorder->push_back(temp);
     }
-#endif
+// #endif
 }
 
 void R_dsgraph_structure::insert_static(dxRender_Visual* pVisual)
@@ -164,11 +164,11 @@ void R_dsgraph_structure::insert_static(dxRender_Visual* pVisual)
         return;
     pVisual->vis.marker[context_id] = marker;
 
-#if RENDER == R_R1
-    if (RI.o.vis_intersect && (pVisual->vis.accept_frame != Device.dwFrame))
-        return;
-    pVisual->vis.accept_frame = Device.dwFrame;
-#endif
+// #if RENDER == R_R1
+//     if (RI.o.vis_intersect && (pVisual->vis.accept_frame != Device.dwFrame))
+//         return;
+//     pVisual->vis.accept_frame = Device.dwFrame;
+// #endif
 
     float distSQ;
     float SSA = CalcSSA(distSQ, pVisual->vis.sphere.P, pVisual);
@@ -205,7 +205,7 @@ void R_dsgraph_structure::insert_static(dxRender_Visual* pVisual)
         return;
     }
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     // Emissive geometry should be marked and R2 special-cases it
     // a) Allow to skeep already lit pixels
     // b) Allow to make them 100% lit and really bright
@@ -220,7 +220,7 @@ void R_dsgraph_structure::insert_static(dxRender_Visual* pVisual)
         mapWmark.insert_anyway(distSQ, _MatrixItemS({ SSA, nullptr, pVisual, Fidentity, sh }));
         return;
     }
-#endif
+// #endif
 
     if (val_feedback && counter_S == val_feedback_breakp)
         val_feedback->rfeedback_static(pVisual);
@@ -242,12 +242,12 @@ void R_dsgraph_structure::insert_static(dxRender_Visual* pVisual)
         }
     }
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     if (val_recorder)
     {
         val_recorder->push_back(pVisual->vis.box);
     }
-#endif
+// #endif
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -408,11 +408,11 @@ void R_dsgraph_structure::add_leafs_static(dxRender_Visual* pVisual)
                 return;
             mapLOD.insert_anyway(D, _LodItem({ ssa, pVisual }));
         }
-#if RENDER != R_R1
+// #if RENDER != R_R1
         if (ssa > r_ssaLOD_B || o.phase == CRender::PHASE_SMAP)
-#else
-        if (ssa > r_ssaLOD_B)
-#endif
+// #else
+//         if (ssa > r_ssaLOD_B)
+// #endif
         {
             // Add all children, doesn't perform any tests
             for (auto& i : pV->children)
@@ -638,11 +638,11 @@ void R_dsgraph_structure::add_static(dxRender_Visual* pVisual, const CFrustum& v
                 return;
             mapLOD.insert_anyway(D, _LodItem({ ssa, pVisual }));
         }
-#if RENDER != R_R1
+// #if RENDER != R_R1
         if (ssa > r_ssaLOD_B || o.phase == CRender::PHASE_SMAP)
-#else
-        if (ssa > r_ssaLOD_B)
-#endif
+// #else
+//         if (ssa > r_ssaLOD_B)
+// #endif
         {
             // Add all children, perform tests
             for (auto& i : pV->children)
@@ -916,7 +916,7 @@ void R_dsgraph_structure::build_subspace()
 
         if (g_pGameLevel)
         {
-#if RENDER != R_R1
+// #if RENDER != R_R1
             // Actor Shadow (Sun + Light)
             if (o.phase == CRender::PHASE_SMAP && ps_r__common_flags.test(RFLAG_ACTOR_SHADOW))
             {
@@ -944,7 +944,7 @@ void R_dsgraph_structure::build_subspace()
                     }
                 } while (0);
             }
-#endif
+// #endif
 
             if (o.is_main_pass)
                 g_pGameLevel->pHUD->Render_Last(context_id);

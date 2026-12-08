@@ -134,7 +134,7 @@ void CRestrictions::AddGroup(LPCSTR group, LPCSTR lst)
     }
 }
 
-bool CRestrictions::IsGroupExist(const shared_str& group) const { return (m_goups.end() != m_goups.find(group)); }
+// bool CRestrictions::IsGroupExist(const shared_str& group) const { return (m_goups.end() != m_goups.find(group)); }
 RESTR CRestrictions::GetRestr(const shared_str& item)
 { // private function
     VERIFY(m_bInited);

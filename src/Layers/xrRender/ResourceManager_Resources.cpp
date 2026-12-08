@@ -256,17 +256,17 @@ CTexture* CResourceManager::_CreateTexture(
         return I->second; */
     if (I != m_textures.end())
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     if (materialMap && !I->second->m_isMaterialMap)
         return nullptr;
-#endif
+// #endif
 
     return I->second;
 }
     CTexture* T = xr_new<CTexture>();
-    #if defined(USE_DX11)
+//     #if defined(USE_DX11)
     T->m_isMaterialMap = materialMap;
-#endif
+// #endif
     T->dwFlags |= xr_resource_flagged::RF_REGISTERED;
     m_textures.emplace(T->set_name(Name), T);
     T->Preload();

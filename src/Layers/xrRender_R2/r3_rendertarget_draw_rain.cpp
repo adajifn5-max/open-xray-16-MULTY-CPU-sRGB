@@ -57,7 +57,7 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
         float view_dimY = float(RainSetup.X.D[0].maxX - RainSetup.X.D[0].minX) / smapsize;
         float view_sx = float(RainSetup.X.D[0].minX) / smapsize;
         float view_sy = float(RainSetup.X.D[0].minY) / smapsize;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         Fmatrix m_TexelAdjust =
         {
             view_dimX / 2.f, 0.0f, 0.0f, 0.0f,
@@ -65,17 +65,17 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
             0.0f, 0.0f, fRange, 0.0f,
             view_dimX / 2.f + view_sx + fTexelOffs, view_dimY / 2.f + view_sy + fTexelOffs, fBias, 1.0f
         };
-#elif defined(USE_OGL)
-        Fmatrix m_TexelAdjust =
-        {
-            view_dimX / 2.f, 0.0f, 0.0f, 0.0f,
-            0.0f, view_dimY / 2.f, 0.0f, 0.0f,
-            0.0f, 0.0f, 0.5f * fRange, 0.0f,
-            view_dimX / 2.f + view_sx + fTexelOffs, view_dimY / 2.f + view_sy + fTexelOffs, 0.5f + fBias, 1.0f
-        };
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         Fmatrix m_TexelAdjust =
+//         {
+//             view_dimX / 2.f, 0.0f, 0.0f, 0.0f,
+//             0.0f, view_dimY / 2.f, 0.0f, 0.0f,
+//             0.0f, 0.0f, 0.5f * fRange, 0.0f,
+//             view_dimX / 2.f + view_sx + fTexelOffs, view_dimY / 2.f + view_sy + fTexelOffs, 0.5f + fBias, 1.0f
+//         };
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         // compute xforms
 
@@ -94,7 +94,7 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
         //float			fBias				= (SE_SUN_NEAR==sub_phase)?ps_r2_sun_depth_near_bias:ps_r2_sun_depth_far_bias;
         //	TODO: DX11: Remove this when fix inverse culling for far region
         float			fBias				= 0;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         Fmatrix			m_TexelAdjust		=
         {
             0.5f,				0.0f,				0.0f,			0.0f,
@@ -102,17 +102,17 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
             0.0f,				0.0f,				fRange,			0.0f,
             0.5f,				0.5f,				fBias,			1.0f
         };
-#elif defined(USE_OGL)
-        Fmatrix			m_TexelAdjust		=
-        {
-            0.5f,				0.0f,				0.0f,			0.0f,
-            0.0f,				0.5f,				0.0f,			0.0f,
-            0.0f,				0.0f,				0.5f * fRange,			0.0f,
-            0.5f,				0.5f,				0.5f + fBias,			1.0f
-        };
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         Fmatrix			m_TexelAdjust		=
+//         {
+//             0.5f,				0.0f,				0.0f,			0.0f,
+//             0.0f,				0.5f,				0.0f,			0.0f,
+//             0.0f,				0.0f,				0.5f * fRange,			0.0f,
+//             0.5f,				0.5f,				0.5f + fBias,			1.0f
+//         };
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         // compute xforms
         FPU::m64r			();
@@ -161,23 +161,23 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
 
         // Fill vertex buffer
         FVF::TL2uv* pv = (FVF::TL2uv*)RImplementation.Vertex.Lock(3, g_combine_2UV->vb_stride, Offset);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         pv->set(-1, -1, d_Z, d_W, C, 0, 1, 0, scale_X);
         pv++;
         pv->set(-1, 3, d_Z, d_W, C, 0, -1, 0, -scale_X);
         pv++;
         pv->set(3, -1, d_Z, d_W, C, 2, 1, 2*scale_X, scale_X);
         pv++;
-#elif defined(USE_OGL)
-        pv->set(-1, -1, d_Z, d_W, C, 0, 0, 0, 2*scale_X);
-        pv++;
-        pv->set(-1, 3, d_Z, d_W, C, 0, 2, 0, 0);
-        pv++;
-        pv->set(3, -1, d_Z, d_W, C, 2, 0, 2*scale_X, 2*scale_X);
-        pv++;
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         pv->set(-1, -1, d_Z, d_W, C, 0, 0, 0, 2*scale_X);
+//         pv++;
+//         pv->set(-1, 3, d_Z, d_W, C, 0, 2, 0, 0);
+//         pv++;
+//         pv->set(3, -1, d_Z, d_W, C, 2, 0, 2*scale_X, 2*scale_X);
+//         pv++;
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
         RImplementation.Vertex.Unlock(3, g_combine_2UV->vb_stride);
         RCache.set_Geometry(g_combine_2UV);
 
@@ -234,11 +234,11 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
 
         //	Use for intermediate results
         //	Patch normal
-#if defined(USE_DX11) && RENDER == R_R4
+// #if defined(USE_DX11) && RENDER == R_R4
         if (RImplementation.o.material_map_gbuffer)
             u_setrt(cmd_list, rt_Accumulator, rt_MaterialParams, nullptr, rt_MSAADepth);
         else
-#endif
+// #endif
             u_setrt(cmd_list, rt_Accumulator, nullptr, nullptr, rt_MSAADepth);
 
         // u_setrt	(rt_Normal,NULL,NULL,get_base_zb());
@@ -278,7 +278,7 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
             }
             else
             {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Element(s_rain_msaa[i]->E[0]);
@@ -295,11 +295,11 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
                     cmd_list.Render(D3DPT_TRIANGLELIST, Offset, 0, 3, 0, 1);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
             }
         }
 
@@ -342,7 +342,7 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
             }
             else
             {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Element(s_rain_msaa[i]->E[1]);
@@ -352,11 +352,11 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
                     cmd_list.Render(D3DPT_TRIANGLELIST, Offset, 0, 3, 0, 1);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
             }
         }
 
@@ -390,7 +390,7 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
             }
             else
             {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
                 for (u32 i = 0; i < RImplementation.o.msaa_samples; ++i)
                 {
                     cmd_list.set_Element(s_rain_msaa[i]->E[2]);
@@ -399,11 +399,11 @@ void CRenderTarget::draw_rain(CBackend& cmd_list, light& RainSetup)
                     cmd_list.Render(D3DPT_TRIANGLELIST, Offset, 0, 3, 0, 1);
                 }
                 cmd_list.StateManager.SetSampleMask(0xffffffff);
-#elif defined(USE_OGL)
-                VERIFY(!"Only optimized MSAA is supported in OpenGL");
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//                 VERIFY(!"Only optimized MSAA is supported in OpenGL");
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
             }
         }
 

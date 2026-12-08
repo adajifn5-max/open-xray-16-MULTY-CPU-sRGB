@@ -432,7 +432,8 @@ void LevelGraphDebugRender::DrawGameGraph()
         //out of screen
         if (S.z < 0 || S.w < 0)
             continue;
-        if (S.x < -1.f || S.x > 1.f || S.y<-1.f || S.x>1.f)
+       // if (S.x < -1.f || S.x > 1.f || S.y<-1.f || S.x>1.f)
+        if (S.x < -1.f || S.x > 1.f || S.y < -1.f || S.y > 1.f)
             continue;
         F->SetSizeI(0.05f / _sqrt(_abs(S.w)));
         F->SetColor(0xffffffff);
@@ -480,7 +481,8 @@ void LevelGraphDebugRender::DrawGameGraph()
                 //out of screen
                 if (S.z < 0 || S.w < 0)
                     continue;
-                if (S.x < -1.f || S.x > 1.f || S.y<-1.f || S.x>1.f)
+               // if (S.x < -1.f || S.x > 1.f || S.y<-1.f || S.x>1.f)
+                if (S.x < -1.f || S.x > 1.f || S.y < -1.f || S.y > 1.f)
                     continue;
                 F->SetSizeI(0.1f / _sqrt(_abs(S.w)));
                 F->SetColor(0xffffffff);

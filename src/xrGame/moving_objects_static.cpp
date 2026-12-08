@@ -79,29 +79,29 @@ void moving_objects::fill_static(obstacles_query& query, const Fvector& position
     }
 }
 
-void moving_objects::fill_all_static(moving_object* object, const Fvector& dest_position)
-{
-    float radius = object->radius() + ai().level_graph().header().cell_size() * .5f;
-    float linear_velocity = dest_position.distance_to(object->position()) / time_to_check;
-    float distance_to_check = time_to_check * linear_velocity;
-    u32 step_count = iFloor(distance_to_check / step_to_check + .5f);
-    for (u32 i = 0; i < step_count; ++i)
-    {
-        if (!i)
-        {
-            fill_static(object->static_query(), object->position(), radius);
-            continue;
-        }
+// void moving_objects::fill_all_static(moving_object* object, const Fvector& dest_position)
+// {
+//     float radius = object->radius() + ai().level_graph().header().cell_size() * .5f;
+//     float linear_velocity = dest_position.distance_to(object->position()) / time_to_check;
+//     float distance_to_check = time_to_check * linear_velocity;
+//     u32 step_count = iFloor(distance_to_check / step_to_check + .5f);
+//     for (u32 i = 0; i < step_count; ++i)
+//     {
+//         if (!i)
+//         {
+//             fill_static(object->static_query(), object->position(), radius);
+//             continue;
+//         }
 
-        if ((i + 1) == step_count)
-        {
-            fill_static(object->static_query(), dest_position, radius);
-            continue;
-        }
+//         if ((i + 1) == step_count)
+//         {
+//             fill_static(object->static_query(), dest_position, radius);
+//             continue;
+//         }
 
-        fill_static(object->static_query(), object->predict_position(i * step_to_check), radius);
-    }
-}
+//         fill_static(object->static_query(), object->predict_position(i * step_to_check), radius);
+//     }
+// }
 
 class ignore_predicate
 {

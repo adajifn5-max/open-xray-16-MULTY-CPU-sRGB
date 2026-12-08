@@ -481,7 +481,9 @@ void CCharacterPhysicsSupport::KillHit(SHit& H)
     Fvector velocity;
     Fvector death_position;
 
-    CreateShell(H.who, death_position, velocity);
+    // CreateShell(H.who, death_position, velocity);
+if (!CreateShell(H.who, death_position, velocity))
+    return;
     // ActivateShell( H.who );
 
     //	if(Type() == etStalker && xr_strcmp(dbg_stalker_death_anim, "none") != 0)
@@ -925,7 +927,9 @@ void CCharacterPhysicsSupport::ActivateShell(IGameObject* who)
     start.set(m_EntityAlife.Position());
     Fvector velocity;
     Fvector death_position;
-    CreateShell(who, death_position, velocity);
+    // CreateShell(who, death_position, velocity);
+if (!CreateShell(who, death_position, velocity))
+    return;
     EndActivateFreeShell(who, start, death_position, velocity);
     VERIFY(m_pPhysicsShell);
     m_pPhysicsShell->Enable();
@@ -1109,8 +1113,24 @@ void CCharacterPhysicsSupport::AddActiveWeaponCollision()
     // DBG_ClosedCashedDraw( 50000 );
 }
 
-void CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvector& velocity)
+// void CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvector& velocity)
+bool CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvector& velocity)
 {
+    if (m_pPhysicsShell)
+        return false;
+
+    if (m_eType == etActor)
+    {
+        CActor* A = smart_cast<CActor*>(&m_EntityAlife);
+        R_ASSERT2(A, "not an actor has actor type");
+
+        if (A->Holder())
+            return false;
+
+        if (m_eState == esRemoved)
+            return false;
+    }
+
     xr_delete(m_collision_activating_delay);
     xr_delete(m_interactive_animation);
     destroy_animation_collision();
@@ -1143,7 +1163,7 @@ void CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvecto
     if (!m_physics_skeleton)
         CreateSkeleton(m_physics_skeleton);
 
-    if (m_eType == etActor)
+    /*if (m_eType == etActor)
     {
         CActor* A = smart_cast<CActor*>(&m_EntityAlife);
         R_ASSERT2(A, "not an actor has actor type");
@@ -1151,7 +1171,7 @@ void CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvecto
             return;
         if (m_eState == esRemoved)
             return;
-    }
+    }*/
 
     //////////////////////this needs to evaluate object box//////////////////////////////////////////////////////
     if (m_eType != etBitting)
@@ -1169,8 +1189,8 @@ void CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvecto
         K->LL_SetBoneRoot(physics_root);
     ////////////////////////////////////////////////////////////////////////////
 
-    if (m_pPhysicsShell)
-        return;
+    /*if (m_pPhysicsShell)
+        return;*/
 
     m_PhysicMovementControl->GetCharacterVelocity(velocity);
 
@@ -1221,6 +1241,7 @@ void CCharacterPhysicsSupport::CreateShell(IGameObject* who, Fvector& dp, Fvecto
         m_pPhysicsShell->SetIgnoreDynamic();
     m_pPhysicsShell->SetIgnoreSmall();
     AddActiveWeaponCollision();
+        return true;
 }
 void CCharacterPhysicsSupport::EndActivateFreeShell(
     IGameObject* who, const Fvector& inital_entity_position, const Fvector& dp, const Fvector& velocity)
@@ -1421,7 +1442,8 @@ void CCharacterPhysicsSupport::FlyTo(const Fvector& disp)
 	m_pPhysicsShell->dbg_draw_force( 0.1f, color_xrgb( 0, 0, 255 ) );
 //	DBG_ClosedCashedDraw( 50000 );
 #endif
-        physics_world()->Step();
+        // physics_world()->Step();
+        physics_world()->StepLocal();
 #if 0
 //	DBG_OpenCashedDraw();
 	//m_pPhysicsShell->dbg_draw_geometry( 0.2f, color_xrgb( 255, 100, 0 ) );

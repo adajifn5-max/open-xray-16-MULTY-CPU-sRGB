@@ -45,7 +45,8 @@ class CUIArtefactDetectorSimple final : public CUIArtefactDetectorBase
     CSimpleDetector* m_parent;
     u16 m_flash_bone{ BI_NONE };
     u16 m_on_off_bone{ BI_NONE };
-    u32 m_turn_off_flash_time;
+   // u32 m_turn_off_flash_time;
+u32 m_turn_off_flash_time{};
 
     ref_light m_flash_light;
     ref_light m_on_off_light;
@@ -58,6 +59,7 @@ public:
     ~CUIArtefactDetectorSimple() override;
     void update() override;
     void Flash(bool bOn, float fRelPower);
+    void Deactivate(); // check
 };
 
 class CUIArtefactDetectorAdv final : public CUIArtefactDetectorBase

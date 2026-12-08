@@ -1,6 +1,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_p1.h"
 #include "PHStaticGeomShell.h"
+#include "PHWorld.h"
 #include "SpaceUtils.h"
 
 #include "IPhysicsShellHolder.h"
@@ -18,9 +19,18 @@ void CPHStaticGeomShell::get_spatial_params()
     spatialParsFromDGeom(dSpacedGeometry(), spatial.sphere.P, AABB, spatial.sphere.R);
 }
 
+void CPHStaticGeomShell::EnableObject(CPHObject* /*obj*/)
+{
+    PhysicsAccessScope access;
+    CPHUpdateObject::Activate();
+    ph_world->WakeUpdateObject(this);
+}
 void CPHStaticGeomShell::PhDataUpdate(dReal step)
 {
-    Island().Step(step);
+    // Island().Step(step);
+    // StepTouch can leave a pending notification but no bodies to integrate.
+    if (Island().nb != 0)
+        Island().Step(step);
     Island().Unmerge();
     PhysicsRefObject()->enable_notificate();
     CPHUpdateObject::Deactivate();

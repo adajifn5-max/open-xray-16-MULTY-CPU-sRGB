@@ -10,7 +10,7 @@ void light_Package::clear()
     v_shadowed.clear();
 }
 
-#if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4)  || (RENDER == R_GL)
+// #if (RENDER == R_R2) || (RENDER == R_R3) || (RENDER == R_R4)  || (RENDER == R_GL)
 void light_Package::sort()
 {
     const auto pred_light_cmp = [](const light* l1, const light* l2)
@@ -36,5 +36,5 @@ void light_Package::sort()
     std::stable_sort(v_spot.begin(), v_spot.end(), pred_light_cmp);
     std::stable_sort(v_shadowed.begin(), v_shadowed.end(), pred_light_cmp);
 }
-#endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
+// #endif // (RENDER==R_R2) || (RENDER==R_R3) || (RENDER==R_R4) || (RENDER==R_GL)
 } // namespace xray::render::RENDER_NAMESPACE

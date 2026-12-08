@@ -119,9 +119,9 @@ void CDetailManager::hw_Load_Geom()
 
 void CDetailManager::hw_Unload()
 {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     hw_UnloadWind();
-#endif
+// #endif
     // Destroy VS/VB/IB
     if (hw_Geom)
         hw_Geom.destroy();

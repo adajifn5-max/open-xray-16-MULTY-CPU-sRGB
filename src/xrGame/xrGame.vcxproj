@@ -26,7 +26,8 @@
     <ClCompile>
       <!-- Explicit PCH filename replaces the implicit stdafx.h default. -->
       <PrecompiledHeaderFile>StdAfx_g.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(SolutionDir)xrServerEntities;$(xrExternals)ode/include;$(xrExternals)GameSpy\src;$(xrExternals)OpenAutomate\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- <AdditionalIncludeDirectories>$(SolutionDir)xrServerEntities;$(xrExternals)ode/include;$(xrExternals)GameSpy\src;$(xrExternals)OpenAutomate\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories> -->
+      <AdditionalIncludeDirectories>$(xrSourceDir)xrServerEntities;$(xrExternals)ode/include;$(xrExternals)GameSpy\src;$(xrExternals)OpenAutomate\inc;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>_USRDLL;XRGAME_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DisableSpecificWarnings>4237;4250;%(DisableSpecificWarnings)</DisableSpecificWarnings>
     </ClCompile>
@@ -3414,7 +3415,8 @@
     <ClCompile Include="ZudaArtifact.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="$(SolutionDir)Layers\xrAPI\xrAPI.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)Layers\xrAPI\xrAPI.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)Layers\xrAPI\xrAPI.vcxproj">
       <Project>{1daec516-e52c-4a3c-a4da-ae3553e6e0f8}</Project>
     </ProjectReference>
     <!-- <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj">
@@ -3423,46 +3425,57 @@
     <!-- <ProjectReference Include="$(SolutionDir)xrGameSpy\xrGameSpy.vcxproj" Condition="!('$(Platform)'=='x64' And ('$(Configuration)'=='Debug' Or '$(Configuration)'=='Release'))">
       <Project>{5535f6b4-7ae6-4b66-8aea-cc31c14d7ab7}</Project>
     </ProjectReference> -->
-    <ProjectReference Include="$(SolutionDir)xrNetServer\xrNetServer.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrNetServer\xrNetServer.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrNetServer\xrNetServer.vcxproj">
       <Project>{435bac9a-b225-457d-ab40-c9bd0cc8838c}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrAICore\xrAICore.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrAICore\xrAICore.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrAICore\xrAICore.vcxproj">
       <Project>{5cb057d8-4464-40a6-af10-c26b826d1d90}</Project>
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)LuaJIT-proj\LuaJIT.vcxproj">
       <Project>{632aeeb6-dc06-4e15-9551-b2b09a4b73c5}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)utils\xrMiscMath\xrMiscMath.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)utils\xrMiscMath\xrMiscMath.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)utils\xrMiscMath\xrMiscMath.vcxproj">
       <Project>{7885cf3c-ee04-4c67-9467-1fbf9a36b037}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrCDB\xrCDB.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrCDB\xrCDB.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrCDB\xrCDB.vcxproj">
       <Project>{a19b1df2-82ec-4364-8bdf-85d13a1c89b5}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrCore\xrCore.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrCore\xrCore.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrCore\xrCore.vcxproj">
       <Project>{a0f7d1fb-59a7-4717-a7e4-96f37e91998e}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrEngine\xrEngine.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrEngine\xrEngine.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrEngine\xrEngine.vcxproj">
       <Project>{2578c6d8-660d-48ae-9322-7422f8664f06}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrScriptEngine\xrScriptEngine.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrScriptEngine\xrScriptEngine.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrScriptEngine\xrScriptEngine.vcxproj">
       <Project>{132c62de-de85-4978-9675-c78ed4da46f0}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrPhysics\xrPhysics.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrPhysics\xrPhysics.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrPhysics\xrPhysics.vcxproj">
       <Project>{98d24a3d-7666-4c11-9d6e-b10393ce8cba}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrSound\xrSound.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrSound\xrSound.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrSound\xrSound.vcxproj">
       <Project>{ccca7859-eb86-493e-9b53-c4235f45b3c5}</Project>
     </ProjectReference>
     <ProjectReference Include="$(xrExternals)luabind.vcxproj">
       <Project>{ccd4afae-aa10-42c6-a452-fdee497ccdf1}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrUICore\xrUICore.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrUICore\xrUICore.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrUICore\xrUICore.vcxproj">
       <Project>{37b3642c-b706-4c93-bc54-badadc8fc9b1}</Project>
     </ProjectReference>
     <ProjectReference Include="..\..\Externals\imgui.vcxproj">
       <Project>{c8fbc3ce-d6de-4fc3-bc15-7b647614db09}</Project>
     </ProjectReference>
-    <ProjectReference Include="$(SolutionDir)xrMaterialSystem\xrMaterialSystem.vcxproj">
+    <!-- <ProjectReference Include="$(SolutionDir)xrMaterialSystem\xrMaterialSystem.vcxproj"> -->
+    <ProjectReference Include="$(xrSourceDir)xrMaterialSystem\xrMaterialSystem.vcxproj">
       <Project>{2c419512-6eee-4707-bc51-2e834855552e}</Project>
     </ProjectReference>
   </ItemGroup>

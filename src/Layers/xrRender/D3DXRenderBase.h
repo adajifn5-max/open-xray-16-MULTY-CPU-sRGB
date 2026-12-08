@@ -70,7 +70,7 @@ public:
         return get_imm_context().cmd_list;
     }
 
-#if RENDER != R_R1
+// #if RENDER != R_R1
     ICF u32 alloc_context(bool alloc_cmd_list = true)
     {
         if (contexts_used.all())
@@ -126,24 +126,24 @@ public:
         }
         contexts_used.reset();
     }
-#else
-    ICF R_dsgraph_structure& get_imm_context()
-    {
-        context_imm.context_id = R_dsgraph_structure::IMM_CTX_ID;
-        return context_imm;
-    }
+// #else
+//     ICF R_dsgraph_structure& get_imm_context()
+//     {
+//         context_imm.context_id = R_dsgraph_structure::IMM_CTX_ID;
+//         return context_imm;
+//     }
 
-    ICF R_dsgraph_structure& get_context(u32 id)
-    {
-        VERIFY(id == R_dsgraph_structure::IMM_CTX_ID); // be sure R1 doesn't go crazy
-        return get_imm_context();
-    }
+//     ICF R_dsgraph_structure& get_context(u32 id)
+//     {
+//         VERIFY(id == R_dsgraph_structure::IMM_CTX_ID); // be sure R1 doesn't go crazy
+//         return get_imm_context();
+//     }
 
-    ICF void cleanup_contexts()
-    {
-        context_imm.reset();
-    }
-#endif
+//     ICF void cleanup_contexts()
+//     {
+//         context_imm.reset();
+//     }
+// #endif
 
     void CreateQuadIB();
 
@@ -162,12 +162,12 @@ public:
     IndexBufferHandle old_QuadIB;
 
 protected:
-#if RENDER == R_R1
-    R_dsgraph_structure context_imm;
-#else
+// #if RENDER == R_R1
+//     R_dsgraph_structure context_imm;
+// #else
     R_dsgraph_structure contexts_pool[R__NUM_CONTEXTS];
     std::bitset<R__NUM_CONTEXTS> contexts_used{};
-#endif
+// #endif
 private:
     CGammaControl m_Gamma;
 

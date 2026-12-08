@@ -139,7 +139,12 @@ void CPHCapture::PullingUpdate()
         Release();
         return;
     }
+    // dir.mul(1.f / dist);
+
+if (dist > EPS_S)
     dir.mul(1.f / dist);
+else
+    dir.set(1.f, 0.f, 0.f);
     if (dist < m_capture_distance)
     {
         m_back_force = 0.f;
@@ -163,7 +168,7 @@ void CPHCapture::PullingUpdate()
 
         dJointSetAMotorAxis(m_ajoint, 0, 1, dir.x, dir.y, dir.z);
 
-        if (dir.x > EPS)
+        /*if (dir.x > EPS)
         {
             if (dir.y > EPS)
             {
@@ -198,7 +203,21 @@ void CPHCapture::PullingUpdate()
             {
                 dJointSetAMotorAxis(m_ajoint, 2, 2, 0.f, 0.f, 1.f);
             }
-        }
+        }*/
+
+        Fvector axis2;
+
+if (_abs(dir.x) > _abs(dir.z))
+    axis2.set(-dir.y, dir.x, 0.f);
+else
+    axis2.set(0.f, -dir.z, dir.y);
+
+axis2.normalize();
+
+dJointSetAMotorAxis(
+    m_ajoint, 2, 2,
+    axis2.x, axis2.y, axis2.z);
+
         // float hi=-M_PI/2.f,lo=-hi;
         // dJointSetAMotorParam(m_ajoint,dParamLoStop ,lo);
         // dJointSetAMotorParam(m_ajoint,dParamHiStop ,hi);
@@ -325,7 +344,11 @@ void CPHCapture::object_contactCallbackFun(
     {
         IPHCapture* icapture = capturer->PHCapture();
         CPHCapture* capture = static_cast<CPHCapture*>(icapture);
-        if (capture)
+       // if (capture)
+        // if (capture)
+if (capture &&
+    !capture->Failed() &&
+    capture->m_taget_element)
         {
             if (capture->m_taget_element->PhysicsRefObject() == l_pUD2->ph_ref_object)
             {
@@ -341,7 +364,10 @@ void CPHCapture::object_contactCallbackFun(
     if (capturer)
     {
         CPHCapture* capture = static_cast<CPHCapture*>(capturer->PHCapture());
-        if (capture)
+      //  if (capture)
+        if (capture &&
+    !capture->Failed() &&
+    capture->m_taget_element)
         {
             if (capture->m_taget_element->PhysicsRefObject() == l_pUD1->ph_ref_object)
             {

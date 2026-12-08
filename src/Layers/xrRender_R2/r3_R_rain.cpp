@@ -6,19 +6,19 @@
 #include "xrEngine/IRenderable.h"
 #include "Layers/xrRender/FBasicVisual.h"
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
 #include "DirectXMath.h"
 
 using namespace DirectX;
-#elif defined(USE_OGL)
-namespace xray::render::RENDER_NAMESPACE
-{
-void XRMatrixOrthoOffCenterLH(Fmatrix* pout, float l, float r, float b, float t, float zn, float zf);
-void XRMatrixInverse(Fmatrix* pout, float *pdeterminant, const Fmatrix& pm);
-} // namespace xray::render::RENDER_NAMESPACE
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+// namespace xray::render::RENDER_NAMESPACE
+// {
+// void XRMatrixOrthoOffCenterLH(Fmatrix* pout, float l, float r, float b, float t, float zn, float zf);
+// void XRMatrixInverse(Fmatrix* pout, float *pdeterminant, const Fmatrix& pm);
+// } // namespace xray::render::RENDER_NAMESPACE
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
 namespace xray::render::RENDER_NAMESPACE
 {
@@ -88,14 +88,14 @@ void render_rain::calculate()
         const float fRainFar = ps_r3_dyn_wet_surf_far;
         ex_project.build_projection(deg2rad(Device.fFOV /* * Device.fASPECT*/), Device.fASPECT, VIEWPORT_NEAR, fRainFar);
         ex_full.mul(ex_project, Device.mView);
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         XMStoreFloat4x4(reinterpret_cast<XMFLOAT4X4*>(&ex_full_inverse),
             XMMatrixInverse(nullptr, XMLoadFloat4x4(reinterpret_cast<XMFLOAT4X4*>(&ex_full))));
-#elif defined(USE_OGL)
-        XRMatrixInverse(&ex_full_inverse, nullptr, ex_full);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         XRMatrixInverse(&ex_full_inverse, nullptr, ex_full);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         //	Calculate view frustum were we can see dynamic rain radius
         {
@@ -201,7 +201,7 @@ void render_rain::calculate()
         bb.vMin.y = -fBoundingSphereRadius + vRectOffset.z;
         bb.vMax.y = fBoundingSphereRadius + vRectOffset.z;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         XMStoreFloat4x4(reinterpret_cast<XMFLOAT4X4*>(&mdir_Project),
             XMMatrixOrthographicOffCenterLH(
                 bb.vMin.x, bb.vMax.x, bb.vMin.y, bb.vMax.y,
@@ -209,15 +209,15 @@ void render_rain::calculate()
                 bb.vMin.z + 2 * tweak_rain_ortho_xform_initial_offs
             )
         );
-#elif defined(USE_OGL)
-        XRMatrixOrthoOffCenterLH(&mdir_Project,
-            bb.vMin.x, bb.vMax.x, bb.vMin.y, bb.vMax.y,
-            bb.vMin.z - tweak_rain_ortho_xform_initial_offs,
-            bb.vMin.z + 2 * tweak_rain_ortho_xform_initial_offs
-        );
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         XRMatrixOrthoOffCenterLH(&mdir_Project,
+//             bb.vMin.x, bb.vMax.x, bb.vMin.y, bb.vMax.y,
+//             bb.vMin.z - tweak_rain_ortho_xform_initial_offs,
+//             bb.vMin.z + 2 * tweak_rain_ortho_xform_initial_offs
+//         );
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         cull_xform.mul(mdir_Project, mdir_View);
 
@@ -226,7 +226,7 @@ void render_rain::calculate()
         // build viewport xform
         float view_dim = float(limit);
         float fTexelOffs = .5f / RImplementation.o.rain_smapsize;
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         Fmatrix m_viewport =
         {
             view_dim / 2.f, 0.0f, 0.0f, 0.0f,
@@ -237,19 +237,19 @@ void render_rain::calculate()
         Fmatrix m_viewport_inv;
         XMStoreFloat4x4(reinterpret_cast<XMFLOAT4X4*>(&m_viewport_inv),
             XMMatrixInverse(nullptr, XMLoadFloat4x4(reinterpret_cast<XMFLOAT4X4*>(&m_viewport))));
-#elif defined(USE_OGL)
-        Fmatrix m_viewport =
-        {
-            view_dim / 2.f, 0.0f, 0.0f, 0.0f,
-            0.0f, view_dim / 2.f, 0.0f, 0.0f,
-            0.0f, 0.0f, 1.0f, 0.0f,
-            view_dim / 2.f + fTexelOffs, view_dim / 2.f + fTexelOffs, 0.0f, 1.0f
-        };
-        Fmatrix m_viewport_inv;
-        XRMatrixInverse(&m_viewport_inv, nullptr, m_viewport);
-#else
-#   error No graphics API selected or enabled!
-#endif
+// #elif defined(USE_OGL)
+//         Fmatrix m_viewport =
+//         {
+//             view_dim / 2.f, 0.0f, 0.0f, 0.0f,
+//             0.0f, view_dim / 2.f, 0.0f, 0.0f,
+//             0.0f, 0.0f, 1.0f, 0.0f,
+//             view_dim / 2.f + fTexelOffs, view_dim / 2.f + fTexelOffs, 0.0f, 1.0f
+//         };
+//         Fmatrix m_viewport_inv;
+//         XRMatrixInverse(&m_viewport_inv, nullptr, m_viewport);
+// #else
+// #   error No graphics API selected or enabled!
+// #endif
 
         // snap view-position to pixel
         //	snap zero point to pixel
@@ -295,9 +295,9 @@ void render_rain::render()
 {
     if (o.active)
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
         //TracyD3D11Zone(HW.profiler_ctx, "render_rain::render");
-#endif
+// #endif
 
         auto& dsgraph = RImplementation.get_context(context_id);
 
@@ -322,9 +322,9 @@ void render_rain::flush()
 {
     if (o.active)
     {
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     //TracyD3D11Zone(HW.profiler_ctx, "render_rain::flush - submit and release");
-#endif
+// #endif
         auto& dsgraph = RImplementation.get_context(context_id);
 
         dsgraph.cmd_list.submit();
@@ -339,9 +339,9 @@ void render_rain::flush()
 
     auto& cmd_list_imm = RImplementation.get_imm_context().cmd_list;
 
-#if defined(USE_DX11)
+// #if defined(USE_DX11)
     //TracyD3D11Zone(HW.profiler_ctx, "render_rain::flush - accumulate");
-#endif
+// #endif
 
     cmd_list_imm.Invalidate();
 

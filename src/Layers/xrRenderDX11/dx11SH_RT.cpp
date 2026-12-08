@@ -149,7 +149,7 @@ void CRT::create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount /*= 1*/
             }
         }
 
-#ifdef USE_DX11
+// #ifdef USE_DX11
         if (flags.test(CreateUAV))
         {
             dwFlags |= CreateUAV;
@@ -160,7 +160,7 @@ void CRT::create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount /*= 1*/
                 desc.BindFlags |= D3D11_BIND_UNORDERED_ACCESS;
             }
         }
-#endif
+// #endif
 
         CHK_DX(HW.pDevice->CreateTexture2D(&desc, NULL, &pSurface));
     }
@@ -260,7 +260,7 @@ void CRT::create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount /*= 1*/
     else
         CHK_DX(HW.pDevice->CreateRenderTargetView(pSurface, 0, &pRT));
 
-#ifdef USE_DX11
+// #ifdef USE_DX11
     if (desc.BindFlags & D3D11_BIND_UNORDERED_ACCESS)
     {
         D3D11_UNORDERED_ACCESS_VIEW_DESC UAVDesc{};
@@ -270,7 +270,7 @@ void CRT::create(LPCSTR Name, u32 w, u32 h, D3DFORMAT f, u32 SampleCount /*= 1*/
             UAVDesc.Texture2DArray.ArraySize = n_slices;
         CHK_DX(HW.pDevice->CreateUnorderedAccessView(pSurface, &UAVDesc, &pUAView));
     }
-#endif
+// #endif
     if (!(desc.BindFlags & D3D_BIND_SHADER_RESOURCE))
     {
         // pTexture->surface_set(pSurface) creates shader resource view
@@ -299,9 +299,9 @@ void CRT::destroy()
 
     HW.stats_manager.decrement_stats_rtarget(pSurface);
     _RELEASE(pSurface);
-#ifdef USE_DX11
+// #ifdef USE_DX11
     _RELEASE(pUAView);
-#endif
+// #endif
 }
 
 /*void CRT::set_slice_read(int slice)

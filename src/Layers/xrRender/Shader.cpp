@@ -53,17 +53,17 @@ bool SPass::equal(const SPass& other) const
         return false;
     if (gs != other.gs)
         return false;
-#ifdef USE_DX11
+// #ifdef USE_DX11
     if (hs != other.hs)
         return false;
     if (ds != other.ds)
         return false;
     if (cs != other.cs)
         return false;
-#elif defined(USE_OGL)
-    if (pp != other.pp)
-        return false;
-#endif
+// #elif defined(USE_OGL)
+    // if (pp != other.pp)
+        // return false;
+// #endif
     if (constants != other.constants)
         return false; // is this nessesary??? (ps+vs already combines)
 
