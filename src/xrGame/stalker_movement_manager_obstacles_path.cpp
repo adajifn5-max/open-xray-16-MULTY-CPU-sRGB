@@ -12,7 +12,7 @@
 #include "stalker_movement_manager_space.h"
 #include "ai_space.h"
 #include "ai/stalker/ai_stalker.h"
-#include "restricted_object_obstacle.h"
+#include "xrGameAI/Restrictions/restricted_object_obstacle.h"
 #include "level_path_manager.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "moving_objects.h"

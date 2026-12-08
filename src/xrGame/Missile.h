@@ -1,6 +1,6 @@
 #pragma once
 #include "hud_item_object.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 
 struct dContact;
 struct SGameMtl;

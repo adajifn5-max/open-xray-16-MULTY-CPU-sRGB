@@ -13,7 +13,7 @@
 #include "memory_manager.h"
 #include "enemy_manager.h"
 #include "item_manager.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 
 using namespace RatSpace;
 

@@ -11,7 +11,7 @@
 #include "ai/stalker/ai_stalker.h"
 #include "script_game_object.h"
 #include "script_game_object_impl.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "movement_manager_space.h"
 #include "agent_manager.h"
 #include "agent_member_manager.h"
@@ -19,10 +19,10 @@
 #include "enemy_manager.h"
 #include "hit_memory_manager.h"
 #include "sight_manager.h"
-#include "cover_evaluators.h"
-#include "cover_manager.h"
-#include "stalker_movement_restriction.h"
-#include "cover_point.h"
+#include "xrGameAI/Cover/cover_evaluators.h"
+#include "xrGameAI/Cover/cover_manager.h"
+#include "xrGameAI/Restrictions/stalker_movement_restriction.h"
+#include "xrGameAI/Cover/cover_point.h"
 #include "detail_path_manager_space.h"
 
 using namespace StalkerSpace;

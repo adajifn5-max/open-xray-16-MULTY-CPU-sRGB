@@ -13,14 +13,14 @@
 #include "xrEngine/GameFont.h"
 #endif
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 #include "Include/xrRender/Kinematics.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "game_cl_base.h"
 #include "xrCore/Animation/Motion.hpp"
 #include "Artefact.h"
-#include "IKLimbsController.h"
+#include "xrGameAnimation/IK/IKLimbsController.h"
 #include "player_hud.h"
 
 static const float y_spin0_factor = 0.0f;

@@ -3,9 +3,9 @@
 #include "NoGravityZone.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "entity_alive.h"
-#include "PHMovementControl.h"
+#include "xrGamePhysics/PHMovementControl.h"
 
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 // extern CPHWorld	*ph_world;
 #include "xrPhysics/IPHWorld.h"
 void CNoGravityZone::enter_Zone(SZoneObjectInfo& io)

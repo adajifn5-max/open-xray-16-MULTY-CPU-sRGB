@@ -1,6 +1,6 @@
 #include "pch_script.h"
 #include "GametaskManager.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "xrUICore/XML/xrUIXmlParser.h"
 #include "GameTask.h"
 #include "Level.h"

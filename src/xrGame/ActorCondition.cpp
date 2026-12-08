@@ -384,7 +384,7 @@ void CActorCondition::AffectDamage_InjuriousMaterialAndMonstersInfluence()
     } // while
 }
 
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 float CActorCondition::GetInjuriousMaterialDamage()
 {
     u16 mat_injurios = m_object->character_physics_support()->movement()->injurious_material_idx();

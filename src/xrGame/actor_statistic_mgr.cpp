@@ -1,8 +1,8 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "actor_statistic_mgr.h"
-#include "alife_registry_wrappers.h"
-#include "alife_simulator_header.h"
+#include "xrALife/alife_registry_wrappers.h"
+#include "xrALife/alife_simulator_header.h"
 /*
 xr_token actor_stats_token[]={
     {"total",				100},

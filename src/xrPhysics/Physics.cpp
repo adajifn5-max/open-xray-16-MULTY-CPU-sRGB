@@ -5,7 +5,7 @@
 #include <mutex>
 #include <exception>
 #include <vector>
-#include "xrServerEntities/PHNetState.h"
+#include "PHNetState.h"
 
 #include "PHDynamicData.h"
 #include "Physics.h"

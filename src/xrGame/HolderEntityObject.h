@@ -1,7 +1,7 @@
 #pragma once
 
 #include "holder_custom.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 
 class CCameraBase;
 

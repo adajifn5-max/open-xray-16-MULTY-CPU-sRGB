@@ -3,7 +3,7 @@
 #include "CustomMonster.h"
 #include "ai/monsters/monster_enemy_memory.h"
 #include "ai/monsters/monster_corpse_memory.h"
-#include "ai/monsters/monster_sound_memory.h"
+#include "xrGameSound/monster_sound_memory.h"
 #include "ai/monsters/monster_hit_memory.h"
 #include "ai/monsters/monster_enemy_manager.h"
 #include "ai/monsters/monster_corpse_manager.h"
@@ -16,7 +16,7 @@
 #include "ai/monsters/ai_monster_utils.h"
 #include "ai/monsters/control_manager_custom.h"
 #include "ai/monsters/ai_monster_shared_data.h"
-#include "ai/monsters/monster_sound_defs.h"
+#include "xrGameSound/monster_sound_defs.h"
 #include "ai/monsters/monster_aura.h"
 
 class CCharacterPhysicsSupport;

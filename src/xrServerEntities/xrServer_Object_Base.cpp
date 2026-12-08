@@ -23,7 +23,7 @@
 
 #ifdef XRGAME_EXPORTS
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #endif // #ifdef XRGAME_EXPORTS
 
 LPCSTR script_section = "script";

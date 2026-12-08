@@ -17,7 +17,7 @@
 #include "xrServer.h"
 #include "relation_registry.h"
 #include "Common/object_broker.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "Level.h"
 #include "xrScriptEngine/script_callback_ex.h"
 #include "game_object_space.h"

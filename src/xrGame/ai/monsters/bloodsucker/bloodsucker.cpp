@@ -16,12 +16,12 @@
 #include "ai/monsters/control_animation_base.h"
 #include "ai/monsters/control_movement_base.h"
 #include "ai/monsters/control_rotation_jump.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "xrEngine/CameraBase.h"
 #include "xrEngine/xr_level_controller.h"
 #include "ActorCondition.h"
-#include "PHDestroyable.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/PHDestroyable.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 
 namespace detail::bloodsucker
 {

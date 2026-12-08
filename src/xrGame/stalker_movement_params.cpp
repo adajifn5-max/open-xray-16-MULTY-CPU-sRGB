@@ -13,10 +13,10 @@
 #include "movement_manager_space.h"
 #include "detail_path_manager_space.h"
 #include "ai_space.h"
-#include "cover_manager.h"
-#include "smart_cover.h"
-#include "smart_cover_description.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/cover_manager.h"
+#include "xrGameAI/Cover/smart_cover.h"
+#include "xrGameAI/Cover/smart_cover_description.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 
 static const u32 time_before_selection = 2000;
 

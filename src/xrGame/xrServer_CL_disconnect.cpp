@@ -2,7 +2,7 @@
 #include "StdAfx_g.h"
 #include "xrServer.h"
 #include "game_sv_single.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "xrServer_Objects.h"
 #include "Level.h"
 

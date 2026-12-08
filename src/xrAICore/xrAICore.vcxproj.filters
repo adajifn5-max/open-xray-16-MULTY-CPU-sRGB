@@ -407,4 +407,22 @@
   <ItemGroup>
     <Natvis Include="..\OpenXRay.natvis" />
   </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Navigation\Restrictions" />
+    <ClInclude Include="Navigation\Restrictions\restriction_navigation.h">
+      <Filter>Navigation\Restrictions</Filter>
+    </ClInclude>
+    <ClCompile Include="Navigation\Restrictions\restriction_navigation.cpp">
+      <Filter>Navigation\Restrictions</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Navigation\Cover" />
+    <ClInclude Include="Navigation\Cover\cover_navigation.h">
+      <Filter>Navigation\Cover</Filter>
+    </ClInclude>
+    <ClCompile Include="Navigation\Cover\cover_navigation.cpp">
+      <Filter>Navigation\Cover</Filter>
+    </ClCompile>
+  </ItemGroup>
 </Project>

@@ -20,7 +20,7 @@
 #include "game_object_space.h"
 #include "xrScriptEngine/script_callback_ex.h"
 #include "script_game_object.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 #include <map>
 #include <mutex>
 #include <string>

@@ -13,12 +13,12 @@
 #include "CustomMonster.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "xrAICore/Navigation/level_graph.h"
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 #include "movement_manager.h"
 #include "ai_space.h"
 #include "xrEngine/profiler.h"
 #include "ai/stalker/ai_stalker.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 // #include "restricted_object.h"
 
 CItemManager::CItemManager(CCustomMonster* object)

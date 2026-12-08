@@ -2,7 +2,7 @@
 #include "StdAfx_g.h"
 #include "CarWeapon.h"
 #include "xrPhysics/PhysicsShell.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 
 #include "Include/xrRender/Kinematics.h"
 #include "Common/object_broker.h"

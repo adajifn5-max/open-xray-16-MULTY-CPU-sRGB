@@ -10,7 +10,7 @@
 #define STEERING_BEHAVIOUR_ALIGNMENT_H_INCLUDED
 
 #include "steering_behaviour_base.h"
-#include "smart_cover_detail.h"
+#include "xrGameAI/Cover/smart_cover_detail.h"
 
 class CAI_Rat;
 

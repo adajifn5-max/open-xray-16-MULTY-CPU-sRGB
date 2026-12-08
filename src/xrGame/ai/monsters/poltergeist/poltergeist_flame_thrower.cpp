@@ -6,7 +6,7 @@
 #include "xrAICore/Navigation/level_graph.h"
 #include "Level.h"
 #include "ai_space.h"
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 #include "Actor.h"
 #include "ActorEffector.h"
 #include "ai/monsters/ai_monster_effector.h"

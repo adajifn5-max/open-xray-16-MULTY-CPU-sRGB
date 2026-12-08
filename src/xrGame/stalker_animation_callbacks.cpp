@@ -11,7 +11,7 @@
 #include "stalker_animation_manager.h"
 #include "ai/stalker/ai_stalker.h"
 #include "sight_manager.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "game_object_space.h"
 #include "EffectorShot.h"
 

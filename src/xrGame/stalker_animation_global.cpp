@@ -13,7 +13,7 @@
 #include "Inventory.h"
 #include "FoodItem.h"
 #include "property_storage.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "ai/stalker/ai_stalker_space.h"
 #include "stalker_animation_data.h"
 #include "Weapon.h"

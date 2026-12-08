@@ -6,7 +6,7 @@
 #include "xrPhysics/ExtendedGeom.h"
 #include "Include/xrRender/Kinematics.h"
 #include "Common/Noncopyable.hpp"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "game_object_space.h"
 #include "animation_utils.h"
 #include "xrCore/buffer_vector.h"

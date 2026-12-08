@@ -9,7 +9,7 @@
 #include "doors_actor.h"
 #include "doors_door.h"
 #include "ai/stalker/ai_stalker.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "debug_renderer.h"
 #include "script_game_object.h" //Alundaio
 

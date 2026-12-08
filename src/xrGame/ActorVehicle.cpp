@@ -12,13 +12,13 @@
 #endif
 #include "alife_space.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 #include "Include/xrRender/Kinematics.h"
 
 #include "actor_anim_defs.h"
 #include "game_object_space.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "Inventory.h"
 
 // #include "game_object_space.h"

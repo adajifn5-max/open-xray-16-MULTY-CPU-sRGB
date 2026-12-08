@@ -3,7 +3,7 @@
 #include "pseudodog.h"
 #include "pseudodog_state_manager.h"
 #include "Include/xrRender/KinematicsAnimated.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "Level.h"
 #include "ai_monster_space.h"
 #include "ai/monsters/monster_velocity_space.h"
@@ -15,7 +15,7 @@
 #include "level_debug.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "xrServerEntities/xrServer_Object_Base.h"
 #include "xrServer.h"
 #endif

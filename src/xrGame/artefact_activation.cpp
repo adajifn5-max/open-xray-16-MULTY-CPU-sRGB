@@ -10,7 +10,7 @@
 #include "artefact_activation.h"
 
 #include "xrPhysics/PhysicsShell.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "game_cl_base.h"
 
 #include "Include/xrRender/Kinematics.h"

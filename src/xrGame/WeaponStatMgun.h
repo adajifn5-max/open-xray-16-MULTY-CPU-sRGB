@@ -2,8 +2,8 @@
 
 #include "holder_custom.h"
 #include "ShootingObject.h"
-#include "PhysicsShellHolder.h"
-#include "HudSound.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
+#include "xrGameSound/HudSound.h"
 class CCartridge;
 class CCameraBase;
 

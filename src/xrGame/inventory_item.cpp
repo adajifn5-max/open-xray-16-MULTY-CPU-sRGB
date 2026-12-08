@@ -12,7 +12,7 @@
 #include "inventory_item_impl.h"
 #include "Inventory.h"
 
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "entity_alive.h"
 #include "Level.h"
 #include "game_cl_base.h"

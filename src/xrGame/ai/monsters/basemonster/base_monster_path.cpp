@@ -10,8 +10,8 @@
 #include "StdAfx_g.h"
 #include "base_monster.h"
 #include "ai/monsters/corpse_cover.h"
-#include "cover_manager.h"
-#include "cover_point.h"
+#include "xrGameAI/Cover/cover_manager.h"
+#include "xrGameAI/Cover/cover_point.h"
 #include "ai_space.h"
 #include "ai/monsters/control_direction_base.h"
 

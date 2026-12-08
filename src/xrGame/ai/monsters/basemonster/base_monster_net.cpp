@@ -5,8 +5,8 @@
 #include "xrAICore/Navigation/game_graph.h"
 #include "ai_space.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/PHDestroyable.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 
 void CBaseMonster::net_Save(NET_Packet& P)
 {

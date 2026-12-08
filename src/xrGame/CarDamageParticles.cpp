@@ -7,7 +7,7 @@
 #endif
 #include "alife_space.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 #include "Include/xrRender/Kinematics.h"
 #include "xrPhysics/IPHWorld.h"

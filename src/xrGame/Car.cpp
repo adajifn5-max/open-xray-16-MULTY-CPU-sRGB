@@ -10,7 +10,7 @@
 #include "PHDebug.h"
 #endif // DEBUG
 
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 
 #include "CameraLook.h"
 #include "CameraFirstEye.h"
@@ -27,7 +27,7 @@
 #include "game_object_space.h"
 #include "xrMaterialSystem/GameMtlLib.h"
 
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "car_memory.h"
 #include "xrPhysics/IPHWorld.h"
 BONE_P_MAP CCar::bone_map = BONE_P_MAP();

@@ -15,7 +15,7 @@
 #include "Missile.h"
 #include "object_handler_space.h"
 #include "object_handler_planner.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "EntityCondition.h"
 #include "stalker_animation_data.h"
 #include "stalker_animation_manager_impl.h"

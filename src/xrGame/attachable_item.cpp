@@ -8,7 +8,7 @@
 
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "attachable_item.h"
 #include "InventoryOwner.h"
 #include "Inventory.h"

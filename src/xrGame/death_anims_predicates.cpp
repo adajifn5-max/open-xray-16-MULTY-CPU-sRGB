@@ -5,11 +5,11 @@
 
 #include "Actor.h"
 #include "ai/stalker/ai_stalker.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "WeaponShotgun.h"
 #include "Explosive.h"
 #include "WeaponMagazined.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "animation_utils.h"
 #include "xrCore/xr_token.h"
 #ifdef DEBUG

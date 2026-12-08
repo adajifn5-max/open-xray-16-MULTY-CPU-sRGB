@@ -171,6 +171,14 @@
       <IgnoreSpecificDefaultLibraries>LuaJIT.lib;luabind.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
     </Link>
   </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="Navigation\Restrictions\restriction_navigation.h" />
+    <ClCompile Include="Navigation\Restrictions\restriction_navigation.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Navigation\Cover\cover_navigation.h" />
+    <ClCompile Include="Navigation\Cover\cover_navigation.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

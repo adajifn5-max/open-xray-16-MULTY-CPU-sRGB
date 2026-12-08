@@ -7,7 +7,7 @@
 #include "GamePersistent.h"
 #include "material_manager.h"
 #include "xrEngine/profiler.h"
-#include "IKLimbsController.h"
+#include "xrGameAnimation/IK/IKLimbsController.h"
 
 #ifdef DEBUG
 BOOL debug_step_info = FALSE;

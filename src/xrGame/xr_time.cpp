@@ -5,8 +5,8 @@
 #include "Level.h"
 #include "date_time.h"
 #include "ai_space.h"
-#include "alife_simulator.h"
-#include "alife_time_manager.h"
+#include "xrALife/alife_simulator.h"
+#include "xrALife/alife_time_manager.h"
 
 #define sec2ms 1000
 #define min2ms 60 * sec2ms

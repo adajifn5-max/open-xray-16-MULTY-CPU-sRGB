@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Weapon.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 #include "ai_sounds.h"
 
 class ENGINE_API CMotionDef;

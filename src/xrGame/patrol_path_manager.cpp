@@ -10,7 +10,7 @@
 #include "GameObject.h"
 #include "patrol_path_manager.h"
 #include "script_game_object.h"
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 #include "ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "xrAICore/Navigation/ai_object_location.h"
@@ -20,7 +20,7 @@
 #include "xrAICore/Navigation/level_graph.h"
 
 #if 1 // def DEBUG
-#include "space_restriction_manager.h"
+#include "xrGameAI/Restrictions/space_restriction_manager.h"
 
 static void show_restrictions(LPCSTR restrictions)
 {

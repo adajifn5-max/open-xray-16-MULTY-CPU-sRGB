@@ -20,17 +20,17 @@
 #endif
 
 #ifdef XRGAME_EXPORTS
-#include "alife_time_manager.h"
+#include "xrALife/alife_time_manager.h"
 #include "ef_storage.h"
 #include "xrAICore/Navigation/game_graph.h"
 #include "ai_space.h"
-#include "alife_group_registry.h"
-#include "alife_simulator.h"
-#include "alife_registry_container.h"
+#include "xrALife/alife_group_registry.h"
+#include "xrALife/alife_simulator.h"
+#include "xrALife/alife_registry_container.h"
 #include "ef_primary.h"
-#include "alife_online_offline_group_brain.h"
+#include "xrALife/alife_online_offline_group_brain.h"
 // #include "alife_simulator.h"
-#include "alife_object_registry.h"
+#include "xrALife/alife_object_registry.h"
 #include "date_time.h"
 #include "CustomMonster.h"
 #include "movement_manager.h"

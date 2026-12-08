@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 #include "detail_path_manager_space.h"
 #include "xrCore/Containers/AssociativeVector.hpp"
 #include "xrCore/_vector2.h"

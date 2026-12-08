@@ -1,6 +1,6 @@
 #pragma once
 
-#include "physics_shell_animated.h"
+#include "xrGamePhysics/physics_shell_animated.h"
 
 class CGameObject;
 class CBlend;

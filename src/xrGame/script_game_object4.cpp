@@ -10,10 +10,10 @@
 #include "ai/trader/ai_trader.h"
 
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 
 #include "ai/stalker/ai_stalker.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 
 #include "sight_manager_space.h"
 #include "sight_control_action.h"

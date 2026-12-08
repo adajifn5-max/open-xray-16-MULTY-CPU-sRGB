@@ -13,7 +13,7 @@
 #include "game_news.h"
 #include "Level.h"
 #include "Actor.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "UIHelper.h"
 
 CUITalkDialogWnd::CUITalkDialogWnd()

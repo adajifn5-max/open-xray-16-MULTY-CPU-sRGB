@@ -10,7 +10,7 @@
 #include "UICellItemFactory.h"
 #include "xrUICore/Windows/UIFrameLineWnd.h"
 #include "xrMessages.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "GameObject.h"
 #include "InventoryOwner.h"
 #include "Inventory.h"

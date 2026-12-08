@@ -7,8 +7,8 @@
 #pragma once
 
 #include "GameObject.h"
-#include "PhysicsShellHolder.h"
-#include "PHSkeleton.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
+#include "xrGamePhysics/PHSkeleton.h"
 
 // refs
 class CLAItem;

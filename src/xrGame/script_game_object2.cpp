@@ -26,7 +26,7 @@
 #include "CustomMonster.h"
 // #include "memory_manager.h"
 #include "visual_memory_manager.h"
-#include "sound_memory_manager.h"
+#include "xrGameSound/sound_memory_manager.h"
 #include "hit_memory_manager.h"
 #include "enemy_manager.h"
 #include "item_manager.h"

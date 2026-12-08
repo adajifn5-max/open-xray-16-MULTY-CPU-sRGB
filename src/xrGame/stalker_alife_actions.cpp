@@ -20,11 +20,11 @@
 #include "item_manager.h"
 #include "sight_manager.h"
 #include "xrAICore/Navigation/ai_object_location.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "patrol_path_manager.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "ai/stalker/ai_stalker_space.h"
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 
 using namespace StalkerSpace;
 

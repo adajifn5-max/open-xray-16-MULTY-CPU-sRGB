@@ -18,7 +18,7 @@
 #include "Include/xrRender/Kinematics.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "sight_manager.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "ai_space.h"
 
 CWeapon* CAI_Stalker::GetCurrentWeapon() const { return (smart_cast<CWeapon*>(inventory().ActiveItem())); }

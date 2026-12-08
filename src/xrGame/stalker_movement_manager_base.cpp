@@ -23,7 +23,7 @@
 #include "stalker_velocity_holder.h"
 #include "stalker_velocity_collection.h"
 #include "stalker_animation_manager.h"
-#include "smart_cover_animation_selector.h"
+#include "xrGameAI/Cover/smart_cover_animation_selector.h"
 
 #ifdef DEBUG
 #include "stalker_decision_space.h"

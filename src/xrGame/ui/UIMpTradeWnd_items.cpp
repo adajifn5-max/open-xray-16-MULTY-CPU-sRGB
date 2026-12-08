@@ -2,7 +2,7 @@
 #include "StdAfx_g.h"
 #include "UIMpTradeWnd.h"
 #include "inventory_item.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "Common/object_broker.h"
 #include "UICellItem.h"
 #include "UIDragDropListEx.h"

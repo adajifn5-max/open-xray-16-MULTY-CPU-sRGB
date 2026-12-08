@@ -2,10 +2,10 @@
 #include "StdAfx_g.h"
 #include "anomaly_detector.h"
 #include "basemonster/base_monster.h"
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 #include "CustomZone.h"
 #include "Level.h"
-#include "space_restriction_manager.h"
+#include "xrGameAI/Restrictions/space_restriction_manager.h"
 
 CAnomalyDetector::CAnomalyDetector(CBaseMonster* monster) : m_object(monster) {}
 CAnomalyDetector::~CAnomalyDetector() {}

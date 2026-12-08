@@ -6,10 +6,10 @@
 #include "xrAICore/Navigation/PatrolPath/patrol_path_storage.h"
 #include "xrAICore/Navigation/PatrolPath/patrol_path.h"
 #include "xrAICore/Navigation/level_graph.h"
-#include "cover_point.h"
+#include "xrGameAI/Cover/cover_point.h"
 #include "monster_cover_manager.h"
 #include "xrAICore/Navigation/ai_object_location.h"
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 #include "xrAICore/Navigation/game_graph.h"
 
 #ifdef _DEBUG

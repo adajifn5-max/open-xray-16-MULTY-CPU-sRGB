@@ -1,6 +1,6 @@
 #pragma once
 #include "UIGameLog.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 #include "xrServerEntities/alife_space.h"
 #include "EntityCondition.h"
 

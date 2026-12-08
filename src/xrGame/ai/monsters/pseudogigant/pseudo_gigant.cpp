@@ -14,7 +14,7 @@
 #include "xrEngine/xr_level_controller.h"
 #include "detail_path_manager_space.h"
 #include "detail_path_manager.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "ai/monsters/control_path_builder_base.h"
 
 CPseudoGigant::CPseudoGigant()

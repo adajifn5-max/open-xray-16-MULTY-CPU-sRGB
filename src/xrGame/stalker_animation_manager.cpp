@@ -12,7 +12,7 @@
 #include "ai/stalker/ai_stalker.h"
 #include "stalker_animation_data_storage.h"
 #include "stalker_animation_data.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 
 // TODO:
 // stalker animation manager consists of 5 independent managers,

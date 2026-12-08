@@ -1,5 +1,5 @@
 #pragma once
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "xrPhysics/IClimableObject.h"
 class IPHStaticGeomShell;
 class CPHCharacter;

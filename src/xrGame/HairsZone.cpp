@@ -1,10 +1,10 @@
 #include "pch_script.h"
 #include "HairsZone.h"
 #include "Level.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "entity_alive.h"
-#include "PHMovementControl.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/PHMovementControl.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "xrEngine/xr_collide_form.h"
 bool CHairsZone::BlowoutState()
 {

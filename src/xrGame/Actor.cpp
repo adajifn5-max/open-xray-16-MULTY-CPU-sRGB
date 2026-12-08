@@ -8,7 +8,7 @@
 
 #include "alife_space.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "CameraLook.h"
@@ -47,10 +47,10 @@
 #include "xrMessages.h"
 #include "xrCDB/Intersect.hpp"
 
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "Include/xrRender/Kinematics.h"
 #include "Artefact.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "material_manager.h"
 #include "xrPhysics/IColisiondamageInfo.h"
 #include "ui/UIMainIngameWnd.h"

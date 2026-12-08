@@ -1,9 +1,9 @@
 #pragma once
 
 #include "GameObject.h"
-#include "PhysicsShellHolder.h"
-#include "PhysicsSkeletonObject.h"
-#include "PHSkeleton.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsSkeletonObject.h"
+#include "xrGamePhysics/PHSkeleton.h"
 #include "animation_script_callback.h"
 #include "xrServer_Objects_ALife.h"
 #include "xrCommon/xr_deque.h"

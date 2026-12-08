@@ -1,7 +1,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "poltergeist.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "Level.h"
 #include "Actor.h"
 #include "xrPhysics/IColisiondamageInfo.h"

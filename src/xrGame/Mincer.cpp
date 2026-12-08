@@ -2,13 +2,13 @@
 #include "StdAfx_g.h"
 #include "alife_space.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Mincer.h"
 #include "xrMessages.h"
 #include "Level.h"
 #include "CustomZone.h"
 #include "entity_alive.h"
-#include "PHDestroyableNotificate.h"
+#include "xrGamePhysics/PHDestroyableNotificate.h"
 #include "Actor.h"
 
 CMincer::CMincer(void) { m_fActorBlowoutRadiusPercent = 0.5f; }

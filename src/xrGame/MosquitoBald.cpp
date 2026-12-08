@@ -3,7 +3,7 @@
 #include "MosquitoBald.h"
 #include "ParticlesObject.h"
 #include "Level.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "xrEngine/xr_collide_form.h"
 
 CMosquitoBald::CMosquitoBald(void)

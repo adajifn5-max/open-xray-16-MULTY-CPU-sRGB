@@ -11,7 +11,7 @@
 #include "Weapon.h"
 #include "map_manager.h"
 #include "Level.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "EffectorShot.h"
 #include "WeaponMagazined.h"
 #include "Grenade.h"

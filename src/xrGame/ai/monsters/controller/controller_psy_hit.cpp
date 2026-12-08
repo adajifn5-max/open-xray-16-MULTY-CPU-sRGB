@@ -10,7 +10,7 @@
 #include "Actor.h"
 #include "ActorEffector.h"
 #include "xrEngine/CameraBase.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "level_debug.h"
 #include "ActorCondition.h"
 #include "HUDManager.h"

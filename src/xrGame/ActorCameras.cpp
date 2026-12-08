@@ -6,7 +6,7 @@
 #include "PHDebug.h"
 #endif
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 
 #include "Weapon.h"
@@ -17,13 +17,13 @@
 #include "Level.h"
 #include "xrCDB/Intersect.hpp"
 
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "EffectorShot.h"
 
-#include "PHMovementControl.h"
+#include "xrGamePhysics/PHMovementControl.h"
 #include "xrPhysics/IElevatorState.h"
 #include "xrPhysics/ActorCameraCollision.h"
-#include "IKLimbsController.h"
+#include "xrGameAnimation/IK/IKLimbsController.h"
 #include "GamePersistent.h"
 
 void CActor::cam_Set(EActorCameras style)

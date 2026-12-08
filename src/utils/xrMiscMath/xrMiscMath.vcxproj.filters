@@ -37,4 +37,55 @@
   <ItemGroup>
     <Natvis Include="..\..\OpenXRay.natvis" />
   </ItemGroup>
+  <ItemGroup>
+    <Filter Include="IK" />
+    <ClInclude Include="IK\aint.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\Dof7control.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\eqn.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\eulersolver.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\jtlimits.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\limb.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\math3d.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClInclude Include="IK\mathTrig.h">
+      <Filter>IK</Filter>
+    </ClInclude>
+    <ClCompile Include="IK\aint.cxx">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\Dof7control.cpp">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\eqn.cxx">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\eulersolver.cxx">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\jtlimits.cxx">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\limb.cxx">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\math3d.cpp">
+      <Filter>IK</Filter>
+    </ClCompile>
+    <ClCompile Include="IK\mathTrig.cpp">
+      <Filter>IK</Filter>
+    </ClCompile>
+  </ItemGroup>
 </Project>

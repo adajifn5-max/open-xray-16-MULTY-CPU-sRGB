@@ -12,7 +12,7 @@
 #include "xrNetServer/NET_Messages.h"
 
 #include "xrPhysics/IPHWorld.h"
-#include "physics_game.h"
+#include "xrGamePhysics/physics_game.h"
 
 extern pureFrame* g_pNetProcessor;
 

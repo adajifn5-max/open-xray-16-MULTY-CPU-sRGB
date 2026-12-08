@@ -6,7 +6,7 @@
 #include "xrEngine/IGame_Persistent.h"
 #include "ParticlesObject.h"
 #include "Level.h"
-#include "deferred_alife_save.h"
+#include "xrALife/deferred_alife_save.h"
 #include "HUDManager.h"
 #include "xrServer.h"
 #include "NET_Queue.h"
@@ -23,9 +23,9 @@
 #include "InfoPortion.h"
 #include "xrAICore/Navigation/PatrolPath/patrol_path_storage.h"
 #include "date_time.h"
-#include "space_restriction_manager.h"
+#include "xrGameAI/Restrictions/space_restriction_manager.h"
 #include "seniority_hierarchy_holder.h"
-#include "space_restrictor.h"
+#include "xrGameAI/Restrictions/space_restrictor.h"
 #include "client_spawn_manager.h"
 #include "autosave_manager.h"
 #include "ClimableObject.h"
@@ -33,7 +33,7 @@
 #include "mt_config.h"
 #include "map_manager.h"
 #include "xrEngine/CameraManager.h"
-#include "level_sounds.h"
+#include "xrGameSound/level_sounds.h"
 #include "Car.h"
 #include "trade_parameters.h"
 #include "game_cl_base_weapon_usage_statistic.h"
@@ -52,7 +52,7 @@
 #include "xrPhysics/console_vars.h"
 #include "xrNetServer/NET_Messages.h"
 #include "xrEngine/GameFont.h"
-#include "sound_collection_storage.h"
+#include "xrGameSound/sound_collection_storage.h"
 
 #ifdef DEBUG
 #include "level_debug.h"
@@ -581,7 +581,7 @@ void CLevel::OnFrame()
     }
     // Inherited update
     if (g_sound_collection_storage)
-    g_sound_collection_storage->update();
+    g_sound_collection_storage->update(Device.dwFrame);
     inherited::OnFrame();
     // Draw client/server stats
     if (!GEnv.isDedicatedServer && psDeviceFlags.test(rsStatistic))

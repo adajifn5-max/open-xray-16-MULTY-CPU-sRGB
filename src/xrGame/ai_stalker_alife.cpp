@@ -10,7 +10,7 @@
 #include "StdAfx_g.h"
 #include "ai/stalker/ai_stalker.h"
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "alife_space.h"
 #include "Inventory.h"
 #include "PDA.h"

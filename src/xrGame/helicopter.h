@@ -4,12 +4,12 @@
 #include "WeaponAmmo.h"
 #include "RocketLauncher.h"
 #include "Entity.h"
-#include "PHSkeleton.h"
+#include "xrGamePhysics/PHSkeleton.h"
 #include "hit_immunity.h"
 #include "memory_manager.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 #include "xrAICore/Navigation/PatrolPath/patrol_path.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Explosive.h"
 
 class CScriptGameObject;

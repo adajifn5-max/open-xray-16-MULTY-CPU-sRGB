@@ -20,7 +20,7 @@
 #include "xrCDB/xr_collide_defs.h"
 #include "xrEngine/xr_collide_form.h"
 #include "Weapon.h"
-#include "ik/math3d.h"
+#include "utils/xrMiscMath/IK/math3d.h"
 // #include "Actor.h"
 #include "ai/monsters/basemonster/base_monster.h"
 

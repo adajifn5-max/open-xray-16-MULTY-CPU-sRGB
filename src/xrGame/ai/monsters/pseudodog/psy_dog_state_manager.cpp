@@ -8,7 +8,7 @@
 #include "ai/monsters/control_path_builder_base.h"
 #include "ai/monsters/control_animation_base.h"
 #include "xrAICore/Navigation/ai_object_location.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "xrAICore/Navigation/level_graph.h"
 
 #include "psy_dog_state_psy_attack.h"

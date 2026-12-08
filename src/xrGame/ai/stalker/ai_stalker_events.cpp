@@ -15,7 +15,7 @@
 #include "ShootingObject.h"
 #include "Level.h"
 #include "ai_monster_space.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 
 using namespace StalkerSpace;
 using namespace MonsterSpace;

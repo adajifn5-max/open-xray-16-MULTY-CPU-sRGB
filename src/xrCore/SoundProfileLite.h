@@ -135,7 +135,7 @@ namespace SoundProfileLite
     };
 #endif
     // One instance per DLL for each function-local static (C++17 inline function).
-    // Use Player* and Collections only from xrGame; Wave* and Sources only from xrSound.
+    // Player* counters belong to xrGame; Collections, Wave* and Sources belong to xrSound.
     inline Stats& PlayerAdd() { static Stats value; return value; }
     inline Stats& WaveLoad() { static Stats value; return value; }
     inline CacheStats& PlayerEntries() { static CacheStats value; return value; }

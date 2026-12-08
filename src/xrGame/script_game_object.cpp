@@ -13,7 +13,7 @@
 #include "ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "script_entity.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "helicopter.h"
 #include "holder_custom.h"
 #include "InventoryOwner.h"
@@ -29,16 +29,16 @@
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "CustomMonster.h"
 #include "EntityCondition.h"
-#include "space_restrictor.h"
+#include "xrGameAI/Restrictions/space_restrictor.h"
 #include "detail_path_manager.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "Actor.h"
 #include "actor_memory.h"
 #include "visual_memory_manager.h"
-#include "smart_cover_object.h"
-#include "smart_cover.h"
-#include "smart_cover_description.h"
-#include "CharacterPhysicsSupport.h" //Alundaio: For set_visual
+#include "xrGameAI/Cover/smart_cover_object.h"
+#include "xrGameAI/Cover/smart_cover.h"
+#include "xrGameAI/Cover/smart_cover_description.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h" //Alundaio: For set_visual
 #include "damage_manager.h" //Alundaio: For set_visual
 #include "ai/phantom/phantom.h"
 

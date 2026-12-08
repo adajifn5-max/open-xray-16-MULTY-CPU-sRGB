@@ -1,7 +1,7 @@
 #pragma once
 
 #include "inventory_item_object.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 
 class CLAItem;
 class CNightVisionEffector;

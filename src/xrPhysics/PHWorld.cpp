@@ -16,7 +16,7 @@
 #endif
 
 #include "xrServerEntities/PHSynchronize.h"
-#include "xrServerEntities/PHNetState.h"
+#include "PHNetState.h"
 #include "GeometryBits.h"
 #include "console_vars.h"
 #include "PHCommander.h"

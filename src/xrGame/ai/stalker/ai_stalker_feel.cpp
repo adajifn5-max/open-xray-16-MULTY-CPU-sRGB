@@ -13,7 +13,7 @@
 #include "memory_manager.h"
 #include "visual_memory_manager.h"
 #include "sight_manager.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "stalker_animation_manager.h"
 
 #ifdef DEBUG

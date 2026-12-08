@@ -16,7 +16,7 @@
 #include "xrScriptEngine/script_process.hpp"
 #include "Inventory.h"
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "inventory_upgrade_manager.h"
 #include "inventory_upgrade.h"
 #include "inventory_upgrade_property.h"

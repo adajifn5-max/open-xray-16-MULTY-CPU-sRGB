@@ -9,7 +9,7 @@
 #include "Level.h"
 
 #include "specific_character.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "xrScriptEngine/script_engine.hpp"
 
 CPda::CPda(void)

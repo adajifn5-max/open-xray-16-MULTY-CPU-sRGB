@@ -5,7 +5,7 @@
 #include "Actor.h"
 #include "xrEngine/CameraBase.h"
 #include "ActorEffector.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "holder_custom.h"
 #include "Car.h"
 

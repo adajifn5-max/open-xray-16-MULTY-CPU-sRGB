@@ -4,7 +4,7 @@
 #include "PHDebug.h"
 #include "alife_space.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 #include "Level.h"
 #include "xrUICore/ui_base.h"

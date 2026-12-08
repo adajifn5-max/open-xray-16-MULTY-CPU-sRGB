@@ -11,7 +11,7 @@
 #include "script_movement_action.h"
 #include "script_watch_action.h"
 #include "script_animation_action.h"
-#include "script_sound_action.h"
+#include "xrGameSound/script_sound_action.h"
 #include "script_particle_action.h"
 #include "script_object_action.h"
 #include "script_action_condition.h"

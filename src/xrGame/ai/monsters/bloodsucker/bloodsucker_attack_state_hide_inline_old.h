@@ -5,7 +5,7 @@
 #include "ai/monsters/states/state_move_to_point.h"
 #include "bloodsucker_predator_lite.h"
 
-#include "cover_point.h"
+#include "xrGameAI/Cover/cover_point.h"
 #include "ai/monsters/monster_cover_manager.h"
 #include "ai/monsters/monster_home.h"
 

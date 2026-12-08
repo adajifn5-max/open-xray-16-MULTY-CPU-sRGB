@@ -12,7 +12,7 @@
 #include "ai/stalker/ai_stalker.h"
 #include "sight_manager.h"
 #include "xrAICore/Navigation/ai_object_location.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "Inventory.h"
 
 //#define SIGHT_TEST

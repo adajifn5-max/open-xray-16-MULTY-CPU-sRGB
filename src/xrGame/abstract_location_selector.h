@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "restricted_object.h"
+#include "xrGameAI/Restrictions/restricted_object.h"
 
 template <typename _Graph, typename _VertexEvaluator, typename _vertex_id_type>
 class CAbstractLocationSelector

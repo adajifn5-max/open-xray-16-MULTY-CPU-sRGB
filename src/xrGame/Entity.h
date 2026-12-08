@@ -1,6 +1,6 @@
 #pragma once
 
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "damage_manager.h"
 #include "EntityCondition.h"
 // refs

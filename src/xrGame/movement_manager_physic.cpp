@@ -9,7 +9,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "movement_manager.h"
-#include "PHMovementControl.h"
+#include "xrGamePhysics/PHMovementControl.h"
 #include "detail_path_manager.h"
 #include "Level.h"
 #include "CustomMonster.h"

@@ -7,7 +7,7 @@
 #pragma once
 #include "GraviArtifact.h"
 #include "xrEngine/Feel_Touch.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "xrCDB/xr_collide_defs.h"
 
 using GAME_OBJECT_LIST = xr_vector<CPhysicsShellHolder*>;

@@ -10,15 +10,15 @@
 #include "CarLights.h"
 
 #include "holder_custom.h"
-#include "PHSkeleton.h"
+#include "xrGamePhysics/PHSkeleton.h"
 #include "DamagableItem.h"
-#include "PHCollisionDamageReceiver.h"
+#include "xrGamePhysics/PHCollisionDamageReceiver.h"
 #include "CarDamageParticles.h"
 #include "xrServer_Objects_ALife.h"
 // #include "CarDamageParticles.h"
 #include "hit_immunity.h"
 #include "Explosive.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "DelayedActionFuse.h"
 // refs
 class ENGINE_API CBoneInstance;

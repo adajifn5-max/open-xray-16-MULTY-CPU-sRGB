@@ -8,7 +8,7 @@ class CMotionDef;
 
 #include "actor_defs.h"
 #include "inventory_space.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 
 struct attachable_hud_item;
 class motion_marks;

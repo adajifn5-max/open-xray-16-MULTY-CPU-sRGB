@@ -1,6 +1,6 @@
 #pragma once
 
-#include "space_restrictor.h"
+#include "xrGameAI/Restrictions/space_restrictor.h"
 #include "xrEngine/Feel_Touch.h"
 
 class CActor;

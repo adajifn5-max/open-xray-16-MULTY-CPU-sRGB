@@ -9,8 +9,8 @@
 #pragma once
 
 #include "GameObject.h"
-#include "PHShellCreator.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PHShellCreator.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 class CPhysicItem : public CPhysicsShellHolder, public CPHShellSimpleCreator
 {
     typedef CPhysicsShellHolder inherited;

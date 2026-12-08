@@ -1,7 +1,7 @@
 #include "pch_script.h"
 #include "xrCore/StutterProfile.h"
 #include "map_manager.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "InventoryOwner.h"
 #include "Level.h"
 #include "Actor.h"

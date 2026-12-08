@@ -10,7 +10,7 @@
 #endif
 
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Car.h"
 #include "UIGameSP.h"
 #include "Inventory.h"
@@ -22,7 +22,7 @@
 #include "xrUICore/Static/UIStatic.h"
 #include "ui/UIActorMenu.h"
 #include "ui/UIDragDropReferenceList.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "InventoryBox.h"
 #include "player_hud.h"
 #include "xrEngine/xr_input.h"

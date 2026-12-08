@@ -15,7 +15,7 @@
 #include "UIInventoryUtilities.h"
 #include "Actor.h"
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "character_community.h"
 #include "character_reputation.h"

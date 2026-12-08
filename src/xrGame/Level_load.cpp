@@ -9,7 +9,7 @@
 #include "game_cl_base.h"
 #include "xrMaterialSystem/GameMtlLib.h"
 #include "xrPhysics/PhysicsCommon.h"
-#include "level_sounds.h"
+#include "xrGameSound/level_sounds.h"
 #include "GamePersistent.h"
 
 bool CLevel::Load_GameSpecific_Before()

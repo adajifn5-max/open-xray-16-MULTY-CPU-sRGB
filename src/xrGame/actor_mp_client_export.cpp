@@ -1,7 +1,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "actor_mp_client.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "Inventory.h"
 #include "xrPhysics/phvalide.h"
 

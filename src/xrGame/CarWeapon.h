@@ -1,6 +1,6 @@
 #pragma once
 #include "ShootingObject.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 
 class CPhysicsShellHolder;
 class CBoneInstance;

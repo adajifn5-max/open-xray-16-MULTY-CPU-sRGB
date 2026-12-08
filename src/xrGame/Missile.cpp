@@ -12,7 +12,7 @@
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "xrPhysics/ExtendedGeom.h"
 #include "xrPhysics/MathUtils.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "Inventory.h"
 #include "xrEngine/IGame_Persistent.h"
 #include "xrNetServer/NET_Messages.h"
@@ -24,7 +24,7 @@
 
 #include "xrUICore/ProgressBar/UIProgressShape.h"
 #include "ui/UIXmlInit.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "GamePersistent.h"
 
 CUIProgressShape* g_MissileForceShape = NULL;

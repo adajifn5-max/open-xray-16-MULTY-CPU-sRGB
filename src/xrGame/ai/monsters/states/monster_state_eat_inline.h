@@ -7,8 +7,8 @@
 #include "monster_state_eat_eat.h"
 #include "monster_state_eat_drag.h"
 #include "xrPhysics/PhysicsShell.h"
-#include "PHMovementControl.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/PHMovementControl.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #ifdef _DEBUG
 #include "Level.h"
 #include "level_debug.h"

@@ -2370,10 +2370,10 @@
     <ClInclude Include="hit_memory_manager_inline.h">
       <Filter>AI\AComponents\MemoryManager\raw_data_managers\HitMemoryManager</Filter>
     </ClInclude>
-    <ClInclude Include="sound_memory_manager.h">
+    <ClInclude Include="..\xrGameSound\sound_memory_manager.h">
       <Filter>AI\AComponents\MemoryManager\raw_data_managers\SoundMemoryManager</Filter>
     </ClInclude>
-    <ClInclude Include="sound_memory_manager_inline.h">
+    <ClInclude Include="..\xrGameSound\sound_memory_manager_inline.h">
       <Filter>AI\AComponents\MemoryManager\raw_data_managers\SoundMemoryManager</Filter>
     </ClInclude>
     <ClInclude Include="sound_user_data_visitor.h">
@@ -2470,10 +2470,10 @@
     <ClInclude Include="patrol_path_manager_inline.h">
       <Filter>AI\AComponents\MovementManager\PathManagers\PatrolPathManager</Filter>
     </ClInclude>
-    <ClInclude Include="restricted_object.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\restricted_object.h">
       <Filter>AI\AComponents\MovementManager\RestrictedObject</Filter>
     </ClInclude>
-    <ClInclude Include="restricted_object_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\restricted_object_inline.h">
       <Filter>AI\AComponents\MovementManager\RestrictedObject</Filter>
     </ClInclude>
     <ClInclude Include="object_handler.h">
@@ -2557,67 +2557,67 @@
     <ClInclude Include="aimers_base_inline.h">
       <Filter>AI\AComponents\SightManager\aimers\base</Filter>
     </ClInclude>
-    <ClInclude Include="sound_player.h">
+    <ClInclude Include="..\xrGameSound\sound_player.h">
       <Filter>AI\AComponents\SoundPlayer</Filter>
     </ClInclude>
-    <ClInclude Include="sound_player_inline.h">
+    <ClInclude Include="..\xrGameSound\sound_player_inline.h">
       <Filter>AI\AComponents\SoundPlayer</Filter>
     </ClInclude>
-    <ClInclude Include="sound_collection_storage.h">
+    <ClInclude Include="..\xrGameSound\sound_collection_storage.h">
       <Filter>AI\AComponents\SoundPlayer\sound_collection_storage</Filter>
     </ClInclude>
-    <ClInclude Include="sound_collection_storage_inline.h">
+    <ClInclude Include="..\xrGameSound\sound_collection_storage_inline.h">
       <Filter>AI\AComponents\SoundPlayer\sound_collection_storage</Filter>
     </ClInclude>
     <ClInclude Include="..\xrServerEntities\restriction_space.h">
       <Filter>AI\AComponents\SpaceRestrictionManager</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_manager.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_manager.h">
       <Filter>AI\AComponents\SpaceRestrictionManager</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_manager_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_manager_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestriction</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestriction</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_holder.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_holder.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_holder_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_holder_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_abstract.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_abstract.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionAbstract</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_abstract_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_abstract_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionAbstract</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_base.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_base.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionBase</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_base_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_base_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionBase</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_bridge.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_bridge.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionBridge</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_bridge_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_bridge_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionBridge</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_composition.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_composition.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionComposition</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_composition_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_composition_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionComposition</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_shape.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_shape.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionShape</Filter>
     </ClInclude>
-    <ClInclude Include="space_restriction_shape_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restriction_shape_inline.h">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionShape</Filter>
     </ClInclude>
     <ClInclude Include="step_manager.h">
@@ -2659,61 +2659,61 @@
     <ClInclude Include="doors_manager.h">
       <Filter>AI\AComponents\doors_manager\manager</Filter>
     </ClInclude>
-    <ClInclude Include="cover_manager.h">
+    <ClInclude Include="..\xrGameAI\Cover\cover_manager.h">
       <Filter>AI\ACover</Filter>
     </ClInclude>
-    <ClInclude Include="cover_manager_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\cover_manager_inline.h">
       <Filter>AI\ACover</Filter>
     </ClInclude>
-    <ClInclude Include="cover_point.h">
+    <ClInclude Include="..\xrGameAI\Cover\cover_point.h">
       <Filter>AI\ACover\cover_point</Filter>
     </ClInclude>
-    <ClInclude Include="cover_point_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\cover_point_inline.h">
       <Filter>AI\ACover\cover_point</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_storage.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_storage.h">
       <Filter>AI\ACover\smart_cover\storage</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_description.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_description.h">
       <Filter>AI\ACover\smart_cover\storage\description</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_description_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_description_inline.h">
       <Filter>AI\ACover\smart_cover\storage\description</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_loophole.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_loophole.h">
       <Filter>AI\ACover\smart_cover\storage\description\loophole</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_loophole_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_loophole_inline.h">
       <Filter>AI\ACover\smart_cover\storage\description\loophole</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_action.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_action.h">
       <Filter>AI\ACover\smart_cover\storage\description\loophole\action</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_action_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_action_inline.h">
       <Filter>AI\ACover\smart_cover\storage\description\loophole\action</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_transition.hpp">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_transition.hpp">
       <Filter>AI\ACover\smart_cover\storage\description\transitions\transition</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_transition_animation.hpp">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_transition_animation.hpp">
       <Filter>AI\ACover\smart_cover\storage\description\transitions\animation</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_transition_animation_inline.hpp">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_transition_animation_inline.hpp">
       <Filter>AI\ACover\smart_cover\storage\description\transitions\animation</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover.h">
       <Filter>AI\ACover\smart_cover\cover</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_inline.h">
       <Filter>AI\ACover\smart_cover\cover</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_detail.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_detail.h">
       <Filter>AI\ACover\smart_cover\detail</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_object.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_object.h">
       <Filter>AI\ACover\smart_cover\object</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_object_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_object_inline.h">
       <Filter>AI\ACover\smart_cover\object</Filter>
     </ClInclude>
     <ClInclude Include="ai_debug.h">
@@ -2842,77 +2842,77 @@
     <ClInclude Include="agent_manager_properties_inline.h">
       <Filter>AI\AGroup\agent_manager\agent_planner\properties</Filter>
     </ClInclude>
-    <ClInclude Include="alife_simulator.h">
+    <ClInclude Include="..\xrALife\alife_simulator.h">
       <Filter>AI\ALife</Filter>
     </ClInclude>
     <ClInclude Include="..\xrServerEntities\alife_space.h">
       <Filter>AI\ALife</Filter>
     </ClInclude>
-    <ClInclude Include="alife_interaction_manager.h">
+    <ClInclude Include="..\xrALife\alife_interaction_manager.h">
       <Filter>AI\ALife\interaction_manager</Filter>
     </ClInclude>
     <!-- <ClInclude Include="alife_interaction_manager_inline.h"> -->
     <ClInclude Include="alife_interaction_manager_inline_old.h">
       <Filter>AI\ALife\interaction_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_communication_manager.h">
+    <ClInclude Include="..\xrALife\alife_communication_manager.h">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
     </ClInclude>
     <!-- <ClInclude Include="alife_communication_manager_inline.h">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
     </ClInclude> -->
-    <ClInclude Include="alife_communication_space.h">
+    <ClInclude Include="..\xrALife\alife_communication_space.h">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_combat_manager.h">
+    <ClInclude Include="..\xrALife\alife_combat_manager.h">
       <Filter>AI\ALife\interaction_manager\combat_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_combat_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_combat_manager_inline.h">
       <Filter>AI\ALife\interaction_manager\combat_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_simulator_base.h">
+    <ClInclude Include="..\xrALife\alife_simulator_base.h">
       <Filter>AI\ALife\simulator_base</Filter>
     </ClInclude>
-    <ClInclude Include="alife_simulator_base_inline.h">
+    <ClInclude Include="..\xrALife\alife_simulator_base_inline.h">
       <Filter>AI\ALife\simulator_base</Filter>
     </ClInclude>
-    <ClInclude Include="alife_simulator_header.h">
+    <ClInclude Include="..\xrALife\alife_simulator_header.h">
       <Filter>AI\ALife\simulator_base\header</Filter>
     </ClInclude>
-    <ClInclude Include="alife_simulator_header_inline.h">
+    <ClInclude Include="..\xrALife\alife_simulator_header_inline.h">
       <Filter>AI\ALife\simulator_base\header</Filter>
     </ClInclude>
-    <ClInclude Include="alife_abstract_registry.h">
+    <ClInclude Include="..\xrALife\alife_abstract_registry.h">
       <Filter>AI\ALife\simulator_base\registries\abstract_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_abstract_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_abstract_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\abstract_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_registry_wrapper.h">
+    <ClInclude Include="..\xrALife\alife_registry_wrapper.h">
       <Filter>AI\ALife\simulator_base\registries\abstract_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_graph_registry.h">
+    <ClInclude Include="..\xrALife\alife_graph_registry.h">
       <Filter>AI\ALife\simulator_base\registries\graph_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_graph_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_graph_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\graph_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_level_registry.h">
+    <ClInclude Include="..\xrALife\alife_level_registry.h">
       <Filter>AI\ALife\simulator_base\registries\graph_registry\level_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_level_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_level_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\graph_registry\level_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_group_registry.h">
+    <ClInclude Include="..\xrALife\alife_group_registry.h">
       <Filter>AI\ALife\simulator_base\registries\group_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_group_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_group_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\group_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_object_registry.h">
+    <ClInclude Include="..\xrALife\alife_object_registry.h">
       <Filter>AI\ALife\simulator_base\registries\object_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_object_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_object_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\object_registry</Filter>
     </ClInclude>
     <ClInclude Include="safe_map_iterator.h">
@@ -2921,28 +2921,28 @@
     <ClInclude Include="safe_map_iterator_inline.h">
       <Filter>AI\ALife\simulator_base\registries\safe_map_iterator</Filter>
     </ClInclude>
-    <ClInclude Include="alife_schedule_registry.h">
+    <ClInclude Include="..\xrALife\alife_schedule_registry.h">
       <Filter>AI\ALife\simulator_base\registries\schedule_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_schedule_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_schedule_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\schedule_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_smart_terrain_registry.h">
+    <ClInclude Include="..\xrALife\alife_smart_terrain_registry.h">
       <Filter>AI\ALife\simulator_base\registries\smart_terrain_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_smart_terrain_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_smart_terrain_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\smart_terrain_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_spawn_registry.h">
+    <ClInclude Include="..\xrALife\alife_spawn_registry.h">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_spawn_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_spawn_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_spawn_registry_header.h">
+    <ClInclude Include="..\xrALife\alife_spawn_registry_header.h">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry\header</Filter>
     </ClInclude>
-    <ClInclude Include="alife_spawn_registry_header_inline.h">
+    <ClInclude Include="..\xrALife\alife_spawn_registry_header_inline.h">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry\header</Filter>
     </ClInclude>
     <ClInclude Include="server_entity_wrapper.h">
@@ -2951,58 +2951,58 @@
     <ClInclude Include="server_entity_wrapper_inline.h">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry\server_entity_wrapper</Filter>
     </ClInclude>
-    <ClInclude Include="alife_story_registry.h">
+    <ClInclude Include="..\xrALife\alife_story_registry.h">
       <Filter>AI\ALife\simulator_base\registries\story_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_story_registry_inline.h">
+    <ClInclude Include="..\xrALife\alife_story_registry_inline.h">
       <Filter>AI\ALife\simulator_base\registries\story_registry</Filter>
     </ClInclude>
-    <ClInclude Include="alife_registry_container.h">
+    <ClInclude Include="..\xrALife\alife_registry_container.h">
       <Filter>AI\ALife\simulator_base\registry_container</Filter>
     </ClInclude>
-    <ClInclude Include="alife_registry_container_composition.h">
+    <ClInclude Include="..\xrALife\alife_registry_container_composition.h">
       <Filter>AI\ALife\simulator_base\registry_container</Filter>
     </ClInclude>
-    <ClInclude Include="alife_registry_container_inline.h">
+    <ClInclude Include="..\xrALife\alife_registry_container_inline.h">
       <Filter>AI\ALife\simulator_base\registry_container</Filter>
     </ClInclude>
-    <ClInclude Include="alife_registry_container_space.h">
+    <ClInclude Include="..\xrALife\alife_registry_container_space.h">
       <Filter>AI\ALife\simulator_base\registry_container</Filter>
     </ClInclude>
-    <ClInclude Include="alife_registry_wrappers.h">
+    <ClInclude Include="..\xrALife\alife_registry_wrappers.h">
       <Filter>AI\ALife\simulator_base\registry_container</Filter>
     </ClInclude>
-    <ClInclude Include="alife_smart_terrain_task.h">
+    <ClInclude Include="..\xrALife\alife_smart_terrain_task.h">
       <Filter>AI\ALife\simulator_base\smart_terrain_task</Filter>
     </ClInclude>
-    <ClInclude Include="alife_smart_terrain_task_inline.h">
+    <ClInclude Include="..\xrALife\alife_smart_terrain_task_inline.h">
       <Filter>AI\ALife\simulator_base\smart_terrain_task</Filter>
     </ClInclude>
-    <ClInclude Include="alife_time_manager.h">
+    <ClInclude Include="..\xrALife\alife_time_manager.h">
       <Filter>AI\ALife\simulator_base\time_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_time_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_time_manager_inline.h">
       <Filter>AI\ALife\simulator_base\time_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_update_manager.h">
+    <ClInclude Include="..\xrALife\alife_update_manager.h">
       <Filter>AI\ALife\update_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_storage_manager.h">
+    <ClInclude Include="..\xrALife\alife_storage_manager.h">
       <Filter>AI\ALife\update_manager\storage_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_storage_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_storage_manager_inline.h">
       <Filter>AI\ALife\update_manager\storage_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_surge_manager.h">
+    <ClInclude Include="..\xrALife\alife_surge_manager.h">
       <Filter>AI\ALife\update_manager\surge_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_surge_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_surge_manager_inline.h">
       <Filter>AI\ALife\update_manager\surge_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_switch_manager.h">
+    <ClInclude Include="..\xrALife\alife_switch_manager.h">
       <Filter>AI\ALife\update_manager\switch_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_switch_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_switch_manager_inline.h">
       <Filter>AI\ALife\update_manager\switch_manager</Filter>
     </ClInclude>
     <ClInclude Include="saved_game_wrapper.h">
@@ -3057,10 +3057,10 @@
     <ClInclude Include="alife_human_brain_save_old.h">
       <Filter>AI\ALife\server_entities\human\brain</Filter>
     </ClInclude>
-    <ClInclude Include="alife_human_object_handler.h">
+    <ClInclude Include="..\xrALife\alife_human_object_handler.h">
       <Filter>AI\ALife\server_entities\human\object_handler</Filter>
     </ClInclude>
-    <ClInclude Include="alife_human_object_handler_inline.h">
+    <ClInclude Include="..\xrALife\alife_human_object_handler_inline.h">
       <Filter>AI\ALife\server_entities\human\object_handler</Filter>
     </ClInclude>
     <!-- <ClInclude Include="alife_human_object_handler_save.h"> -->
@@ -3073,31 +3073,31 @@
     <ClInclude Include="..\xrServerEntities\alife_monster_brain_inline.h">
       <Filter>AI\ALife\server_entities\monster_abstract\brain</Filter>
     </ClInclude>
-    <ClInclude Include="alife_monster_movement_manager.h">
+    <ClInclude Include="..\xrALife\alife_monster_movement_manager.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_monster_movement_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_monster_movement_manager_inline.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_monster_detail_path_manager.h">
+    <ClInclude Include="..\xrALife\alife_monster_detail_path_manager.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\detail_path_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_monster_detail_path_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_monster_detail_path_manager_inline.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\detail_path_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_monster_patrol_path_manager.h">
+    <ClInclude Include="..\xrALife\alife_monster_patrol_path_manager.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\patrol_path_manager</Filter>
     </ClInclude>
-    <ClInclude Include="alife_monster_patrol_path_manager_inline.h">
+    <ClInclude Include="..\xrALife\alife_monster_patrol_path_manager_inline.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\patrol_path_manager</Filter>
     </ClInclude>
     <ClInclude Include="..\xrServerEntities\alife_movement_manager_holder.h">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\movement_manager_holder</Filter>
     </ClInclude>
-    <ClInclude Include="alife_online_offline_group_brain.h">
+    <ClInclude Include="..\xrALife\alife_online_offline_group_brain.h">
       <Filter>AI\ALife\server_entities\online_offline_group\brain</Filter>
     </ClInclude>
-    <ClInclude Include="alife_online_offline_group_brain_inline.h">
+    <ClInclude Include="..\xrALife\alife_online_offline_group_brain_inline.h">
       <Filter>AI\ALife\server_entities\online_offline_group\brain</Filter>
     </ClInclude>
     <ClInclude Include="CustomMonster.h">
@@ -3553,7 +3553,7 @@
     <ClInclude Include="ai\Monsters\monster_enemy_manager.h">
       <Filter>AI\AMonsters\common\components</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\monster_sound_defs.h">
+    <ClInclude Include="..\xrGameSound\monster_sound_defs.h">
       <Filter>AI\AMonsters\common\components</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\monster_velocity_space.h">
@@ -3571,7 +3571,7 @@
     <ClInclude Include="ai\Monsters\monster_hit_memory.h">
       <Filter>AI\AMonsters\common\components\Memory</Filter>
     </ClInclude>
-    <ClInclude Include="ai\Monsters\monster_sound_memory.h">
+    <ClInclude Include="..\xrGameSound\monster_sound_memory.h">
       <Filter>AI\AMonsters\common\components\Memory</Filter>
     </ClInclude>
     <ClInclude Include="ai\Monsters\monster_state_manager.h">
@@ -4219,10 +4219,10 @@
     <ClInclude Include="stalker_animation_state_inline.h">
       <Filter>AI\AMonsters\humans\stalker\AnimationManager\state</Filter>
     </ClInclude>
-    <ClInclude Include="cover_evaluators.h">
+    <ClInclude Include="..\xrGameAI\Cover\cover_evaluators.h">
       <Filter>AI\AMonsters\humans\stalker\CoverEvaluators</Filter>
     </ClInclude>
-    <ClInclude Include="cover_evaluators_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\cover_evaluators_inline.h">
       <Filter>AI\AMonsters\humans\stalker\CoverEvaluators</Filter>
     </ClInclude>
     <ClInclude Include="stalker_decision_space.h">
@@ -4273,10 +4273,10 @@
     <ClInclude Include="stalker_get_distance_actions.h">
       <Filter>AI\AMonsters\humans\stalker\DecisionMaker\actions\combat\get_distance\actions</Filter>
     </ClInclude>
-    <ClInclude Include="stalker_low_cover_planner.h">
+    <ClInclude Include="..\xrGameAI\Cover\stalker_low_cover_planner.h">
       <Filter>AI\AMonsters\humans\stalker\DecisionMaker\actions\combat\low_cover_planner</Filter>
     </ClInclude>
-    <ClInclude Include="stalker_low_cover_actions.h">
+    <ClInclude Include="..\xrGameAI\Cover\stalker_low_cover_actions.h">
       <Filter>AI\AMonsters\humans\stalker\DecisionMaker\actions\combat\low_cover_planner\actions</Filter>
     </ClInclude>
     <ClInclude Include="stalker_search_planner.h">
@@ -4351,7 +4351,7 @@
     <ClInclude Include="static_obstacles_avoider_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\obstacles\obstacle_avoiders\static</Filter>
     </ClInclude>
-    <ClInclude Include="restricted_object_obstacle.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\restricted_object_obstacle.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\obstacles\restricted_object_obstacle</Filter>
     </ClInclude>
     <ClInclude Include="refreshable_obstacles_query.h">
@@ -4360,52 +4360,52 @@
     <ClInclude Include="refreshable_obstacles_query_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\obstacles\refreshable_obstacles_query</Filter>
     </ClInclude>
-    <ClInclude Include="stalker_movement_manager_smart_cover.h">
+    <ClInclude Include="..\xrGameAI\Cover\stalker_movement_manager_smart_cover.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers</Filter>
     </ClInclude>
-    <ClInclude Include="stalker_movement_manager_smart_cover_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\stalker_movement_manager_smart_cover_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_animation_selector.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_animation_selector.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_animation_selector_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_animation_selector_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_animation_planner.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_animation_planner.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_animation_planner_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_animation_planner_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_planner_actions.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_planner_actions.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\cover_actions</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_planner_actions_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_planner_actions_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\cover_actions</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_loophole_planner_actions.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_loophole_planner_actions.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\loophole_actions</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_loophole_planner_actions_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_loophole_planner_actions_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\loophole_actions</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_planner_target_selector.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_planner_target_selector.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_planner_target_selector_inline.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_planner_target_selector_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_planner_target_provider.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_planner_target_provider.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector\target_provider</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_default_behaviour_planner.hpp">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_default_behaviour_planner.hpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector\default_behaviour</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_default_behaviour_planner_inline.hpp">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_default_behaviour_planner_inline.hpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector\default_behaviour</Filter>
     </ClInclude>
-    <ClInclude Include="smart_cover_evaluators.h">
+    <ClInclude Include="..\xrGameAI\Cover\smart_cover_evaluators.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\evaluators</Filter>
     </ClInclude>
     <ClInclude Include="stalker_movement_manager_base.h">
@@ -4426,10 +4426,10 @@
     <ClInclude Include="stalker_velocity_holder_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\base\velocity_holder</Filter>
     </ClInclude>
-    <ClInclude Include="stalker_movement_restriction.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\stalker_movement_restriction.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\base\restriction</Filter>
     </ClInclude>
-    <ClInclude Include="stalker_movement_restriction_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\stalker_movement_restriction_inline.h">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\base\restriction</Filter>
     </ClInclude>
     <ClInclude Include="stalker_movement_params.h">
@@ -4474,10 +4474,10 @@
     <ClInclude Include="script_animation_action_inline.h">
       <Filter>ScriptClasses\ScriptActions\acript_animation_action</Filter>
     </ClInclude>
-    <ClInclude Include="script_sound_action.h">
+    <ClInclude Include="..\xrGameSound\script_sound_action.h">
       <Filter>ScriptClasses\ScriptActions\script_sound_action</Filter>
     </ClInclude>
-    <ClInclude Include="script_sound_action_inline.h">
+    <ClInclude Include="..\xrGameSound\script_sound_action_inline.h">
       <Filter>ScriptClasses\ScriptActions\script_sound_action</Filter>
     </ClInclude>
     <ClInclude Include="script_particle_action.h">
@@ -4564,7 +4564,7 @@
     <ClInclude Include="script_monster_hit_info.h">
       <Filter>ScriptClasses\ScriptMonsterHitInfo</Filter>
     </ClInclude>
-    <ClInclude Include="script_sound_info.h">
+    <ClInclude Include="..\xrGameSound\script_sound_info.h">
       <Filter>ScriptClasses\ScriptSoundInfo</Filter>
     </ClInclude>
     <ClInclude Include="ScriptXMLInit.h">
@@ -4579,10 +4579,10 @@
     <ClInclude Include="script_particles_inline.h">
       <Filter>ScriptClasses\ScriptParticles</Filter>
     </ClInclude>
-    <ClInclude Include="script_sound.h">
+    <ClInclude Include="..\xrGameSound\script_sound.h">
       <Filter>ScriptClasses\ScriptSound</Filter>
     </ClInclude>
-    <ClInclude Include="script_sound_inline.h">
+    <ClInclude Include="..\xrGameSound\script_sound_inline.h">
       <Filter>ScriptClasses\ScriptSound</Filter>
     </ClInclude>
     <ClInclude Include="..\xrServerEntities\ai_sounds.h">
@@ -4690,7 +4690,7 @@
     <ClInclude Include="autosave_manager_inline.h">
       <Filter>Core\Client\Level\AutosaveManager</Filter>
     </ClInclude>
-    <ClInclude Include="level_sounds.h">
+    <ClInclude Include="..\xrGameSound\level_sounds.h">
       <Filter>Core\Client\Level\Level Sounds</Filter>
     </ClInclude>
     <ClInclude Include="debug_renderer.h">
@@ -4819,19 +4819,19 @@
     <ClInclude Include="magic_minimize_1d_inline.h">
       <Filter>Core\Client\Objects\base\GameObject\ai_obstacle\min_obb\minimize_1d</Filter>
     </ClInclude>
-    <ClInclude Include="PHSkeleton.h">
+    <ClInclude Include="..\xrGamePhysics\PHSkeleton.h">
       <Filter>Core\Client\Objects\physics\PHSkeleton</Filter>
     </ClInclude>
-    <ClInclude Include="PHDestroyable.h">
+    <ClInclude Include="..\xrGamePhysics\PHDestroyable.h">
       <Filter>Core\Client\Objects\physics\PHDestroyable</Filter>
     </ClInclude>
-    <ClInclude Include="PHDestroyableNotificate.h">
+    <ClInclude Include="..\xrGamePhysics\PHDestroyableNotificate.h">
       <Filter>Core\Client\Objects\physics\PhysicsSkeletonObject</Filter>
     </ClInclude>
-    <ClInclude Include="PhysicsSkeletonObject.h">
+    <ClInclude Include="..\xrGamePhysics\PhysicsSkeletonObject.h">
       <Filter>Core\Client\Objects\physics\PhysicsSkeletonObject</Filter>
     </ClInclude>
-    <ClInclude Include="PhysicsShellHolder.h">
+    <ClInclude Include="..\xrGamePhysics\PhysicsShellHolder.h">
       <Filter>Core\Client\Objects\physics\PhysicsShellHolder</Filter>
     </ClInclude>
     <ClInclude Include="ClimableObject.h">
@@ -4840,7 +4840,7 @@
     <ClInclude Include="BreakableObject.h">
       <Filter>Core\Client\Objects\physics\Breakable</Filter>
     </ClInclude>
-    <ClInclude Include="PHCollisionDamageReceiver.h">
+    <ClInclude Include="..\xrGamePhysics\PHCollisionDamageReceiver.h">
       <Filter>Core\Client\Objects\physics\CollisionDamageReceiver</Filter>
     </ClInclude>
     <ClInclude Include="DestroyablePhysicsObject.h">
@@ -5287,7 +5287,7 @@
     <ClInclude Include="HudItem.h">
       <Filter>Core\Client\Objects\items &amp; weapons\HudItem</Filter>
     </ClInclude>
-    <ClInclude Include="HudSound.h">
+    <ClInclude Include="..\xrGameSound\HudSound.h">
       <Filter>Core\Client\Objects\items &amp; weapons\HudItem</Filter>
     </ClInclude>
     <ClInclude Include="player_hud.h">
@@ -5341,10 +5341,10 @@
     <ClInclude Include="TorridZone.h">
       <Filter>Core\Client\Objects\zones\TorridZone</Filter>
     </ClInclude>
-    <ClInclude Include="space_restrictor.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restrictor.h">
       <Filter>Core\Client\Objects\zones\SpaceRestrictor</Filter>
     </ClInclude>
-    <ClInclude Include="space_restrictor_inline.h">
+    <ClInclude Include="..\xrGameAI\Restrictions\space_restrictor_inline.h">
       <Filter>Core\Client\Objects\zones\SpaceRestrictor</Filter>
     </ClInclude>
     <ClInclude Include="HairsZone.h">
@@ -6039,13 +6039,13 @@
     <ClInclude Include="ui\UIGameTutorial.h">
       <Filter>UI\Tutorial</Filter>
     </ClInclude>
-    <ClInclude Include="PHShellCreator.h">
+    <ClInclude Include="..\xrGamePhysics\PHShellCreator.h">
       <Filter>Physics</Filter>
     </ClInclude>
-    <ClInclude Include="physics_game.h">
+    <ClInclude Include="..\xrGamePhysics\physics_game.h">
       <Filter>Physics</Filter>
     </ClInclude>
-    <ClInclude Include="PhysicsGamePars.h">
+    <ClInclude Include="..\xrGamePhysics\PhysicsGamePars.h">
       <Filter>Physics</Filter>
     </ClInclude>
     <ClInclude Include="PHDebug.h">
@@ -6060,7 +6060,7 @@
     <ClInclude Include="character_shell_control.h">
       <Filter>Physics\CharacterSupport</Filter>
     </ClInclude>
-    <ClInclude Include="CharacterPhysicsSupport.h">
+    <ClInclude Include="..\xrGamePhysics\CharacterPhysicsSupport.h">
       <Filter>Physics\CharacterSupport</Filter>
     </ClInclude>
     <ClInclude Include="imotion_position.h">
@@ -6084,7 +6084,7 @@
     <ClInclude Include="interactive_animation.h">
       <Filter>Physics\CharacterSupport\interactive_anims</Filter>
     </ClInclude>
-    <ClInclude Include="physics_shell_animated.h">
+    <ClInclude Include="..\xrGamePhysics\physics_shell_animated.h">
       <Filter>Physics\CharacterSupport\interactive_anims</Filter>
     </ClInclude>
     <ClInclude Include="DamagableItem.h">
@@ -6093,76 +6093,52 @@
     <ClInclude Include="moving_bones_snd_player.h">
       <Filter>Physics\PhysicsSoundPlayer</Filter>
     </ClInclude>
-    <ClInclude Include="PHSoundPlayer.h">
+    <ClInclude Include="..\xrGamePhysics\PHSoundPlayer.h">
       <Filter>Physics\PhysicsSoundPlayer</Filter>
     </ClInclude>
     <ClInclude Include="Hit.h">
       <Filter>Physics\Hit</Filter>
     </ClInclude>
-    <ClInclude Include="Ik\aint.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_anim_state.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="Ik\Dof7control.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_calculate_data.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="Ik\eqn.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_calculate_state.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="Ik\eulersolver.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_collide_data.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_anim_state.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_dbg_matrix.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_calculate_data.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_foot_collider.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_calculate_state.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_limb_state.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_collide_data.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_limb_state_predict.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_dbg_matrix.h">
+    <ClInclude Include="..\xrGameAnimation\IK\ik_object_shift.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_foot_collider.h">
+    <ClInclude Include="..\xrGameAnimation\IK\IKFoot.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_limb_state.h">
+    <ClInclude Include="..\xrGameAnimation\IK\IKFoot_inl.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_limb_state_predict.h">
+    <ClInclude Include="..\xrGameAnimation\IK\IKLimb.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="ik_object_shift.h">
+    <ClInclude Include="..\xrGameAnimation\IK\IKLimbsController.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
-    <ClInclude Include="IKFoot.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="IKFoot_inl.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="Ik\IKLimb.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="IKLimbsController.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="Ik\jtlimits.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="Ik\limb.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="Ik\math3d.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="Ik\mathTrig.h">
-      <Filter>Physics\IK</Filter>
-    </ClInclude>
-    <ClInclude Include="pose_extrapolation.h">
+    <ClInclude Include="..\xrGameAnimation\IK\pose_extrapolation.h">
       <Filter>Physics\IK</Filter>
     </ClInclude>
     <ClInclude Include="animation_movement_controller.h">
@@ -6171,10 +6147,10 @@
     <ClInclude Include="poses_blending.h">
       <Filter>Physics\animation_movement_controller</Filter>
     </ClInclude>
-    <ClInclude Include="CaptureBoneCallback.h">
+    <ClInclude Include="..\xrGamePhysics\CaptureBoneCallback.h">
       <Filter>Physics\MovementControl</Filter>
     </ClInclude>
-    <ClInclude Include="PHMovementControl.h">
+    <ClInclude Include="..\xrGamePhysics\PHMovementControl.h">
       <Filter>Physics\MovementControl</Filter>
     </ClInclude>
     <ClInclude Include="ui\ChangeWeatherDialog.hpp">
@@ -6381,7 +6357,7 @@
     <ClCompile Include="hit_memory_manager.cpp">
       <Filter>AI\AComponents\MemoryManager\raw_data_managers\HitMemoryManager</Filter>
     </ClCompile>
-    <ClCompile Include="sound_memory_manager.cpp">
+    <ClCompile Include="..\xrGameSound\sound_memory_manager.cpp">
       <Filter>AI\AComponents\MemoryManager\raw_data_managers\SoundMemoryManager</Filter>
     </ClCompile>
     <ClCompile Include="visual_memory_manager.cpp">
@@ -6420,7 +6396,7 @@
     <ClCompile Include="patrol_path_manager.cpp">
       <Filter>AI\AComponents\MovementManager\PathManagers\PatrolPathManager</Filter>
     </ClCompile>
-    <ClCompile Include="restricted_object.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\restricted_object.cpp">
       <Filter>AI\AComponents\MovementManager\RestrictedObject</Filter>
     </ClCompile>
     <ClCompile Include="object_handler.cpp">
@@ -6456,31 +6432,31 @@
     <ClCompile Include="aimers_base.cpp">
       <Filter>AI\AComponents\SightManager\aimers\base</Filter>
     </ClCompile>
-    <ClCompile Include="sound_player.cpp">
+    <ClCompile Include="..\xrGameSound\sound_player.cpp">
       <Filter>AI\AComponents\SoundPlayer</Filter>
     </ClCompile>
-    <ClCompile Include="sound_collection_storage.cpp">
+    <ClCompile Include="..\xrGameSound\sound_collection_storage.cpp">
       <Filter>AI\AComponents\SoundPlayer\sound_collection_storage</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction_manager.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction_manager.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestriction</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction_holder.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction_holder.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction_base.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction_base.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionBase</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction_bridge.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction_bridge.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionBridge</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction_composition.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction_composition.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionComposition</Filter>
     </ClCompile>
-    <ClCompile Include="space_restriction_shape.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restriction_shape.cpp">
       <Filter>AI\AComponents\SpaceRestrictionManager\SpaceRestrictionHolder\SpaceRestrictionShape</Filter>
     </ClCompile>
     <ClCompile Include="step_manager.cpp">
@@ -6513,40 +6489,40 @@
     <ClCompile Include="doors_manager.cpp">
       <Filter>AI\AComponents\doors_manager\manager</Filter>
     </ClCompile>
-    <ClCompile Include="cover_manager.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\cover_manager.cpp">
       <Filter>AI\ACover</Filter>
     </ClCompile>
-    <ClCompile Include="cover_point_script.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\cover_point_script.cpp">
       <Filter>AI\ACover\cover_point</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_storage.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_storage.cpp">
       <Filter>AI\ACover\smart_cover\storage</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_description.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_description.cpp">
       <Filter>AI\ACover\smart_cover\storage\description</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_loophole.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_loophole.cpp">
       <Filter>AI\ACover\smart_cover\storage\description\loophole</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_action.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_action.cpp">
       <Filter>AI\ACover\smart_cover\storage\description\loophole\action</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_transition.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_transition.cpp">
       <Filter>AI\ACover\smart_cover\storage\description\transitions\transition</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_transition_animation.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_transition_animation.cpp">
       <Filter>AI\ACover\smart_cover\storage\description\transitions\animation</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover.cpp">
       <Filter>AI\ACover\smart_cover\cover</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_detail.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_detail.cpp">
       <Filter>AI\ACover\smart_cover\detail</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_object.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_object.cpp">
       <Filter>AI\ACover\smart_cover\object</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_object_script.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_object_script.cpp">
       <Filter>AI\ACover\smart_cover\object</Filter>
     </ClCompile>
     <ClCompile Include="ai_debug_variables.cpp">
@@ -6612,85 +6588,85 @@
     <ClCompile Include="agent_manager_properties.cpp">
       <Filter>AI\AGroup\agent_manager\agent_planner\properties</Filter>
     </ClCompile>
-    <ClCompile Include="alife_simulator.cpp">
+    <ClCompile Include="..\xrALife\alife_simulator.cpp">
       <Filter>AI\ALife</Filter>
     </ClCompile>
-    <ClCompile Include="alife_simulator_script.cpp">
+    <ClCompile Include="..\xrALife\alife_simulator_script.cpp">
       <Filter>AI\ALife</Filter>
     </ClCompile>
     <ClCompile Include="..\xrServerEntities\alife_space.cpp">
       <Filter>AI\ALife</Filter>
     </ClCompile>
-    <ClCompile Include="alife_interaction_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_interaction_manager.cpp">
       <Filter>AI\ALife\interaction_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_communication_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_communication_manager.cpp">
       <Filter>AI\ALife\interaction_manager\communication_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_combat_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_combat_manager.cpp">
       <Filter>AI\ALife\interaction_manager\combat_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_simulator_base.cpp">
+    <ClCompile Include="..\xrALife\alife_simulator_base.cpp">
       <Filter>AI\ALife\simulator_base</Filter>
     </ClCompile>
-    <ClCompile Include="alife_simulator_base2.cpp">
+    <ClCompile Include="..\xrALife\alife_simulator_base2.cpp">
       <Filter>AI\ALife\simulator_base</Filter>
     </ClCompile>
-    <ClCompile Include="alife_simulator_header.cpp">
+    <ClCompile Include="..\xrALife\alife_simulator_header.cpp">
       <Filter>AI\ALife\simulator_base\header</Filter>
     </ClCompile>
-    <ClCompile Include="alife_graph_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_graph_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\graph_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_group_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_group_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\group_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_object_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_object_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\object_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_schedule_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_schedule_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\schedule_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_smart_terrain_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_smart_terrain_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\smart_terrain_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_spawn_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_spawn_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_spawn_registry_spawn.cpp">
+    <ClCompile Include="..\xrALife\alife_spawn_registry_spawn.cpp">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_spawn_registry_header.cpp">
+    <ClCompile Include="..\xrALife\alife_spawn_registry_header.cpp">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry\header</Filter>
     </ClCompile>
     <ClCompile Include="server_entity_wrapper.cpp">
       <Filter>AI\ALife\simulator_base\registries\spawn_registry\server_entity_wrapper</Filter>
     </ClCompile>
-    <ClCompile Include="alife_story_registry.cpp">
+    <ClCompile Include="..\xrALife\alife_story_registry.cpp">
       <Filter>AI\ALife\simulator_base\registries\story_registry</Filter>
     </ClCompile>
-    <ClCompile Include="alife_registry_container.cpp">
+    <ClCompile Include="..\xrALife\alife_registry_container.cpp">
       <Filter>AI\ALife\simulator_base\registry_container</Filter>
     </ClCompile>
-    <ClCompile Include="alife_smart_terrain_task.cpp">
+    <ClCompile Include="..\xrALife\alife_smart_terrain_task.cpp">
       <Filter>AI\ALife\simulator_base\smart_terrain_task</Filter>
     </ClCompile>
-    <ClCompile Include="alife_smart_terrain_task_script.cpp">
+    <ClCompile Include="..\xrALife\alife_smart_terrain_task_script.cpp">
       <Filter>AI\ALife\simulator_base\smart_terrain_task</Filter>
     </ClCompile>
-    <ClCompile Include="alife_time_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_time_manager.cpp">
       <Filter>AI\ALife\simulator_base\time_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_update_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_update_manager.cpp">
       <Filter>AI\ALife\update_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_storage_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_storage_manager.cpp">
       <Filter>AI\ALife\update_manager\storage_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_surge_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_surge_manager.cpp">
       <Filter>AI\ALife\update_manager\surge_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_switch_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_switch_manager.cpp">
       <Filter>AI\ALife\update_manager\switch_manager</Filter>
     </ClCompile>
     <ClCompile Include="saved_game_wrapper.cpp">
@@ -6717,76 +6693,76 @@
     <ClCompile Include="inventory_upgrade_property.cpp">
       <Filter>AI\ALife\inventory_upgrade\property</Filter>
     </ClCompile>
-    <ClCompile Include="alife_anomalous_zone.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_anomalous_zone.cpp">
       <Filter>AI\ALife\server_entities\anomalous_zone</Filter>
     </ClCompile>
-    <ClCompile Include="alife_creature_abstract.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_creature_abstract.cpp">
       <Filter>AI\ALife\server_entities\creature_abstract</Filter>
     </ClCompile>
-    <ClCompile Include="alife_dynamic_object.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_dynamic_object.cpp">
       <Filter>AI\ALife\server_entities\dynamic_object</Filter>
     </ClCompile>
-    <ClCompile Include="alife_human_abstract.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_human_abstract.cpp">
       <Filter>AI\ALife\server_entities\human</Filter>
     </ClCompile>
     <ClCompile Include="..\xrServerEntities\alife_human_brain.cpp">
       <Filter>AI\ALife\server_entities\human\brain</Filter>
     </ClCompile>
-    <ClCompile Include="alife_human_brain_script.cpp">
+    <ClCompile Include="..\xrALife\alife_human_brain_script.cpp">
       <Filter>AI\ALife\server_entities\human\brain</Filter>
     </ClCompile>
-    <ClCompile Include="alife_human_object_handler.cpp">
+    <ClCompile Include="..\xrALife\alife_human_object_handler.cpp">
       <Filter>AI\ALife\server_entities\human\object_handler</Filter>
     </ClCompile>
-    <ClCompile Include="alife_group_abstract.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_group_abstract.cpp">
       <Filter>AI\ALife\server_entities\group_abstract</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_abstract.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_monster_abstract.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_base.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_monster_base.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract</Filter>
     </ClCompile>
     <ClCompile Include="..\xrServerEntities\alife_monster_brain.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\brain</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_brain_script.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_brain_script.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\brain</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_movement_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_movement_manager.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_movement_manager_script.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_movement_manager_script.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_detail_path_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_detail_path_manager.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\detail_path_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_detail_path_manager_script.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_detail_path_manager_script.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\detail_path_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_patrol_path_manager.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_patrol_path_manager.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\patrol_path_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_monster_patrol_path_manager_script.cpp">
+    <ClCompile Include="..\xrALife\alife_monster_patrol_path_manager_script.cpp">
       <Filter>AI\ALife\server_entities\monster_abstract\movement_manager\patrol_path_manager</Filter>
     </ClCompile>
-    <ClCompile Include="alife_object.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_object.cpp">
       <Filter>AI\ALife\server_entities\object</Filter>
     </ClCompile>
-    <ClCompile Include="alife_online_offline_group.cpp">
+    <ClCompile Include="..\xrALife\alife_online_offline_group.cpp">
       <Filter>AI\ALife\server_entities\online_offline_group</Filter>
     </ClCompile>
-    <ClCompile Include="alife_online_offline_group_brain.cpp">
+    <ClCompile Include="..\xrALife\alife_online_offline_group_brain.cpp">
       <Filter>AI\ALife\server_entities\online_offline_group\brain</Filter>
     </ClCompile>
-    <ClCompile Include="alife_smart_zone.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_smart_zone.cpp">
       <Filter>AI\ALife\server_entities\smart_zone</Filter>
     </ClCompile>
-    <ClCompile Include="alife_trader.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_trader.cpp">
       <Filter>AI\ALife\server_entities\trader</Filter>
     </ClCompile>
-    <ClCompile Include="alife_trader_abstract.cpp">
+    <ClCompile Include="..\xrServerEntities\alife_trader_abstract.cpp">
       <Filter>AI\ALife\server_entities\trader_abstract</Filter>
     </ClCompile>
     <ClCompile Include="CustomMonster.cpp">
@@ -6864,7 +6840,7 @@
     <ClCompile Include="ai\Monsters\monster_hit_memory.cpp">
       <Filter>AI\AMonsters\common\components\Memory</Filter>
     </ClCompile>
-    <ClCompile Include="ai\Monsters\monster_sound_memory.cpp">
+    <ClCompile Include="..\xrGameSound\monster_sound_memory.cpp">
       <Filter>AI\AMonsters\common\components\Memory</Filter>
     </ClCompile>
     <ClCompile Include="ai\Monsters\ai_monster_squad.cpp">
@@ -7294,7 +7270,7 @@
     <ClCompile Include="stalker_animation_state.cpp">
       <Filter>AI\AMonsters\humans\stalker\AnimationManager\state</Filter>
     </ClCompile>
-    <ClCompile Include="cover_evaluators.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\cover_evaluators.cpp">
       <Filter>AI\AMonsters\humans\stalker\CoverEvaluators</Filter>
     </ClCompile>
     <ClCompile Include="stalker_planner.cpp">
@@ -7339,10 +7315,10 @@
     <ClCompile Include="stalker_get_distance_actions.cpp">
       <Filter>AI\AMonsters\humans\stalker\DecisionMaker\actions\combat\get_distance\actions</Filter>
     </ClCompile>
-    <ClCompile Include="stalker_low_cover_planner.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\stalker_low_cover_planner.cpp">
       <Filter>AI\AMonsters\humans\stalker\DecisionMaker\actions\combat\low_cover_planner</Filter>
     </ClCompile>
-    <ClCompile Include="stalker_low_cover_actions.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\stalker_low_cover_actions.cpp">
       <Filter>AI\AMonsters\humans\stalker\DecisionMaker\actions\combat\low_cover_planner\actions</Filter>
     </ClCompile>
     <ClCompile Include="stalker_search_planner.cpp">
@@ -7402,40 +7378,40 @@
     <ClCompile Include="static_obstacles_avoider.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\obstacles\obstacle_avoiders\static</Filter>
     </ClCompile>
-    <ClCompile Include="restricted_object_obstacle.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\restricted_object_obstacle.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\obstacles\restricted_object_obstacle</Filter>
     </ClCompile>
-    <ClCompile Include="stalker_movement_manager_smart_cover.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\stalker_movement_manager_smart_cover.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers</Filter>
     </ClCompile>
-    <ClCompile Include="stalker_movement_manager_smart_cover_fov_range.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\stalker_movement_manager_smart_cover_fov_range.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers</Filter>
     </ClCompile>
-    <ClCompile Include="stalker_movement_manager_smart_cover_loopholes.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\stalker_movement_manager_smart_cover_loopholes.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_animation_selector.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_animation_selector.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_animation_planner.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_animation_planner.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_planner_actions.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_planner_actions.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\cover_actions</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_loophole_planner_actions.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_loophole_planner_actions.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\loophole_actions</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_planner_target_selector.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_planner_target_selector.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_planner_target_provider.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_planner_target_provider.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector\target_provider</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_default_behaviour_planner.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_default_behaviour_planner.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\animation_selector\animation_planner\target_selector\default_behaviour</Filter>
     </ClCompile>
-    <ClCompile Include="smart_cover_evaluators.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\smart_cover_evaluators.cpp">
       <Filter>AI\AMonsters\humans\stalker\MovementManager\smart_covers\evaluators</Filter>
     </ClCompile>
     <ClCompile Include="stalker_movement_manager_base.cpp">
@@ -7459,7 +7435,7 @@
     <ClCompile Include="ai_stalker_alife.cpp">
       <Filter>AI\AMonsters\humans\stalker\Miscellaneous</Filter>
     </ClCompile>
-    <ClCompile Include="ai\stalker\ai_stalker_cover.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\ai_stalker_cover.cpp">
       <Filter>AI\AMonsters\humans\stalker\Miscellaneous</Filter>
     </ClCompile>
     <ClCompile Include="ai\stalker\ai_stalker_debug.cpp">
@@ -7495,10 +7471,10 @@
     <ClCompile Include="script_animation_action_script.cpp">
       <Filter>ScriptClasses\ScriptActions\acript_animation_action</Filter>
     </ClCompile>
-    <ClCompile Include="script_sound_action.cpp">
+    <ClCompile Include="..\xrGameSound\script_sound_action.cpp">
       <Filter>ScriptClasses\ScriptActions\script_sound_action</Filter>
     </ClCompile>
-    <ClCompile Include="script_sound_action_script.cpp">
+    <ClCompile Include="..\xrGameSound\script_sound_action_script.cpp">
       <Filter>ScriptClasses\ScriptActions\script_sound_action</Filter>
     </ClCompile>
     <ClCompile Include="script_particle_action.cpp">
@@ -7585,7 +7561,7 @@
     <ClCompile Include="script_game_object_script_trader.cpp">
       <Filter>ScriptClasses\ScriptGameObject</Filter>
     </ClCompile>
-    <ClCompile Include="script_game_object_smart_covers.cpp">
+    <ClCompile Include="..\xrGameAI\Cover\script_game_object_smart_covers.cpp">
       <Filter>ScriptClasses\ScriptGameObject</Filter>
     </ClCompile>
     <ClCompile Include="script_game_object_trader.cpp">
@@ -7624,7 +7600,7 @@
     <ClCompile Include="..\xrServerEntities\script_net_packet_script.cpp">
       <Filter>ScriptClasses\ScriptNetPacket</Filter>
     </ClCompile>
-    <ClCompile Include="script_sound_info_script.cpp">
+    <ClCompile Include="..\xrGameSound\script_sound_info_script.cpp">
       <Filter>ScriptClasses\ScriptSoundInfo</Filter>
     </ClCompile>
     <ClCompile Include="ScriptXMLInit.cpp">
@@ -7652,10 +7628,10 @@
     <ClCompile Include="script_particles_script.cpp">
       <Filter>ScriptClasses\ScriptParticles</Filter>
     </ClCompile>
-    <ClCompile Include="script_sound.cpp">
+    <ClCompile Include="..\xrGameSound\script_sound.cpp">
       <Filter>ScriptClasses\ScriptSound</Filter>
     </ClCompile>
-    <ClCompile Include="script_sound_script.cpp">
+    <ClCompile Include="..\xrGameSound\script_sound_script.cpp">
       <Filter>ScriptClasses\ScriptSound</Filter>
     </ClCompile>
     <ClCompile Include="ai_sounds.cpp">
@@ -7794,7 +7770,7 @@
     <ClCompile Include="autosave_manager.cpp">
       <Filter>Core\Client\Level\AutosaveManager</Filter>
     </ClCompile>
-    <ClCompile Include="level_sounds.cpp">
+    <ClCompile Include="..\xrGameSound\level_sounds.cpp">
       <Filter>Core\Client\Level\Level Sounds</Filter>
     </ClCompile>
     <ClCompile Include="debug_renderer.cpp">
@@ -7944,19 +7920,19 @@
     <ClCompile Include="magic_minimize_1d.cpp">
       <Filter>Core\Client\Objects\base\GameObject\ai_obstacle\min_obb\minimize_1d</Filter>
     </ClCompile>
-    <ClCompile Include="PHSkeleton.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHSkeleton.cpp">
       <Filter>Core\Client\Objects\physics\PHSkeleton</Filter>
     </ClCompile>
-    <ClCompile Include="PHDestroyable.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHDestroyable.cpp">
       <Filter>Core\Client\Objects\physics\PHDestroyable</Filter>
     </ClCompile>
-    <ClCompile Include="PHDestroyableNotificate.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHDestroyableNotificate.cpp">
       <Filter>Core\Client\Objects\physics\PhysicsSkeletonObject</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsSkeletonObject.cpp">
+    <ClCompile Include="..\xrGamePhysics\PhysicsSkeletonObject.cpp">
       <Filter>Core\Client\Objects\physics\PhysicsSkeletonObject</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsShellHolder.cpp">
+    <ClCompile Include="..\xrGamePhysics\PhysicsShellHolder.cpp">
       <Filter>Core\Client\Objects\physics\PhysicsShellHolder</Filter>
     </ClCompile>
     <ClCompile Include="ClimableObject.cpp">
@@ -7965,7 +7941,7 @@
     <ClCompile Include="BreakableObject.cpp">
       <Filter>Core\Client\Objects\physics\Breakable</Filter>
     </ClCompile>
-    <ClCompile Include="PHCollisionDamageReceiver.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHCollisionDamageReceiver.cpp">
       <Filter>Core\Client\Objects\physics\CollisionDamageReceiver</Filter>
     </ClCompile>
     <ClCompile Include="DestroyablePhysicsObject.cpp">
@@ -8353,7 +8329,7 @@
     <ClCompile Include="HudItem.cpp">
       <Filter>Core\Client\Objects\items &amp; weapons\HudItem</Filter>
     </ClCompile>
-    <ClCompile Include="HudSound.cpp">
+    <ClCompile Include="..\xrGameSound\HudSound.cpp">
       <Filter>Core\Client\Objects\items &amp; weapons\HudItem</Filter>
     </ClCompile>
     <ClCompile Include="player_hud.cpp">
@@ -8437,10 +8413,10 @@
     <ClCompile Include="TorridZone.cpp">
       <Filter>Core\Client\Objects\zones\TorridZone</Filter>
     </ClCompile>
-    <ClCompile Include="space_restrictor.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restrictor.cpp">
       <Filter>Core\Client\Objects\zones\SpaceRestrictor</Filter>
     </ClCompile>
-    <ClCompile Include="space_restrictor_script.cpp">
+    <ClCompile Include="..\xrGameAI\Restrictions\space_restrictor_script.cpp">
       <Filter>Core\Client\Objects\zones\SpaceRestrictor</Filter>
     </ClCompile>
     <ClCompile Include="HairsZone.cpp">
@@ -8548,7 +8524,7 @@
     <ClCompile Include="..\xrServerEntities\object_factory.cpp">
       <Filter>Core\Common\ObjectFactory</Filter>
     </ClCompile>
-    <ClCompile Include="..\xrServerEntities\object_factory_register.cpp">
+    <ClCompile Include="object_factory_register.cpp">
       <Filter>Core\Common\ObjectFactory</Filter>
     </ClCompile>
     <ClCompile Include="..\xrServerEntities\object_factory_script.cpp">
@@ -9275,13 +9251,13 @@
     <ClCompile Include="ui\UIGameTutorialVideoItem.cpp">
       <Filter>UI\Tutorial</Filter>
     </ClCompile>
-    <ClCompile Include="PHShellCreator.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHShellCreator.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="physics_game.cpp">
+    <ClCompile Include="..\xrGamePhysics\physics_game.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsGamePars.cpp">
+    <ClCompile Include="..\xrGamePhysics\PhysicsGamePars.cpp">
       <Filter>Physics</Filter>
     </ClCompile>
     <ClCompile Include="PHDebug.cpp">
@@ -9296,7 +9272,7 @@
     <ClCompile Include="character_shell_control.cpp">
       <Filter>Physics\CharacterSupport</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterPhysicsSupport.cpp">
+    <ClCompile Include="..\xrGamePhysics\CharacterPhysicsSupport.cpp">
       <Filter>Physics\CharacterSupport</Filter>
     </ClCompile>
     <ClCompile Include="imotion_position.cpp">
@@ -9320,7 +9296,7 @@
     <ClCompile Include="interactive_animation.cpp">
       <Filter>Physics\CharacterSupport\interactive_anims</Filter>
     </ClCompile>
-    <ClCompile Include="physics_shell_animated.cpp">
+    <ClCompile Include="..\xrGamePhysics\physics_shell_animated.cpp">
       <Filter>Physics\CharacterSupport\interactive_anims</Filter>
     </ClCompile>
     <ClCompile Include="DamagableItem.cpp">
@@ -9329,64 +9305,40 @@
     <ClCompile Include="moving_bones_snd_player.cpp">
       <Filter>Physics\PhysicsSoundPlayer</Filter>
     </ClCompile>
-    <ClCompile Include="PHSoundPlayer.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHSoundPlayer.cpp">
       <Filter>Physics\PhysicsSoundPlayer</Filter>
     </ClCompile>
     <ClCompile Include="Hit.cpp">
       <Filter>Physics\Hit</Filter>
     </ClCompile>
-    <ClCompile Include="Ik\aint.cxx">
+    <ClCompile Include="..\xrGameAnimation\IK\ik_anim_state.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="Ik\Dof7control.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\ik_calculate_data.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="Ik\eqn.cxx">
+    <ClCompile Include="..\xrGameAnimation\IK\ik_dbg_matrix.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="Ik\eulersolver.cxx">
+    <ClCompile Include="..\xrGameAnimation\IK\ik_foot_collider.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="ik_anim_state.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\ik_limb_state.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="ik_calculate_data.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\ik_object_shift.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="ik_dbg_matrix.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\IKFoot.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="ik_foot_collider.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\IKLimb.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="ik_limb_state.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\IKLimbsController.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
-    <ClCompile Include="ik_object_shift.cpp">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="IKFoot.cpp">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="Ik\IKLimb.cpp">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="IKLimbsController.cpp">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="Ik\jtlimits.cxx">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="Ik\limb.cxx">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="Ik\math3d.cpp">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="Ik\mathTrig.cpp">
-      <Filter>Physics\IK</Filter>
-    </ClCompile>
-    <ClCompile Include="pose_extrapolation.cpp">
+    <ClCompile Include="..\xrGameAnimation\IK\pose_extrapolation.cpp">
       <Filter>Physics\IK</Filter>
     </ClCompile>
     <ClCompile Include="animation_movement_controller.cpp">
@@ -9395,10 +9347,10 @@
     <ClCompile Include="poses_blending.cpp">
       <Filter>Physics\animation_movement_controller</Filter>
     </ClCompile>
-    <ClCompile Include="PHMovementControl.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHMovementControl.cpp">
       <Filter>Physics\MovementControl</Filter>
     </ClCompile>
-    <ClCompile Include="PHMovementDynamicActivate.cpp">
+    <ClCompile Include="..\xrGamePhysics\PHMovementDynamicActivate.cpp">
       <Filter>Physics\MovementControl</Filter>
     </ClCompile>
     <ClCompile Include="ui\ChangeWeatherDialog.cpp">

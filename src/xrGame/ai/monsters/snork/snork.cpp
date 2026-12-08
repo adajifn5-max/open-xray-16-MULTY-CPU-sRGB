@@ -6,15 +6,15 @@
 #include "detail_path_manager.h"
 #include "Level.h"
 #include "ai/monsters/monster_velocity_space.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "ai/monsters/control_animation_base.h"
 #include "ai/monsters/control_movement_base.h"
-#include "PHMovementControl.h"
+#include "xrGamePhysics/PHMovementControl.h"
 #ifdef _DEBUG
 #include "Actor.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "level_debug.h"
-#include "cover_point.h"
+#include "xrGameAI/Cover/cover_point.h"
 #include "ai/monsters/monster_cover_manager.h"
 #endif
 

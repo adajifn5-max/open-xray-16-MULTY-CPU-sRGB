@@ -6,9 +6,9 @@
 #include "CustomZone.h"
 #include "xrEngine/xr_collide_form.h"
 #include "Include/xrRender/Kinematics.h"
-#include "PhysicsShellHolder.h"
-#include "PHMovementControl.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
+#include "xrGamePhysics/PHMovementControl.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "entity_alive.h"
 
 CAmebaZone::CAmebaZone() : m_fVelocityLimit(1.f) {}

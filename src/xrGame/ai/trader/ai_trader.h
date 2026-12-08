@@ -11,7 +11,7 @@
 #include "CustomMonster.h"
 #include "InventoryOwner.h"
 #include "script_entity.h"
-#include "sound_player.h"
+#include "xrGameSound/sound_player.h"
 #include "AI_PhraseDialogManager.h"
 
 class CInventoryItem;

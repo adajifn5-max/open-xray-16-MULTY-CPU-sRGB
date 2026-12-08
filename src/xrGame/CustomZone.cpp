@@ -3,7 +3,7 @@
 #include "xrEngine/XR_IOConsole.h"
 #include "CustomZone.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Actor.h"
 #include "ParticlesObject.h"
 #include "xrServer_Objects_ALife_Monsters.h"

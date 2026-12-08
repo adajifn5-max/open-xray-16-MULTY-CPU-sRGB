@@ -141,4 +141,13 @@
   <ItemGroup>
     <Natvis Include="..\OpenXRay.natvis" />
   </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Collections" />
+    <ClInclude Include="SoundCollectionStorage.h">
+      <Filter>Collections</Filter>
+    </ClInclude>
+    <ClCompile Include="SoundCollectionStorage.cpp">
+      <Filter>Collections</Filter>
+    </ClCompile>
+  </ItemGroup>
 </Project>

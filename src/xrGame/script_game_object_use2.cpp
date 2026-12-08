@@ -5,7 +5,7 @@
 #include "ai/monsters/poltergeist/poltergeist.h"
 #include "ai/monsters/burer/burer.h"
 #include "ai/monsters/zombie/zombie.h"
-#include "script_sound_info.h"
+#include "xrGameSound/script_sound_info.h"
 #include "script_monster_hit_info.h"
 #include "ai/monsters/monster_home.h"
 #include "ai/monsters/control_animation_base.h"

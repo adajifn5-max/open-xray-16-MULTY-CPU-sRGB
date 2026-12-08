@@ -8,7 +8,7 @@
 #include "UIItemInfo.h"
 #include "xrUICore/Buttons/UI3tButton.h"
 #include "inventory_item.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "Common/object_broker.h"
 #include "UICellCustomItems.h"
 

@@ -4,7 +4,7 @@
 #include "interactive_motion.h"
 
 #include "xrPhysics/PhysicsShell.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 
 #include "Include/xrRender/Kinematics.h"
 

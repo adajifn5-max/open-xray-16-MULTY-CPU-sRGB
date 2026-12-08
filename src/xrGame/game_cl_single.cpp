@@ -5,8 +5,8 @@
 #include "Actor.h"
 #include "clsid_game.h"
 #include "ai_space.h"
-#include "alife_simulator.h"
-#include "alife_time_manager.h"
+#include "xrALife/alife_simulator.h"
+#include "xrALife/alife_time_manager.h"
 #include "xrCore/xr_token.h"
 
 ESingleGameDifficulty g_SingleGameDifficulty = egdStalker;

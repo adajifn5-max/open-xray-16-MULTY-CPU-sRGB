@@ -10,7 +10,7 @@
 #include "ai/monsters/monster_home.h"
 #include "ai/monsters/ai_monster_squad.h"
 #include "ai/monsters/ai_monster_squad_manager.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 
 #include "xrAICore/Navigation/level_graph.h"
 #include "ai_space.h"

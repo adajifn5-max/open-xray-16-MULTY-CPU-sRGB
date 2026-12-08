@@ -14,7 +14,7 @@
 #include "Common/object_broker.h"
 
 #include "ai_space.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "inventory_upgrade_manager.h"
 #include "inventory_upgrade.h"
 #include "Level.h"

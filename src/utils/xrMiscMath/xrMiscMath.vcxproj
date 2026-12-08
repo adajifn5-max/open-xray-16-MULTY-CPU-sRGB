@@ -48,6 +48,24 @@
   <ItemGroup>
     <Natvis Include="..\..\OpenXRay.natvis" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="IK\aint.h" />
+    <ClInclude Include="IK\Dof7control.h" />
+    <ClInclude Include="IK\eqn.h" />
+    <ClInclude Include="IK\eulersolver.h" />
+    <ClInclude Include="IK\jtlimits.h" />
+    <ClInclude Include="IK\limb.h" />
+    <ClInclude Include="IK\math3d.h" />
+    <ClInclude Include="IK\mathTrig.h" />
+    <ClCompile Include="IK\aint.cxx" />
+    <ClCompile Include="IK\Dof7control.cpp" />
+    <ClCompile Include="IK\eqn.cxx" />
+    <ClCompile Include="IK\eulersolver.cxx" />
+    <ClCompile Include="IK\jtlimits.cxx" />
+    <ClCompile Include="IK\limb.cxx" />
+    <ClCompile Include="IK\math3d.cpp" />
+    <ClCompile Include="IK\mathTrig.cpp" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

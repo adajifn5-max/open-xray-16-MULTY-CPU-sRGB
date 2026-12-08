@@ -1,7 +1,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "game_sv_single.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "xrServer_Objects.h"
 #include "xrServer.h"
 #include "xrMessages.h"

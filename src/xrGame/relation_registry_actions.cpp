@@ -1,6 +1,6 @@
 #include "pch_script.h"
 #include "relation_registry.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 
 #include "Actor.h"
 #include "ai/stalker/ai_stalker.h"

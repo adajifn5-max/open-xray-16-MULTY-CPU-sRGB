@@ -14,8 +14,8 @@
 #include "agent_manager.h"
 #include "agent_memory_manager.h"
 #include "Explosive.h"
-#include "sound_player.h"
-#include "cover_point.h"
+#include "xrGameSound/sound_player.h"
+#include "xrGameAI/Cover/cover_point.h"
 #include "Grenade.h"
 
 class CMemberPredicate2

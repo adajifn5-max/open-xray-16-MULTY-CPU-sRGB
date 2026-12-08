@@ -2,8 +2,8 @@
 #include "xrCore/StutterProfile.h"
 #include "GameObject.h"
 #include "OnlineCombatStandard.h"
-#include "smart_cover_object.h"
-#include "space_restrictor.h"
+#include "xrGameAI/Cover/smart_cover_object.h"
+#include "xrGameAI/Restrictions/space_restrictor.h"
 #include <typeinfo>
 
 #include "Include/xrRender/RenderVisual.h"

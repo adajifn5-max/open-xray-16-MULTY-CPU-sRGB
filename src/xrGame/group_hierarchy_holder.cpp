@@ -17,7 +17,7 @@
 #include "ai/stalker/ai_stalker.h"
 #include "memory_manager.h"
 #include "visual_memory_manager.h"
-#include "sound_memory_manager.h"
+#include "xrGameSound/sound_memory_manager.h"
 #include "hit_memory_manager.h"
 
 CGroupHierarchyHolder::~CGroupHierarchyHolder()

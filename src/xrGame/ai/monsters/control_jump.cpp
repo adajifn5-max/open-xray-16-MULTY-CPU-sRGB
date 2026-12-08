@@ -3,7 +3,7 @@
 #include "control_jump.h"
 #include "basemonster/base_monster.h"
 #include "control_manager.h"
-#include "PHMovementControl.h"
+#include "xrGamePhysics/PHMovementControl.h"
 #include "Include/xrRender/KinematicsAnimated.h"
 #include "detail_path_manager.h"
 #include "Level.h"
@@ -15,7 +15,7 @@
 #include "ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrAICore/Navigation/ai_object_location.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #ifdef DEBUG
 #include "level_debug.h"
 #endif

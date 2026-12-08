@@ -4,7 +4,7 @@
 
 #include "xrEngine/Feel_Touch.h"
 
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 #include "map_manager.h"
 #include "CustomZone.h"
 #include "Artefact.h"

@@ -12,7 +12,7 @@
 #include "attachable_item.h"
 #include "Include/xrRender/Kinematics.h"
 #include "inventory_item.h"
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 
 CAttachmentOwner::~CAttachmentOwner() {}
 void CAttachmentOwner::reload(LPCSTR section)

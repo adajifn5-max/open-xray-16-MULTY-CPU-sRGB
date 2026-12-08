@@ -11,7 +11,7 @@
 #include "xrEngine/xr_object.h"
 #include "xrEngine/IGame_Persistent.h"
 #include "xrNetServer/NET_Messages.h"
-#include "sound_collection_storage.h"
+#include "xrGameSound/sound_collection_storage.h"
 
 void CLevel::cl_Process_Spawn(NET_Packet& P)
 {

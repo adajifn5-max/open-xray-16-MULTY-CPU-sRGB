@@ -15,12 +15,12 @@
 #include "script_game_object_impl.h"
 #include "movement_manager_space.h"
 #include "detail_path_manager_space.h"
-#include "stalker_movement_manager_smart_cover.h"
+#include "xrGameAI/Cover/stalker_movement_manager_smart_cover.h"
 #include "Inventory.h"
 #include "Weapon.h"
 #include "xrEngine/xr_level_controller.h"
 #include "clsid_game.h"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "WeaponMagazined.h"
 
 using namespace StalkerDecisionSpace;

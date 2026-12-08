@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "space_restrictor.h"
+#include "xrGameAI/Restrictions/space_restrictor.h"
 
 class CSmartZone : public CSpaceRestrictor
 {

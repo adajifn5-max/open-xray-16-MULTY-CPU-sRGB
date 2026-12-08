@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "PhysicsShellHolder.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
 #include "xrPhysics/icollisiondamagereceiver.h"
 
 class IPHStaticGeomShell;

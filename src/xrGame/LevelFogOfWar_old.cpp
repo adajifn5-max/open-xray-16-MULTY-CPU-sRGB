@@ -6,7 +6,7 @@
 #include "StdAfx_g.h"
 #include "LevelFogOfWar.h"
 #include "Level.h"
-#include "alife_registry_wrappers.h"
+#include "xrALife/alife_registry_wrappers.h"
 #include "ui/UIMap.h"
 #include "game_base_space.h"
 

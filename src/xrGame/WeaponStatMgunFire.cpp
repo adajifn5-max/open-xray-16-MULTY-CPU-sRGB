@@ -3,7 +3,7 @@
 #include "WeaponStatMgun.h"
 #include "Level.h"
 #include "entity_alive.h"
-#include "HudSound.h"
+#include "xrGameSound/HudSound.h"
 #include "Actor.h"
 #include "ActorEffector.h"
 #include "EffectorShot.h"

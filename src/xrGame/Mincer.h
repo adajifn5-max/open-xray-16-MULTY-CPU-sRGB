@@ -10,8 +10,8 @@
 
 #include "GraviZone.h"
 #include "TeleWhirlwind.h"
-#include "PhysicsShellHolder.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PhysicsShellHolder.h"
+#include "xrGamePhysics/PHDestroyable.h"
 
 class CMincer : public CBaseGraviZone, public CPHDestroyableNotificator
 {

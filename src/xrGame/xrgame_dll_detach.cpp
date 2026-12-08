@@ -22,7 +22,7 @@
 
 #include "xrEngine/profiler.h"
 
-#include "sound_collection_storage.h"
+#include "xrGameSound/sound_collection_storage.h"
 #include "relation_registry.h"
 #include "script_properties_list_helper.h"
 
@@ -98,7 +98,7 @@ void clean_game_globals()
     // Очищение таблицы идентификаторов рангов и отношений сталкеров
     InventoryUtilities::ClearCharacterInfoStrings();
 
-    xr_delete(g_sound_collection_storage);
+    destroy_sound_collection_storage();
 
 #ifdef DEBUG
     xr_delete(g_profiler);

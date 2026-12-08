@@ -10,12 +10,12 @@
 #include "Level.h"
 #include "xrScriptEngine/script_debugger.hpp"
 #include "ai_debug.h"
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "game_cl_base.h"
 #include "game_cl_single.h"
 #include "game_sv_single.h"
 #include "Hit.h"
-#include "PHDestroyable.h"
+#include "xrGamePhysics/PHDestroyable.h"
 #include "Actor.h"
 #include "Actor_Flags.h"
 #include "CustomZone.h"
@@ -62,7 +62,7 @@ Flags32 SpawnPreparation::Options = {SpawnPreparation::AnimationTables | SpawnPr
 #include "ui/UIDebugFonts.h"
 #include "xrAICore/Navigation/game_graph.h"
 #include "LevelGraphDebugRender.hpp"
-#include "CharacterPhysicsSupport.h"
+#include "xrGamePhysics/CharacterPhysicsSupport.h"
 #endif // DEBUG
 
 string_path g_last_saved_game;
@@ -635,7 +635,7 @@ void get_files_list(xr_vector<shared_str>& files, LPCSTR dir, LPCSTR file_ext)
 }
 
 #include "UIGameCustom.h"
-#include "deferred_alife_save.h"
+#include "xrALife/deferred_alife_save.h"
 
 class CDeferredALifeSave final : public pureFrame, public pureRender
 {
@@ -1383,7 +1383,7 @@ public:
     virtual void Info(TInfo& I) { xr_strcpy(I, "dumps all currentmap locations"); }
 };
 
-#include "alife_graph_registry.h"
+#include "xrALife/alife_graph_registry.h"
 class CCC_DumpCreatures : public IConsole_Command
 {
 public:

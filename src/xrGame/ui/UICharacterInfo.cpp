@@ -15,9 +15,9 @@
 #include "xrUICore/Static/UIStatic.h"
 #include "xrUICore/ScrollView/UIScrollView.h"
 
-#include "alife_simulator.h"
+#include "xrALife/alife_simulator.h"
 #include "ai_space.h"
-#include "alife_object_registry.h"
+#include "xrALife/alife_object_registry.h"
 #include "xrServer.h"
 #include "xrServerEntities/xrServer_Objects_ALife_Monsters.h"
 #include "UIHelper.h"
