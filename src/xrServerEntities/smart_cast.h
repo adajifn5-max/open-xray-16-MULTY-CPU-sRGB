@@ -36,7 +36,7 @@
 #define DO_NOT_DECLARE_TYPE_LIST
 #endif
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 
 DECLARE_SPECIALIZATION(IKinematics, IRenderVisual, dcast_PKinematics);
 #undef cast_type_list

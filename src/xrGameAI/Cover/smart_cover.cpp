@@ -12,7 +12,7 @@
 #include "smart_cover_object.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "smart_cover_action.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrAICore/Navigation/graph_engine.h"
 

@@ -5,8 +5,10 @@
 #include "pch_script.h"
 #include "script_game_object.h"
 #include "script_game_object_impl.h"
-#include "ai/trader/ai_trader.h"
-#include "ai/trader/trader_animation.h"
+// #include "xrGameAI/Monsters/ai_trader.h"
+#include "../xrGameNPC/ai_trader.h"
+// #include "xrGameAI/Monsters/trader_animation.h"
+#include "../xrGameNPC/trader_animation.h"
 
 void CScriptGameObject::set_trader_global_anim(LPCSTR anim)
 {

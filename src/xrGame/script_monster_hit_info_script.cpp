@@ -2,7 +2,8 @@
 
 #include "script_monster_hit_info.h"
 #include "script_game_object.h"
-#include "ai_monster_space.h"
+// #include "xrGameAI/Monsters/ai_monster_space.h"
+#include "../xrGameMonsters/ai_monster_space.h"
 #include "xrGameSound/monster_sound_defs.h"
 
 struct CMonsterSpace

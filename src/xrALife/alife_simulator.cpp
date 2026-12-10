@@ -9,16 +9,16 @@
 #include "pch_script.h"
 #include "alife_simulator.h"
 #include "xrServer_Objects_ALife.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrEngine/IGame_Persistent.h"
 #include "xrScriptEngine/script_engine.hpp"
-#include "MainMenu.h"
+#include "xrGameUI/Menu/MainMenu.h"
 #include "object_factory.h"
 #include "alife_object_registry.h"
 #include "xrEngine/XR_IOConsole.h"
 
 #ifdef DEBUG
-#include "moving_objects.h"
+#include "xrGameAI/Core/moving_objects.h"
 #endif // DEBUG
 
 LPCSTR alife_section = "alife";

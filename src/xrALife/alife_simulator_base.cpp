@@ -18,10 +18,12 @@
 #include "alife_smart_terrain_registry.h"
 #include "alife_group_registry.h"
 #include "alife_registry_container.h"
-#include "xrServer.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
 #include "xrAICore/Navigation/level_graph.h"
-#include "inventory_upgrade_manager.h"
-#include "Level.h"
+#include "xrGameAI/Core/inventory_upgrade_manager.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 
 #ifdef DEBUG
 #include "alife_simulator_base_inline.h"

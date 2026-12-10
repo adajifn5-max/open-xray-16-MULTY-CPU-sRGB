@@ -1,7 +1,8 @@
 #include "pch_script.h"
 
 #include "ActorCondition.h"
-#include "Wound.h"
+// #include "Wound.h"
+#include "../xrGameplay/Wound.h"
 
 void CActorCondition::script_register(lua_State* luaState)
 {

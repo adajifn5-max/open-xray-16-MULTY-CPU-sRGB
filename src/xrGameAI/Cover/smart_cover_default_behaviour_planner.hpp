@@ -10,7 +10,7 @@
 
 #include "Common/Noncopyable.hpp"
 #include "smart_cover_detail.h"
-#include "action_planner_action.h"
+#include "xrGameAI/Combat/action_planner_action.h"
 
 namespace smart_cover
 {

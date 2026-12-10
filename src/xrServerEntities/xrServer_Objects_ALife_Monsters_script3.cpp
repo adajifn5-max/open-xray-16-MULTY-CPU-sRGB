@@ -82,7 +82,7 @@ void CSE_ALifeOnlineOfflineGroup::script_register(lua_State* luaState)
 
         luabind_class_online_offline_group2(CSE_ALifeOnlineOfflineGroup, "cse_alife_online_offline_group",
                                             CSE_ALifeDynamicObject, CSE_ALifeSchedulable)
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
             .def("register_member", &CSE_ALifeOnlineOfflineGroup::register_member)
             .def("unregister_member", &CSE_ALifeOnlineOfflineGroup::unregister_member)
             .def("commander_id", &CSE_ALifeOnlineOfflineGroup::commander_id)

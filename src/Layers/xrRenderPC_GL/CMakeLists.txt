@@ -401,8 +401,8 @@ target_include_directories(xrRender_GL
     "${XRAY_SOURCE_DIR}/sdk/include"
     "${XRAY_SOURCE_DIR}/sdk/include/DirectXMesh"
     "${XRAY_SOURCE_DIR}/Externals"
-    "${XRAY_SOURCE_DIR}/Externals/gli"
-    "${XRAY_SOURCE_DIR}/Externals/gli/external"
+    # "${XRAY_SOURCE_DIR}/Externals/gli"
+# "${XRAY_SOURCE_DIR}/Externals/gli/external"
 )
 
 target_link_libraries(xrRender_GL

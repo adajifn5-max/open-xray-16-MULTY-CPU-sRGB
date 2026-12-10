@@ -37,6 +37,8 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <FloatingPointModel Condition="'$(Platform)'=='x64'">Precise</FloatingPointModel>
       <TreatWarningAsError>false</TreatWarningAsError>
+	  <ProgramDataBaseFileName Condition="'$(Platform)'=='x64'">$(IntDir)$(ProjectName).pdb</ProgramDataBaseFileName>
+<AdditionalOptions Condition="'$(Platform)'=='x64'">/FS %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <!-- <ModuleDefinitionFile>ode/config/msvcdefs.def</ModuleDefinitionFile> -->
@@ -151,7 +153,7 @@
     <None Include="ode\config\msvcdefs.def" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
+    <!-- <Text Include="ReadMe.txt" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -9,9 +9,9 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "restricted_object_obstacle.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
-#include "obstacles_query.h"
+#include "xrGameAI/Core/obstacles_query.h"
 
 typedef obstacles_query::AREA AREA;
 

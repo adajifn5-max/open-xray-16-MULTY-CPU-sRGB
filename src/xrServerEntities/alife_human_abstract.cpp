@@ -11,9 +11,9 @@
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "alife_human_brain.h"
 #include "xrALife/alife_human_object_handler.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrALife/alife_simulator.h"
-#include "relation_registry.h"
+#include "xrGameItems/Inventory/relation_registry.h"
 
 void CSE_ALifeHumanAbstract::update()
 {

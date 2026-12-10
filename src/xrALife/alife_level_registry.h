@@ -10,8 +10,8 @@
 
 #include "xrAICore/Navigation/game_graph.h"
 
-#include "ai_debug.h"
-#include "safe_map_iterator.h"
+#include "xrGameAI/Debug/ai_debug.h"
+#include "xrGameAI/Core/safe_map_iterator.h"
 #include "xrServer_Objects_ALife.h"
 
 //#define FULL_LEVEL_UPDATE

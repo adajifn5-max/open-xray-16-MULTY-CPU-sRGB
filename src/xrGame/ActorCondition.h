@@ -3,7 +3,8 @@
 
 #pragma once
 
-#include "EntityCondition.h"
+// #include "EntityCondition.h"
+#include "../xrGameplay/EntityCondition.h"
 #include "actor_defs.h"
 
 template <typename _return_type>

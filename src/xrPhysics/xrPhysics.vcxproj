@@ -96,7 +96,7 @@
     <ClCompile Include="tri-colliderknoopc\dcTriListCollider.cpp">
       <ExcludedFromBuild>true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="tri-colliderknoopc\dSortTriPrimitive.cpp" />
+    <!-- <ClCompile Include="tri-colliderknoopc\dSortTriPrimitive.cpp" /> -->
     <ClCompile Include="tri-colliderknoopc\dTriBox.cpp" />
     <ClCompile Include="tri-colliderknoopc\dTriCallideK.cpp" />
     <ClCompile Include="tri-colliderknoopc\dTriCylinder.cpp" />
@@ -140,7 +140,7 @@
     <ClInclude Include="params_p.h" />
     <ClInclude Include="PHActivationShape.h" />
     <ClInclude Include="PHActorCharacter.h" />
-    <ClInclude Include="PHActorCharacterInline.h" />
+    <!-- <ClInclude Include="PHActorCharacterInline.h" /> -->
     <ClInclude Include="PHAICharacter.h" />
     <ClInclude Include="PHBaseBodyEffector.h" />
     <ClInclude Include="PHCapture.h" />

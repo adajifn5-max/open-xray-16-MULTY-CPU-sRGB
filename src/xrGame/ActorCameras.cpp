@@ -3,22 +3,27 @@
 #include "Actor.h"
 #include "xrEngine/CameraBase.h"
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../xrGamePhysics/PHDebug.h"
 #endif
-#include "Hit.h"
+// #include "Hit.h"
+#include "../xrGamePhysics/Hit.h"
 #include "xrGamePhysics/PHDestroyable.h"
-#include "Car.h"
+// #include "Car.h"
+#include "../xrGameWorld/Car.h"
 
-#include "Weapon.h"
-#include "Inventory.h"
+#include "xrGameItems/Weapons/Weapon.h"
+#include "xrGameItems/Inventory/Inventory.h"
 
 #include "SleepEffector.h"
 #include "ActorEffector.h"
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 #include "xrCDB/Intersect.hpp"
 
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
-#include "EffectorShot.h"
+// #include "EffectorShot.h"
+#include "../xrGameItems/EffectorShot.h"
 
 #include "xrGamePhysics/PHMovementControl.h"
 #include "xrPhysics/IElevatorState.h"
@@ -433,7 +438,7 @@ void CActor::update_camera(CCameraShotEffector* effector)
 
 #ifdef DEBUG
 void dbg_draw_frustum(float FOV, float _FAR, float A, Fvector& P, Fvector& D, Fvector& U);
-extern Flags32 dbg_net_Draw_Flags;
+extern XRGAMEPLAY_API Flags32 dbg_net_Draw_Flags;
 extern BOOL g_bDrawBulletHit;
 
 void CActor::OnRender()

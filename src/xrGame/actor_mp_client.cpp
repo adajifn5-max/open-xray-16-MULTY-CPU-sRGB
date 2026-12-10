@@ -5,11 +5,12 @@
 #include "xrEngine/CameraBase.h"
 #include "xrEngine/CameraManager.h"
 
-#include "game_cl_base.h"
-#include "ui/UIActorMenu.h"
-#include "ui/UIDragDropReferenceList.h"
-#include "UIGameCustom.h"
-#include "eatable_item.h"
+// #include "game_cl_base.h"
+#include "../xrGameplay/game_cl_base.h"
+#include "xrGameUI/Inventory/UIActorMenu.h"
+#include "xrGameUI/Core/UIDragDropReferenceList.h"
+#include "xrGameUI/Core/UIGameCustom.h"
+#include "xrGameItems/Inventory/eatable_item.h"
 
 // if we are not current control entity we use this value
 const float CActorMP::cam_inert_value = 0.7f;

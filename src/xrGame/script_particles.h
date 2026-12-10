@@ -8,7 +8,8 @@
 
 #pragma once
 
-#include "ParticlesObject.h"
+// #include "ParticlesObject.h"
+#include "../xrGameWorld/ParticlesObject.h"
 
 // refs
 class CObjectAnimator;
@@ -65,4 +66,4 @@ private:
     DECLARE_SCRIPT_REGISTER_FUNCTION();
 };
 
-#include "script_particles_inline.h"
+// #include "script_particles_inline.h"

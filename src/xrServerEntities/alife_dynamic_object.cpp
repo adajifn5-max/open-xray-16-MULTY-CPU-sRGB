@@ -16,7 +16,8 @@
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrAICore/Navigation/game_level_cross_table.h"
 #include "xrAICore/Navigation/game_graph.h"
-#include "xrServer.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
 
 
 #ifdef DEBUG
@@ -56,8 +57,10 @@ void CSE_ALifeDynamicObject::on_register()
 }
 
 void CSE_ALifeDynamicObject::on_before_register() {}
-#include "Level.h"
-#include "map_manager.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+// #include "map_manager.h"
+#include "../xrGameUI/map_manager.h"
 
 void CSE_ALifeDynamicObject::on_unregister()
 {

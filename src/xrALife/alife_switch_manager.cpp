@@ -15,13 +15,15 @@
 #include "alife_object_registry.h"
 #include "alife_schedule_registry.h"
 #include "xrAICore/Navigation/game_level_cross_table.h"
-#include "xrServer.h"
-#include "ai_space.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrNetServer/NET_Messages.h"
 
 #ifdef DEBUG
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 #endif // DEBUG
 
 using namespace ALife;

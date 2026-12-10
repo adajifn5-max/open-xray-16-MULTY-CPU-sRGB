@@ -13,12 +13,12 @@
 #include "alife_graph_registry.h"
 #include "alife_schedule_registry.h"
 /**
-#include "ef_storage.h"
-#include "ef_pattern.h"
+#include "xrGameAI/Core/ef_storage.h"
+#include "xrGameAI/Core/ef_pattern.h"
 #include "alife_object_registry.h"
 #include "alife_spawn_registry.h"
 #include "alife_time_manager.h"
-#include "relation_registry.h"
+#include "xrGameItems/Inventory/relation_registry.h"
 
 using namespace ALife;
 

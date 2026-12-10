@@ -11,8 +11,9 @@
 #include "restricted_object.h"
 #include "space_restriction_manager.h"
 #include "xrServer_Objects_ALife_Monsters.h"
-#include "Level.h"
-#include "ai_space.h"
+// #include "Level.h"
+#include "../../xrGameWorld/Level.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "space_restriction.h"
 #include "space_restriction_bridge.h"
@@ -21,7 +22,8 @@
 #include "xrALife/alife_simulator.h"
 #include "xrALife/alife_object_registry.h"
 #include "xrAICore/Navigation/game_graph.h"
-#include "CustomMonster.h"
+// #include "xrGameAI/Monsters/CustomMonster.h"
+#include "../../xrGameMonsters/CustomMonster.h"
 #include "xrNetServer/NET_Messages.h"
 
 CRestrictedObject::~CRestrictedObject() {}

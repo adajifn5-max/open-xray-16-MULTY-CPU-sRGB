@@ -9,7 +9,7 @@
 #ifndef STALKER_LOW_COVER_PLANNER_H_INCLUDED
 #define STALKER_LOW_COVER_PLANNER_H_INCLUDED
 
-#include "action_planner_action_script.h"
+#include "xrGameAI/Combat/action_planner_action_script.h"
 
 class CAI_Stalker;
 

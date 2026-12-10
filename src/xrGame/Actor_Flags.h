@@ -1,5 +1,7 @@
 #pragma once
 
+#include "xrGameplay/xrGameplay.h"
+
 enum
 {
     AF_GODMODE = (1 << 0),
@@ -18,7 +20,7 @@ enum
     AF_USE_TRACERS = (1 << 14)
 };
 
-extern Flags32 psActorFlags;
+extern XRGAMEPLAY_API Flags32 psActorFlags;
 extern BOOL GodMode();
 
 extern float psLookIntensityMin;

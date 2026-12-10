@@ -8,8 +8,8 @@
 #ifndef SMART_COVER_EVALUATORS_H_INCLUDED
 #define SMART_COVER_EVALUATORS_H_INCLUDED
 
-#include "property_evaluator.h"
-#include "wrapper_abstract.h"
+#include "xrGameAI/Combat/property_evaluator.h"
+#include "xrGameAI/Combat/wrapper_abstract.h"
 
 class CAI_Stalker;
 

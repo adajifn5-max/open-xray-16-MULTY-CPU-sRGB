@@ -56,7 +56,7 @@ public:
     bool m_deadbody_can_take;
     bool m_deadbody_closed;
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     //для работы с relation system
     u16 object_id() const;
     CHARACTER_COMMUNITY_INDEX Community() const;
@@ -86,7 +86,7 @@ public:
     // end of the virtual inheritance dependant code
     void OnChangeProfile(PropValue* sender);
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     virtual void add_online(const bool& update_registries);
     virtual void add_offline(const xr_vector<ALife::_OBJECT_ID>& saved_children, const bool& update_registries);
 #if 0 // def DEBUG
@@ -119,7 +119,7 @@ public:
     virtual const CSE_Abstract* base() const;
     virtual bool natural_weapon() const { return false; }
     virtual bool natural_detector() const { return false; }
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     u32 dwfGetItemCost(CSE_ALifeInventoryItem* tpALifeInventoryItem);
     virtual void spawn_supplies();
     virtual void add_online(const bool& update_registries);
@@ -185,7 +185,7 @@ public:
     virtual u32 ef_anomaly_type() const;
     virtual u32 ef_weapon_type() const;
     virtual u32 ef_creature_type() const;
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     void spawn_artefacts();
     virtual void on_spawn();
     virtual CSE_ALifeItemWeapon* tpfGetBestWeapon(ALife::EHitType& tHitType, float& fHitPower);
@@ -295,7 +295,7 @@ public:
     virtual u32 ef_weapon_type() const;
     virtual u32 ef_detector_type() const;
     virtual CSE_ALifeCreatureAbstract* cast_creature_abstract() { return this; };
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     virtual void on_death(CSE_Abstract* killer);
     virtual void on_spawn();
 #endif
@@ -366,12 +366,12 @@ public:
     virtual u32 ef_detector_type() const;
 
     IC int Rank() { return m_rank; }
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     void kill();
     bool has_detector();
 #endif // #ifdef XRGAME_EXPORTS
 
-#ifndef XRGAME_EXPORTS
+#if !defined(XRGAME_EXPORTS) && !defined(XRGAMEPLAY_EXPORTS)
     virtual void update(){};
 #else
     virtual void update();
@@ -442,7 +442,7 @@ public:
     virtual bool can_save() const /* noexcept */ { return true; }
     virtual bool natural_weapon() const { return false; }
     virtual bool natural_detector() const { return false; }
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     virtual void spawn_supplies();
     virtual void add_online(const bool& update_registries);
     virtual void add_offline(const xr_vector<ALife::_OBJECT_ID>& saved_children, const bool& update_registries);
@@ -593,7 +593,7 @@ public:
     virtual CSE_Abstract* cast_abstract() { return this; }
     virtual void spawn_supplies(LPCSTR) {}
     virtual void spawn_supplies() {}
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     virtual void on_spawn();
     virtual void add_online(const bool& update_registries);
     virtual void add_offline(const xr_vector<ALife::_OBJECT_ID>& saved_children, const bool& update_registries);
@@ -650,7 +650,7 @@ public:
     }
     virtual CALifeMonsterBrain* create_brain();
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     virtual void update();
     virtual CSE_ALifeItemWeapon* tpfGetBestWeapon(ALife::EHitType& tHitType, float& fHitPower);
     virtual bool bfPerformAttack();
@@ -721,7 +721,7 @@ public:
     virtual CSE_Abstract* cast_abstract() { return this; };
     virtual CSE_ALifeSchedulable* cast_schedulable() { return this; };
     virtual CSE_ALifeOnlineOfflineGroup* cast_online_offline_group() { return this; };
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     virtual CALifeSmartTerrainTask* get_current_task();
 #endif // #ifdef XRGAME_EXPORTS
 
@@ -732,7 +732,7 @@ public:
 private:
     MEMBERS m_members;
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 
 private:
     CALifeOnlineOfflineGroupBrain* m_brain;

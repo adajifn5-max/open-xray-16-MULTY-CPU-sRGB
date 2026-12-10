@@ -9,7 +9,7 @@
 #include "CameraLook.h"
 #include "Actor.h"
 #include "actor_memory.h"
-#include "visual_memory_manager.h"
+#include "xrGameAI/Memory/visual_memory_manager.h"
 
 void CCameraLook::Load(pcstr section)
 {

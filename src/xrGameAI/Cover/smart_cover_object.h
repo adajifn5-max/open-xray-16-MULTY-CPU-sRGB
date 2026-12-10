@@ -10,7 +10,8 @@
 #ifndef SMART_COVER_OBJECT_H_INCLUDED
 #define SMART_COVER_OBJECT_H_INCLUDED
 
-#include "GameObject.h"
+// #include "GameObject.h"
+#include "../../xrGameplay/GameObject.h"
 #include "Common/Noncopyable.hpp"
 
 namespace smart_cover

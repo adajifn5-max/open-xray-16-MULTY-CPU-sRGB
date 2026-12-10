@@ -6,8 +6,10 @@
 #include "xrEngine/CameraBase.h"
 #include "ActorEffector.h"
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
-#include "holder_custom.h"
-#include "Car.h"
+// #include "holder_custom.h"
+#include "../xrGameWorld/holder_custom.h"
+// #include "Car.h"
+#include "../xrGameWorld/Car.h"
 
 bool CActor::use_HolderEx(CHolderCustom* object, bool bForce)
 {

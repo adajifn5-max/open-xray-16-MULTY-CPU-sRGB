@@ -9,7 +9,8 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "script_particle_action.h"
-#include "ParticlesObject.h"
+// #include "ParticlesObject.h"
+#include "../xrGameWorld/ParticlesObject.h"
 
 CScriptParticleAction::~CScriptParticleAction()
 {

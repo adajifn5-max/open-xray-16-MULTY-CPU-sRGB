@@ -10,7 +10,8 @@
 
 #include "Actor.h"
 #include "ActorCondition.h"
-#include "level_changer.h"
+// #include "level_changer.h"
+#include "../xrGameWorld/level_changer.h"
 
 void CActor::script_register(lua_State* luaState)
 {

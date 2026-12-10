@@ -6,44 +6,52 @@
 #include "xrMaterialSystem/GameMtlLib.h"
 #include "Include/xrRender/Kinematics.h"
 #include "xrEngine/profiler.h"
-#include "MainMenu.h"
+#include "xrGameUI/Menu/MainMenu.h"
 #include "xrUICore/Cursor/UICursor.h"
 #include "game_base_space.h"
-#include "Level.h"
-#include "ParticlesObject.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+// #include "ParticlesObject.h"
+#include "../xrGameWorld/ParticlesObject.h"
 // #include "game_base_space.h"
-#include "stalker_animation_data_storage.h"
-#include "stalker_velocity_holder.h"
+// #include "xrGameAI/Monsters/stalker_animation_data_storage.h"
+#include "../xrGameNPC/stalker_animation_data_storage.h"
+// #include "xrGameAI/Monsters/stalker_velocity_holder.h"
+#include "../xrGameNPC/stalker_velocity_holder.h"
 #include "xrCommon/xr_set.h"
 
 #include "ActorEffector.h"
 #include "Actor.h"
-#include "Spectator.h"
+// #include "Spectator.h"
+#include "../xrGameplay/Spectator.h"
 
 #include "xrUICore/XML/UITextureMaster.h"
 
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 
-#include "holder_custom.h"
-#include "game_cl_base.h"
+// #include "holder_custom.h"
+#include "../xrGameWorld/holder_custom.h"
+// #include "game_cl_base.h"
+#include "../xrGameplay/game_cl_base.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "xrServerEntities/xrServer_Object_Base.h"
-#include "ui/UIGameTutorial.h"
+#include "xrGameUI/Core/UIGameTutorial.h"
 #include "xrEngine/GameFont.h"
 #include "xrEngine/PerformanceAlert.hpp"
 #include "xrEngine/xr_input.h"
-#include "ui/UILoadingScreen.h"
+#include "xrGameUI/Loading/UILoadingScreen.h"
 // #include "AnselManager.h"
 #include "xrCore/Threading/TaskManager.hpp"
 
 #include "xrPhysics/IPHWorld.h"
 
 #ifndef MASTER_GOLD
-#include "CustomMonster.h"
+// #include "xrGameAI/Monsters/CustomMonster.h"
+#include "../xrGameMonsters/CustomMonster.h"
 #endif // MASTER_GOLD
 
 #ifndef _EDITOR
-#include "ai_debug.h"
+#include "xrGameAI/Debug/ai_debug.h"
 #endif // _EDITOR
 
 #include "xrEngine/xr_level_controller.h"
@@ -100,8 +108,8 @@ void CGamePersistent::PreStart(LPCSTR op)
     inherited::PreStart(op);
 }
 
-extern void clean_game_globals();
-extern void init_game_globals();
+extern XRGAMEPLAY_API void clean_game_globals();
+extern XRGAMEPLAY_API void init_game_globals();
 
 void CGamePersistent::OnAppStart()
 {
@@ -229,30 +237,7 @@ void CGamePersistent::OnGameStart()
 #endif
 }
 
-LPCSTR GameTypeToString(EGameIDs gt, bool bShort)
-{
-    switch (gt)
-    {
-    case eGameIDSingle:             return "single";
-    case eGameIDDeathmatch:         return (bShort) ? "dm"  : "deathmatch";
-    case eGameIDTeamDeathmatch:     return (bShort) ? "tdm" : "teamdeathmatch";
-    case eGameIDArtefactHunt:       return (bShort) ? "ah"  : "artefacthunt";
-    case eGameIDCaptureTheArtefact: return (bShort) ? "cta" : "capturetheartefact";
-    case eGameIDDominationZone:     return (bShort) ? "dz"  : "dominationzone";
-    case eGameIDTeamDominationZone: return (bShort) ? "tdz" : "teamdominationzone";
-    default: return "---";
-    }
-}
-
-LPCSTR GameTypeToStringEx(u32 gt, bool bShort)
-{
-    switch (gt)
-    {
-    case eGameIDTeamDeathmatch_SoC: gt = eGameIDTeamDeathmatch; break;
-    case eGameIDArtefactHunt_SoC: gt = eGameIDArtefactHunt; break;
-    }
-    return GameTypeToString(static_cast<EGameIDs>(gt), bShort);
-}
+// Game type formatting is implemented by xrGameplay.
 
 void CGamePersistent::UpdateGameType()
 {
@@ -475,7 +460,7 @@ void CGamePersistent::update_logo_intro()
     m_pMainMenu->Activate(true);
 }
 
-extern int g_keypress_on_start;
+extern XRGAMEPLAY_API int g_keypress_on_start;
 void CGamePersistent::game_loaded()
 {
     if (Device.dwPrecacheFrame <= 2)
@@ -525,8 +510,8 @@ void CGamePersistent::update_game_intro()
     xr_delete(m_intro);
 }
 
-extern CUISequencer* g_tutorial;
-extern CUISequencer* g_tutorial2;
+extern XRGAMEPLAY_API CUISequencer* g_tutorial;
+extern XRGAMEPLAY_API CUISequencer* g_tutorial2;
 
 void CGamePersistent::OnFrame()
 {
@@ -702,11 +687,13 @@ void CGamePersistent::OnFrame()
     UpdateDof();
 }
 
-#include "game_sv_single.h"
-#include "xrServer.h"
-#include "UIGameCustom.h"
-#include "ui/UIMainIngameWnd.h"
-#include "ui/UIPdaWnd.h"
+// #include "game_sv_single.h"
+#include "../xrGameplay/game_sv_single.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
+#include "xrGameUI/Core/UIGameCustom.h"
+#include "xrGameUI/HUD/UIMainIngameWnd.h"
+#include "xrGameUI/PDA/UIPdaWnd.h"
 
 void CGamePersistent::OnEvent(EVENT E, u64 P1, u64 P2)
 {
@@ -842,7 +829,7 @@ void CGamePersistent::SetEffectorDOF(const Fvector& needed_dof)
 }
 
 void CGamePersistent::RestoreEffectorDOF() { SetEffectorDOF(m_dof[3]); }
-#include "HUDManager.h"
+#include "xrGameUI/Core/HUDManager.h"
 
 //	m_dof		[4];	// 0-dest 1-current 2-from 3-original
 void CGamePersistent::UpdateDof()

@@ -1,10 +1,11 @@
 #include "pch_script.h"
 #include "Actor.h"
-#include "HUDManager.h"
+#include "xrGameUI/Core/HUDManager.h"
 #include "Actor_Flags.h"
-#include "Inventory.h"
+#include "xrGameItems/Inventory/Inventory.h"
 #include "xrServer_Objects_ALife_Monsters.h"
-#include "xrServer.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
 #include "xrEngine/CustomHUD.h"
 #include "CameraLook.h"
 #include "CameraFirstEye.h"
@@ -13,42 +14,54 @@
 
 #include "xrPhysics/IPHWorld.h"
 #include "xrPhysics/ActorCameraCollision.h"
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 #include "xrEngine/xr_level_controller.h"
-#include "game_cl_base.h"
-#include "InfoPortion.h"
+// #include "game_cl_base.h"
+#include "../xrGameplay/game_cl_base.h"
+// #include "InfoPortion.h"
+#include "../xrGameplay/InfoPortion.h"
 #include "xrALife/alife_registry_wrappers.h"
 #include "Include/xrRender/Kinematics.h"
-#include "client_spawn_manager.h"
-#include "Hit.h"
+// #include "client_spawn_manager.h"
+#include "../xrGameNetwork/client_spawn_manager.h"
+// #include "Hit.h"
+#include "../xrGamePhysics/Hit.h"
 #include "xrGamePhysics/PHDestroyable.h"
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
-#include "Grenade.h"
-#include "WeaponMagazined.h"
-#include "WeaponKnife.h"
-#include "CustomOutfit.h"
+#include "xrGameItems/Weapons/Grenade.h"
+#include "xrGameItems/Weapons/WeaponMagazined.h"
+#include "xrGameItems/Weapons/WeaponKnife.h"
+#include "xrGameItems/Equipment/CustomOutfit.h"
 
 #include "actor_anim_defs.h"
 
-#include "UIGameCustom.h"
-#include "ui/UIPdaWnd.h"
-#include "ui/UITaskWnd.h"
+#include "xrGameUI/Core/UIGameCustom.h"
+#include "xrGameUI/PDA/UIPdaWnd.h"
+#include "xrGameUI/Tasks/UITaskWnd.h"
 
-#include "map_manager.h"
-#include "ui/UIMainIngameWnd.h"
-#include "ui/UIArtefactPanel.h"
+// #include "map_manager.h"
+#include "../xrGameUI/map_manager.h"
+#include "xrGameUI/HUD/UIMainIngameWnd.h"
+#include "xrGameUI/HUD/UIArtefactPanel.h"
 #include "GamePersistent.h"
-#include "game_object_space.h"
-#include "GametaskManager.h"
-#include "game_base_kill_type.h"
-#include "holder_custom.h"
+// #include "game_object_space.h"
+#include "../xrGameplay/game_object_space.h"
+// #include "GametaskManager.h"
+#include "../xrGameplay/GametaskManager.h"
+// #include "game_base_kill_type.h"
+#include "../xrGameplay/game_base_kill_type.h"
+// #include "holder_custom.h"
+#include "../xrGameWorld/holder_custom.h"
 #include "actor_memory.h"
 #include "actor_statistic_mgr.h"
 // #include "CharacterPhysicsSupport.h"
-#include "game_cl_base_weapon_usage_statistic.h"
+// #include "game_cl_base_weapon_usage_statistic.h"
+#include "../xrGameplay/game_cl_base_weapon_usage_statistic.h"
 #include "xrEngine/xr_collide_form.h"
 #ifdef DEBUG
-#include "debug_renderer.h"
+// #include "debug_renderer.h"
+#include "../xrGameWorld/debug_renderer.h"
 #include "xrPhysics/phvalide.h"
 #endif
 
@@ -798,11 +811,40 @@ void CActor::net_Relcase(IGameObject* O)
     {
         m_pVehicleWeLookingAt = NULL;
     }
-    if (HC && HC == m_holder)
+    // if (HC && HC == m_holder)
+// {
+//     m_holder->detach_Actor();
+//     m_holder = NULL;
+// }
+
+if (HC && HC == m_holder)
+{
+    const bool was_vehicle =
+        m_holderID != u16(-1);
+
+    m_holder->detach_Actor();
+    m_holder = nullptr;
+    m_holderID = u16(-1);
+
+    if (!getDestroy() && g_Alive())
     {
-        m_holder->detach_Actor();
-        m_holder = NULL;
+        auto* movement =
+            character_physics_support()->movement();
+
+        if (!movement->CharacterExist())
+        {
+            movement->CreateCharacter();
+            movement->SetPosition(Position());
+            movement->SetVelocity(0.f, 0.f, 0.f);
+        }
+
+        if (was_vehicle)
+        {
+            SetCallbacks();
+            SetWeaponHideState(INV_STATE_CAR, false);
+        }
     }
+}
     inherited::net_Relcase(O);
 
     if (!GEnv.isDedicatedServer)
@@ -1074,7 +1116,7 @@ void CActor::PH_A_CrPr()
     mstate_wishful = mstate_real = NET_Last.mstate;
     CalculateInterpolationParams();
 };
-extern float g_cl_lvInterp;
+extern XRGAMEPLAY_API float g_cl_lvInterp;
 
 void CActor::CalculateInterpolationParams()
 {
@@ -1437,7 +1479,7 @@ void CActor::load(IReader& input_packet)
 
 #ifdef DEBUG
 
-extern Flags32 dbg_net_Draw_Flags;
+extern XRGAMEPLAY_API Flags32 dbg_net_Draw_Flags;
 void dbg_draw_piramid(Fvector pos, Fvector dir, float size, float xdir, u32 color)
 {
     Fvector p0, p1, p2, p3, p4;

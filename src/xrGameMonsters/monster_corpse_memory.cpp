@@ -1,0 +1,134 @@
+// #include "StdAfx.h"
+#include "StdAfx_g.h"
+#include "monster_corpse_memory.h"
+#include "base_monster.h"
+#include "xrGameAI/Memory/memory_manager.h"
+#include "xrGameAI/Memory/visual_memory_manager.h"
+#include "xrGameAI/Memory/item_manager.h"
+#include "xrAICore/Navigation/ai_object_location.h"
+
+void CMonsterCorpseMemory::update()
+{
+    for (xr_vector<const CGameObject*>::const_iterator I = monster->memory().item().objects().begin();
+         I != monster->memory().item().objects().end(); ++I)
+    {
+        if (monster->memory().visual().visible_now(*I))
+        {
+            const CEntityAlive* p_corpse = smart_cast<const CEntityAlive*>(*I);
+            if (!p_corpse || p_corpse->g_Alive())
+                continue;
+            add_corpse(p_corpse);
+        }
+    }
+
+    // удалить устаревших врагов
+    remove_non_actual();
+}
+
+void CMonsterCorpseMemory::add_corpse(const CEntityAlive* corpse)
+{
+    R_ASSERT1_CURE(corpse, { return; });
+    if (const_cast<CEntityAlive*>(corpse)->is_locked_corpse())
+        return;
+    SMonsterCorpse corpse_info
+    {
+        .position = corpse->Position(),
+        .vertex = corpse->ai_location().level_vertex_id(),
+        .time = Device.dwTimeGlobal,
+    };
+    if (const auto it = m_objects.find(corpse); it != m_objects.end())
+    {
+        // обновить данные о враге
+        it->second = corpse_info;
+    }
+    else
+    {
+        // добавить врага в список объектов
+        m_objects.insert(std::make_pair(corpse, corpse_info));
+    }
+}
+
+bool CMonsterCorpseMemory::is_valid_corpse(const CEntityAlive* corpse)
+{
+    const auto it = m_objects.find(corpse);
+    return it != m_objects.end();
+}
+
+void CMonsterCorpseMemory::remove_non_actual()
+{
+    TTime cur_time = Device.dwTimeGlobal;
+
+    // удалить 'старых' врагов и тех, расстояние до которых > 30м и др.
+    for (CORPSE_MAP_IT it = m_objects.begin(), nit; it != m_objects.end(); it = nit)
+    {
+        nit = it;
+        ++nit;
+        // проверить условия удаления
+        if (!it->first || it->first->g_Alive() || it->first->getDestroy() ||
+            (it->second.time + time_memory < cur_time) || (it->first->m_fFood < 1))
+        {
+            m_objects.erase(it);
+
+            // Lain: fixed by adding "continue"
+            continue;
+        }
+
+        if (const_cast<CEntityAlive*>(it->first)->is_locked_corpse())
+        {
+            m_objects.erase(it);
+            continue;
+        }
+    }
+}
+
+const CEntityAlive* CMonsterCorpseMemory::get_corpse()
+{
+    if (const auto it = find_best_corpse(); it != m_objects.end())
+    {
+        if (const_cast<CEntityAlive*>(it->first)->is_locked_corpse())
+            return nullptr;
+
+        return it->first;
+    }
+    return nullptr;
+}
+
+SMonsterCorpse CMonsterCorpseMemory::get_corpse_info()
+{
+    SMonsterCorpse ret_val{};
+
+    const auto it = find_best_corpse();
+    if (it != m_objects.end())
+        ret_val = it->second;
+
+    return ret_val;
+}
+
+CMonsterCorpseMemory::CORPSE_MAP_IT CMonsterCorpseMemory::find_best_corpse()
+{
+    auto it = m_objects.end();
+    float min_dist = flt_max;
+
+    for (auto I = m_objects.begin(); I != m_objects.end(); ++I)
+    {
+        if (I->second.position.distance_to(monster->Position()) < min_dist)
+        {
+            min_dist = I->second.position.distance_to(monster->Position());
+            it = I;
+        }
+    }
+
+    return it;
+}
+
+void CMonsterCorpseMemory::remove_links(const IGameObject* O)
+{
+    for (auto I = m_objects.begin(); I != m_objects.end(); ++I)
+    {
+        if (I->first == O)
+        {
+            m_objects.erase(I);
+            break;
+        }
+    }
+}

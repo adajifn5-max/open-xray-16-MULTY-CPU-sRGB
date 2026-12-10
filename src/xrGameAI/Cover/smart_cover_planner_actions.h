@@ -10,7 +10,8 @@
 
 #include "smart_cover_detail.h"
 #include "Common/Noncopyable.hpp"
-#include "stalker_combat_action_base.h"
+// #include "xrGameAI/Monsters/stalker_combat_action_base.h"
+#include "../../xrGameNPC/stalker_combat_action_base.h"
 
 class CAI_Stalker;
 

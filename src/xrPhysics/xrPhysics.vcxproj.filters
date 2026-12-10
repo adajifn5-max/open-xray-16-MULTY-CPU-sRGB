@@ -154,9 +154,9 @@
     <ClCompile Include="tri-colliderknoopc\dcTriListCollider.cpp">
       <Filter>physics\colliders\tri</Filter>
     </ClCompile>
-    <ClCompile Include="tri-colliderknoopc\dSortTriPrimitive.cpp">
+    <!-- <ClCompile Include="tri-colliderknoopc\dSortTriPrimitive.cpp">
       <Filter>physics\colliders\tri</Filter>
-    </ClCompile>
+    </ClCompile> -->
     <ClCompile Include="tri-colliderknoopc\dTriBox.cpp">
       <Filter>physics\colliders\tri</Filter>
     </ClCompile>
@@ -471,9 +471,9 @@
     <ClInclude Include="PHActorCharacter.h">
       <Filter>physics\Base\Objects\PhyMove\ActorCaracter</Filter>
     </ClInclude>
-    <ClInclude Include="PHActorCharacterInline.h">
+    <!-- <ClInclude Include="PHActorCharacterInline.h">
       <Filter>physics\Base\Objects\PhyMove\ActorCaracter</Filter>
-    </ClInclude>
+    </ClInclude> -->
     <ClInclude Include="PHAICharacter.h">
       <Filter>physics\Base\Objects\PhyMove\AICharacter</Filter>
     </ClInclude>

@@ -2,7 +2,7 @@
 #include "StdAfx_g.h"
 #include "actor_mp_client.h"
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
-#include "Inventory.h"
+#include "xrGameItems/Inventory/Inventory.h"
 #include "xrPhysics/phvalide.h"
 
 ///	DONE (111 bytes cut from 138 bytes = 27 bytes, total 511.11% or 19.56%)

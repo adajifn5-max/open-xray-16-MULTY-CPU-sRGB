@@ -14,8 +14,9 @@
 #include "xrEngine/IRenderable.h"
 #include "xrEngine/ICollidable.h"
 #include "xrEngine/xr_object.h"
-#include "Entity.h"
-#include "ai_space.h"
+// #include "Entity.h"
+#include "../xrGameplay/Entity.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "xrServer_Object_Base.h"
 

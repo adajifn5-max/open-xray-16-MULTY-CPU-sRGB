@@ -10,11 +10,11 @@
 
 #include "xrScriptEngine/ScriptExportMacros.hpp"
 #include "xrEProps.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "xrScriptEngine/script_space.hpp"
 #include "luabind/error.hpp"
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #include "xrALife/alife_smart_terrain_task.h"
 #endif //#ifdef XRGAME_EXPORTS
 
@@ -22,7 +22,7 @@
 class CSE_Abstract;
 class NET_Packet;
 class CSE_ALifeMonsterAbstract;
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 class CALifeSmartTerrainTask;
 #endif //#ifdef XRGAME_EXPORTS
 
@@ -63,7 +63,7 @@ class CALifeSmartTerrainTask;
     DEFINE_LUA_WRAPPER_CONST_METHOD_0(can_switch_offline, bool) \
     DEFINE_LUA_WRAPPER_CONST_METHOD_0(interactive, bool)
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define INHERIT_DYNAMIC_ALIFE                                       \
     INHERIT_ALIFE                                                   \
     DEFINE_LUA_WRAPPER_METHOD_V0(on_spawn)                          \
@@ -76,7 +76,7 @@ class CALifeSmartTerrainTask;
 #else
 #define INHERIT_DYNAMIC_ALIFE INHERIT_ALIFE
 #endif
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define INHERIT_ONLINE_OFFLINE_GROUP     \
     INHERIT_DYNAMIC_ALIFE                \
     DEFINE_LUA_WRAPPER_METHOD_V0(update) \
@@ -86,7 +86,7 @@ class CALifeSmartTerrainTask;
     INHERIT_DYNAMIC_ALIFE            \
     DEFINE_LUA_WRAPPER_METHOD_V0(update)
 #endif
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define INHERIT_ZONE                                                                      \
     INHERIT_DYNAMIC_ALIFE                                                                 \
     DEFINE_LUA_WRAPPER_METHOD_V0(update)                                                  \
@@ -105,7 +105,7 @@ class CALifeSmartTerrainTask;
     DEFINE_LUA_WRAPPER_METHOD_0(detect_probability, float)
 #endif
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define INHERIT_CREATURE                     \
     INHERIT_DYNAMIC_ALIFE                    \
     DEFINE_LUA_WRAPPER_METHOD_0(g_team, u8)  \
@@ -246,7 +246,7 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, used_ai_locations)                         \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, can_save)
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define luabind_virtual_dynamic_alife(a, b)                       \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, on_spawn)               \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, on_before_register)     \
@@ -259,7 +259,7 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base
 #define luabind_virtual_dynamic_alife(a, b)
 #endif
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define luabind_virtual_creature(a, b)             \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, g_team)  \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, g_squad) \
@@ -272,7 +272,7 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, g_group)
 #endif // XRGAME_EXPORTS
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define luabind_virtual_zone(a, b)                        \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, update)         \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, smart_touch)    \
@@ -288,7 +288,7 @@ struct CWrapperAbstractItem : public T, public luabind::wrap_base
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, smart_touch) \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, detect_probability)
 #endif
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #define luabind_virtual_online_offline_group(a, b) \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, update)  \
     DEFINE_LUABIND_VIRTUAL_FUNCTION(a, b, get_current_task)

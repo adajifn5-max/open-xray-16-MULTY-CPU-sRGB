@@ -14,7 +14,7 @@
 #endif
 
 #ifndef MASTER_GOLD
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 
 extern SFillPropData fp_data;

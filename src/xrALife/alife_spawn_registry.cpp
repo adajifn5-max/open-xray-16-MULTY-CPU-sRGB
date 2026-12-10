@@ -10,8 +10,9 @@
 #include "StdAfx_g.h"
 #include "alife_spawn_registry.h"
 #include "Common/object_broker.h"
-#include "game_base.h"
-#include "ai_space.h"
+// #include "game_base.h"
+#include "../xrGameplay/game_base.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/game_graph.h"
 
 CALifeSpawnRegistry::CALifeSpawnRegistry(LPCSTR section)

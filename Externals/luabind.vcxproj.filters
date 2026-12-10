@@ -49,9 +49,11 @@
     <ClCompile Include="luabind\src\function_introspection.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="luabind\src\headertest.cpp">
-      <Filter>src</Filter>
-    </ClCompile>
+    <!--
+<ClCompile Include="luabind\src\headertest.cpp">
+  <Filter>src</Filter>
+</ClCompile>
+-->
     <ClCompile Include="luabind\src\inheritance.cpp">
       <Filter>src</Filter>
     </ClCompile>

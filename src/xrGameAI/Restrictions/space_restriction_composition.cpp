@@ -12,12 +12,13 @@
 #include "space_restriction_holder.h"
 #include "space_restriction_bridge.h"
 #include "restriction_space.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrAICore/Navigation/graph_engine.h"
 
 #ifdef DEBUG
-#include "Level.h"
+// #include "Level.h"
+#include "../../xrGameWorld/Level.h"
 #include "space_restrictor.h"
 #endif // DEBUG
 

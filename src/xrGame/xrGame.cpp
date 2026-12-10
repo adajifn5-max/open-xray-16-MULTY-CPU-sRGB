@@ -23,7 +23,7 @@ xrGameModule xrGame;
 
 void CCC_RegisterCommands();
 
-extern float g_fTimeFactor;
+extern XRGAMEPLAY_API float g_fTimeFactor;
 
 extern "C"
 {
@@ -63,17 +63,7 @@ void xrGameModule::initialize(Factory_Create*& pCreate, Factory_Destroy*& pDestr
     g_profiler = xr_new<CProfiler>();
 #endif
 
-    ImGui::SetAllocatorFunctions(
-        [](size_t size, void* /*user_data*/)
-        {
-            return xr_malloc(size);
-        },
-        [](void* ptr, void* /*user_data*/)
-        {
-            xr_free(ptr);
-        }
-    );
-    ImGui::SetCurrentContext(Device.GetImGuiContext());
+    Gameplay::InitializeImGuiContext();
 }
 
 void xrGameModule::finalize()

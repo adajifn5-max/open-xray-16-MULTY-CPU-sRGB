@@ -10,9 +10,10 @@
 
 #include "Common/Noncopyable.hpp"
 #include "smart_cover_detail.h"
-#include "action_base.h"
+#include "xrGameAI/Combat/action_base.h"
 #include "smart_cover_planner_target_selector.h"
-#include "stalker_decision_space.h"
+// #include "xrGameAI/Monsters/stalker_decision_space.h"
+#include "../../xrGameNPC/stalker_decision_space.h"
 
 namespace smart_cover
 {

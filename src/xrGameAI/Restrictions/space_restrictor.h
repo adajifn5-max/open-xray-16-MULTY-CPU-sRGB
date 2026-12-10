@@ -8,7 +8,8 @@
 
 #pragma once
 
-#include "GameObject.h"
+// #include "GameObject.h"
+#include "../../xrGameplay/GameObject.h"
 #include "restriction_space.h"
 
 class CSpaceRestrictor : public CGameObject

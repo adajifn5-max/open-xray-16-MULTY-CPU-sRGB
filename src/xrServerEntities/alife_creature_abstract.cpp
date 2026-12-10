@@ -9,9 +9,10 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "xrServer_Objects_ALife_Monsters.h"
-#include "monster_community.h"
-#include "Level.h"
-#include "ai_space.h"
+#include "xrGameItems/Inventory/monster_community.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrALife/alife_simulator.h"
 #include "xrALife/alife_time_manager.h"
 

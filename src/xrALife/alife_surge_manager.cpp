@@ -15,11 +15,12 @@
 #include "alife_graph_registry.h"
 #include "alife_schedule_registry.h"
 #include "alife_simulator_header.h"
-#include "ai_space.h"
-#include "ef_storage.h"
-#include "ef_pattern.h"
+#include "xrGameAI/Core/ai_space.h"
+#include "xrGameAI/Core/ef_storage.h"
+#include "xrGameAI/Core/ef_pattern.h"
 #include "xrAICore/Navigation/graph_engine.h"
-#include "xrServer.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
 #include "alife_human_brain.h"
 
 using namespace ALife;

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "xrGameplay/xrGameplay.h"
 #include "xrEngine/Feel_Touch.h"
 #include "xrEngine/Feel_Sound.h"
 #include "xrEngine/IInputReceiver.h"
@@ -7,16 +8,19 @@
 #include "Actor_Flags.h"
 #include "actor_defs.h"
 #include "fire_disp_controller.h"
-#include "entity_alive.h"
-#include "game_news.h"
+// #include "entity_alive.h"
+#include "../xrGameplay/entity_alive.h"
+// #include "game_news.h"
+#include "../xrGameplay/game_news.h"
 #include "xrGamePhysics/PHMovementControl.h"
 #include "xrPhysics/PhysicsShell.h"
-#include "InventoryOwner.h"
+#include "xrGameItems/Inventory/InventoryOwner.h"
 #include "xrEngine/StatGraph.h"
-#include "PhraseDialogManager.h"
+// #include "PhraseDialogManager.h"
+#include "../xrGameplay/PhraseDialogManager.h"
 #include "xrUICore/ui_defs.h"
 
-#include "step_manager.h"
+#include "xrGameAI/Core/step_manager.h"
 
 using namespace ACTOR_DEFS;
 
@@ -807,6 +811,6 @@ IC CActorCondition& CActor::conditions() const
 
 extern Fvector g_start_position;
 extern int g_start_game_vertex_id;
-extern CActor* g_actor;
+extern XRGAMEPLAY_API CActor* g_actor;
 CActor* Actor();
 extern const float s_fFallTime;

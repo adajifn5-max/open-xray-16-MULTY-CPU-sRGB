@@ -32,7 +32,8 @@
 #include "client/TracyOverride.cpp"
 #include "client/TracyKCore.cpp"
 
-#if defined(TRACY_HAS_CALLSTACK)
+// #if defined(TRACY_HAS_CALLSTACK)
+#if 0 // Disabled: non-Windows libbacktrace backend
 #  if TRACY_HAS_CALLSTACK == 2 || TRACY_HAS_CALLSTACK == 3 || TRACY_HAS_CALLSTACK == 4 || TRACY_HAS_CALLSTACK == 6
 #    include "libbacktrace/alloc.cpp"
 #    include "libbacktrace/dwarf.cpp"
@@ -46,7 +47,7 @@
 #    else
 #      include "libbacktrace/elf.cpp"
 #    endif
-#    include "common/TracyStackFrames.cpp"
+//#    include "common/TracyStackFrames.cpp"
 #  endif
 #endif
 

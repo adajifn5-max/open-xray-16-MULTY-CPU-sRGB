@@ -1,7 +1,9 @@
 #pragma once
 
-#include "GameObject.h"
-#include "ParticlesPlayer.h"
+// #include "GameObject.h"
+#include "../xrGameplay/GameObject.h"
+// #include "ParticlesPlayer.h"
+#include "../xrGameWorld/ParticlesPlayer.h"
 #include "xrEngine/IObjectPhysicsCollision.h"
 #include "xrPhysics/IPhysicsShellHolder.h"
 

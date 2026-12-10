@@ -9,7 +9,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "xrServer_Objects_ALife_Monsters.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrALife/alife_simulator.h"
 #include "xrALife/alife_time_manager.h"
 #include "xrALife/alife_spawn_registry.h"

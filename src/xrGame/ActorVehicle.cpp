@@ -6,20 +6,25 @@
 #include "xrEngine/CameraBase.h"
 
 #include "ActorEffector.h"
-#include "holder_custom.h"
+// #include "holder_custom.h"
+#include "../xrGameWorld/holder_custom.h"
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../xrGamePhysics/PHDebug.h"
 #endif
 #include "alife_space.h"
-#include "Hit.h"
+// #include "Hit.h"
+#include "../xrGamePhysics/Hit.h"
 #include "xrGamePhysics/PHDestroyable.h"
-#include "Car.h"
+// #include "Car.h"
+#include "../xrGameWorld/Car.h"
 #include "Include/xrRender/Kinematics.h"
 
 #include "actor_anim_defs.h"
-#include "game_object_space.h"
+// #include "game_object_space.h"
+#include "../xrGameplay/game_object_space.h"
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
-#include "Inventory.h"
+#include "xrGameItems/Inventory/Inventory.h"
 
 // #include "game_object_space.h"
 #include "xrScriptEngine/script_callback_ex.h"

@@ -8,10 +8,11 @@
 
 #include "pch_script.h"
 #include "stalker_movement_manager_smart_cover.h"
-#include "ai/stalker/ai_stalker.h"
-#include "memory_manager.h"
-#include "enemy_manager.h"
-#include "memory_space.h"
+// #include "xrGameAI/Monsters/ai_stalker.h"
+#include "../../xrGameNPC/ai_stalker.h"
+#include "xrGameAI/Memory/memory_manager.h"
+#include "xrGameAI/Memory/enemy_manager.h"
+#include "xrGameAI/Memory/memory_space.h"
 #include "cover_manager.h"
 #include "smart_cover.h"
 

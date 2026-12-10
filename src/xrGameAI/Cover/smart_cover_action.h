@@ -11,7 +11,8 @@
 #include "Common/Noncopyable.hpp"
 #include "smart_cover_detail.h"
 #include "xrScriptEngine/script_space_forward.hpp"
-#include "ai_monster_space.h"
+// #include "xrGameAI/Monsters/ai_monster_space.h"
+#include "../../xrGameMonsters/ai_monster_space.h"
 #include "xrCore/Containers/AssociativeVector.hpp"
 
 namespace smart_cover

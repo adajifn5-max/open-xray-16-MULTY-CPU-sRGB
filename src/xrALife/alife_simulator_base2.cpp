@@ -9,7 +9,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "alife_simulator_base.h"
-#include "relation_registry.h"
+#include "xrGameItems/Inventory/relation_registry.h"
 #include "alife_registry_wrappers.h"
 #include "xrServer_Objects_ALife_Items.h"
 #include "alife_graph_registry.h"

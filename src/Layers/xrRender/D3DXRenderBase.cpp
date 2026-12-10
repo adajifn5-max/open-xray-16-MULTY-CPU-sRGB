@@ -181,8 +181,12 @@ void D3DXRenderBase::Create(SDL_Window* hWnd, u32& dwWidth, u32& dwHeight, float
             auto const RENDERDOC_GetAPI =
                 reinterpret_cast<pRENDERDOC_GetAPI>(GetProcAddress(hModule, "RENDERDOC_GetAPI"));
             auto const Result =
-                RENDERDOC_GetAPI(eRENDERDOC_API_Version_1_0_0, reinterpret_cast<void**>(&g_renderdoc_api));
-            if (Result == 1)
+                // RENDERDOC_GetAPI(eRENDERDOC_API_Version_1_0_0, reinterpret_cast<void**>(&g_renderdoc_api));
+RENDERDOC_GetAPI
+    ? RENDERDOC_GetAPI(eRENDERDOC_API_Version_1_0_0, reinterpret_cast<void**>(&g_renderdoc_api))
+    : 0;
+            // if (Result == 1)
+if (Result == 1 && g_renderdoc_api)
             {
                 g_renderdoc_api->UnloadCrashHandler();
 

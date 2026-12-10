@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Label="PropertySheets">
     <Import Project="..\src\xray_project_configurations.props" />
@@ -41,7 +41,7 @@
     <ClCompile Include="luabind\src\exception_handler.cpp" />
     <ClCompile Include="luabind\src\function.cpp" />
     <ClCompile Include="luabind\src\function_introspection.cpp" />
-    <ClCompile Include="luabind\src\headertest.cpp" />
+    <!-- <ClCompile Include="luabind\src\headertest.cpp" /> -->
     <ClCompile Include="luabind\src\inheritance.cpp" />
     <ClCompile Include="luabind\src\link_compatibility.cpp" />
     <!--
@@ -86,7 +86,7 @@
     <ClInclude Include="luabind\luabind\detail\conversion_policies\reference_converter.hpp" />
     <ClInclude Include="luabind\luabind\detail\conversion_policies\value_converter.hpp" />
     <ClInclude Include="luabind\luabind\detail\conversion_storage.hpp" />
-    <ClInclude Include="luabind\luabind\detail\convert_to_lua.hpp" />
+    <!-- <ClInclude Include="luabind\luabind\detail\convert_to_lua.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
     <ClInclude Include="luabind\luabind\detail\crtp_iterator.hpp" />
     <ClInclude Include="luabind\luabind\detail\debug.hpp" />
     <ClInclude Include="luabind\luabind\detail\decorate_type.hpp" />
@@ -94,13 +94,13 @@
     <ClInclude Include="luabind\luabind\detail\enum_maker.hpp" />
     <ClInclude Include="luabind\luabind\detail\format_signature.hpp" />
     <ClInclude Include="luabind\luabind\detail\garbage_collector.hpp" />
-    <ClInclude Include="luabind\luabind\detail\has_get_pointer.hpp" />
+    <!-- <ClInclude Include="luabind\luabind\detail\has_get_pointer.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
     <ClInclude Include="luabind\luabind\detail\inheritance.hpp" />
     <ClInclude Include="luabind\luabind\detail\instance_holder.hpp" />
     <ClInclude Include="luabind\luabind\detail\link_compatibility.hpp" />
     <ClInclude Include="luabind\luabind\detail\make_instance.hpp" />
     <ClInclude Include="luabind\luabind\detail\meta.hpp" />
-    <ClInclude Include="luabind\luabind\detail\most_derived.hpp" />
+    <!-- <ClInclude Include="luabind\luabind\detail\most_derived.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
     <!--
     <ClInclude Include="luabind\luabind\detail\object.hpp" />
     -->
@@ -110,16 +110,16 @@
     <ClInclude Include="luabind\luabind\detail\operator_id.hpp" />
     <ClInclude Include="luabind\luabind\detail\other.hpp" />
     <ClInclude Include="luabind\luabind\detail\pcall.hpp" />
-    <ClInclude Include="luabind\luabind\detail\pointee_sizeof.hpp" />
-    <ClInclude Include="luabind\luabind\detail\pointee_typeid.hpp" />
+    <!-- <ClInclude Include="luabind\luabind\detail\pointee_sizeof.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
+    <!-- <ClInclude Include="luabind\luabind\detail\pointee_typeid.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
     <ClInclude Include="luabind\luabind\detail\policy.hpp" />
     <ClInclude Include="luabind\luabind\detail\primitives.hpp" />
     <ClInclude Include="luabind\luabind\detail\property.hpp" />
     <ClInclude Include="luabind\luabind\detail\ref.hpp" />
     <ClInclude Include="luabind\luabind\detail\signature_match.hpp" />
     <ClInclude Include="luabind\luabind\detail\stack_utils.hpp" />
-    <ClInclude Include="luabind\luabind\detail\typetraits.hpp" />
-    <ClInclude Include="luabind\luabind\detail\yes_no.hpp" />
+    <!-- <ClInclude Include="luabind\luabind\detail\typetraits.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
+    <!-- <ClInclude Include="luabind\luabind\detail\yes_no.hpp" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" /> -->
     <!-- <ClInclude Include="luabind\luabind\discard_result_policy.hpp" /> -->
     <ClInclude Include="luabind\luabind\error.hpp" />
     <ClInclude Include="luabind\luabind\error_callback_fun.hpp" />

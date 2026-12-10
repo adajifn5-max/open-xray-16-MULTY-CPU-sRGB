@@ -2,7 +2,8 @@
 #include "StdAfx_g.h"
 #include "specific_character.h"
 
-#include "PhraseDialog.h"
+// #include "PhraseDialog.h"
+#include "../xrGameplay/PhraseDialog.h"
 
 void CSpecificCharacter::InitXmlIdToIndex()
 {

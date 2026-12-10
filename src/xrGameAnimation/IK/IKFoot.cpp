@@ -4,7 +4,8 @@
 #include "IKFoot.h"
 
 #include "ik_collide_data.h"
-#include "GameObject.h"
+// #include "GameObject.h"
+#include "../../xrGameplay/GameObject.h"
 
 #include "xrPhysics/MathUtils.h"
 #include "Include/xrRender/Kinematics.h"
@@ -13,7 +14,8 @@
 #include "Common/Noncopyable.hpp"
 
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../../xrGamePhysics/PHDebug.h"
 #endif
 
 CIKFoot::CIKFoot()

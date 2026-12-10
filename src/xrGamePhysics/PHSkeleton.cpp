@@ -3,7 +3,8 @@
 #include "PHSkeleton.h"
 #include "PhysicsShellHolder.h"
 #include "xrServer_Objects_ALife.h"
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 #include "xrPhysics/PHDefs.h"
 #include "xrPhysics/PhysicsShell.h"
 #include "PHSynchronize.h"
@@ -12,7 +13,7 @@
 #include "xrNetServer/NET_Messages.h"
 
 #include "xrAICore/Navigation/ai_object_location.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/game_graph.h"
 #include "PHDestroyable.h"
 

@@ -7,7 +7,7 @@
 #include <cstring>
 
 #ifdef _EDITOR
-#include "xrServerEntities/PropertiesListHelper.h"
+// #include "xrServerEntities/PropertiesListHelper.h"
 #endif
 
 namespace xray::render::RENDER_NAMESPACE

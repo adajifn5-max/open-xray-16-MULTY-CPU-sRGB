@@ -8,9 +8,10 @@
 
 #pragma once
 
-#include "ai/stalker/ai_stalker_impl.h"
-#include "agent_manager.h"
-#include "agent_location_manager.h"
+// #include "xrGameAI/Monsters/ai_stalker_impl.h"
+#include "../../xrGameNPC/ai_stalker_impl.h"
+#include "xrGameAI/Squad/agent_manager.h"
+#include "xrGameAI/Squad/agent_location_manager.h"
 
 class CAI_Stalker;
 

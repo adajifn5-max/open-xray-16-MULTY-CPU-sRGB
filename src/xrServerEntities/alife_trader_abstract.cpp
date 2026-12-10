@@ -11,11 +11,12 @@
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "xrALife/alife_simulator.h"
 #include "specific_character.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrALife/alife_object_registry.h"
-#include "ai_debug.h"
+#include "xrGameAI/Debug/ai_debug.h"
 #include "xrALife/alife_graph_registry.h"
-#include "xrServer.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
 #include "xrALife/alife_schedule_registry.h"
 #include "xrServerEntities/xrMessages.h"
 
@@ -43,7 +44,7 @@ static u64 g_online_impl_qpc_frequency = 0;
 #endif
 
 #ifdef DEBUG
-extern Flags32 psAI_Flags;
+extern XRGAMEPLAY_API Flags32 psAI_Flags;
 #endif
 
 void CSE_ALifeTraderAbstract::spawn_supplies()

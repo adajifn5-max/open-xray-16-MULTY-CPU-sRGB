@@ -9,7 +9,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "space_restriction_base.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/Restrictions/restriction_navigation.h"
 
 bool CSpaceRestrictionBase::inside(u32 level_vertex_id, bool partially_inside)

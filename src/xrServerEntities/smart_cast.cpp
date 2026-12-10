@@ -10,16 +10,20 @@
 #include "StdAfx_g.h"
 
 #ifndef PURE_DYNAMIC_CAST
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #include "Include/xrRender/rendervisual.h"
 #include "alife_space.h"
-#include "hit.h"
+// #include "hit.h"
+#include "../xrGamePhysics/Hit.h"
 #include "actor.h"
-#include "custommonster.h"
-#include "ai/stalker/ai_stalker.h"
+// #include "xrGameAI/Monsters/CustomMonster.h"
+#include "../xrGameMonsters/CustomMonster.h"
+// #include "xrGameAI/Monsters/ai_stalker.h"
+#include "../xrGameNPC/ai_stalker.h"
 #include "xrUICore/Windows/UIWindow.h"
-#include "customzone.h"
-#include "weapon.h"
+// #include "customzone.h"
+#include "../xrGameWorld/CustomZone.h"
+#include "xrGameItems/Weapons/Weapon.h"
 #include "cameraeffector.h"
 #endif
 #include "xrServer_Objects_ALife_Monsters.h"

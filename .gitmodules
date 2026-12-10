@@ -6,15 +6,15 @@
 	path = Externals/luabind
 	url = https://github.com/OpenXRay/luabind-deboostified.git
 	branch = xray
-[submodule "Externals/GameSpy"]
-	path = Externals/GameSpy
-	url = https://github.com/OpenXRay/GameSpy.git
+#[submodule "Externals/GameSpy"]
+#	path = Externals/GameSpy
+#	url = https://github.com/OpenXRay/GameSpy.git
 [submodule "Externals/AGS_SDK"]
 	path = Externals/AGS_SDK
 	url = https://github.com/GPUOpen-LibrariesAndSDKs/AGS_SDK.git
-[submodule "Externals/gli"]
-	path = Externals/gli
-	url = https://github.com/g-truc/gli.git
+#[submodule "Externals/gli"]
+#	path = Externals/gli
+#	url = https://github.com/g-truc/gli.git
 [submodule "Externals/sse2neon"]
 	path = Externals/sse2neon
 	url = https://github.com/DLTcollab/sse2neon.git

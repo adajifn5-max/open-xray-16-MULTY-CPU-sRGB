@@ -13,10 +13,11 @@
 #include "specific_character.h"
 #endif
 
-#include "PhraseDialogDefs.h"
-#include "character_community.h"
-#include "character_rank.h"
-#include "character_reputation.h"
+// #include "PhraseDialogDefs.h"
+#include "../xrGameplay/PhraseDialogDefs.h"
+#include "xrGameItems/Inventory/character_community.h"
+#include "xrGameItems/Inventory/character_rank.h"
+#include "xrGameItems/Inventory/character_reputation.h"
 
 class NET_Packet;
 class CSE_ALifeTraderAbstract;

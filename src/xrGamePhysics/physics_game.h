@@ -1,3 +1,4 @@
+#include "xrGameplay/xrGameplay.h"
 #pragma once
-extern ContactCallbackFun* ContactShotMark;
-extern ContactCallbackFun* CharacterContactShotMark;
+extern XRGAMEPLAY_API ContactCallbackFun* ContactShotMark;
+extern XRGAMEPLAY_API ContactCallbackFun* CharacterContactShotMark;

@@ -6,16 +6,20 @@
 #include "xrCDB/Intersect.hpp"
 #include "Include/xrRender/Kinematics.h"
 
-#include "Level.h"
-#include "GameObject.h"
-#include "entity_alive.h"
+// #include "Level.h"
+#include "../../xrGameWorld/Level.h"
+// #include "GameObject.h"
+#include "../../xrGameplay/GameObject.h"
+// #include "entity_alive.h"
+#include "../../xrGameplay/entity_alive.h"
 
 #include "xrPhysics/MathUtils.h"
 
 #include "ik_collide_data.h"
 
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../../xrGamePhysics/PHDebug.h"
 #endif
 
 ik_foot_collider::ik_foot_collider() {}

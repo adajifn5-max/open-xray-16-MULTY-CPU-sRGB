@@ -11,11 +11,13 @@
 #include "xrScriptEngine/script_space_forward.hpp"
 #include "script_bind_macroses.h"
 
-#include "xr_time.h"
+// #include "xr_time.h"
+#include "../xrGameplay/xr_time.h"
 #include "character_info_defs.h"
 #include "xrAICore/Navigation/game_graph_space.h"
-#include "game_location_selector.h"
-#include "GameTaskDefs.h"
+#include "xrGameAI/Movement/game_location_selector.h"
+// #include "GameTaskDefs.h"
+#include "../xrGameplay/GameTaskDefs.h"
 
 // fwd. decl.
 namespace ALife

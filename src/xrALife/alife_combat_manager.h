@@ -52,4 +52,4 @@ public:
         CSE_ALifeSchedulable* schedulable);
 };
 
-#include "alife_combat_manager_inline.h"
+// #include "alife_combat_manager_inline.h"

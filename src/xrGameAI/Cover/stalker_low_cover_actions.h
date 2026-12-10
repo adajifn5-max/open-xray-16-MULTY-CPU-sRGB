@@ -9,7 +9,8 @@
 #ifndef STALKER_LOW_COVER_ACTIONS_H_INCLUDED
 #define STALKER_LOW_COVER_ACTIONS_H_INCLUDED
 
-#include "stalker_combat_action_base.h"
+// #include "xrGameAI/Monsters/stalker_combat_action_base.h"
+#include "../../xrGameNPC/stalker_combat_action_base.h"
 
 class CCoverPoint;
 

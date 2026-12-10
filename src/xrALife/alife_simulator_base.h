@@ -8,7 +8,8 @@
 
 #pragma once
 
-#include "Random.hpp"
+// #include "Random.hpp"
+#include "../xrGameplay/Random.hpp"
 #include "alife_space.h"
 #include "xrAICore/Navigation/game_graph_space.h"
 #include "Common/object_interfaces.h"

@@ -7,8 +7,9 @@
 
 #include "pch_script.h"
 #include "smart_cover_action.h"
-#include "ai_monster_space.h"
-#include "ai_space.h"
+// #include "xrGameAI/Monsters/ai_monster_space.h"
+#include "../../xrGameMonsters/ai_monster_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "Common/object_broker.h"
 

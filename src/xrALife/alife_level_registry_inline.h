@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 
 IC CALifeLevelRegistry::CALifeLevelRegistry(const GameGraph::_LEVEL_ID& level_id) { m_level_id = level_id; }
 IC GameGraph::_LEVEL_ID CALifeLevelRegistry::level_id() const { return (m_level_id); }

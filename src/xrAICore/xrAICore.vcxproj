@@ -129,7 +129,7 @@
     <ClInclude Include="Navigation\PatrolPath\patrol_path.h" />
     <ClInclude Include="Navigation\PatrolPath\patrol_path_inline.h" />
     <ClInclude Include="Navigation\PatrolPath\patrol_path_params.h" />
-    <ClInclude Include="Navigation\PatrolPath\patrol_path_params_inline.h" />
+    <!-- <ClInclude Include="Navigation\PatrolPath\patrol_path_params_inline.h" /> -->
     <ClInclude Include="Navigation\PatrolPath\patrol_path_storage.h" />
     <ClInclude Include="Navigation\PatrolPath\patrol_path_storage_inline.h" />
     <ClInclude Include="Navigation\PatrolPath\patrol_point.h" />

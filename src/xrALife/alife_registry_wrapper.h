@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "alife_simulator.h"
 
 template <typename _registry_type>

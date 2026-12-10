@@ -10,7 +10,8 @@
 #ifndef STALKER_MOVEMENT_MANAGER_SMART_COVER_H_INCLUDED
 #define STALKER_MOVEMENT_MANAGER_SMART_COVER_H_INCLUDED
 
-#include "stalker_movement_manager_obstacles.h"
+// #include "xrGameAI/Monsters/stalker_movement_manager_obstacles.h"
+#include "../../xrGameNPC/stalker_movement_manager_obstacles.h"
 #include "Include/xrRender/animation_motion.h"
 
 class CCoverPoint;

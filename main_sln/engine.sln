@@ -70,6 +70,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "xrLuaFix", "..\Externals\xr
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "xrMaterialSystem", "..\src\xrMaterialSystem\xrMaterialSystem.vcxproj", "{2C419512-6EEE-4707-BC51-2E834855552E}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "xrGameplay", "..\src\xrGameplay\xrGameplay.vcxproj", "{2BF65E42-2724-4299-80E0-9BCED7E25D0F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|ARM = Debug|ARM
@@ -874,6 +876,38 @@ Global
 		{2C419512-6EEE-4707-BC51-2E834855552E}.Release|x64.Build.0 = Release|x64
 		{2C419512-6EEE-4707-BC51-2E834855552E}.Release|x86.ActiveCfg = Release|Win32
 		{2C419512-6EEE-4707-BC51-2E834855552E}.Release|x86.Build.0 = Release|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|ARM.ActiveCfg = Debug|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|ARM.Build.0 = Debug|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|ARM64.Build.0 = Debug|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|x64.ActiveCfg = Debug|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|x64.Build.0 = Debug|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|x86.ActiveCfg = Debug|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Debug|x86.Build.0 = Debug|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|ARM.ActiveCfg = Mixed|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|ARM.Build.0 = Mixed|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|ARM64.ActiveCfg = Mixed|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|ARM64.Build.0 = Mixed|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|x64.ActiveCfg = Mixed|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|x64.Build.0 = Mixed|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|x86.ActiveCfg = Mixed|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Mixed|x86.Build.0 = Mixed|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|ARM.ActiveCfg = Release Master Gold|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|ARM.Build.0 = Release Master Gold|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|ARM64.ActiveCfg = Release Master Gold|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|ARM64.Build.0 = Release Master Gold|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|x64.ActiveCfg = Release Master Gold|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|x64.Build.0 = Release Master Gold|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|x86.ActiveCfg = Release Master Gold|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release Master Gold|x86.Build.0 = Release Master Gold|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|ARM.ActiveCfg = Release|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|ARM.Build.0 = Release|ARM
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|ARM64.ActiveCfg = Release|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|ARM64.Build.0 = Release|ARM64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|x64.ActiveCfg = Release|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|x64.Build.0 = Release|x64
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|x86.ActiveCfg = Release|Win32
+		{2BF65E42-2724-4299-80E0-9BCED7E25D0F}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

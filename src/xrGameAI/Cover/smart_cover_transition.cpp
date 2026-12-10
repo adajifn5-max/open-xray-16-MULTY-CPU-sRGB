@@ -9,7 +9,7 @@
 #include "smart_cover_transition.hpp"
 #include "smart_cover_transition_animation.hpp"
 #include "smart_cover_detail.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 #include "Common/object_broker.h"
 

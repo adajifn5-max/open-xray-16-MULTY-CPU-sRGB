@@ -9,21 +9,26 @@
 #include "pch_script.h"
 #include "space_restrictor.h"
 #include "xrServer_Objects_ALife.h"
-#include "Level.h"
+// #include "Level.h"
+#include "../../xrGameWorld/Level.h"
 #include "space_restriction_manager.h"
 #include "restriction_space.h"
-#include "ai_space.h"
-#include "CustomZone.h"
+#include "xrGameAI/Core/ai_space.h"
+// #include "CustomZone.h"
+#include "../../xrGameWorld/CustomZone.h"
 #include "xrEngine/xr_collide_form.h"
 #include "xrScriptEngine/Functor.hpp"
 #include "xrEngine/GameFont.h"
 #ifdef DEBUG
-#include "debug_renderer.h"
+// #include "debug_renderer.h"
+#include "../../xrGameWorld/debug_renderer.h"
 #endif
 
 //Alundaio
-#include "RadioactiveZone.h"
-#include "ZoneCampfire.h"
+// #include "RadioactiveZone.h"
+#include "../../xrGameWorld/RadioactiveZone.h"
+// #include "ZoneCampfire.h"
+#include "../../xrGameWorld/ZoneCampfire.h"
 BOOL g_ai_die_in_anomaly = 0;
 //-Alundaio
 
@@ -218,10 +223,11 @@ bool CSpaceRestrictor::prepared_inside(const Fsphere& sphere) const
 
 #ifdef DEBUG
 
-#include "CustomZone.h"
+// #include "CustomZone.h"
+#include "../../xrGameWorld/CustomZone.h"
 #include "xrUICore/ui_base.h"
 
-extern Flags32 dbg_net_Draw_Flags;
+extern XRGAMEPLAY_API Flags32 dbg_net_Draw_Flags;
 
 void CSpaceRestrictor::OnRender()
 {

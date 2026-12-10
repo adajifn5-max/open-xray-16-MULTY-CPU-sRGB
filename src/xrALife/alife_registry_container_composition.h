@@ -9,15 +9,19 @@
 #pragma once
 
 #include "InfoPortionDefs.h"
-#include "PdaMsg.h"
-#include "encyclopedia_article_defs.h"
+#include "xrGameItems/Equipment/PdaMsg.h"
+// #include "encyclopedia_article_defs.h"
+#include "../xrGameplay/encyclopedia_article_defs.h"
 
 #include "character_info_defs.h"
-#include "relation_registry_defs.h"
+#include "xrGameItems/Inventory/relation_registry_defs.h"
 
-#include "GameTaskDefs.h"
-#include "game_news.h"
-#include "map_location_defs.h"
+// #include "GameTaskDefs.h"
+#include "../xrGameplay/GameTaskDefs.h"
+// #include "game_news.h"
+#include "../xrGameplay/game_news.h"
+// #include "map_location_defs.h"
+#include "../xrGameUI/map_location_defs.h"
 
 #include "actor_statistic_defs.h"
 

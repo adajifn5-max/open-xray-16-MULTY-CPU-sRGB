@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "movement_manager_space.h"
+#include "xrGameAI/Movement/movement_manager_space.h"
 
 class CMovementManagerHolder;
 class CALifeMonsterDetailPathManager;

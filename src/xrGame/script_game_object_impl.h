@@ -8,8 +8,9 @@
 
 #pragma once
 
-#include "GameObject.h"
-#include "ai_space.h"
+// #include "GameObject.h"
+#include "../xrGameplay/GameObject.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 
 IC CGameObject& CScriptGameObject::object() const

@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "xrGameplay/xrGameplay.h"
 #include "xrEngine/editor_base.h"
 
 #include "object_item_abstract.h"
@@ -101,7 +102,7 @@ private:
     DECLARE_SCRIPT_REGISTER_FUNCTION();
 };
 
-extern CObjectFactory* g_object_factory;
+extern XRGAMEPLAY_API CObjectFactory* g_object_factory;
 
 IC const CObjectFactory& object_factory();
 

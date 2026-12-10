@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "memory_space.h"
+#include "xrGameAI/Memory/memory_space.h"
 
 #ifdef DEBUG
 #define USE_SELECTED_SOUND

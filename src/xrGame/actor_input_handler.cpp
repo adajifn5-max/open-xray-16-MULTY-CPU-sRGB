@@ -2,7 +2,8 @@
 #include "StdAfx_g.h"
 #include "actor_input_handler.h"
 #include "Actor.h"
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 
 void CActorInputHandler::reinit() { m_actor = 0; }
 void CActorInputHandler::install()

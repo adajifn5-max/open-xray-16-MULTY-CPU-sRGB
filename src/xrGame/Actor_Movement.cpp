@@ -2,24 +2,27 @@
 #include "StdAfx_g.h"
 
 #include "Actor.h"
-#include "Inventory.h"
-#include "Weapon.h"
+#include "xrGameItems/Inventory/Inventory.h"
+#include "xrGameItems/Weapons/Weapon.h"
 #include "xrEngine/CameraBase.h"
 #include "xrMessages.h"
-#include "ActorBackpack.h"
+#include "xrGameItems/Equipment/ActorBackpack.h"
 
-#include "Level.h"
-#include "UIGameCustom.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+#include "xrGameUI/Core/UIGameCustom.h"
 #include "ActorCondition.h"
-#include "game_cl_base.h"
-#include "WeaponMagazined.h"
+// #include "game_cl_base.h"
+#include "../xrGameplay/game_cl_base.h"
+#include "xrGameItems/Weapons/WeaponMagazined.h"
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "ActorEffector.h"
 #include "static_cast_checked.hpp"
-#include "player_hud.h"
+#include "xrGameItems/Weapons/player_hud.h"
 
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../xrGamePhysics/PHDebug.h"
 #endif
 static const float s_fLandingTime1 = 0.1f; // через сколько снять флаг Landing1 (т.е. включить следующую анимацию)
 static const float s_fLandingTime2 = 0.3f; // через сколько снять флаг Landing2 (т.е. включить следующую анимацию)
@@ -648,7 +651,7 @@ void CActor::StopAnyMove()
 
 bool CActor::is_jump() { return ((mstate_real & (mcJump | mcFall | mcLanding | mcLanding2)) != 0); }
 //максимальный переносимы вес
-#include "CustomOutfit.h"
+#include "xrGameItems/Equipment/CustomOutfit.h"
 float CActor::MaxCarryWeight() const
 {
     float res = inventory().GetMaxWeight();
@@ -662,7 +665,7 @@ float CActor::MaxWalkWeight() const
     max_w += get_additional_weight();
     return max_w;
 }
-#include "Artefact.h"
+#include "xrGameItems/Inventory/Artefact.h"
 float CActor::get_additional_weight() const
 {
     float res = 0.0f;

@@ -1,7 +1,8 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "monster_sound_memory.h"
-#include "xrGame/ai/monsters/basemonster/base_monster.h"
+// #include "xrGameAI/Monsters/base_monster.h"
+#include "../xrGameMonsters/base_monster.h"
 
 #define CHECK_SOUND_TYPE(a, b, c) \
     {                             \

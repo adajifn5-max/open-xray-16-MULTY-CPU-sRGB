@@ -18,7 +18,7 @@ class NET_Packet;
 class CDUInterface;
 
 #ifndef _EDITOR
-#ifndef XRGAME_EXPORTS
+#if !defined(XRGAME_EXPORTS) && !defined(XRGAMEPLAY_EXPORTS)
 #include "xrSound/Sound.h"
 #endif
 #endif

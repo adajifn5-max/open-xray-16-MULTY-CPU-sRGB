@@ -6,10 +6,10 @@
 #include <GameSpy/qr2/qr2.h>
 #include <GameSpy/gcdkey/gcdkeyc.h>
 #include <GameSpy/gcdkey/gcdkeys.h>
-#include <GameSpy/serverbrowsing/sb_serverbrowsing.h>
-#include <GameSpy/pt/pt.h>
+//#include <GameSpy/serverbrowsing/sb_serverbrowsing.h>
+//#include <GameSpy/pt/pt.h>
 #include <GameSpy/GP/gp.h>
-#include <GameSpy/sake/sake.h>
+//#include <GameSpy/sake/sake.h>
 #include <GameSpy/sc/sc.h>
 
 #if defined(XRAY_NO_GAMESPY) || defined(XRAY_STATIC_BUILD) // #ifdef XRAY_STATIC_BUILD

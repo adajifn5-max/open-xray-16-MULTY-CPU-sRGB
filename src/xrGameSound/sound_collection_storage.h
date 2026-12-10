@@ -8,9 +8,10 @@
 
 #pragma once
 
+#include "xrGameplay/xrGameplay.h"
 #include "xrSound/SoundCollectionStorage.h"
 
-extern CSoundCollectionStorage* g_sound_collection_storage;
+extern XRGAMEPLAY_API CSoundCollectionStorage* g_sound_collection_storage;
 
 void destroy_sound_collection_storage();
 

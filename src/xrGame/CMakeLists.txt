@@ -2451,7 +2451,7 @@ target_sources(xrGame PRIVATE
     ../xrServerEntities/pch_script.h
     ../xrServerEntities/PHNetState.h
     ../xrServerEntities/PHSynchronize.h
-    ../xrServerEntities/PropertiesListHelper.h
+    #../xrServerEntities/PropertiesListHelper.h
     ../xrServerEntities/PropertiesListTypes.h
     ../xrServerEntities/restriction_space.h
     ../xrServerEntities/script_fcolor_script.cpp

@@ -2,7 +2,8 @@
 #include "StdAfx_g.h"
 #include "PHShellCreator.h"
 #include "xrPhysics/PhysicsShell.h"
-#include "GameObject.h"
+// #include "GameObject.h"
+#include "../xrGameplay/GameObject.h"
 #include "PhysicsShellHolder.h"
 #include "Include/xrRender/Kinematics.h"
 

@@ -3,15 +3,18 @@
 #include "IKLimb.h"
 #include "Common/Noncopyable.hpp"
 #include "Include/xrRender/Kinematics.h"
-#include "GameObject.h"
-#include "game_object_space.h"
+// #include "GameObject.h"
+#include "../../xrGameplay/GameObject.h"
+// #include "game_object_space.h"
+#include "../../xrGameplay/game_object_space.h"
 #include "ik_anim_state.h"
 #include "xrPhysics/MathUtils.h"
 #include "xrPhysics/matrix_utils.h"
 #include "pose_extrapolation.h"
 #include "xrCore/buffer_vector.h"
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../../xrGamePhysics/PHDebug.h"
 #endif
 
 extern int ik_allign_free_foot;

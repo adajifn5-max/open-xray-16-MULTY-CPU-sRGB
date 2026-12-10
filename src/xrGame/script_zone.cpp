@@ -12,11 +12,14 @@
 #include "xrServer_Objects_ALife_Monsters.h"
 #include "xrEngine/xr_collide_form.h"
 #include "xrScriptEngine/script_callback_ex.h"
-#include "game_object_space.h"
+// #include "game_object_space.h"
+#include "../xrGameplay/game_object_space.h"
 
 #ifdef DEBUG
-#include "Level.h"
-#include "debug_renderer.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+// #include "debug_renderer.h"
+#include "../xrGameWorld/debug_renderer.h"
 #endif
 
 CScriptZone::CScriptZone() {}

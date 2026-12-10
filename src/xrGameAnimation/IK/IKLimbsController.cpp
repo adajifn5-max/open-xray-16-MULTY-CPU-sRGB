@@ -14,7 +14,8 @@
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
 #include "xrCore/Animation/Motion.hpp"
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../../xrGamePhysics/PHDebug.h"
 #endif // DEBUG
 
 CIKLimbsController::CIKLimbsController()

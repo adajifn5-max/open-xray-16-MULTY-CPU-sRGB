@@ -4,13 +4,17 @@
 
 #include "alife_space.h"
 #include "PHSkeleton.h"
-#include "entity_alive.h"
+// #include "entity_alive.h"
+#include "../xrGameplay/entity_alive.h"
 #include "PHSoundPlayer.h"
 #include "PHDestroyable.h"
-#include "character_hit_animations.h"
-#include "death_anims.h"
+// #include "character_hit_animations.h"
+#include "../xrGameAnimation/character_hit_animations.h"
+// #include "death_anims.h"
+#include "../xrGameAnimation/death_anims.h"
 #include "character_shell_control.h"
-#include "animation_utils.h"
+// #include "animation_utils.h"
+#include "../xrGameAnimation/animation_utils.h"
 class CPhysicsShell;
 class CPHMovementControl;
 class CIKLimbsController;

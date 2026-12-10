@@ -10,7 +10,7 @@
 #include "StdAfx_g.h"
 #include "space_restriction_bridge.h"
 #include "space_restriction_base.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrEngine/profiler.h"
 #include "xrAICore/Navigation/Restrictions/restriction_navigation.h"

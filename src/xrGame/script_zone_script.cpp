@@ -9,7 +9,8 @@
 #include "pch_script.h"
 
 #include "script_zone.h"
-#include "smart_zone.h"
+// #include "smart_zone.h"
+#include "../xrGameWorld/smart_zone.h"
 
 void CScriptZone::script_register(lua_State* luaState)
 {

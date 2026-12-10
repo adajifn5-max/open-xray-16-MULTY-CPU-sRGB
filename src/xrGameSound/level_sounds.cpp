@@ -3,7 +3,8 @@
 #include "xrCore/StutterProfile.h"
 #pragma hdrstop
 
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 #include "level_sounds.h"
 
 //-----------------------------------------------------------------------------

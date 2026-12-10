@@ -16,11 +16,14 @@
 #include "alife_graph_registry.h"
 #include "alife_group_registry.h"
 #include "alife_registry_container.h"
-#include "xrServer.h"
-#include "Level.h"
-#include "saved_game_wrapper.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+#include "xrGameAI/Core/saved_game_wrapper.h"
 #include "xrEngine/IGame_Persistent.h"
-#include "autosave_manager.h"
+// #include "autosave_manager.h"
+#include "../xrGameWorld/autosave_manager.h"
 
 using namespace ALife;
 

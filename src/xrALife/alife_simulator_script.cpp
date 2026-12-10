@@ -9,7 +9,7 @@
 #include "pch_script.h"
 
 #include "alife_simulator.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "alife_object_registry.h"
 #include "alife_story_registry.h"
 #include "xrScriptEngine/script_engine.hpp"
@@ -18,8 +18,10 @@
 #include "alife_graph_registry.h"
 #include "alife_spawn_registry.h"
 #include "alife_registry_container.h"
-#include "xrServer.h"
-#include "Level.h"
+// #include "xrServer.h"
+#include "../xrGameNetwork/xrServer.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 
 #include "xrNetServer/NET_Messages.h"
 

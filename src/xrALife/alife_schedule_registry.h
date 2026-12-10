@@ -8,11 +8,11 @@
 
 #pragma once
 
-#include "safe_map_iterator.h"
+#include "xrGameAI/Core/safe_map_iterator.h"
 #include <deque>
 #include "xrCore/StutterProfile.h"
 #include "xrServer_Objects_ALife.h"
-#include "ai_debug.h"
+#include "xrGameAI/Debug/ai_debug.h"
 #include "xrEngine/profiler.h"
 
 extern ENGINE_API float psShedulerCurrent; // <-- додати

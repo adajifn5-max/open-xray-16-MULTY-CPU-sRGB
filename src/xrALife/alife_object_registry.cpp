@@ -9,7 +9,7 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "alife_object_registry.h"
-#include "ai_debug.h"
+#include "xrGameAI/Debug/ai_debug.h"
 #include "xrServerEntities/xrMessages.h"
 
 CALifeObjectRegistry::CALifeObjectRegistry(LPCSTR section) {}

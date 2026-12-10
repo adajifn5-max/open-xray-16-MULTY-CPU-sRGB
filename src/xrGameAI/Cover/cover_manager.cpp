@@ -13,7 +13,7 @@
 
 #include "xrAICore/Navigation/Cover/cover_navigation.h"
 #include "cover_manager.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "cover_point.h"
 #include "Common/object_broker.h"
 #include "smart_cover.h"

@@ -11,9 +11,12 @@
 #include "smart_cover_animation_planner.h"
 #include "smart_cover_planner_target_provider.h"
 #include "smart_cover_evaluators.h"
-#include "stalker_decision_space.h"
-#include "ai/stalker/ai_stalker.h"
-#include "stalker_property_evaluators.h"
+// #include "xrGameAI/Monsters/stalker_decision_space.h"
+#include "../../xrGameNPC/stalker_decision_space.h"
+// #include "xrGameAI/Monsters/ai_stalker.h"
+#include "../../xrGameNPC/ai_stalker.h"
+// #include "xrGameAI/Monsters/stalker_property_evaluators.h"
+#include "../../xrGameNPC/stalker_property_evaluators.h"
 // #include "script_game_object.h"
 
 

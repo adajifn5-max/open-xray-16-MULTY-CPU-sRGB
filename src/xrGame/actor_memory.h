@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "vision_client.h"
+#include "xrGameAI/Memory/vision_client.h"
 
 class CActor;
 

@@ -8,7 +8,8 @@
 #include "character_info.h"
 
 #include "xrUICore/XML/xrUIXmlParser.h"
-#include "PhraseDialog.h"
+// #include "PhraseDialog.h"
+#include "../xrGameplay/PhraseDialog.h"
 #include "xrServer_Objects_ALife_Monsters.h"
 
 void CCharacterInfo::Load(shared_str id)

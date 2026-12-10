@@ -11,14 +11,15 @@
 #include "xrAICore/Navigation/Cover/cover_navigation.h"
 #include "cover_evaluators.h"
 #include "cover_point.h"
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrAICore/Navigation/level_graph.h"
 #include "xrAICore/Navigation/game_graph.h"
 #include "xrAICore/Navigation/game_level_cross_table.h"
 #include "smart_cover.h"
 #include "smart_cover_loophole.h"
-#include "ai_debug.h"
-#include "ai/stalker/ai_stalker.h"
+#include "xrGameAI/Debug/ai_debug.h"
+// #include "xrGameAI/Monsters/ai_stalker.h"
+#include "../../xrGameNPC/ai_stalker.h"
 #include "stalker_movement_manager_smart_cover.h"
 
 float g_smart_cover_factor = 1.f;

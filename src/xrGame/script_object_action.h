@@ -10,7 +10,8 @@
 
 #include "script_abstract_action.h"
 
-#include "ai_monster_space.h"
+// #include "xrGameAI/Monsters/ai_monster_space.h"
+#include "../xrGameMonsters/ai_monster_space.h"
 
 class CScriptGameObject;
 

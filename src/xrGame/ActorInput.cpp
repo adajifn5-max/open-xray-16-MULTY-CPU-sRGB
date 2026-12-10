@@ -1,36 +1,41 @@
 // #include "StdAfx.h"
 #include "StdAfx_g.h"
 #include "Actor.h"
-#include "Torch.h"
-#include "trade.h"
+#include "xrGameItems/Detectors/Torch.h"
+#include "xrGameItems/Trade/trade.h"
 #include "xrEngine/CameraBase.h"
 
 #ifdef DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../xrGamePhysics/PHDebug.h"
 #endif
 
-#include "Hit.h"
+// #include "Hit.h"
+#include "../xrGamePhysics/Hit.h"
 #include "xrGamePhysics/PHDestroyable.h"
-#include "Car.h"
-#include "UIGameSP.h"
-#include "Inventory.h"
-#include "Level.h"
-#include "game_cl_base.h"
+// #include "Car.h"
+#include "../xrGameWorld/Car.h"
+#include "xrGameUI/Core/UIGameSP.h"
+#include "xrGameItems/Inventory/Inventory.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
+// #include "game_cl_base.h"
+#include "../xrGameplay/game_cl_base.h"
 #include "xrEngine/xr_level_controller.h"
 #include "ActorCondition.h"
 #include "actor_input_handler.h"
 #include "xrUICore/Static/UIStatic.h"
-#include "ui/UIActorMenu.h"
-#include "ui/UIDragDropReferenceList.h"
+#include "xrGameUI/Inventory/UIActorMenu.h"
+#include "xrGameUI/Core/UIDragDropReferenceList.h"
 #include "xrGamePhysics/CharacterPhysicsSupport.h"
-#include "InventoryBox.h"
-#include "player_hud.h"
+#include "xrGameItems/Inventory/InventoryBox.h"
+#include "xrGameItems/Weapons/player_hud.h"
 #include "xrEngine/xr_input.h"
-#include "flare.h"
-#include "CustomDetector.h"
+#include "xrGameItems/Detectors/flare.h"
+#include "xrGameItems/Detectors/CustomDetector.h"
 #include "clsid_game.h"
-#include "HUDManager.h"
-#include "Weapon.h"
+#include "xrGameUI/Core/HUDManager.h"
+#include "xrGameItems/Weapons/Weapon.h"
 #include "GamePersistent.h"
 
 bool g_bAutoClearCrouch = true;
@@ -588,7 +593,7 @@ void CActor::IR_OnControllerAttitudeChange(Fvector change)
     OnAxisMove(change.x, change.y, scale, scale, psControllerFlags.test(ControllerInvertX), psControllerFlags.test(ControllerInvertY));
 }
 
-#include "HudItem.h"
+#include "xrGameItems/Weapons/HudItem.h"
 bool CActor::use_Holder(CHolderCustom* holder)
 {
     if (m_holder)

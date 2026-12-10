@@ -15,11 +15,12 @@
 #include "xrPhysics/PhysicsShell.h"
 #include "xrPhysics/IPHWorld.h"
 
-#include "detail_path_manager.h"
+#include "xrGameAI/Movement/detail_path_manager.h"
 #include "xrMaterialSystem/GameMtlLib.h"
 #include "xrEngine/xr_object.h"
 #include "CaptureBoneCallback.h"
-#include "Level.h"
+// #include "Level.h"
+#include "../xrGameWorld/Level.h"
 #include "PhysicsShellHolder.h"
 #include "xrCore/xr_token.h"
 #ifdef DEBUG
@@ -261,7 +262,8 @@ void CPHMovementControl::UpdateCollisionDamage()
     //}
 }
 
-#include <ai/monsters/basemonster/base_monster.h>
+// #include <xrGameAI/Monsters/base_monster.h>
+#include "../xrGameMonsters/base_monster.h"
 #include "xrAICore/Navigation/ai_object_location.h"
 #include "xrCore/_vector3d_ext.h"
 

@@ -21,8 +21,8 @@
 
 #include "xrEProps.h"
 
-#ifdef XRGAME_EXPORTS
-#include "ai_space.h"
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
+#include "xrGameAI/Core/ai_space.h"
 #include "xrALife/alife_simulator.h"
 #endif // #ifdef XRGAME_EXPORTS
 
@@ -95,7 +95,7 @@ CSE_Abstract::CSE_Abstract(LPCSTR caSection)
     {
         pcstr const raw_file_name = pSettings->r_string(caSection, "custom_data");
         IReader const* config = nullptr;
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
         if (ai().get_alife())
             config = ai().alife().get_config(raw_file_name);
         else
@@ -115,7 +115,7 @@ CSE_Abstract::CSE_Abstract(LPCSTR caSection)
             temp[size] = 0;
             m_ini_string = temp;
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
             if (NULL == ai().get_alife())
 #endif // #ifdef XRGAME_EXPORTS
             {
@@ -373,7 +373,7 @@ void CSE_Abstract::FillProps(LPCSTR pref, PropItemVec& items)
 {
     m_gameType.FillProp(pref, items);
     /*
-    #ifdef XRGAME_EXPORTS
+    #if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     #	ifdef DEBUG
         PHelper().CreateToken8		(items,	PrepareKey(pref,"Game Type"),			&s_gameid,		game_types);
         PHelper().CreateU16			(items,	PrepareKey(pref, "Respawn Time (s)"),	&RespawnTime,	0,43200);

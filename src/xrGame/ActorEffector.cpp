@@ -2,7 +2,8 @@
 #include "StdAfx_g.h"
 
 #include "ActorEffector.h"
-#include "PostprocessAnimator.h"
+// #include "PostprocessAnimator.h"
+#include "../xrGameWorld/PostprocessAnimator.h"
 #include "xrEngine/EffectorPP.h"
 #include "xrEngine/ObjectAnimator.h"
 #include "Common/object_broker.h"

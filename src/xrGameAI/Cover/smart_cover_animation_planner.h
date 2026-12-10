@@ -10,8 +10,9 @@
 
 #include "Common/Noncopyable.hpp"
 #include "smart_cover_detail.h"
-#include "action_planner_script.h"
-#include "stalker_decision_space.h"
+#include "xrGameAI/Combat/action_planner_script.h"
+// #include "xrGameAI/Monsters/stalker_decision_space.h"
+#include "../../xrGameNPC/stalker_decision_space.h"
 
 class CAI_Stalker;
 struct SHit;

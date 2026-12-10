@@ -14,13 +14,14 @@
 #include "Common/object_broker.h"
 #include "xrCore/Animation/Bone.hpp"
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #ifdef DEBUG
 #define PHPH_DEBUG
 #endif
 #endif
 #ifdef PHPH_DEBUG
-#include "PHDebug.h"
+// #include "PHDebug.h"
+#include "../xrGamePhysics/PHDebug.h"
 #endif
 ////////////////////////////////////////////////////////////////////////////
 // CSE_ALifeInventoryItem
@@ -58,7 +59,7 @@ CSE_ALifeInventoryItem::CSE_ALifeInventoryItem(LPCSTR caSection) : m_self(nullpt
     State.angular_vel.set(0.f, 0.f, 0.f);
     State.linear_vel.set(0.f, 0.f, 0.f);
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     m_freeze_time = Device.dwTimeGlobal;
 #else
     m_freeze_time = 0;
@@ -110,7 +111,7 @@ BOOL CSE_ALifeInventoryItem::Net_Relevant()
     if (!freezed)
         return TRUE;
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     if (Device.dwTimeGlobal >= (m_freeze_time + m_freeze_delta_time))
         return FALSE;
 #endif
@@ -296,7 +297,7 @@ void CSE_ALifeInventoryItem::UPDATE_Read(NET_Packet& tNetPacket)
     else
     {
         if (!freezed)
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
             m_freeze_time = Device.dwTimeGlobal;
 #else
             m_freeze_time = 0;
@@ -377,7 +378,7 @@ void CSE_ALifeItem::UPDATE_Write(NET_Packet& tNetPacket)
     inherited1::UPDATE_Write(tNetPacket);
     inherited2::UPDATE_Write(tNetPacket);
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     m_last_update_time = Device.dwTimeGlobal;
 #endif // XRGAME_EXPORTS
 };
@@ -412,7 +413,7 @@ BOOL CSE_ALifeItem::Net_Relevant()
     if (!m_physics_disabled && !fis_zero(State.linear_vel.square_magnitude(), EPS_L))
         return (TRUE);
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 //	if (Device.dwTimeGlobal < (m_last_update_time + update_rate()))
 //		return					(FALSE);
 #endif // XRGAME_EXPORTS
@@ -871,7 +872,7 @@ void CSE_ALifeItemPDA::STATE_Write(NET_Packet& tNetPacket)
 {
     inherited::STATE_Write(tNetPacket);
     tNetPacket.w_u16(m_original_owner);
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     tNetPacket.w_stringZ(m_specific_character);
     tNetPacket.w_stringZ(m_info_portion);
 #else

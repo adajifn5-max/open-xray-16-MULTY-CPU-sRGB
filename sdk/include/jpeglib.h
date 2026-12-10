@@ -1120,7 +1120,7 @@ struct jpeg_color_quantizer { long dummy; };
 
 #ifdef JPEG_INTERNALS
 #include "jpegint.h"            /* fetch private declarations */
-#include "jerror.h"             /* fetch error codes too */
+//#include "jerror.h"             /* fetch error codes too */
 #endif
 
 #ifdef __cplusplus

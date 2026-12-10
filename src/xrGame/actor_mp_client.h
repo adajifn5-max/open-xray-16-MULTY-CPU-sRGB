@@ -3,7 +3,8 @@
 
 #include "Actor.h"
 #include "actor_mp_state.h"
-#include "anticheat_dumpable_object.h"
+// #include "anticheat_dumpable_object.h"
+#include "../xrGameNetwork/anticheat_dumpable_object.h"
 
 class CActorMP : public IAnticheatDumpable, public CActor
 {

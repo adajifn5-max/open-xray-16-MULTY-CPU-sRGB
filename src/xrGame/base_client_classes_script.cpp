@@ -13,7 +13,8 @@
 #include "xrEngine/Feel_Sound.h"
 #include "Include/xrRender/RenderVisual.h"
 #include "Include/xrRender/Kinematics.h"
-#include "ai/stalker/ai_stalker.h"
+// #include "xrGameAI/Monsters/ai_stalker.h"
+#include "../xrGameNPC/ai_stalker.h"
 
 // Include files below to force the linker to include the symbols
 #include "script_effector.h"

@@ -21,14 +21,14 @@
 
 #include "xrCore/Animation/Bone.hpp"
 
-#ifndef XRGAME_EXPORTS
+#if !defined(XRGAME_EXPORTS) && !defined(XRGAMEPLAY_EXPORTS)
 LPCSTR GAME_CONFIG = "game.ltx";
 #else // XRGAME_EXPORTS
 #include "xrEngine/Render.h"
 #endif // XRGAME_EXPORTS
 
 #ifndef MASTER_GOLD
-#include "ai_space.h"
+#include "xrGameAI/Core/ai_space.h"
 #include "xrScriptEngine/script_engine.hpp"
 
 #ifdef XR_PLATFORM_WINDOWS // XXX: replace with crossplatform natural sort
@@ -357,7 +357,7 @@ CSE_ALifeObject::CSE_ALifeObject(LPCSTR caSection) : CSE_Abstract(caSection)
     m_flags.one();
     m_story_id = INVALID_STORY_ID;
     m_spawn_story_id = INVALID_SPAWN_STORY_ID;
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     m_alife_simulator = 0;
 #endif
 #ifndef MASTER_GOLD
@@ -367,7 +367,7 @@ CSE_ALifeObject::CSE_ALifeObject(LPCSTR caSection) : CSE_Abstract(caSection)
     seed(u32(CPU::QPC() & 0xffffffff));
 }
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 CALifeSimulator& CSE_ALifeObject::alife() const
 {
     VERIFY(m_alife_simulator);
@@ -851,7 +851,7 @@ CSE_ALifeObjectPhysic::CSE_ALifeObjectPhysic(LPCSTR caSection)
     m_flags.set(flSwitchOffline, false);
     m_flags.set(flUsedAI_Locations, false);
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     m_freeze_time = Device.dwTimeGlobal;
 #ifdef DEBUG
     m_last_update_time = Device.dwTimeGlobal;
@@ -927,7 +927,7 @@ BOOL CSE_ALifeObjectPhysic::Net_Relevant()
 {
     if (!freezed)
     {
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #ifdef DEBUG // this block of code is only for test
         if (Device.dwTimeGlobal < (m_last_update_time + m_update_delta_time))
             return FALSE;
@@ -936,7 +936,7 @@ BOOL CSE_ALifeObjectPhysic::Net_Relevant()
         return TRUE;
     }
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     if (Device.dwTimeGlobal >= (m_freeze_time + m_freeze_delta_time))
         return FALSE;
 #endif
@@ -1032,7 +1032,7 @@ void CSE_ALifeObjectPhysic::UPDATE_Read(NET_Packet& tNetPacket)
     else
     {
         if (!freezed)
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
             m_freeze_time = Device.dwTimeGlobal;
 #else
             m_freeze_time = 0;
@@ -1101,7 +1101,7 @@ void CSE_ALifeObjectPhysic::UPDATE_Write(NET_Packet& tNetPacket)
     //. Msg("--- Sync PH [%d].", ID);
     tNetPacket.w_u8(1); // not freezed - doesn't mean anything..
 
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
 #ifdef DEBUG
     m_last_update_time = Device.dwTimeGlobal;
 #endif
@@ -1416,7 +1416,7 @@ bool CSE_ALifeObjectHangingLamp::validate()
 bool CSE_ALifeObjectHangingLamp::match_configuration() const /* noexcept */
 {
     R_ASSERT3(flags.test(flR1) || flags.test(flR2), "no renderer type set for hanging-lamp ", name_replace());
-#ifdef XRGAME_EXPORTS
+#if defined(XRGAME_EXPORTS) || defined(XRGAMEPLAY_EXPORTS)
     return (flags.test(flR1) && GEnv.Render->GenerationIsR1())
         || (flags.test(flR2) && GEnv.Render->GenerationIsR2OrHigher());
 #else
